@@ -1,0 +1,13 @@
+{
+  "claims": 756,
+  "distinctSourceNames": 152,
+  "distinctRegionCodes": 152,
+  "qualifierCounts": {
+    "reported": 688,
+    "uncertain": 68
+  },
+  "specialCodeCounts": {
+    "XK": 2
+  },
+  "note": "Region code is not a sovereignty claim; uncertain MDD claims remain uncertain"
+}

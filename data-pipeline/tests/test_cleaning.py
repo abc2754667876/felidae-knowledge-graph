@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/clean"))
 from clean_gbif_occurrences import classify
-from clean_traits import match
+from clean_traits import match, validate_value
 
 
 class GbifCleaningTests(unittest.TestCase):
@@ -34,10 +34,20 @@ class GbifCleaningTests(unittest.TestCase):
         self.row["coordinateUncertaintyInMeters"] = ""
         self.assertEqual(classify(self.row, self.mapping, date(2026, 12, 6))[1], "coarse_only")
 
+    def test_future_day_is_reviewed_within_snapshot_year(self):
+        self.row["eventDate"] = "2026-12-31"
+        self.row["year"] = "2026"
+        self.assertIn("event_date_invalid_or_future", classify(self.row, self.mapping, date(2026, 12, 6))[2])
+
     def test_historical_name_stays_under_review(self):
         self.assertEqual(match("Old name", {}, {"Old name": ["42"]}), ("42", "historical_name_review"))
         self.assertEqual(match("Old name", {}, {"Old name": ["42", "43"]}),
                          (None, "unmatched_or_ambiguous"))
+
+    def test_trait_numeric_screen_keeps_zero_diet_but_rejects_missing_code(self):
+        self.assertEqual(validate_value("Diet-Vfish", "0"), ("candidate", ""))
+        self.assertEqual(validate_value("5-1_AdultBodyMass_g", "-999"),
+                         ("invalid", "nonpositive_measurement"))
 
 
 if __name__ == "__main__":

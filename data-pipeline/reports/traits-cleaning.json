@@ -5,11 +5,19 @@
     "PanTHERIA": 144
   },
   "missingValuesSkipped": 56,
+  "valueStatusCounts": {
+    "candidate": 744
+  },
+  "referenceStatusCounts": {
+    "not_provided": 184,
+    "resolved": 560
+  },
+  "genusOrFamilyAverageValues": 11,
   "matchStatusValues": {
     "exact_name_candidate": 619,
     "historical_name_review": 110,
     "unmatched_or_ambiguous": 15
   },
   "approvedValues": 0,
-  "note": "-999 is missing in PanTHERIA; units only copied from column suffix; imputation, context and source references still require review"
+  "note": "-999 is missing in PanTHERIA; units only copied from column suffix; EltonTraits genus/family averages flagged; statistical context and remaining provenance still require review"
 }

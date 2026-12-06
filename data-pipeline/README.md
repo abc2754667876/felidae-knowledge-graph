@@ -83,3 +83,21 @@ python3 data-pipeline/scripts/clean/clean_traits.py
 - `reports/gbif-release-audit.json` 按质量类别交叉统计许可和记录类型。当前 GBIF 简单 CSV 没有 `informationWithheld` 或 `dataGeneralizations`，所以不批准观测点公开发布；点位敏感性、来源数据集限制与署名展示需单独审阅。
 - GloBI 候选写入 Git 忽略的 `data/interim/globi/`；只保留 `eats`、`preysOn` 作为待审捕食候选，`parasiteOf` 排除。原响应没有逐行研究标题及权利证据，因此没有已批准捕食关系。
 - EltonTraits 和 PanTHERIA 候选写入 Git 忽略的 `data/interim/traits/`。只从 PanTHERIA 字段后缀读取单位，将 `-999` 当缺失码；旧学名、数据来源、插补、统计口径与跨来源冲突仍须核对，当前没有已批准的数值事实。
+
+## 剩余来源的自动清洗与整体闸门
+
+```sh
+python3 data-pipeline/scripts/clean/normalize_mdd_regions.py
+python3 data-pipeline/scripts/clean/audit_gbif_collisions.py
+python3 data-pipeline/scripts/clean/validate_iucn_index.py
+python3 data-pipeline/scripts/clean/clean_wikidata.py
+python3 data-pipeline/scripts/clean/clean_traits.py
+python3 data-pipeline/scripts/clean/audit_cleaning_completion.py
+```
+
+- `config/mdd-region-codes.json` 完整覆盖 MDD 的 152 个分布地名，输出 `data/interim/mdd/v2.5/region_distribution.csv`。代码表示地区而不是主权判断；Kosovo 使用 CLDR `XK`，其余为 ISO 3166-1 两字母代码。原名称及 `uncertain` 限定保留。
+- GBIF 两个分类键同时对应不同 MDD 物种。`reports/gbif-collision-names.csv` 汇总归档中的原始学名作为审阅证据，不能仅凭原始名字自动断言分类概念相同。
+- IUCN 索引验证涵盖评估 ID、日期、等级和子表外键，并在 Git 忽略的 `data/interim/iucn/2026-2/clean/` 去除完全重复的子表记录。受限原响应和旧索引不改动。
+- Wikidata `P225` 选取未弃用的精确学名声明，保存 QID、声明 GUID、修订号和中文标签候选。中文名仍须人工确认。
+- 特征候选对数值字段做基本范围校验，解析 EltonTraits 来源表，标出属/科平均值；仅保留源表明确给出的单位，其他单位与统计口径待审核。
+- `reports/cleaning-completion.json` 核对已实施范围的跨来源数量与尚待审事项。当前范围的自动校验通过，但全量字段、科学证据及公开权利审阅尚未完成，不能把候选关系或地图点作为已批准的正式图谱事实。

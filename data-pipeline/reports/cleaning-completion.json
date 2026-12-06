@@ -1,0 +1,27 @@
+{
+  "implementedScopeValidationPassed": true,
+  "overallDataCleaningComplete": false,
+  "inputCoverage": {
+    "mddSpecies": 46,
+    "mddRegionClaims": 756,
+    "gbifOccurrences": 780569,
+    "iucnSpeciesIndex": 46,
+    "globiInteractions": 6400,
+    "selectedTraitValues": 744
+  },
+  "remainingReview": {
+    "taxonConceptReviewSpecies": 16,
+    "gbifAmbiguousOccurrenceRecords": 70858,
+    "iucnWithoutDirectLatestGlobalAssessment": 9,
+    "wikidataChineseNameCandidatesAwaitingReview": 41,
+    "globiPredationCandidatesAwaitingEvidenceRightsReview": 6148,
+    "traitValuesAwaitingContextReview": 744,
+    "gbifQualityAcceptedButPublicationUnapproved": 158181
+  },
+  "additionalScope": [
+    "MDD subspecies, type locality and free-text notes are preserved in raw but not curated",
+    "Wikidata non-name claims and media rights are not reviewed",
+    "EltonTraits and PanTHERIA fields outside the selected first-pass set are not normalized"
+  ],
+  "reason": "The implemented scope validates, but taxonomic concepts, ecological evidence, numerical context, publication rights and remaining source fields need further work"
+}

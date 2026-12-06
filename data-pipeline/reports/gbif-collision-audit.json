@@ -1,0 +1,29 @@
+{
+  "collisionKeys": {
+    "7964291": [
+      "Felis lybica",
+      "Felis silvestris"
+    ],
+    "2434903": [
+      "Prionailurus bengalensis",
+      "Prionailurus javanensis"
+    ]
+  },
+  "recordsByKey": {
+    "2434903": 4427,
+    "7964291": 66431
+  },
+  "verbatimNameCandidateCounts": {
+    "2434903": {
+      "Prionailurus bengalensis": 3728,
+      "Prionailurus javanensis": 324,
+      "unresolved": 375
+    },
+    "7964291": {
+      "Felis lybica": 1229,
+      "Felis silvestris": 64705,
+      "unresolved": 497
+    }
+  },
+  "note": "Verbatim names are evidence for manual concept review, not automatic MDD assignments"
+}

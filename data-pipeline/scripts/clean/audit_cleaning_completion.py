@@ -1,0 +1,66 @@
+"""Check the implemented cleaning scope and list remaining scientific/release blockers."""
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT = ROOT / "reports/cleaning-completion.json"
+
+
+def report(name):
+    return json.loads((ROOT / "reports" / name).read_text())
+
+
+def row_count(path):
+    with (ROOT / path).open(encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def main():
+    mdd = report("mdd-cleaning.json")
+    regions = report("mdd-region-normalization.json")
+    mapping = report("taxon-mapping.json")
+    wikidata = report("wikidata-cleaning.json")
+    gbif = report("gbif-cleaning.json")
+    gbif_release = report("gbif-release-audit.json")
+    collision = report("gbif-collision-audit.json")
+    iucn = report("iucn-index-validation.json")
+    globi = report("globi-cleaning.json")
+    traits = report("traits-cleaning.json")
+    if not (mdd["species"] == mapping["mddSpecies"] == wikidata["mddSpecies"] == iucn["speciesIndexRows"] == 46):
+        raise RuntimeError("Species counts disagree")
+    if regions["claims"] != mdd["countryClaims"] or row_count("data/interim/mdd/v2.5/region_distribution.csv") != regions["claims"]:
+        raise RuntimeError("MDD region claims disagree")
+    if gbif["inputRecords"] != sum(gbif["qualityClasses"].values()) or gbif["inputRecords"] != 780569:
+        raise RuntimeError("GBIF counts disagree")
+    for quality, count in gbif["qualityClasses"].items():
+        if sum(gbif_release["licensesByQuality"][quality].values()) != count:
+            raise RuntimeError(f"GBIF license partition differs: {quality}")
+    if sum(collision["recordsByKey"].values()) != gbif["reasonCounts"]["taxon_ambiguous"]:
+        raise RuntimeError("GBIF collision count differs")
+    if globi["inputRows"] != sum(globi["statusCounts"].values()) or traits["candidateValues"] != sum(traits["bySource"].values()):
+        raise RuntimeError("Ecology candidate counts disagree")
+    blockers = {
+        "taxonConceptReviewSpecies": report("taxon-review.json")["queueRows"],
+        "gbifAmbiguousOccurrenceRecords": gbif["reasonCounts"]["taxon_ambiguous"],
+        "iucnWithoutDirectLatestGlobalAssessment": iucn["withoutDirectAssessment"],
+        "wikidataChineseNameCandidatesAwaitingReview": wikidata["chineseLabelCandidates"],
+        "globiPredationCandidatesAwaitingEvidenceRightsReview": globi["statusCounts"]["review"],
+        "traitValuesAwaitingContextReview": traits["candidateValues"],
+        "gbifQualityAcceptedButPublicationUnapproved": gbif["qualityClasses"]["accepted"],
+    }
+    result = {"implementedScopeValidationPassed": True, "overallDataCleaningComplete": False,
+              "inputCoverage": {"mddSpecies": 46, "mddRegionClaims": regions["claims"],
+                                "gbifOccurrences": gbif["inputRecords"], "iucnSpeciesIndex": iucn["speciesIndexRows"],
+                                "globiInteractions": globi["inputRows"], "selectedTraitValues": traits["candidateValues"]},
+              "remainingReview": blockers,
+              "additionalScope": ["MDD subspecies, type locality and free-text notes are preserved in raw but not curated",
+                                  "Wikidata non-name claims and media rights are not reviewed",
+                                  "EltonTraits and PanTHERIA fields outside the selected first-pass set are not normalized"],
+              "reason": "The implemented scope validates, but taxonomic concepts, ecological evidence, numerical context, publication rights and remaining source fields need further work"}
+    REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

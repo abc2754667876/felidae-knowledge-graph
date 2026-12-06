@@ -1,0 +1,10 @@
+{
+  "mddSpecies": 46,
+  "exactP225Claims": 46,
+  "uniqueQids": 46,
+  "chineseLabelCandidates": 41,
+  "missingChineseLabels": 5,
+  "unreferencedP225Claims": 9,
+  "approvedChineseNames": 0,
+  "note": "Exact P225 does not prove identical taxonomic concept; labels remain review candidates"
+}

@@ -77,6 +77,13 @@ def classify(r, by_key, snapshot_day):
             review.add("event_date_invalid_or_future")
         elif year and m.group(1) != year:
             review.add("event_year_mismatch")
+        full_date = re.match(r"^(\d{4}-\d{2}-\d{2})(?:$|T|/)", r["eventDate"])
+        if full_date:
+            try:
+                if date.fromisoformat(full_date.group(1)) > snapshot_day:
+                    review.add("event_date_invalid_or_future")
+            except ValueError:
+                review.add("event_date_invalid_or_future")
     uncertainty = r["coordinateUncertaintyInMeters"]
     if not uncertainty:
         coarse.add("missing_coordinate_uncertainty")

@@ -1,0 +1,34 @@
+{
+  "redListVersion": "2026-2",
+  "speciesIndexRows": 46,
+  "directLatestGlobalAssessments": 37,
+  "withoutDirectAssessment": 9,
+  "statusCounts": {
+    "EN": 4,
+    "LC": 15,
+    "NT": 5,
+    "VU": 13
+  },
+  "children": {
+    "latest_global_threats.csv": {
+      "rows": 613,
+      "cleanRows": 612,
+      "duplicateExactRows": 1,
+      "distinctCodes": 79
+    },
+    "latest_global_habitats.csv": {
+      "rows": 380,
+      "cleanRows": 380,
+      "duplicateExactRows": 0,
+      "distinctCodes": 53
+    },
+    "latest_global_conservation_actions.csv": {
+      "rows": 384,
+      "cleanRows": 384,
+      "duplicateExactRows": 0,
+      "distinctCodes": 28
+    }
+  },
+  "validation": "passed",
+  "note": "The restricted index is structurally valid; name-concept and publication rights review remain separate"
+}
