@@ -1,0 +1,6 @@
+id,labels,propertiesJson
+iucn:status:VU,Entity;ConservationStatus,"{""code"":""VU"",""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""易危"",""scheme"":""IUCN"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+iucn:status:LC,Entity;ConservationStatus,"{""code"":""LC"",""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""无危"",""scheme"":""IUCN"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+iucn:status:EN,Entity;ConservationStatus,"{""code"":""EN"",""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""濒危"",""scheme"":""IUCN"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+iucn:status:NE,Entity;ConservationStatus,"{""code"":""NE"",""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""未评估"",""scheme"":""IUCN"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+iucn:status:NT,Entity;ConservationStatus,"{""code"":""NT"",""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""近危"",""scheme"":""IUCN"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"

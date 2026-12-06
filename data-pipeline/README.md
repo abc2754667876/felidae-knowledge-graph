@@ -130,3 +130,11 @@ IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Ca
 `audit_wikidata_claims.py` 单列 P18 媒体、P141 状态、P171 上级分类及 P105 等级候选，保留声明 GUID 与引用数量。Commons 文件授权、评估范围及跨分类概念仍需审查，故这些声明不进入开放核心数据。
 
 `inventory_trait_fields.py` 盘点 EltonTraits 与 PanTHERIA 的全部非身份字段，共 2,031 个非缺失单元格；`clean_traits.py` 对其中选定的 744 个数值候选执行字段级校验。盘点表不是可直接导入的生物事实，其余字段仍需数据字典、单位和统计口径审阅。
+
+## Neo4j 导入前数据包
+
+运行 `python3 data-pipeline/scripts/prepare/run_preimport.py` 完整重建并验收；已有清洗层可加 `--from-interim`。产物位于 `exports/neo4j-preimport/public/` 与被 Git 忽略的 `private/`，分别包含节点、关系、类型清单、校验和和质量报告。默认不会连接 Neo4j。
+
+公开核心有 63 个分类节点、819 条国家／大洲分布投影及来源声明；本机扩展有 38 份正式评估与 159,843 条不公开观测，候选和拒绝记录单独对账。此为 `passed_with_quarantine` 交付，不能把待核实科学证据或授权解释为已批准。
+
+完整范围、复验及后续导入方法见 [Neo4j 导入前数据包验收说明](../documents/Neo4j导入前数据包验收说明.md)。

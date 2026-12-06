@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "release": "preimport-1",
+  "package": "public",
+  "logicalCreatedAt": "2026-12-06T00:00:00+08:00",
+  "dependencies": [],
+  "counts": {
+    "nodes/ConservationStatus": 5,
+    "nodes/DatasetRelease": 1,
+    "nodes/Family": 1,
+    "nodes/Genus": 14,
+    "nodes/ImportRun": 1,
+    "nodes/Region": 157,
+    "nodes/Source": 1,
+    "nodes/SourceRecord": 46,
+    "nodes/Species": 46,
+    "nodes/Statement": 1627,
+    "nodes/Subfamily": 2,
+    "relationships/CHILD_OF": 62,
+    "relationships/FROM_SOURCE": 1,
+    "relationships/INGESTED_IN": 46,
+    "relationships/IN_RELEASE": 46,
+    "relationships/OBJECT": 1003,
+    "relationships/REPORTED_IN": 819,
+    "relationships/SUBJECT": 1627,
+    "relationships/SUPPORTED_BY": 1627
+  },
+  "inputs": {
+    "data/raw/mdd/v2.5/MDD_v2.5_6904species.csv": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493",
+    "data/interim/mdd/v2.5/region_distribution.csv": "90c09d178265411c7bdeea656f368136cf43dfbc25154e573b6ec699890ba066",
+    "config/mdd-region-codes.json": "f8b6af682614793ec871676f537c7ea6fe6407b63e0a8a134848338b88aded17",
+    "data/interim/mdd/v2.5/species.csv": "1b84707dea4574d7c6f1806a180f07f85fda1833fde046007cc8490d9956f415",
+    "data/interim/mdd/v2.5/common_name_aliases.csv": "95c24c35d0efc544d89bf20929696d1c855e6d8631ed0b5881b7e1231f1a28dc",
+    "reports/collection.json": "9c98eaa87e0c9e3f1fccd6c982fb80eb40ca6a8721c1f0c054ebaa0e4cf2eca4"
+  },
+  "files": {
+    "nodes/ConservationStatus.csv": "7b2beff9c8f8fa3873dd2862dfdcbd85bf6b7556507c4f9bdc41bd2f5d6d0074",
+    "nodes/DatasetRelease.csv": "85b913f919ca877b416bfc37f3e92baa259afa5800a83cf657d1d0a259775e49",
+    "nodes/Family.csv": "1ec05796e5140454b89dd32cf48a232ca43e148e8054b5240c50ca546b217cf9",
+    "nodes/Genus.csv": "298d91ef0f587ea928b63827813e0f2fedf89997b51dd1b3bc36bd9b7f28b498",
+    "nodes/ImportRun.csv": "dbd962bcfa87f91d205d852059098d7d02b14699b48de48b9017363853ca19e7",
+    "nodes/Region.csv": "a2db9896a0b1bc32410d0dc194da94265af0ab979e7f733fdfe41cab4bfeb3c0",
+    "nodes/Source.csv": "0b68a93717820799600e0480e09eb7313a16d6bec02c8207eda0a90b6111af71",
+    "nodes/SourceRecord.csv": "0ceb2c32ee56d93fe74fe727204a00a670f432503ee776d3a5c8d146073fc064",
+    "nodes/Species.csv": "3c95d9664a49963e2930512a67a8b941a732e05ba6bd918660b7cfbf867b3d0d",
+    "nodes/Statement.csv": "bcc831433c15398bd388b09a62828fef8661523d7ac800d9df4e53171a41ec67",
+    "nodes/Subfamily.csv": "b98cad34d591ca149e7fe7cb1e63af9ed587180ca16af5b9078bd941f2cb0a9a",
+    "relationships/CHILD_OF.csv": "9bf12730d49b9f3197de11b82c08481a196453d60d70a86df560d8aa47243548",
+    "relationships/FROM_SOURCE.csv": "760d2e2e0d7e0c87cbb3eecd02c01dd7740ca870732237df8a7f5f98b4ec7f64",
+    "relationships/INGESTED_IN.csv": "03a3284c828307d9c6e4faf24a356e3ac7babfb6981c4b8b19f45a3422b79888",
+    "relationships/IN_RELEASE.csv": "20976b4dd8fb868b53d9f4503c0c855451ef9cf94a57f41dbe1f90e895cd71c8",
+    "relationships/OBJECT.csv": "ff86e3cd673c975d45862d0cb658c6d4de66f25a1463dc8738f98d635c7e239f",
+    "relationships/REPORTED_IN.csv": "8086035fa562e702995a0cf226a60baf5098446db10823e7473df4a2ec526145",
+    "relationships/SUBJECT.csv": "c3dbafda1ed92424dceec3411fea94267afaa54c75ca556e2e9c3b194151c752",
+    "relationships/SUPPORTED_BY.csv": "887b7b7591b185680bfea77ff5f0cfdca7377a2513fc11a3ccb994dde8c1d9b8"
+  },
+  "importFormat": "CSV with typed propertiesJson; use supplied Python driver importer",
+  "temporalTypes": {
+    "createdAt": "datetime",
+    "updatedAt": "datetime",
+    "retrievedAt": "datetime",
+    "startedAt": "datetime",
+    "assessmentDate": "date",
+    "eventDate": "date"
+  },
+  "pointTypes": [
+    "location",
+    "typeLocalityPoint"
+  ]
+}

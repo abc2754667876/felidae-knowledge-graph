@@ -1,0 +1,2 @@
+# Only needed for a later, explicitly executed database import.
+neo4j>=5.26,<6

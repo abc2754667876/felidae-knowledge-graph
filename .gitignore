@@ -67,3 +67,10 @@ data-pipeline/data/raw/gbif/downloads/
 *~
 
 # 保留 go.sum 及前端依赖锁文件，以便复现依赖版本
+
+# Local preimport overlays contain restricted IUCN data and unpublished coordinates.
+data-pipeline/exports/neo4j-preimport/private/
+
+# Python runtime caches
+__pycache__/
+*.py[cod]
