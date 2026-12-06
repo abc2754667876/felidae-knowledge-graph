@@ -1,0 +1,729 @@
+{
+  "files": [
+    {
+      "path": "data/raw/wikidata/mdd-v2.5-match/sparql-results.json",
+      "sourceUrl": "https://query.wikidata.org/sparql?query=SELECT+%3Fitem+%3Fname+WHERE+%7B+VALUES+%3Fname+%7B+%22Acinonyx+jubatus%22+%22Caracal+auratus%22+%22Caracal+caracal%22+%22Catopuma+badia%22+%22Catopuma+temminckii%22+%22Felis+bieti%22+%22Felis+catus%22+%22Felis+chaus%22+%22Felis+lybica%22+%22Felis+margarita%22+%22Felis+nigripes%22+%22Felis+silvestris%22+%22Herpailurus+yagouaroundi%22+%22Leopardus+braccatus%22+%22Leopardus+colocola%22+%22Leopardus+fasciatus%22+%22Leopardus+garleppi%22+%22Leopardus+geoffroyi%22+%22Leopardus+guigna%22+%22Leopardus+guttulus%22+%22Leopardus+jacobita%22+%22Leopardus+pajeros%22+%22Leopardus+pardalis%22+%22Leopardus+pardinoides%22+%22Leopardus+tigrinus%22+%22Leopardus+wiedii%22+%22Leptailurus+serval%22+%22Lynx+canadensis%22+%22Lynx+lynx%22+%22Lynx+pardinus%22+%22Lynx+rufus%22+%22Otocolobus+manul%22+%22Pardofelis+marmorata%22+%22Prionailurus+bengalensis%22+%22Prionailurus+javanensis%22+%22Prionailurus+planiceps%22+%22Prionailurus+rubiginosus%22+%22Prionailurus+viverrinus%22+%22Puma+concolor%22+%22Neofelis+diardi%22+%22Neofelis+nebulosa%22+%22Panthera+leo%22+%22Panthera+onca%22+%22Panthera+pardus%22+%22Panthera+tigris%22+%22Panthera+uncia%22+%7D+%3Fitem+wdt%3AP225+%3Fname.+%7D&format=json",
+      "license": "CC0",
+      "bytes": 10535,
+      "sha256": "8b9479a40be647ed71431d4061e120815511c71e2c0b1db976d25be77605234d"
+    },
+    {
+      "path": "data/raw/wikidata/mdd-v2.5-match/entities-1.json",
+      "sourceUrl": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q123039002%7CQ124399735%7CQ129727%7CQ131907%7CQ133763%7CQ134355622%7CQ140%7CQ146457%7CQ16590235%7CQ166794%7CQ175329%7CQ190674%7CQ192421%7CQ19939%7CQ204322%7CQ204814%7CQ205948%7CQ20980826%7CQ210314%7CQ211042%7CQ213047%7CQ23772769%7CQ23772801%7CQ23907%7CQ274177%7CQ27450846%7CQ275163%7CQ30197%7CQ30693726%7CQ30847%7CQ309274%7CQ311417%7CQ33261%7CQ34706%7CQ35255%7CQ35694%7CQ36135%7CQ42623%7CQ42627%7CQ42682%7CQ42699%7CQ43375%7CQ43576%7CQ47482585%7CQ80191%7CQ96575311&props=info%7Clabels%7Caliases%7Cclaims%7Csitelinks&languages=zh%7Cen&format=json",
+      "license": "CC0",
+      "bytes": 6380249,
+      "sha256": "db4fd29b96abf2d923a14da7c3e44a7543979529ba307a2b0409ccfde6a4746b"
+    },
+    {
+      "path": "data/raw/gbif/mdd-v2.5-match/responses.json",
+      "sourceUrl": "https://api.gbif.org/v1/species/match",
+      "license": "GBIF API; individual occurrence licenses vary",
+      "bytes": 30956,
+      "sha256": "ba1d87208e97b9c8e04b223f37ac1e4028a54205a1d0c8733af6a6d6352a135c"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005979.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435270&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3843707,
+      "sha256": "886fbd451313f370f1ba4ff1b162690c9eb90acdb27e275115461556035a98be"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005980.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5219401&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 1884041,
+      "sha256": "599064c9eef4de8d3ff8bf25875ca17e7b49e0d75b968264980f4de0e76b8693"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005981.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435010&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3214333,
+      "sha256": "c65924aef7ecc482fa4bd7a6976b6a7d2dfe7da2434587de77d4c1a9fe51d5a1"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005982.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435093&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 57631,
+      "sha256": "f046087f5bd40f3c89cbd58717d9b4baf5e5f4d2aac281674bc4f350d5472106"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005983.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435094&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 1357268,
+      "sha256": "e723e842ddf98357976d4af5874266d93325bbe7514cd2b098413f48bb30a80c"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005984.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435040&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 252675,
+      "sha256": "08340c9b4d1aa1100bb00c253994581e21ce763b1a2e9194a7342289ca9a12bb"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005985.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435035&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3002763,
+      "sha256": "00d96f5461375238df08bdc1f3c2a6bfc6eb8d993a4db427c84cd069fe673654"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005986.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435066&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 2749548,
+      "sha256": "bf1b5534d0099aea4fc7338c582f4148559a36909b79ee590b7dc3bcfeacb85e"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005987.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=6164705&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3317431,
+      "sha256": "1080c666962c7439cda4cbb867066a0f8b52d57bf1df6506c3e9897fee23ef5a"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005988.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435028&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 974953,
+      "sha256": "94f52098d80bac948b0b03f3d37f5263a66e6ce94a8c9d0be0a4a1e3f2c603d8"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005989.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435037&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 563136,
+      "sha256": "675e970e6d5c62792a6a89ab45c1ad3bd11c8307cefb6e481b81ee60fb482d3c"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005990.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=7964291&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3106790,
+      "sha256": "1afabeb04b8780e1678d20d3a0d62f288b960ad1a75739a8095b4a3f0c8d7911"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005991.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435146&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3370256,
+      "sha256": "66e104bda367e7ebe92d9ddebe92e95c29cae72fdf0190d6261d2a4e087639cb"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005992.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434927&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 486980,
+      "sha256": "dac20d22366a1461d99c21c18e7d2d2851f92e802bea459111d25d79fb3e1867"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005993.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434919&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 2825427,
+      "sha256": "661d1fb96be330109e1e458445f931c3a1123f9913eafd75de4bda54a11b499f"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005996.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434942&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3642554,
+      "sha256": "d5e6cf22f597a3d1c47308c9443531c5878b9e5edce34aba3ee71e9b7ea56829"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005997.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434923&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3105851,
+      "sha256": "6da8792a68a30e0aabcb9570bbd8ac8e035447dee682e54876dfaaa35c0a7c5f"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005998.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=7740958&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3516551,
+      "sha256": "aa19b18dcf2b34c8973b78004ebc0fb750722cfffee4399517700514059b30f9"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1005999.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434979&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 356049,
+      "sha256": "9cd96f4cb3b023e31d4c14785a32bb2ab73e04b627a241c2a36fbb8195acfdda"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006001.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434935&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 713354,
+      "sha256": "0c8ed57c8ad0b944f48381771a2b3f1646f5a7d6f3cfedc3d702f49d9e3db812"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006002.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434982&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3291937,
+      "sha256": "42f8071ce499fa636550e383e5914abeea1da28a4fc09f916badd64cdd58b744"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006003.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434930&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 2908300,
+      "sha256": "1fbe31a0b0d1de7a4334508dceb464c39e4d1c09e21529876315a859be987cb6"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006004.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434950&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3379698,
+      "sha256": "b660330189eb1c8ca0a9d4974f1e126298938c87404a726ed3a93ae125c8e093"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006005.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435172&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3359883,
+      "sha256": "3800d66bd98d3d89a884d67d790d5619e7e119ebc40286f7bb0aa7060d514749"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006006.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435263&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3670519,
+      "sha256": "5ef68ce01fce2334374a54c9839ea90372a4ff25e570743a7e4dc377c2d0f304"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006007.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435240&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 2565536,
+      "sha256": "24c17c0d767b1c0c746cc7207231b8b72235272cb098a595c51426c5415ea10f"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006008.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435261&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3432360,
+      "sha256": "38a706337a1dc9ca51ed7557eb5ef9516758e668aa3a876ab91498055a8e253c"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006009.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435246&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3614469,
+      "sha256": "e6f8839a2af4984ded3bf03a11b518e157b75c0a6e325f73968c875fa397e4f8"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006010.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435023&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3018725,
+      "sha256": "9648138edcd32600ef10b09bcf8ee824c241373a36a22c3b19a7c39b7abd71a6"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006011.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435089&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 1800735,
+      "sha256": "52076cb1450910f69a8e0092b27b69090845faeeaa63433b183187d4d6d0209e"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006012.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434903&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3487161,
+      "sha256": "b5b8af0dad234f1ef29e639036ef6a286358611efd5079887b4c2e2c15fbccfc"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006013.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=6164520&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3442875,
+      "sha256": "3b04f99b26b6f92cef463178984b852d3e0b842cfdc4bfb30ea54c2e9119d140"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006014.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434917&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 493616,
+      "sha256": "ff7f8abf539f08c33e05f957691959a6cb87784fcadad1ed96d93f912ca4ef68"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006015.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434895&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 871977,
+      "sha256": "c53657ab70f305740a41b42ec9078cace9418536da3fda194aee6057f0174bf1"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006016.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2434899&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 1768923,
+      "sha256": "244cd4485fa58154d72f4ef7782df434066dcb9564cfc9117c5784e3700fae8a"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006017.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435099&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3682868,
+      "sha256": "b75e9a8b7c44893f09d57f1941e17502de2c9e5dc3385bb94b2e4896b807c137"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006018.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5787229&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 943044,
+      "sha256": "9518502a671b1a0e5c1cb923237385081814c6cdaee59db35845ae271ab9c87c"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006019.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435079&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 1738138,
+      "sha256": "c3d28a0cf5da5fb9ecdf9ad313c1acc37dfdae83d897fdd9ac2b5df7e106127f"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006020.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5219404&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3830995,
+      "sha256": "c9404a9a9d06d3bd89b962aa7b83fe1bb3420e407d1c971387c6ca01ceb8a4a5"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006021.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5219426&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3691694,
+      "sha256": "9715ee0eb52f45685e5a43c336829ae1d09be754ebbc54b7b52f4e7a961178e8"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006022.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5219436&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3802243,
+      "sha256": "254862cf217dcecbbace668067363713ecd4ea51a1dd8d8f8bd34e55fab7071b"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006023.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=5219416&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3936029,
+      "sha256": "542f9aa92edd0709b1144f483a0ab0f595358a4103552b96e6959c64e1fa0fcf"
+    },
+    {
+      "path": "data/raw/gbif/occurrence-api-sample/mdd-1006024.json",
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxonKey=2435238&hasCoordinate=true&limit=300&offset=0",
+      "license": "Per-record license in response",
+      "bytes": 3562829,
+      "sha256": "206658023f896763eac02d57d27ec8cdf24efaa6af1bfab502a5cc40e6236687"
+    }
+  ],
+  "failures": [],
+  "occurrenceSummary": [
+    {
+      "mddId": "1005979",
+      "mddName": "Acinonyx jubatus",
+      "gbifTaxonKey": 2435270,
+      "totalApiCount": 9273,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005980",
+      "mddName": "Caracal auratus",
+      "gbifTaxonKey": 5219401,
+      "totalApiCount": 164,
+      "sampleCount": 164,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005981",
+      "mddName": "Caracal caracal",
+      "gbifTaxonKey": 2435010,
+      "totalApiCount": 2628,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005982",
+      "mddName": "Catopuma badia",
+      "gbifTaxonKey": 2435093,
+      "totalApiCount": 5,
+      "sampleCount": 5,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005983",
+      "mddName": "Catopuma temminckii",
+      "gbifTaxonKey": 2435094,
+      "totalApiCount": 150,
+      "sampleCount": 150,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005984",
+      "mddName": "Felis bieti",
+      "gbifTaxonKey": 2435040,
+      "totalApiCount": 21,
+      "sampleCount": 21,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005985",
+      "mddName": "Felis catus",
+      "gbifTaxonKey": 2435035,
+      "totalApiCount": 238026,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005986",
+      "mddName": "Felis chaus",
+      "gbifTaxonKey": 2435066,
+      "totalApiCount": 3860,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005987",
+      "mddName": "Felis lybica",
+      "gbifTaxonKey": 6164705,
+      "totalApiCount": 1417,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005988",
+      "mddName": "Felis margarita",
+      "gbifTaxonKey": 2435028,
+      "totalApiCount": 96,
+      "sampleCount": 96,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005989",
+      "mddName": "Felis nigripes",
+      "gbifTaxonKey": 2435037,
+      "totalApiCount": 49,
+      "sampleCount": 49,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005990",
+      "mddName": "Felis silvestris",
+      "gbifTaxonKey": 7964291,
+      "totalApiCount": 66433,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005991",
+      "mddName": "Herpailurus yagouaroundi",
+      "gbifTaxonKey": 2435146,
+      "totalApiCount": 4398,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005992",
+      "mddName": "Leopardus braccatus",
+      "gbifTaxonKey": 2434927,
+      "totalApiCount": 46,
+      "sampleCount": 46,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005993",
+      "mddName": "Leopardus colocola",
+      "gbifTaxonKey": 2434919,
+      "totalApiCount": 1014,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddName": "Leopardus fasciatus",
+      "status": "unmatched"
+    },
+    {
+      "mddName": "Leopardus garleppi",
+      "status": "unmatched"
+    },
+    {
+      "mddId": "1005996",
+      "mddName": "Leopardus geoffroyi",
+      "gbifTaxonKey": 2434942,
+      "totalApiCount": 1690,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005997",
+      "mddName": "Leopardus guigna",
+      "gbifTaxonKey": 2434923,
+      "totalApiCount": 3486,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005998",
+      "mddName": "Leopardus guttulus",
+      "gbifTaxonKey": 7740958,
+      "totalApiCount": 500,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1005999",
+      "mddName": "Leopardus jacobita",
+      "gbifTaxonKey": 2434979,
+      "totalApiCount": 37,
+      "sampleCount": 37,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006001",
+      "mddName": "Leopardus pajeros",
+      "gbifTaxonKey": 2434935,
+      "totalApiCount": 70,
+      "sampleCount": 70,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006002",
+      "mddName": "Leopardus pardalis",
+      "gbifTaxonKey": 2434982,
+      "totalApiCount": 34947,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddName": "Leopardus pardinoides",
+      "status": "unmatched"
+    },
+    {
+      "mddId": "1006003",
+      "mddName": "Leopardus tigrinus",
+      "gbifTaxonKey": 2434930,
+      "totalApiCount": 1496,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006004",
+      "mddName": "Leopardus wiedii",
+      "gbifTaxonKey": 2434950,
+      "totalApiCount": 2582,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006005",
+      "mddName": "Leptailurus serval",
+      "gbifTaxonKey": 2435172,
+      "totalApiCount": 2268,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006006",
+      "mddName": "Lynx canadensis",
+      "gbifTaxonKey": 2435263,
+      "totalApiCount": 6384,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006007",
+      "mddName": "Lynx lynx",
+      "gbifTaxonKey": 2435240,
+      "totalApiCount": 95182,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006008",
+      "mddName": "Lynx pardinus",
+      "gbifTaxonKey": 2435261,
+      "totalApiCount": 1849,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006009",
+      "mddName": "Lynx rufus",
+      "gbifTaxonKey": 2435246,
+      "totalApiCount": 93886,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006010",
+      "mddName": "Otocolobus manul",
+      "gbifTaxonKey": 2435023,
+      "totalApiCount": 714,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006011",
+      "mddName": "Pardofelis marmorata",
+      "gbifTaxonKey": 2435089,
+      "totalApiCount": 193,
+      "sampleCount": 193,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006012",
+      "mddName": "Prionailurus bengalensis",
+      "gbifTaxonKey": 2434903,
+      "totalApiCount": 4427,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006013",
+      "mddName": "Prionailurus javanensis",
+      "gbifTaxonKey": 6164520,
+      "totalApiCount": 324,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006014",
+      "mddName": "Prionailurus planiceps",
+      "gbifTaxonKey": 2434917,
+      "totalApiCount": 44,
+      "sampleCount": 44,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006015",
+      "mddName": "Prionailurus rubiginosus",
+      "gbifTaxonKey": 2434895,
+      "totalApiCount": 73,
+      "sampleCount": 73,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006016",
+      "mddName": "Prionailurus viverrinus",
+      "gbifTaxonKey": 2434899,
+      "totalApiCount": 171,
+      "sampleCount": 171,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006017",
+      "mddName": "Puma concolor",
+      "gbifTaxonKey": 2435099,
+      "totalApiCount": 25736,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006018",
+      "mddName": "Neofelis diardi",
+      "gbifTaxonKey": 5787229,
+      "totalApiCount": 92,
+      "sampleCount": 92,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006019",
+      "mddName": "Neofelis nebulosa",
+      "gbifTaxonKey": 2435079,
+      "totalApiCount": 188,
+      "sampleCount": 188,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006020",
+      "mddName": "Panthera leo",
+      "gbifTaxonKey": 5219404,
+      "totalApiCount": 17784,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006021",
+      "mddName": "Panthera onca",
+      "gbifTaxonKey": 5219426,
+      "totalApiCount": 143727,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006022",
+      "mddName": "Panthera pardus",
+      "gbifTaxonKey": 5219436,
+      "totalApiCount": 10694,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006023",
+      "mddName": "Panthera tigris",
+      "gbifTaxonKey": 5219416,
+      "totalApiCount": 5822,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    },
+    {
+      "mddId": "1006024",
+      "mddName": "Panthera uncia",
+      "gbifTaxonKey": 2435238,
+      "totalApiCount": 389,
+      "sampleCount": 300,
+      "sampleLimit": 300,
+      "offset": 0
+    }
+  ],
+  "warning": "GBIF records are a bounded API sample, not a complete occurrence download or range map"
+}

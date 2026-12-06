@@ -1,0 +1,356 @@
+{
+  "files": [
+    {
+      "id": 5604749,
+      "name": "default.htm",
+      "size": 13057,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5604749",
+      "supplied_md5": "58e39b4fa7d0edd1bf1a03f97add506b",
+      "computed_md5": "58e39b4fa7d0edd1bf1a03f97add506b",
+      "mimetype": "text/html"
+    },
+    {
+      "id": 5604752,
+      "name": "ECOL_90_184.zip",
+      "size": 2950934,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5604752",
+      "supplied_md5": "ca6fcc6935a8ab9cb54b6bfc84aeeb76",
+      "computed_md5": "ca6fcc6935a8ab9cb54b6bfc84aeeb76",
+      "mimetype": "application/zip"
+    }
+  ],
+  "folder_structure": {},
+  "authors": [
+    {
+      "id": 445770,
+      "full_name": "Kate E. Jones",
+      "first_name": "Kate",
+      "last_name": "E. Jones",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 70689,
+      "full_name": "Jon Bielby",
+      "first_name": "Jon",
+      "last_name": "Bielby",
+      "is_active": false,
+      "url_name": "Jon_Bielby",
+      "orcid_id": ""
+    },
+    {
+      "id": 70686,
+      "full_name": "Marcel Cardillo",
+      "first_name": "Marcel",
+      "last_name": "Cardillo",
+      "is_active": false,
+      "url_name": "Marcel_Cardillo",
+      "orcid_id": ""
+    },
+    {
+      "id": 760573,
+      "full_name": "Susanne A. Fritz",
+      "first_name": "Susanne",
+      "last_name": "A. Fritz",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917490,
+      "full_name": "Justin O'Dell",
+      "first_name": "Justin",
+      "last_name": "O'Dell",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 183565,
+      "full_name": "C. David L. Orme",
+      "first_name": "C.",
+      "last_name": "David L. Orme",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 138738,
+      "full_name": "Kamran Safi",
+      "first_name": "Kamran",
+      "last_name": "Safi",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 35231,
+      "full_name": "Wes Sechrest",
+      "first_name": "Wes",
+      "last_name": "Sechrest",
+      "is_active": false,
+      "url_name": "Wes_Sechrest",
+      "orcid_id": ""
+    },
+    {
+      "id": 247960,
+      "full_name": "Elizabeth H. Boakes",
+      "first_name": "Elizabeth",
+      "last_name": "H. Boakes",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 274145,
+      "full_name": "Chris Carbone",
+      "first_name": "Chris",
+      "last_name": "Carbone",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917508,
+      "full_name": "Christina Connolly",
+      "first_name": "Christina",
+      "last_name": "Connolly",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917511,
+      "full_name": "Michael J. Cutts",
+      "first_name": "Michael J.",
+      "last_name": "Cutts",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917481,
+      "full_name": "Janine K. Foster",
+      "first_name": "Janine K.",
+      "last_name": "Foster",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917505,
+      "full_name": "Richard Grenyer",
+      "first_name": "Richard",
+      "last_name": "Grenyer",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917478,
+      "full_name": "Michael Habib",
+      "first_name": "Michael",
+      "last_name": "Habib",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917484,
+      "full_name": "Christopher A. Plaster",
+      "first_name": "Christopher A.",
+      "last_name": "Plaster",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917493,
+      "full_name": "Samantha A. Price",
+      "first_name": "Samantha A.",
+      "last_name": "Price",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917499,
+      "full_name": "Elizabeth A. Rigby",
+      "first_name": "Elizabeth A.",
+      "last_name": "Rigby",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917487,
+      "full_name": "Janna Rist",
+      "first_name": "Janna",
+      "last_name": "Rist",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 274146,
+      "full_name": "Amber Teacher",
+      "first_name": "Amber",
+      "last_name": "Teacher",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917502,
+      "full_name": "Olaf R. P. Bininda-Emonds",
+      "first_name": "Olaf R. P.",
+      "last_name": "Bininda-Emonds",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2917496,
+      "full_name": "John L. Gittleman",
+      "first_name": "John L.",
+      "last_name": "Gittleman",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 247971,
+      "full_name": "Georgina M. Mace",
+      "first_name": "Georgina",
+      "last_name": "M. Mace",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 70687,
+      "full_name": "Andy Purvis",
+      "first_name": "Andy",
+      "last_name": "Purvis",
+      "is_active": false,
+      "url_name": "Andy_Purvis",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [],
+  "figshare_url": "https://wiley.figshare.com/articles/dataset/Full_Archive/3531875",
+  "download_disabled": false,
+  "description": "Full Archive",
+  "funding": null,
+  "funding_list": [],
+  "version": 1,
+  "status": "public",
+  "size": 2963991,
+  "created_date": "2016-08-05T10:38:52Z",
+  "modified_date": "2023-05-30T18:10:19Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": 2,
+    "name": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "tags": [
+    "biogeography",
+    "population density",
+    "ecology",
+    "behavior",
+    "climatic variables",
+    "mammals",
+    "comparative analyses",
+    "geographic range",
+    "conservation",
+    "body size",
+    "life history",
+    "PanTHERIA",
+    "Environmental Science",
+    "Ecology"
+  ],
+  "keywords": [
+    "biogeography",
+    "population density",
+    "ecology",
+    "behavior",
+    "climatic variables",
+    "mammals",
+    "comparative analyses",
+    "geographic range",
+    "conservation",
+    "body size",
+    "life history",
+    "PanTHERIA",
+    "Environmental Science",
+    "Ecology"
+  ],
+  "categories": [
+    {
+      "id": 26998,
+      "title": "Other environmental sciences not elsewhere classified",
+      "parent_id": 26995,
+      "path": "/26863/26995/26998",
+      "source_id": "419999",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 24238,
+      "title": "Ecology not elsewhere classified",
+      "parent_id": 24211,
+      "path": "/24130/24211/24238",
+      "source_id": "310399",
+      "taxonomy_id": 100
+    }
+  ],
+  "references": [
+    "https://doi.org/10.1890/08-1494.1"
+  ],
+  "has_linked_file": false,
+  "citation": "E. Jones, Kate; Bielby, Jon; Cardillo, Marcel; A. Fritz, Susanne; O'Dell, Justin; David L. Orme, C.; et al. (2016). Full Archive. Wiley. Dataset. https://doi.org/10.6084/m9.figshare.3531875.v1",
+  "related_materials": [
+    {
+      "id": 4162796,
+      "identifier": "10.1890/08-1494.1",
+      "title": "PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals",
+      "relation": "IsSupplementTo",
+      "identifier_type": "DOI",
+      "is_linkout": true,
+      "link": "https://doi.org/10.1890/08-1494.1"
+    }
+  ],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": null,
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 3531875,
+  "title": "Full Archive",
+  "doi": "10.6084/m9.figshare.3531875.v1",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/3531875",
+  "published_date": "2016-08-05T10:38:52Z",
+  "thumb": "",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": 6415,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/3531875",
+  "url_public_api": "https://api.figshare.com/v2/articles/3531875",
+  "url_private_html": "https://figshare.com/account/articles/3531875",
+  "url_public_html": "https://wiley.figshare.com/articles/dataset/Full_Archive/3531875",
+  "timeline": {
+    "posted": "2016-08-05T10:38:52",
+    "firstOnline": "2016-08-05"
+  },
+  "resource_title": "PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals",
+  "resource_doi": "10.1890/08-1494.1"
+}

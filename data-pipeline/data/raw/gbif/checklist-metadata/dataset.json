@@ -1,0 +1,225 @@
+{
+  "key": "649319d4-ab3a-4291-ab8e-cae1442a76ec",
+  "installationKey": "7ce8aef1-9e92-11dc-8740-b8a03c50a999",
+  "publishingOrganizationKey": "7ce8aef0-9e92-11dc-8738-b8a03c50a862",
+  "doi": "10.15468/3ur7pp",
+  "external": false,
+  "numConstituents": 0,
+  "type": "CHECKLIST",
+  "title": "Felidae",
+  "description": "<p>This dataset contains the digitized treatments in Plazi based on the original book chapter Don E. Wilson, Russell A. Mittermeier (2009): Felidae. In: Handbook of the Mammals of the World – Volume 1 Carnivores. Barcelona: Lynx Edicions: 54-168, ISBN: 978-84-96553-49-1, DOI: 10.5281/zenodo.6376899</p>",
+  "language": "eng",
+  "homepage": "https://tb.plazi.org/GgServer/summary/A51ACA0C4660C803E273C83BFFCE9776",
+  "citation": {
+    "text": "Don E. Wilson, Russell A. Mittermeier, conny (2009). Felidae. Plazi.org taxonomic treatments database. Checklist dataset https://doi.org/10.15468/3ur7pp accessed via GBIF.org on 2026-12-06.",
+    "citationProvidedBySource": false
+  },
+  "contactsCitation": [
+    {
+      "key": 7638430,
+      "abbreviatedName": "Don E. Wilson",
+      "lastName": "Don E. Wilson",
+      "roles": [
+        "ORIGINATOR"
+      ],
+      "userId": []
+    },
+    {
+      "key": 7638431,
+      "abbreviatedName": "Russell A. Mittermeier",
+      "lastName": "Russell A. Mittermeier",
+      "roles": [
+        "ORIGINATOR"
+      ],
+      "userId": []
+    },
+    {
+      "key": 7638434,
+      "abbreviatedName": "conny",
+      "lastName": "conny",
+      "roles": [
+        "METADATA_AUTHOR"
+      ],
+      "userId": []
+    }
+  ],
+  "lockedForAutoUpdate": false,
+  "createdBy": "plazi",
+  "modifiedBy": "crawler.gbif.org",
+  "created": "2022-06-28T15:25:54.121+00:00",
+  "modified": "2026-10-06T13:30:34.130+00:00",
+  "contacts": [
+    {
+      "key": 7638430,
+      "type": "ORIGINATOR",
+      "primary": true,
+      "userId": [],
+      "lastName": "Don E. Wilson",
+      "position": [],
+      "email": [],
+      "phone": [],
+      "homepage": [],
+      "address": [],
+      "createdBy": "crawler.gbif.org",
+      "modifiedBy": "crawler.gbif.org",
+      "created": "2026-10-06T13:30:34.101+00:00",
+      "modified": "2026-10-06T13:30:34.101+00:00"
+    },
+    {
+      "key": 7638431,
+      "type": "ORIGINATOR",
+      "primary": false,
+      "userId": [],
+      "lastName": "Russell A. Mittermeier",
+      "position": [],
+      "email": [],
+      "phone": [],
+      "homepage": [],
+      "address": [],
+      "createdBy": "crawler.gbif.org",
+      "modifiedBy": "crawler.gbif.org",
+      "created": "2026-10-06T13:30:34.103+00:00",
+      "modified": "2026-10-06T13:30:34.103+00:00"
+    },
+    {
+      "key": 7638432,
+      "type": "ADMINISTRATIVE_POINT_OF_CONTACT",
+      "primary": true,
+      "userId": [],
+      "firstName": "Guido",
+      "lastName": "Sautter",
+      "position": [],
+      "email": [
+        "gsautter@gmail.com"
+      ],
+      "phone": [],
+      "homepage": [
+        "http://plazi.org"
+      ],
+      "address": [],
+      "createdBy": "crawler.gbif.org",
+      "modifiedBy": "crawler.gbif.org",
+      "created": "2026-10-06T13:30:34.105+00:00",
+      "modified": "2026-10-06T13:30:34.105+00:00"
+    },
+    {
+      "key": 7638433,
+      "type": "PUBLISHER",
+      "primary": false,
+      "userId": [],
+      "position": [],
+      "email": [
+        "info@plazi.org"
+      ],
+      "phone": [],
+      "homepage": [
+        "https://plazi.org/"
+      ],
+      "organization": "Plazi",
+      "address": [],
+      "city": "Bern",
+      "country": "CH",
+      "createdBy": "crawler.gbif.org",
+      "modifiedBy": "crawler.gbif.org",
+      "created": "2026-10-06T13:30:34.106+00:00",
+      "modified": "2026-10-06T13:30:34.106+00:00"
+    },
+    {
+      "key": 7638434,
+      "type": "METADATA_AUTHOR",
+      "primary": true,
+      "userId": [],
+      "lastName": "conny",
+      "position": [],
+      "email": [],
+      "phone": [],
+      "homepage": [],
+      "organization": "Plazi",
+      "address": [],
+      "createdBy": "crawler.gbif.org",
+      "modifiedBy": "crawler.gbif.org",
+      "created": "2026-10-06T13:30:34.107+00:00",
+      "modified": "2026-10-06T13:30:34.107+00:00"
+    }
+  ],
+  "endpoints": [
+    {
+      "key": 1157458,
+      "type": "COLDP",
+      "url": "https://tb.plazi.org/GgServer/colDp/A51ACA0C4660C803E273C83BFFCE9776.zip",
+      "createdBy": "plazi",
+      "modifiedBy": "plazi",
+      "created": "2025-10-27T15:53:06.748+00:00",
+      "modified": "2025-10-27T15:53:06.748+00:00",
+      "machineTags": []
+    },
+    {
+      "key": 940350,
+      "type": "DWC_ARCHIVE",
+      "url": "https://tb.plazi.org/GgServer/dwca/A51ACA0C4660C803E273C83BFFCE9776.zip",
+      "createdBy": "plazi",
+      "modifiedBy": "plazi",
+      "created": "2023-11-07T00:38:44.414+00:00",
+      "modified": "2023-11-07T00:38:44.414+00:00",
+      "machineTags": []
+    }
+  ],
+  "machineTags": [
+    {
+      "key": 33440076,
+      "namespace": "crawler.gbif.org",
+      "name": "crawl_attempt",
+      "value": "214",
+      "createdBy": "crawler.gbif.org",
+      "created": "2026-10-29T23:12:51.370+00:00"
+    }
+  ],
+  "tags": [],
+  "identifiers": [
+    {
+      "key": 394820,
+      "type": "CLB_DATASET_KEY",
+      "identifier": "83716",
+      "createdBy": "clb-bot",
+      "created": "2025-02-21T09:19:46.079+00:00",
+      "primary": false
+    },
+    {
+      "key": 306953,
+      "type": "UUID",
+      "identifier": "A51ACA0C4660C803E273C83BFFCE9776",
+      "createdBy": "plazi",
+      "created": "2022-06-28T15:25:54.309+00:00",
+      "primary": false
+    }
+  ],
+  "comments": [],
+  "bibliographicCitations": [],
+  "curatorialUnits": [],
+  "taxonomicCoverages": [],
+  "geographicCoverages": [],
+  "temporalCoverages": [],
+  "keywordCollections": [],
+  "countryCoverage": [],
+  "collections": [],
+  "dataDescriptions": [],
+  "dataLanguage": "eng",
+  "pubDate": "2009-01-31T00:00:00.000+00:00",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "dwca": {
+    "coreType": "http://rs.tdwg.org/dwc/terms/Taxon",
+    "extensions": [
+      "http://rs.gbif.org/terms/1.0/Description",
+      "http://eol.org/schema/reference/Reference",
+      "http://rs.gbif.org/terms/1.0/Multimedia",
+      "http://rs.tdwg.org/dwc/terms/Occurrence",
+      "http://eol.org/schema/media/Document",
+      "http://rs.gbif.org/terms/1.0/VernacularName"
+    ],
+    "modified": "2026-10-29T23:12:52.725+00:00"
+  },
+  "approximateCounts": {
+    "occurrenceCount": 35,
+    "nameUsageCount": 85
+  }
+}

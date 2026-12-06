@@ -1,0 +1,371 @@
+{
+  "scope": "All GBIF occurrence records with coordinates for the 43 previously matched backbone taxon keys",
+  "taxonomyChecklistKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+  "included": [
+    {
+      "mddId": "1005979",
+      "mddName": "Acinonyx jubatus",
+      "taxonKey": "2435270",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Acinonyx jubatus (Schreber, 1775)"
+    },
+    {
+      "mddId": "1005980",
+      "mddName": "Caracal auratus",
+      "taxonKey": "5219401",
+      "matchType": "FUZZY",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Caracal aurata (Temminck, 1827)"
+    },
+    {
+      "mddId": "1005981",
+      "mddName": "Caracal caracal",
+      "taxonKey": "2435010",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Caracal caracal (Schreber, 1776)"
+    },
+    {
+      "mddId": "1005982",
+      "mddName": "Catopuma badia",
+      "taxonKey": "2435093",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Catopuma badia (Gray, 1874)"
+    },
+    {
+      "mddId": "1005983",
+      "mddName": "Catopuma temminckii",
+      "taxonKey": "2435094",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Catopuma temminckii (Vigors & Horsfield, 1827)"
+    },
+    {
+      "mddId": "1005984",
+      "mddName": "Felis bieti",
+      "taxonKey": "2435040",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis bieti Milne-Edwards, 1892"
+    },
+    {
+      "mddId": "1005985",
+      "mddName": "Felis catus",
+      "taxonKey": "2435035",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis catus Linnaeus, 1758"
+    },
+    {
+      "mddId": "1005986",
+      "mddName": "Felis chaus",
+      "taxonKey": "2435066",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis chaus Schreber, 1777"
+    },
+    {
+      "mddId": "1005987",
+      "mddName": "Felis lybica",
+      "taxonKey": "6164705",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Felis lybica Forster, 1780"
+    },
+    {
+      "mddId": "1005988",
+      "mddName": "Felis margarita",
+      "taxonKey": "2435028",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis margarita Loche, 1858"
+    },
+    {
+      "mddId": "1005989",
+      "mddName": "Felis nigripes",
+      "taxonKey": "2435037",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis nigripes Burchell, 1824"
+    },
+    {
+      "mddId": "1005990",
+      "mddName": "Felis silvestris",
+      "taxonKey": "7964291",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Felis silvestris Schreber, 1777"
+    },
+    {
+      "mddId": "1005991",
+      "mddName": "Herpailurus yagouaroundi",
+      "taxonKey": "2435146",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Herpailurus yagouaroundi (É.Geoffroy Saint-Hilaire, 1803)"
+    },
+    {
+      "mddId": "1005992",
+      "mddName": "Leopardus braccatus",
+      "taxonKey": "2434927",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus braccatus (Cope, 1889)"
+    },
+    {
+      "mddId": "1005993",
+      "mddName": "Leopardus colocola",
+      "taxonKey": "2434919",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Leopardus colocola (Molina, 1782)"
+    },
+    {
+      "mddId": "1005996",
+      "mddName": "Leopardus geoffroyi",
+      "taxonKey": "2434942",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus geoffroyi (d'Orbigny & Gervais, 1844)"
+    },
+    {
+      "mddId": "1005997",
+      "mddName": "Leopardus guigna",
+      "taxonKey": "2434923",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus guigna (Molina, 1782)"
+    },
+    {
+      "mddId": "1005998",
+      "mddName": "Leopardus guttulus",
+      "taxonKey": "7740958",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus guttulus (Hensel, 1872)"
+    },
+    {
+      "mddId": "1005999",
+      "mddName": "Leopardus jacobita",
+      "taxonKey": "2434979",
+      "matchType": "FUZZY",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus jacobitus (Cornalia, 1865)"
+    },
+    {
+      "mddId": "1006001",
+      "mddName": "Leopardus pajeros",
+      "taxonKey": "2434935",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus pajeros (Desmarest, 1816)"
+    },
+    {
+      "mddId": "1006002",
+      "mddName": "Leopardus pardalis",
+      "taxonKey": "2434982",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus pardalis (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006003",
+      "mddName": "Leopardus tigrinus",
+      "taxonKey": "2434930",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus tigrinus (Schreber, 1775)"
+    },
+    {
+      "mddId": "1006004",
+      "mddName": "Leopardus wiedii",
+      "taxonKey": "2434950",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leopardus wiedii (Schinz, 1821)"
+    },
+    {
+      "mddId": "1006005",
+      "mddName": "Leptailurus serval",
+      "taxonKey": "2435172",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Leptailurus serval (Schreber, 1776)"
+    },
+    {
+      "mddId": "1006006",
+      "mddName": "Lynx canadensis",
+      "taxonKey": "2435263",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Lynx canadensis Kerr, 1792"
+    },
+    {
+      "mddId": "1006007",
+      "mddName": "Lynx lynx",
+      "taxonKey": "2435240",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Lynx lynx (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006008",
+      "mddName": "Lynx pardinus",
+      "taxonKey": "2435261",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Lynx pardinus (Temminck, 1827)"
+    },
+    {
+      "mddId": "1006009",
+      "mddName": "Lynx rufus",
+      "taxonKey": "2435246",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Lynx rufus (Schreber, 1777)"
+    },
+    {
+      "mddId": "1006010",
+      "mddName": "Otocolobus manul",
+      "taxonKey": "2435023",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Otocolobus manul (Pallas, 1776)"
+    },
+    {
+      "mddId": "1006011",
+      "mddName": "Pardofelis marmorata",
+      "taxonKey": "2435089",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Pardofelis marmorata (Martin, 1837)"
+    },
+    {
+      "mddId": "1006012",
+      "mddName": "Prionailurus bengalensis",
+      "taxonKey": "2434903",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Prionailurus bengalensis (Kerr, 1792)"
+    },
+    {
+      "mddId": "1006013",
+      "mddName": "Prionailurus javanensis",
+      "taxonKey": "6164520",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Prionailurus javanensis (Desmarest, 1816)"
+    },
+    {
+      "mddId": "1006014",
+      "mddName": "Prionailurus planiceps",
+      "taxonKey": "2434917",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Prionailurus planiceps (Vigors & Horsfield, 1827)"
+    },
+    {
+      "mddId": "1006015",
+      "mddName": "Prionailurus rubiginosus",
+      "taxonKey": "2434895",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Prionailurus rubiginosus (I.Geoffroy Saint-Hilaire, 1831)"
+    },
+    {
+      "mddId": "1006016",
+      "mddName": "Prionailurus viverrinus",
+      "taxonKey": "2434899",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Prionailurus viverrinus (Bennett, 1833)"
+    },
+    {
+      "mddId": "1006017",
+      "mddName": "Puma concolor",
+      "taxonKey": "2435099",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Puma concolor (Linnaeus, 1771)"
+    },
+    {
+      "mddId": "1006018",
+      "mddName": "Neofelis diardi",
+      "taxonKey": "5787229",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Neofelis diardi (G.Cuvier, 1823)"
+    },
+    {
+      "mddId": "1006019",
+      "mddName": "Neofelis nebulosa",
+      "taxonKey": "2435079",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Neofelis nebulosa (Griffith, 1821)"
+    },
+    {
+      "mddId": "1006020",
+      "mddName": "Panthera leo",
+      "taxonKey": "5219404",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Panthera leo (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006021",
+      "mddName": "Panthera onca",
+      "taxonKey": "5219426",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Panthera onca (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006022",
+      "mddName": "Panthera pardus",
+      "taxonKey": "5219436",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Panthera pardus (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006023",
+      "mddName": "Panthera tigris",
+      "taxonKey": "5219416",
+      "matchType": "EXACT",
+      "taxonomicStatus": "ACCEPTED",
+      "matchedName": "Panthera tigris (Linnaeus, 1758)"
+    },
+    {
+      "mddId": "1006024",
+      "mddName": "Panthera uncia",
+      "taxonKey": "2435238",
+      "matchType": "EXACT",
+      "taxonomicStatus": "SYNONYM",
+      "matchedName": "Panthera uncia (Schreber, 1775)"
+    }
+  ],
+  "excluded": [
+    {
+      "mddId": "1006000",
+      "mddName": "Leopardus fasciatus",
+      "reason": "GBIF species match unavailable"
+    },
+    {
+      "mddId": "1005995",
+      "mddName": "Leopardus garleppi",
+      "reason": "GBIF species match unavailable"
+    },
+    {
+      "mddId": "1006848",
+      "mddName": "Leopardus pardinoides",
+      "reason": "GBIF species match unavailable"
+    }
+  ],
+  "websiteSearchUrl": "https://www.gbif.org/occurrence/search?has_coordinate=true&taxon_key=2434895&taxon_key=2434899&taxon_key=2434903&taxon_key=2434917&taxon_key=2434919&taxon_key=2434923&taxon_key=2434927&taxon_key=2434930&taxon_key=2434935&taxon_key=2434942&taxon_key=2434950&taxon_key=2434979&taxon_key=2434982&taxon_key=2435010&taxon_key=2435023&taxon_key=2435028&taxon_key=2435035&taxon_key=2435037&taxon_key=2435040&taxon_key=2435066&taxon_key=2435079&taxon_key=2435089&taxon_key=2435093&taxon_key=2435094&taxon_key=2435099&taxon_key=2435146&taxon_key=2435172&taxon_key=2435238&taxon_key=2435240&taxon_key=2435246&taxon_key=2435261&taxon_key=2435263&taxon_key=2435270&taxon_key=5219401&taxon_key=5219404&taxon_key=5219416&taxon_key=5219426&taxon_key=5219436&taxon_key=5787229&taxon_key=6164520&taxon_key=6164705&taxon_key=7740958&taxon_key=7964291",
+  "previousSearchApiCountSum": 782335,
+  "previousCountCaveat": "Dynamic search counts are not a stable completeness target; download metadata controls final count",
+  "licenseCaveat": "Record licenses vary; retain datasetKey and license in every row and cite download DOI"
+}

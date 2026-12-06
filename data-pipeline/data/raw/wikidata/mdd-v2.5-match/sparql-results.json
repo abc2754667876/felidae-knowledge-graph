@@ -1,0 +1,472 @@
+{
+  "head": {
+    "vars": [
+      "item",
+      "name"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lynx pardinus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q129727"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Panthera leo"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q140"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis silvestris"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q43576"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Caracal caracal"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30847"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus fasciatus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q123039002"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus pardinoides"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q124399735"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lynx rufus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q131907"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Catopuma temminckii"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q23772769"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus braccatus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q133763"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Caracal auratus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q134355622"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus colocola"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q210314"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lynx canadensis"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q146457"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis catus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q20980826"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus guttulus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q16590235"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Otocolobus manul"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q166794"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis margarita"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q175329"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Prionailurus viverrinus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q190674"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus wiedii"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q192421"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Panthera tigris"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q19939"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis bieti"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q204322"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis nigripes"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q204814"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus tigrinus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q205948"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus guigna"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q211042"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Catopuma badia"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q23772801"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus jacobita"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q213047"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Acinonyx jubatus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q23907"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Panthera uncia"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30197"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Prionailurus planiceps"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q274177"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Herpailurus yagouaroundi"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q27450846"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Neofelis diardi"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q275163"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Prionailurus javanensis"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30693726"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Prionailurus rubiginosus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q309274"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus pajeros"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q311417"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus pardalis"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q33261"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Panthera pardus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q34706"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Puma concolor"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q35255"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Panthera onca"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q35694"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Neofelis nebulosa"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q36135"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis lybica"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q47482585"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Felis chaus"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q42623"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Prionailurus bengalensis"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q42627"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus geoffroyi"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q42682"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leptailurus serval"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q42699"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Lynx lynx"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q43375"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Pardofelis marmorata"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q80191"
+        }
+      },
+      {
+        "name": {
+          "type": "literal",
+          "value": "Leopardus garleppi"
+        },
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q96575311"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1615 @@
+{
+  "offset": 0,
+  "limit": 300,
+  "endOfRecords": true,
+  "count": 5,
+  "results": [
+    {
+      "key": 3873099736,
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "publishingOrgKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+      "datasetCategory": [
+        "CitizenScience"
+      ],
+      "installationKey": "997448a8-f762-11e1-a439-00145eb45e9a",
+      "hostingOrganizationKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+      "publishingCountry": "US",
+      "protocol": "DWC_ARCHIVE",
+      "lastCrawled": "2026-12-03T22:55:27.739+00:00",
+      "lastParsed": "2026-12-04T10:00:44.890+00:00",
+      "crawlId": 618,
+      "projectId": "https://www.inaturalist.org/projects/noah-s-album-one-observation-for-every-species|https://www.inaturalist.org/projects/very-important-observations-on-inat",
+      "extensions": {
+        "http://rs.gbif.org/terms/1.0/Multimedia": [
+          {
+            "http://purl.org/dc/terms/type": "StillImage",
+            "http://purl.org/dc/terms/created": "2022-07-01T10:05:26-07:00",
+            "http://purl.org/dc/terms/format": "image/jpeg",
+            "http://purl.org/dc/terms/publisher": "iNaturalist",
+            "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/215850337/original.jpeg",
+            "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/215850337",
+            "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "http://purl.org/dc/terms/rightsHolder": "willbrooks",
+            "http://rs.tdwg.org/dwc/terms/catalogNumber": "215850337",
+            "http://purl.org/dc/terms/creator": "willbrooks"
+          }
+        ]
+      },
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "occurrenceStatus": "DETECTED",
+      "sex": "Indeterminate",
+      "lifeStage": "Adult",
+      "classifications": {
+        "7ddf754f-d193-4cc9-b351-99906754a03b": {
+          "usage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "CS5HF",
+              "name": "Eukaryota",
+              "rank": "DOMAIN"
+            },
+            {
+              "key": "N",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "CH2",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "8V4V3",
+              "name": "Vertebrata",
+              "rank": "SUBPHYLUM"
+            },
+            {
+              "key": "8V4V5",
+              "name": "Gnathostomata",
+              "rank": "INFRAPHYLUM"
+            },
+            {
+              "key": "8VVWB",
+              "name": "Osteichthyes",
+              "rank": "PARVPHYLUM"
+            },
+            {
+              "key": "9CK8W",
+              "name": "Tetrapoda",
+              "rank": "MEGACLASS"
+            },
+            {
+              "key": "6224G",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "6226C",
+              "name": "Theria",
+              "rank": "SUBCLASS"
+            },
+            {
+              "key": "LG",
+              "name": "Eutheria",
+              "rank": "INFRACLASS"
+            },
+            {
+              "key": "VS",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "4DL",
+              "name": "Feliformia",
+              "rank": "SUBORDER"
+            },
+            {
+              "key": "623RM",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "JKL",
+              "name": "Felinae",
+              "rank": "SUBFAMILY"
+            },
+            {
+              "key": "3JKK",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "69FCB",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "environments": [],
+          "issues": [
+            "TAXON_ID_NOT_FOUND"
+          ]
+        },
+        "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+          "usage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "1",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "44",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "359",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "732",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "9703",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "2435092",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "2435093",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "environments": [],
+          "issues": [
+            "TAXON_ID_NOT_FOUND"
+          ]
+        }
+      },
+      "taxonKey": 2435093,
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 359,
+      "orderKey": 732,
+      "familyKey": 9703,
+      "genusKey": 2435092,
+      "speciesKey": 2435093,
+      "acceptedTaxonKey": 2435093,
+      "scientificName": "Catopuma badia (Gray, 1874)",
+      "scientificNameAuthorship": "(Gray, 1874)",
+      "acceptedScientificName": "Catopuma badia (Gray, 1874)",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Catopuma",
+      "species": "Catopuma badia",
+      "genericName": "Catopuma",
+      "specificEpithet": "badia",
+      "taxonRank": "SPECIES",
+      "taxonomicStatus": "ACCEPTED",
+      "iucnRedListCategory": "EN",
+      "dateIdentified": "2022-07-21T00:11:34",
+      "decimalLatitude": 4.961097,
+      "decimalLongitude": 117.974625,
+      "coordinateUncertaintyInMeters": 31394.0,
+      "continent": "ASIA",
+      "stateProvince": "Sabah",
+      "gadm": {
+        "level0": {
+          "gid": "MYS",
+          "name": "Malaysia"
+        },
+        "level1": {
+          "gid": "MYS.13_1",
+          "name": "Sabah"
+        },
+        "level2": {
+          "gid": "MYS.13.11_1",
+          "name": "Lahad Datu"
+        }
+      },
+      "year": 2022,
+      "month": 7,
+      "day": 1,
+      "eventDate": "2022-07-01T10:05",
+      "startDayOfYear": 182,
+      "endDayOfYear": 182,
+      "issues": [
+        "COORDINATE_ROUNDED",
+        "CONTINENT_DERIVED_FROM_COORDINATES",
+        "TAXON_ID_NOT_FOUND"
+      ],
+      "modified": "2026-11-24T16:52:42.000+00:00",
+      "lastInterpreted": "2026-12-04T10:00:44.890+00:00",
+      "references": "https://www.inaturalist.org/observations/127161718",
+      "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+      "isSequenced": false,
+      "identifiers": [
+        {
+          "identifier": "127161718"
+        }
+      ],
+      "media": [
+        {
+          "type": "StillImage",
+          "format": "image/jpeg",
+          "references": "https://www.inaturalist.org/photos/215850337",
+          "created": "2022-07-01T17:05:26.000+00:00",
+          "creator": "willbrooks",
+          "publisher": "iNaturalist",
+          "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+          "rightsHolder": "willbrooks",
+          "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/215850337/original.jpeg"
+        }
+      ],
+      "facts": [],
+      "relations": [],
+      "isInCluster": false,
+      "datasetName": "iNaturalist research-grade observations",
+      "recordedBy": "willbrooks",
+      "identifiedBy": "willbrooks",
+      "dnaSequenceID": [],
+      "nucleotideSequence": [],
+      "geodeticDatum": "WGS84",
+      "class": "Mammalia",
+      "countryCode": "MY",
+      "recordedByIDs": [],
+      "identifiedByIDs": [],
+      "gbifRegion": "ASIA",
+      "country": "Malaysia",
+      "publishedByGbifRegion": "NORTH_AMERICA",
+      "rightsHolder": "willbrooks",
+      "identifier": "127161718",
+      "http://unknown.org/nick": "willbrooks",
+      "informationWithheld": "Coordinate uncertainty increased to 31394m to protect threatened taxon",
+      "verbatimEventDate": "2022/07/01 10:05 AM",
+      "dynamicProperties": "{\"evidenceOfPresence\":[\"construction\",\"organism\"]}",
+      "verbatimLocality": "Sabah, MY",
+      "collectionCode": "Observations",
+      "gbifID": "3873099736",
+      "occurrenceID": "https://www.inaturalist.org/observations/127161718",
+      "taxonID": "569306",
+      "http://unknown.org/captive_cultivated": "wild",
+      "catalogNumber": "127161718",
+      "institutionCode": "iNaturalist",
+      "vitality": "alive",
+      "eventTime": "10:05:00+08:00",
+      "occurrenceRemarks": "Encountered along trail to Tembaling Waterfall from Danum Field Center",
+      "identificationID": "280956131"
+    },
+    {
+      "key": 3990781771,
+      "datasetKey": "84b5b072-2832-4c72-ad17-eb90bcb0c5ac",
+      "publishingOrgKey": "58ff88f6-8a7e-41a3-a5fb-8a277f5203e7",
+      "networkKeys": [
+        "99d66b6c-9087-452f-a9d4-f15f2c2d0e7e"
+      ],
+      "installationKey": "f66ca88d-1f6a-49dc-b33b-32960faee57e",
+      "hostingOrganizationKey": "fbca90e3-8aed-48b1-84e3-369afbd000ce",
+      "publishingCountry": "NP",
+      "protocol": "EML",
+      "lastCrawled": "2026-10-29T23:23:21.154+00:00",
+      "lastParsed": "2026-11-06T02:13:04.595+00:00",
+      "crawlId": 191,
+      "projectId": "BIFA6_005",
+      "programmeAcronym": "BIFA",
+      "extensions": {},
+      "basisOfRecord": "MATERIAL_CITATION",
+      "occurrenceStatus": "DETECTED",
+      "classifications": {
+        "7ddf754f-d193-4cc9-b351-99906754a03b": {
+          "usage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "CS5HF",
+              "name": "Eukaryota",
+              "rank": "DOMAIN"
+            },
+            {
+              "key": "N",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "CH2",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "8V4V3",
+              "name": "Vertebrata",
+              "rank": "SUBPHYLUM"
+            },
+            {
+              "key": "8V4V5",
+              "name": "Gnathostomata",
+              "rank": "INFRAPHYLUM"
+            },
+            {
+              "key": "8VVWB",
+              "name": "Osteichthyes",
+              "rank": "PARVPHYLUM"
+            },
+            {
+              "key": "9CK8W",
+              "name": "Tetrapoda",
+              "rank": "MEGACLASS"
+            },
+            {
+              "key": "6224G",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "6226C",
+              "name": "Theria",
+              "rank": "SUBCLASS"
+            },
+            {
+              "key": "LG",
+              "name": "Eutheria",
+              "rank": "INFRACLASS"
+            },
+            {
+              "key": "VS",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "4DL",
+              "name": "Feliformia",
+              "rank": "SUBORDER"
+            },
+            {
+              "key": "623RM",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "JKL",
+              "name": "Felinae",
+              "rank": "SUBFAMILY"
+            },
+            {
+              "key": "3JKK",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "69FCB",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        },
+        "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+          "usage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "1",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "44",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "359",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "732",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "9703",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "2435092",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "2435093",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        }
+      },
+      "taxonKey": 2435093,
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 359,
+      "orderKey": 732,
+      "familyKey": 9703,
+      "genusKey": 2435092,
+      "speciesKey": 2435093,
+      "acceptedTaxonKey": 2435093,
+      "scientificName": "Catopuma badia (Gray, 1874)",
+      "scientificNameAuthorship": "(Gray, 1874)",
+      "acceptedScientificName": "Catopuma badia (Gray, 1874)",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Catopuma",
+      "species": "Catopuma badia",
+      "genericName": "Catopuma",
+      "specificEpithet": "badia",
+      "taxonRank": "SPECIES",
+      "taxonomicStatus": "ACCEPTED",
+      "iucnRedListCategory": "EN",
+      "decimalLatitude": 3.299209,
+      "decimalLongitude": 115.222763,
+      "continent": "ASIA",
+      "gadm": {
+        "level0": {
+          "gid": "MYS",
+          "name": "Malaysia"
+        },
+        "level1": {
+          "gid": "MYS.14_1",
+          "name": "Sarawak"
+        },
+        "level2": {
+          "gid": "MYS.14.16_1",
+          "name": "Marudi"
+        }
+      },
+      "year": 2012,
+      "month": 3,
+      "day": 6,
+      "eventDate": "2012-03-06",
+      "startDayOfYear": 66,
+      "endDayOfYear": 66,
+      "issues": [
+        "COORDINATE_ROUNDED"
+      ],
+      "lastInterpreted": "2026-11-06T02:13:04.595+00:00",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "sampleSizeUnit": "square kilometers",
+      "isSequenced": false,
+      "identifiers": [
+        {
+          "identifier": "QU:ECL:SMCRF:002300"
+        }
+      ],
+      "media": [],
+      "facts": [],
+      "relations": [],
+      "isInCluster": false,
+      "samplingProtocol": "camera trap",
+      "dnaSequenceID": [],
+      "nucleotideSequence": [],
+      "geodeticDatum": "WGS84",
+      "class": "Mammalia",
+      "countryCode": "MY",
+      "recordedByIDs": [],
+      "identifiedByIDs": [],
+      "gbifRegion": "ASIA",
+      "country": "Malaysia",
+      "publishedByGbifRegion": "ASIA",
+      "identifier": "QU:ECL:SMCRF:002300",
+      "vernacularName": "Borneo Bay Cat",
+      "http://unknown.org/crawl_attempt": "219",
+      "samplingEffort": "1410 trapnights",
+      "locality": "Ulu Baram",
+      "associatedReferences": "\"Jedediah Brodie, jedediah.brodie@gmail.com\"",
+      "gbifID": "3990781771",
+      "occurrenceID": "QU:ECL:SMCRF:002300"
+    },
+    {
+      "key": 5028135839,
+      "datasetKey": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+      "publishingOrgKey": "bb646dff-a905-4403-a49b-6d378c2cf0d9",
+      "datasetCategory": [
+        "CitizenScience"
+      ],
+      "installationKey": "36cae45c-1983-48be-9cf9-0672c4a60612",
+      "hostingOrganizationKey": "bb646dff-a905-4403-a49b-6d378c2cf0d9",
+      "publishingCountry": "DE",
+      "protocol": "BIOCASE",
+      "lastCrawled": "2026-11-25T22:33:40.092+00:00",
+      "lastParsed": "2026-11-26T00:12:46.242+00:00",
+      "crawlId": 447,
+      "extensions": {},
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "occurrenceStatus": "DETECTED",
+      "classifications": {
+        "7ddf754f-d193-4cc9-b351-99906754a03b": {
+          "usage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "CS5HF",
+              "name": "Eukaryota",
+              "rank": "DOMAIN"
+            },
+            {
+              "key": "N",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "CH2",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "8V4V3",
+              "name": "Vertebrata",
+              "rank": "SUBPHYLUM"
+            },
+            {
+              "key": "8V4V5",
+              "name": "Gnathostomata",
+              "rank": "INFRAPHYLUM"
+            },
+            {
+              "key": "8VVWB",
+              "name": "Osteichthyes",
+              "rank": "PARVPHYLUM"
+            },
+            {
+              "key": "9CK8W",
+              "name": "Tetrapoda",
+              "rank": "MEGACLASS"
+            },
+            {
+              "key": "6224G",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "6226C",
+              "name": "Theria",
+              "rank": "SUBCLASS"
+            },
+            {
+              "key": "LG",
+              "name": "Eutheria",
+              "rank": "INFRACLASS"
+            },
+            {
+              "key": "VS",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "4DL",
+              "name": "Feliformia",
+              "rank": "SUBORDER"
+            },
+            {
+              "key": "623RM",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "JKL",
+              "name": "Felinae",
+              "rank": "SUBFAMILY"
+            },
+            {
+              "key": "3JKK",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "69FCB",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        },
+        "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+          "usage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "1",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "44",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "359",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "732",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "9703",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "2435092",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "2435093",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        }
+      },
+      "taxonKey": 2435093,
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 359,
+      "orderKey": 732,
+      "familyKey": 9703,
+      "genusKey": 2435092,
+      "speciesKey": 2435093,
+      "acceptedTaxonKey": 2435093,
+      "scientificName": "Catopuma badia (Gray, 1874)",
+      "scientificNameAuthorship": "(Gray, 1874)",
+      "acceptedScientificName": "Catopuma badia (Gray, 1874)",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Catopuma",
+      "species": "Catopuma badia",
+      "genericName": "Catopuma",
+      "specificEpithet": "badia",
+      "taxonRank": "SPECIES",
+      "taxonomicStatus": "ACCEPTED",
+      "iucnRedListCategory": "EN",
+      "decimalLatitude": 6.059989,
+      "decimalLongitude": 116.587601,
+      "coordinateUncertaintyInMeters": 250.0,
+      "continent": "ASIA",
+      "gadm": {
+        "level0": {
+          "gid": "MYS",
+          "name": "Malaysia"
+        },
+        "level1": {
+          "gid": "MYS.13_1",
+          "name": "Sabah"
+        },
+        "level2": {
+          "gid": "MYS.13.17_1",
+          "name": "Ranau"
+        }
+      },
+      "year": 2009,
+      "month": 11,
+      "day": 9,
+      "eventDate": "2009-11-09T00:00",
+      "startDayOfYear": 313,
+      "endDayOfYear": 313,
+      "issues": [
+        "COORDINATE_ROUNDED",
+        "GEODETIC_DATUM_ASSUMED_WGS84",
+        "CONTINENT_DERIVED_FROM_COORDINATES"
+      ],
+      "lastInterpreted": "2026-11-26T00:12:46.242+00:00",
+      "references": "https://enjoynature.net/?gebiet=-143080825&datum=09.11.09&art=-579176702",
+      "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+      "isSequenced": false,
+      "identifiers": [
+        {
+          "identifier": "urn:catalog:NABU|naturgucker:NABU|naturgucker:1310042189"
+        }
+      ],
+      "media": [],
+      "facts": [],
+      "relations": [],
+      "isInCluster": false,
+      "recordedBy": "283199067",
+      "dnaSequenceID": [],
+      "nucleotideSequence": [],
+      "geodeticDatum": "WGS84",
+      "class": "Mammalia",
+      "countryCode": "MY",
+      "recordedByIDs": [],
+      "identifiedByIDs": [],
+      "gbifRegion": "ASIA",
+      "country": "Malaysia",
+      "publishedByGbifRegion": "EUROPE",
+      "catalogNumber": "1310042189",
+      "institutionCode": "NABU|naturgucker",
+      "http://unknown.org/crawl_attempt": "447",
+      "http://unknown.org/declaredCount": "23020516",
+      "locality": "Mount Kinabalu N.P. und Gebiete in der Nähe",
+      "http://unknown.org/status": "not_reviewed",
+      "http://unknown.org/allowCoordinatesFlipping": "true",
+      "gbifID": "5028135839",
+      "collectionCode": "NABU|naturgucker"
+    },
+    {
+      "key": 665776446,
+      "datasetKey": "41fc5c40-5e81-496f-9733-6b5681b3b7a5",
+      "publishingOrgKey": "7b8aff00-a9f8-11d8-944b-b8a03c50a862",
+      "networkKeys": [
+        "68e8e67a-43e6-44a3-8817-dc0e6b70f973",
+        "99d66b6c-9087-452f-a9d4-f15f2c2d0e7e"
+      ],
+      "installationKey": "3b84ff5b-79ce-427c-acb7-b4004e160f66",
+      "hostingOrganizationKey": "7b8aff00-a9f8-11d8-944b-b8a03c50a862",
+      "publishingCountry": "US",
+      "protocol": "EML",
+      "lastCrawled": "2026-10-31T18:53:30.636+00:00",
+      "lastParsed": "2026-11-05T18:11:23.887+00:00",
+      "crawlId": 455,
+      "extensions": {
+        "http://rs.tdwg.org/ac/terms/Multimedia": [
+          {
+            "http://rs.tdwg.org/ac/terms/metadataLanguageLiteral": "eng",
+            "http://rs.tdwg.org/ac/terms/subtypeLiteral": "Photograph",
+            "http://rs.tdwg.org/ac/terms/taxonCoverage": "Catopuma badia",
+            "http://purl.org/dc/elements/1.1/type": "StillImage",
+            "http://rs.tdwg.org/ac/terms/associatedSpecimenReference": "88dcc36a-8b31-4618-acde-a610b081c831",
+            "http://ns.adobe.com/exif/1.0/PixelYDimension": "2912",
+            "http://ns.adobe.com/photoshop/1.0/Credit": "Courtesy of: B. D. Patterson. (c) Field Museum of Natural History. CC BY-NC 4.0. https://mm.fieldmuseum.org/0104b55b-c930-46a4-a6ef-4387433c20cc (accessed on 15 Nov 2023)",
+            "http://purl.org/dc/terms/identifier": "0104b55b-c930-46a4-a6ef-4387433c20cc",
+            "http://ns.adobe.com/xap/1.0/rights/Owner": "Field Museum of Natural History",
+            "http://rs.tdwg.org/ac/terms/IDofContainingCollection": "http://biocol.org/urn:lsid:biocol.org:col:34795",
+            "http://ns.adobe.com/xap/1.0/MetadataDate": "2023-11-15",
+            "http://rs.tdwg.org/ac/terms/hasServiceAccessPoint": "https://mm.fieldmuseum.org/0104b55b-c930-46a4-a6ef-4387433c20cc",
+            "http://purl.org/dc/terms/description": "FMNH 8378 Catopuma badia; dorsal view of the mandible.",
+            "http://rs.tdwg.org/ac/terms/variantLiteral": "mediumQualityFurtherInformationURL",
+            "http://purl.org/dc/elements/1.1/creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+            "http://ns.adobe.com/xap/1.0/CreateDate": "06 Jun 2008",
+            "http://rs.tdwg.org/ac/terms/subjectPart": "mandible",
+            "http://ns.adobe.com/exif/1.0/PixelXDimension": "4368",
+            "http://rs.tdwg.org/ac/terms/subjectOrientation": "dorsal",
+            "http://rs.tdwg.org/ac/terms/tag": "mammals",
+            "http://rs.tdwg.org/ac/terms/accessURI": "http://fm-digital-assets.fieldmuseum.org/2539/216/8378_DLowerJaw_BDP23580_MZ.JPG",
+            "http://rs.tdwg.org/ac/terms/providerManagedID": "2539216",
+            "http://purl.org/dc/terms/title": "8378 Catopuma badia",
+            "http://ns.adobe.com/xap/1.0/rights/WebStatement": "https://dams.fieldmuseum.tech/portals/museum-media/#page/use-and-licensing",
+            "http://rs.tdwg.org/ac/terms/captureDevice": "Canon EOS 5D",
+            "http://rs.tdwg.org/ac/terms/hashFunction": "MD5",
+            "http://purl.org/dc/elements/1.1/rights": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+            "http://purl.org/dc/elements/1.1/format": "jpeg",
+            "http://rs.tdwg.org/ac/terms/hashValue": "421b3cd37b3b0e86b73bebb215fd991a"
+          },
+          {
+            "http://rs.tdwg.org/ac/terms/metadataLanguageLiteral": "eng",
+            "http://rs.tdwg.org/ac/terms/subtypeLiteral": "Photograph",
+            "http://rs.tdwg.org/ac/terms/taxonCoverage": "Catopuma badia",
+            "http://purl.org/dc/elements/1.1/type": "StillImage",
+            "http://rs.tdwg.org/ac/terms/associatedSpecimenReference": "88dcc36a-8b31-4618-acde-a610b081c831",
+            "http://ns.adobe.com/exif/1.0/PixelYDimension": "2912",
+            "http://ns.adobe.com/photoshop/1.0/Credit": "Courtesy of: B. D. Patterson. (c) Field Museum of Natural History. CC BY-NC 4.0. https://mm.fieldmuseum.org/13aa6482-9f21-4dd5-913c-4443d5199441 (accessed on 15 Nov 2023)",
+            "http://purl.org/dc/terms/identifier": "13aa6482-9f21-4dd5-913c-4443d5199441",
+            "http://ns.adobe.com/xap/1.0/rights/Owner": "Field Museum of Natural History",
+            "http://rs.tdwg.org/ac/terms/IDofContainingCollection": "http://biocol.org/urn:lsid:biocol.org:col:34795",
+            "http://ns.adobe.com/xap/1.0/MetadataDate": "2023-11-15",
+            "http://rs.tdwg.org/ac/terms/hasServiceAccessPoint": "https://mm.fieldmuseum.org/13aa6482-9f21-4dd5-913c-4443d5199441",
+            "http://purl.org/dc/terms/description": "FMNH 8378 Catopuma badia; lateral view of the skull.",
+            "http://rs.tdwg.org/ac/terms/variantLiteral": "mediumQualityFurtherInformationURL",
+            "http://purl.org/dc/elements/1.1/creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+            "http://ns.adobe.com/xap/1.0/CreateDate": "06 Jun 2008",
+            "http://rs.tdwg.org/ac/terms/subjectPart": "skull",
+            "http://ns.adobe.com/exif/1.0/PixelXDimension": "4368",
+            "http://rs.tdwg.org/ac/terms/subjectOrientation": "lateral",
+            "http://rs.tdwg.org/ac/terms/tag": "mammals",
+            "http://rs.tdwg.org/ac/terms/accessURI": "http://fm-digital-assets.fieldmuseum.org/2539/218/8378_FullLateral_BDP23576_MZ.JPG",
+            "http://rs.tdwg.org/ac/terms/providerManagedID": "2539218",
+            "http://purl.org/dc/terms/title": "8378 Catopuma badia",
+            "http://ns.adobe.com/xap/1.0/rights/WebStatement": "https://dams.fieldmuseum.tech/portals/museum-media/#page/use-and-licensing",
+            "http://rs.tdwg.org/ac/terms/captureDevice": "Canon EOS 5D",
+            "http://rs.tdwg.org/ac/terms/hashFunction": "MD5",
+            "http://purl.org/dc/elements/1.1/rights": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+            "http://purl.org/dc/elements/1.1/format": "jpeg",
+            "http://rs.tdwg.org/ac/terms/hashValue": "9aa86204668710c9aa4d5293eb19b174"
+          },
+          {
+            "http://rs.tdwg.org/ac/terms/metadataLanguageLiteral": "eng",
+            "http://rs.tdwg.org/ac/terms/subtypeLiteral": "Photograph",
+            "http://rs.tdwg.org/ac/terms/taxonCoverage": "Catopuma badia",
+            "http://purl.org/dc/elements/1.1/type": "StillImage",
+            "http://rs.tdwg.org/ac/terms/associatedSpecimenReference": "88dcc36a-8b31-4618-acde-a610b081c831",
+            "http://ns.adobe.com/exif/1.0/PixelYDimension": "2912",
+            "http://ns.adobe.com/photoshop/1.0/Credit": "Courtesy of: B. D. Patterson. (c) Field Museum of Natural History. CC BY-NC 4.0. https://mm.fieldmuseum.org/3375d7e7-1057-4160-beae-49d76cabcbd8 (accessed on 15 Nov 2023)",
+            "http://purl.org/dc/terms/identifier": "3375d7e7-1057-4160-beae-49d76cabcbd8",
+            "http://ns.adobe.com/xap/1.0/rights/Owner": "Field Museum of Natural History",
+            "http://rs.tdwg.org/ac/terms/IDofContainingCollection": "http://biocol.org/urn:lsid:biocol.org:col:34795",
+            "http://ns.adobe.com/xap/1.0/MetadataDate": "2023-11-15",
+            "http://rs.tdwg.org/ac/terms/hasServiceAccessPoint": "https://mm.fieldmuseum.org/3375d7e7-1057-4160-beae-49d76cabcbd8",
+            "http://purl.org/dc/terms/description": "FMNH 8378 Catopuma badia; lateral view of the cranium.",
+            "http://rs.tdwg.org/ac/terms/variantLiteral": "mediumQualityFurtherInformationURL",
+            "http://purl.org/dc/elements/1.1/creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+            "http://ns.adobe.com/xap/1.0/CreateDate": "06 Jun 2008",
+            "http://rs.tdwg.org/ac/terms/subjectPart": "cranium",
+            "http://ns.adobe.com/exif/1.0/PixelXDimension": "4368",
+            "http://rs.tdwg.org/ac/terms/subjectOrientation": "lateral",
+            "http://rs.tdwg.org/ac/terms/tag": "mammals",
+            "http://rs.tdwg.org/ac/terms/accessURI": "http://fm-digital-assets.fieldmuseum.org/2539/219/8378_Lateral_BDP23577_MZ.JPG",
+            "http://rs.tdwg.org/ac/terms/providerManagedID": "2539219",
+            "http://purl.org/dc/terms/title": "8378 Catopuma badia",
+            "http://ns.adobe.com/xap/1.0/rights/WebStatement": "https://dams.fieldmuseum.tech/portals/museum-media/#page/use-and-licensing",
+            "http://rs.tdwg.org/ac/terms/captureDevice": "Canon EOS 5D",
+            "http://rs.tdwg.org/ac/terms/hashFunction": "MD5",
+            "http://purl.org/dc/elements/1.1/rights": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+            "http://purl.org/dc/elements/1.1/format": "jpeg",
+            "http://rs.tdwg.org/ac/terms/hashValue": "ddeb7cd910c5032ff987111e73752499"
+          },
+          {
+            "http://rs.tdwg.org/ac/terms/metadataLanguageLiteral": "eng",
+            "http://rs.tdwg.org/ac/terms/subtypeLiteral": "Photograph",
+            "http://rs.tdwg.org/ac/terms/taxonCoverage": "Catopuma badia",
+            "http://purl.org/dc/elements/1.1/type": "StillImage",
+            "http://rs.tdwg.org/ac/terms/associatedSpecimenReference": "88dcc36a-8b31-4618-acde-a610b081c831",
+            "http://ns.adobe.com/exif/1.0/PixelYDimension": "2912",
+            "http://ns.adobe.com/photoshop/1.0/Credit": "Courtesy of: B. D. Patterson. (c) Field Museum of Natural History. CC BY-NC 4.0. https://mm.fieldmuseum.org/c9de8f8f-2be1-47db-9acf-d1d80a1b1857 (accessed on 15 Nov 2023)",
+            "http://purl.org/dc/terms/identifier": "c9de8f8f-2be1-47db-9acf-d1d80a1b1857",
+            "http://ns.adobe.com/xap/1.0/rights/Owner": "Field Museum of Natural History",
+            "http://rs.tdwg.org/ac/terms/IDofContainingCollection": "http://biocol.org/urn:lsid:biocol.org:col:34795",
+            "http://ns.adobe.com/xap/1.0/MetadataDate": "2023-11-15",
+            "http://rs.tdwg.org/ac/terms/hasServiceAccessPoint": "https://mm.fieldmuseum.org/c9de8f8f-2be1-47db-9acf-d1d80a1b1857",
+            "http://purl.org/dc/terms/description": "FMNH 8378 Catopuma badia; dorsal view of the cranium.",
+            "http://rs.tdwg.org/ac/terms/variantLiteral": "mediumQualityFurtherInformationURL",
+            "http://purl.org/dc/elements/1.1/creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+            "http://ns.adobe.com/xap/1.0/CreateDate": "06 Jun 2008",
+            "http://rs.tdwg.org/ac/terms/subjectPart": "cranium",
+            "http://ns.adobe.com/exif/1.0/PixelXDimension": "4368",
+            "http://rs.tdwg.org/ac/terms/subjectOrientation": "dorsal",
+            "http://rs.tdwg.org/ac/terms/tag": "mammals",
+            "http://rs.tdwg.org/ac/terms/accessURI": "http://fm-digital-assets.fieldmuseum.org/2539/217/8378_Dorsal_BDP23578_MZ.JPG",
+            "http://rs.tdwg.org/ac/terms/providerManagedID": "2539217",
+            "http://purl.org/dc/terms/title": "8378 Catopuma badia",
+            "http://ns.adobe.com/xap/1.0/rights/WebStatement": "https://dams.fieldmuseum.tech/portals/museum-media/#page/use-and-licensing",
+            "http://rs.tdwg.org/ac/terms/captureDevice": "Canon EOS 5D",
+            "http://rs.tdwg.org/ac/terms/hashFunction": "MD5",
+            "http://purl.org/dc/elements/1.1/rights": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+            "http://purl.org/dc/elements/1.1/format": "jpeg",
+            "http://rs.tdwg.org/ac/terms/hashValue": "4948139aba21257c3ad26ad8c58da6de"
+          }
+        ]
+      },
+      "basisOfRecord": "PRESERVED_SPECIMEN",
+      "individualCount": 1,
+      "occurrenceStatus": "DETECTED",
+      "classifications": {
+        "7ddf754f-d193-4cc9-b351-99906754a03b": {
+          "usage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "CS5HF",
+              "name": "Eukaryota",
+              "rank": "DOMAIN"
+            },
+            {
+              "key": "N",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "CH2",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "8V4V3",
+              "name": "Vertebrata",
+              "rank": "SUBPHYLUM"
+            },
+            {
+              "key": "8V4V5",
+              "name": "Gnathostomata",
+              "rank": "INFRAPHYLUM"
+            },
+            {
+              "key": "8VVWB",
+              "name": "Osteichthyes",
+              "rank": "PARVPHYLUM"
+            },
+            {
+              "key": "9CK8W",
+              "name": "Tetrapoda",
+              "rank": "MEGACLASS"
+            },
+            {
+              "key": "6224G",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "6226C",
+              "name": "Theria",
+              "rank": "SUBCLASS"
+            },
+            {
+              "key": "LG",
+              "name": "Eutheria",
+              "rank": "INFRACLASS"
+            },
+            {
+              "key": "VS",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "4DL",
+              "name": "Feliformia",
+              "rank": "SUBORDER"
+            },
+            {
+              "key": "623RM",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "JKL",
+              "name": "Felinae",
+              "rank": "SUBFAMILY"
+            },
+            {
+              "key": "3JKK",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "69FCB",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        },
+        "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+          "usage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "1",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "44",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "359",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "732",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "9703",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "2435092",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "2435093",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        }
+      },
+      "taxonKey": 2435093,
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 359,
+      "orderKey": 732,
+      "familyKey": 9703,
+      "genusKey": 2435092,
+      "speciesKey": 2435093,
+      "acceptedTaxonKey": 2435093,
+      "scientificName": "Catopuma badia (Gray, 1874)",
+      "scientificNameAuthorship": "(Gray, 1874)",
+      "acceptedScientificName": "Catopuma badia (Gray, 1874)",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Catopuma",
+      "species": "Catopuma badia",
+      "genericName": "Catopuma",
+      "specificEpithet": "badia",
+      "taxonRank": "SPECIES",
+      "taxonomicStatus": "ACCEPTED",
+      "iucnRedListCategory": "EN",
+      "decimalLatitude": 4.05,
+      "decimalLongitude": 114.933327,
+      "coordinateUncertaintyInMeters": 5.06,
+      "continent": "ASIA",
+      "stateProvince": "Sarawak",
+      "gadm": {
+        "level0": {
+          "gid": "MYS",
+          "name": "Malaysia"
+        },
+        "level1": {
+          "gid": "MYS.14_1",
+          "name": "Sarawak"
+        },
+        "level2": {
+          "gid": "MYS.14.16_1",
+          "name": "Marudi"
+        }
+      },
+      "higherGeography": "Asia, Malaysia, Sarawak, Seventh Division, Gunong Mulu. [LL]",
+      "georeferencedBy": "MaNIS Georeferencing Team",
+      "year": 1898,
+      "month": 2,
+      "eventDate": "1898-02",
+      "issues": [
+        "COORDINATE_ROUNDED",
+        "GEODETIC_DATUM_INVALID",
+        "GEODETIC_DATUM_ASSUMED_WGS84",
+        "OCCURRENCE_STATUS_INFERRED_FROM_INDIVIDUAL_COUNT",
+        "INSTITUTION_MATCH_FUZZY",
+        "COLLECTION_MATCH_FUZZY"
+      ],
+      "modified": "2023-11-15T13:53:00.000+00:00",
+      "lastInterpreted": "2026-11-05T18:11:23.887+00:00",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "isSequenced": false,
+      "identifiers": [
+        {
+          "identifier": "88dcc36a-8b31-4618-acde-a610b081c831"
+        }
+      ],
+      "media": [
+        {
+          "type": "StillImage",
+          "format": "jpeg",
+          "title": "8378 Catopuma badia",
+          "description": "FMNH 8378 Catopuma badia; dorsal view of the mandible.",
+          "created": "2008-06-06T00:00:00.000+00:00",
+          "creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+          "license": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+          "rightsHolder": "Field Museum of Natural History",
+          "identifier": "http://fm-digital-assets.fieldmuseum.org/2539/216/8378_DLowerJaw_BDP23580_MZ.JPG"
+        },
+        {
+          "type": "StillImage",
+          "format": "jpeg",
+          "title": "8378 Catopuma badia",
+          "description": "FMNH 8378 Catopuma badia; lateral view of the skull.",
+          "created": "2008-06-06T00:00:00.000+00:00",
+          "creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+          "license": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+          "rightsHolder": "Field Museum of Natural History",
+          "identifier": "http://fm-digital-assets.fieldmuseum.org/2539/218/8378_FullLateral_BDP23576_MZ.JPG"
+        },
+        {
+          "type": "StillImage",
+          "format": "jpeg",
+          "title": "8378 Catopuma badia",
+          "description": "FMNH 8378 Catopuma badia; lateral view of the cranium.",
+          "created": "2008-06-06T00:00:00.000+00:00",
+          "creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+          "license": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+          "rightsHolder": "Field Museum of Natural History",
+          "identifier": "http://fm-digital-assets.fieldmuseum.org/2539/219/8378_Lateral_BDP23577_MZ.JPG"
+        },
+        {
+          "type": "StillImage",
+          "format": "jpeg",
+          "title": "8378 Catopuma badia",
+          "description": "FMNH 8378 Catopuma badia; dorsal view of the cranium.",
+          "created": "2008-06-06T00:00:00.000+00:00",
+          "creator": "Dr. Bruce D. Patterson : Field Museum of Natural History - Zoology",
+          "license": "(c) Field Museum of Natural History - CC BY-NC 4.0",
+          "rightsHolder": "Field Museum of Natural History",
+          "identifier": "http://fm-digital-assets.fieldmuseum.org/2539/217/8378_Dorsal_BDP23578_MZ.JPG"
+        }
+      ],
+      "facts": [],
+      "relations": [],
+      "institutionKey": "e71f36f1-e271-4720-a604-3c5a1418e7aa",
+      "collectionKey": "6999cd7a-b2a3-4f56-b5c4-0b0f1b70adba",
+      "isInCluster": false,
+      "datasetID": "mammals-30-jun-2025",
+      "recordedBy": "E. Gerrard",
+      "preparations": "skin; skull",
+      "dnaSequenceID": [],
+      "nucleotideSequence": [],
+      "geodeticDatum": "WGS84",
+      "class": "Mammalia",
+      "countryCode": "MY",
+      "recordedByIDs": [],
+      "identifiedByIDs": [],
+      "gbifRegion": "ASIA",
+      "country": "Malaysia",
+      "publishedByGbifRegion": "NORTH_AMERICA",
+      "rightsHolder": "The Field Museum of Natural History",
+      "identifier": "88dcc36a-8b31-4618-acde-a610b081c831",
+      "georeferencedDate": "9/2/2003",
+      "http://unknown.org/crawl_attempt": "455",
+      "georeferenceProtocol": "MaNIS georeferencing guidelines",
+      "http://unknown.org/allowCoordinatesFlipping": "true",
+      "georeferenceRemarks": "Measured from center of mountain",
+      "locality": "Gunong Mulu",
+      "county": "Seventh Division",
+      "fieldNumber": "13336",
+      "collectionCode": "Mammals",
+      "gbifID": "665776446",
+      "occurrenceID": "88dcc36a-8b31-4618-acde-a610b081c831",
+      "type": "PhysicalObject",
+      "catalogNumber": "8378",
+      "locationRemarks": "ManisNETGazetteerLocalityID: 34255 | ValidToLevel: Country, StateProvince | Lacking:  | ChangesSinceOrigLocality:  | VerificationStatus: unverified",
+      "organismID": "2507713",
+      "institutionCode": "FMNH",
+      "locationID": "f8a198ab-b3ca-4f46-98ca-48de0a1bea73",
+      "accessRights": "http://fieldmuseum.org/about/copyright-information",
+      "higherClassification": "Animalia Chordata Mammalia Carnivora Felidae",
+      "collectionID": "https://www.gbif.org/dataset/41fc5c40-5e81-496f-9733-6b5681b3b7a5",
+      "georeferenceSources": "Sarawak. Land and Survey Dept. 1980 1:500,000"
+    },
+    {
+      "key": 3990781314,
+      "datasetKey": "84b5b072-2832-4c72-ad17-eb90bcb0c5ac",
+      "publishingOrgKey": "58ff88f6-8a7e-41a3-a5fb-8a277f5203e7",
+      "networkKeys": [
+        "99d66b6c-9087-452f-a9d4-f15f2c2d0e7e"
+      ],
+      "installationKey": "f66ca88d-1f6a-49dc-b33b-32960faee57e",
+      "hostingOrganizationKey": "fbca90e3-8aed-48b1-84e3-369afbd000ce",
+      "publishingCountry": "NP",
+      "protocol": "EML",
+      "lastCrawled": "2026-10-29T23:23:21.154+00:00",
+      "lastParsed": "2026-11-06T02:13:04.207+00:00",
+      "crawlId": 191,
+      "projectId": "BIFA6_005",
+      "programmeAcronym": "BIFA",
+      "extensions": {},
+      "basisOfRecord": "MATERIAL_CITATION",
+      "occurrenceStatus": "DETECTED",
+      "classifications": {
+        "7ddf754f-d193-4cc9-b351-99906754a03b": {
+          "usage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "69FCB",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "CS5HF",
+              "name": "Eukaryota",
+              "rank": "DOMAIN"
+            },
+            {
+              "key": "N",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "CH2",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "8V4V3",
+              "name": "Vertebrata",
+              "rank": "SUBPHYLUM"
+            },
+            {
+              "key": "8V4V5",
+              "name": "Gnathostomata",
+              "rank": "INFRAPHYLUM"
+            },
+            {
+              "key": "8VVWB",
+              "name": "Osteichthyes",
+              "rank": "PARVPHYLUM"
+            },
+            {
+              "key": "9CK8W",
+              "name": "Tetrapoda",
+              "rank": "MEGACLASS"
+            },
+            {
+              "key": "6224G",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "6226C",
+              "name": "Theria",
+              "rank": "SUBCLASS"
+            },
+            {
+              "key": "LG",
+              "name": "Eutheria",
+              "rank": "INFRACLASS"
+            },
+            {
+              "key": "VS",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "4DL",
+              "name": "Feliformia",
+              "rank": "SUBORDER"
+            },
+            {
+              "key": "623RM",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "JKL",
+              "name": "Felinae",
+              "rank": "SUBFAMILY"
+            },
+            {
+              "key": "3JKK",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "69FCB",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        },
+        "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+          "usage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "acceptedUsage": {
+            "key": "2435093",
+            "name": "Catopuma badia (Gray, 1874)",
+            "rank": "SPECIES",
+            "code": "ZOOLOGICAL",
+            "authorship": "(Gray, 1874)",
+            "genericName": "Catopuma",
+            "specificEpithet": "badia",
+            "formattedName": "<i>Catopuma</i> <i>badia</i> (Gray, 1874)"
+          },
+          "taxonomicStatus": "ACCEPTED",
+          "classification": [
+            {
+              "key": "1",
+              "name": "Animalia",
+              "rank": "KINGDOM"
+            },
+            {
+              "key": "44",
+              "name": "Chordata",
+              "rank": "PHYLUM"
+            },
+            {
+              "key": "359",
+              "name": "Mammalia",
+              "rank": "CLASS"
+            },
+            {
+              "key": "732",
+              "name": "Carnivora",
+              "rank": "ORDER"
+            },
+            {
+              "key": "9703",
+              "name": "Felidae",
+              "rank": "FAMILY"
+            },
+            {
+              "key": "2435092",
+              "name": "Catopuma",
+              "rank": "GENUS"
+            },
+            {
+              "key": "2435093",
+              "name": "Catopuma badia",
+              "rank": "SPECIES"
+            }
+          ],
+          "iucnRedListCategoryCode": "EN",
+          "issues": []
+        }
+      },
+      "taxonKey": 2435093,
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 359,
+      "orderKey": 732,
+      "familyKey": 9703,
+      "genusKey": 2435092,
+      "speciesKey": 2435093,
+      "acceptedTaxonKey": 2435093,
+      "scientificName": "Catopuma badia (Gray, 1874)",
+      "scientificNameAuthorship": "(Gray, 1874)",
+      "acceptedScientificName": "Catopuma badia (Gray, 1874)",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Catopuma",
+      "species": "Catopuma badia",
+      "genericName": "Catopuma",
+      "specificEpithet": "badia",
+      "taxonRank": "SPECIES",
+      "taxonomicStatus": "ACCEPTED",
+      "iucnRedListCategory": "EN",
+      "decimalLatitude": 3.827728,
+      "decimalLongitude": 115.494394,
+      "continent": "ASIA",
+      "gadm": {
+        "level0": {
+          "gid": "MYS",
+          "name": "Malaysia"
+        },
+        "level1": {
+          "gid": "MYS.14_1",
+          "name": "Sarawak"
+        },
+        "level2": {
+          "gid": "MYS.14.16_1",
+          "name": "Marudi"
+        }
+      },
+      "eventDate": "2010-06/2011-02",
+      "issues": [
+        "COORDINATE_ROUNDED"
+      ],
+      "lastInterpreted": "2026-11-06T02:13:04.207+00:00",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "sampleSizeUnit": "square kilometers",
+      "isSequenced": false,
+      "identifiers": [
+        {
+          "identifier": "QU:ECL:SMCRF:002244"
+        }
+      ],
+      "media": [],
+      "facts": [],
+      "relations": [],
+      "isInCluster": false,
+      "samplingProtocol": "camera trap",
+      "dnaSequenceID": [],
+      "nucleotideSequence": [],
+      "geodeticDatum": "WGS84",
+      "class": "Mammalia",
+      "countryCode": "MY",
+      "recordedByIDs": [],
+      "identifiedByIDs": [],
+      "gbifRegion": "ASIA",
+      "country": "Malaysia",
+      "publishedByGbifRegion": "ASIA",
+      "identifier": "QU:ECL:SMCRF:002244",
+      "vernacularName": "Borneo Bay Cat",
+      "http://unknown.org/crawl_attempt": "219",
+      "samplingEffort": "3217 trapnights",
+      "locality": "Pulong Tau",
+      "associatedReferences": "\"Jedediah Brodie, jedediah.brodie@gmail.com\"",
+      "gbifID": "3990781314",
+      "occurrenceID": "QU:ECL:SMCRF:002244"
+    }
+  ],
+  "facets": []
+}

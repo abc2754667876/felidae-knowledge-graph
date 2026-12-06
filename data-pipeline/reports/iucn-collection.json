@@ -1,0 +1,3483 @@
+{
+  "startedAt": "2026-12-06T07:40:31.664240+00:00",
+  "completedAt": "2026-12-06T07:48:39.561642+00:00",
+  "redListVersion": "2026-2",
+  "files": [
+    {
+      "path": "data/raw/iucn/2026-2/red-list-version.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/information/red_list_version",
+      "sha256": "f47dc3c996cc46420b516ebdbde1f2eeababff29686e4aceb474fbbf38251641",
+      "bytes": 29,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005979.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Acinonyx&species_name=jubatus",
+      "sha256": "1565fce8c1121a7c4ee4077356ef6595d7a61bac6238f983bf701dcf963b9d48",
+      "bytes": 13213,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005980.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Caracal&species_name=auratus",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005981.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Caracal&species_name=caracal",
+      "sha256": "9c48a3b49c28d8af5d9430aa1d6d272ac9e6e64d6cdd1229c464cb06f4536e8a",
+      "bytes": 4450,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005982.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Catopuma&species_name=badia",
+      "sha256": "6ad764a6299e60a9e124aa994a651899e95876bd70283bb5580a2d9f050c2665",
+      "bytes": 5335,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005983.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Catopuma&species_name=temminckii",
+      "sha256": "2bb4834cd99efad445d743f2f9c521811288ca581ac549b18a80e8bd62cc6c25",
+      "bytes": 6191,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005984.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=bieti",
+      "sha256": "9861b6eba7525a0c06f00adfec04dac961e097fc175a320e67b1c13011aecb36",
+      "bytes": 5630,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005985.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=catus",
+      "sha256": "280ae759c2a8d425a4de064ad317fa6fc6017d9529769a0fed9f2ff5d08ae186",
+      "bytes": 937,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005986.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=chaus",
+      "sha256": "0f64a311b413dd22b37c48b2ebfa18251c630cd3b81333ee6d1fcf8faec4236a",
+      "bytes": 4430,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005987.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=lybica",
+      "sha256": "a3db72d881d6bd4d613a6e2b8d26bc6076f13c4de5a73a955660ca5527534368",
+      "bytes": 2758,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005988.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=margarita",
+      "sha256": "5e87b0a4e5e9758dcace781f7498795154092c22bfb1393621da6a5509a5449c",
+      "bytes": 5603,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005989.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=nigripes",
+      "sha256": "fb5d4e08cea9358fd8845b617c62104bfb4fbf8f45f702e17b0be462ae86fc89",
+      "bytes": 4355,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005990.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Felis&species_name=silvestris",
+      "sha256": "e1c5decc1f9926b34311e0965cea7f9672d900a308e23f056397c49c415c503a",
+      "bytes": 4081,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005991.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Herpailurus&species_name=yagouaroundi",
+      "sha256": "64dc1bc93c6c3b41f7b036b82680ea004319c54894f5e3e66f46bb0991366d6d",
+      "bytes": 6801,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005992.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=braccatus",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005993.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=colocola",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006000.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=fasciatus",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005995.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=garleppi",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005996.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=geoffroyi",
+      "sha256": "19bed63e793089971764df5bad9c326bcee6909bc2d5e06aab4241406147d9a0",
+      "bytes": 4088,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005997.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=guigna",
+      "sha256": "43299870e91ac8c937a300dda69170b19667273b702dd3d4fd572868e6032876",
+      "bytes": 4091,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005998.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=guttulus",
+      "sha256": "534f00a1fad71d501c20c773a461ad88d3325e1c97e1406ae0432d4da404505d",
+      "bytes": 1710,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1005999.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=jacobita",
+      "sha256": "2aacdf9f87cce0da907fccc8c4a54cab88bf21acf575b7d7a621f191d017c8f7",
+      "bytes": 7827,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006001.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=pajeros",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006002.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=pardalis",
+      "sha256": "00ed46a499b8caf18766bb41a64174938d2846ca8822fdc7f9e7ae1c629a184d",
+      "bytes": 4991,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006848.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=pardinoides",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006003.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=tigrinus",
+      "sha256": "dd9866cfb163975d50b1c2d9a746d95bb3a63bde27c7b8eaaba8471cdc2236d1",
+      "bytes": 3024,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006004.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=wiedii",
+      "sha256": "5fd95ef0325503758b30f1c8b9fa5851b550e8fa4f715927672c00742122ba4b",
+      "bytes": 4793,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006005.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leptailurus&species_name=serval",
+      "sha256": "e7c226caffb2cdc384b0e20da4385d20cad3d636f0facf72777f7d65d6e199af",
+      "bytes": 3956,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006006.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Lynx&species_name=canadensis",
+      "sha256": "b71bcefa7d5e69cf6ed81b63a2582127e9db4f80ca36954094d53a5a9c844afe",
+      "bytes": 4216,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006007.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Lynx&species_name=lynx",
+      "sha256": "38ec9bb893114815c6e4440db93b62b4da00450727780471e3423a4392552f75",
+      "bytes": 6806,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006008.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Lynx&species_name=pardinus",
+      "sha256": "f4fe183dcddf34d70d12b673177332fbd3a55dfb6271088dabc0b3e285d66eb0",
+      "bytes": 10948,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006009.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Lynx&species_name=rufus",
+      "sha256": "88f0e895bc15e2568773d0615a58a9b9da53d4fadff94dda882c8a8679e4de1d",
+      "bytes": 2812,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006010.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Otocolobus&species_name=manul",
+      "sha256": "8ebdee15135dbeea5247d0d5e47616c287e4340e9406b54eb32b6af91169087f",
+      "bytes": 5356,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006011.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Pardofelis&species_name=marmorata",
+      "sha256": "e95b24b9e0df0af058154a2b914d21b7f20537289ab923c52f3791678ebcc46b",
+      "bytes": 4759,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006012.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Prionailurus&species_name=bengalensis",
+      "sha256": "2e57c74f99eb710ddbbba030ae97e0066a60bcc1138d1b24d18a2edd28c0c9d9",
+      "bytes": 5041,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006013.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Prionailurus&species_name=javanensis",
+      "sha256": "91edd6b53999fa329fef0f365a361323c77e6b6ac151797d23d76623fd9ed78b",
+      "bytes": 984,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006014.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Prionailurus&species_name=planiceps",
+      "sha256": "e02a7696516db93326c33091a746761c5a77b28b7ea36a314b2ff7d7fe0b857f",
+      "bytes": 4826,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006015.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Prionailurus&species_name=rubiginosus",
+      "sha256": "4b2f8b78b43b117773493c6b3c7c16883501f25b71c5c259c4a2927693a66e6c",
+      "bytes": 4142,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006016.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Prionailurus&species_name=viverrinus",
+      "sha256": "86d23b6ef4cdffc5d0664b3abd005dbf0588c9dff5a5140777208e6fff135973",
+      "bytes": 4835,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006017.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Puma&species_name=concolor",
+      "sha256": "61e9810c931687e2752edcfb12000d0aa22616bf25f1e266dde8ef64614cee52",
+      "bytes": 3680,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006018.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Neofelis&species_name=diardi",
+      "sha256": "b491a05bf6c2f3dd1c31da039717ebe08e89c65d318a21dc54e7aa0843d9bd31",
+      "bytes": 4469,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006019.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Neofelis&species_name=nebulosa",
+      "sha256": "caa88710b3810c203fe70827f1c6fd7105886d03041c42cb113b603ca4d4c1f7",
+      "bytes": 5677,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006020.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=leo",
+      "sha256": "86181f18a8f2e11b723665bc7d1137d09975340e2c635c87035ba2729ef1cc0c",
+      "bytes": 13868,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006021.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=onca",
+      "sha256": "c3c8159c56368dfb57c7669a356282fa70ba94c9a04d2dabec8afed51e81c64c",
+      "bytes": 5136,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006022.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=pardus",
+      "sha256": "ef434b032b0cbda1e9efc71ba6f306290b510341895d0659e31b9f44ce7afadc",
+      "bytes": 20780,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006023.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=tigris",
+      "sha256": "093c02ac564aa18766936c4fdcbbe1a9eeda1836edfb8d5b6568c26ac59140ac",
+      "bytes": 7052,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/taxa/mdd-1006024.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=uncia",
+      "sha256": "52cc77b5d8ba8770e4d50b924588d1e6f839d613e4f447d78ab974316f49c54a",
+      "bytes": 6630,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3287766.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3287766",
+      "sha256": "3f2774956fabe6ca293a09497fa20b764370bad0f84168d6cbe2482a4986c042",
+      "bytes": 4319,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3287786.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3287786",
+      "sha256": "f51abef75847cfbe164846839a1d763d44e54038b8d5c4d956da08511e700fea",
+      "bytes": 4343,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3287809.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3287809",
+      "sha256": "3cc2d243178ff37b33bc12b290c558fdb934d98ed7f1ef70c3ec4953493bfc3d",
+      "bytes": 25207,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3288207.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3288207",
+      "sha256": "a3e4650ada16bdbc77bcc7525e40e73f572125e48e997d96ed099edbc94067cd",
+      "bytes": 14784,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3288399.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3288399",
+      "sha256": "89d15dd78d32f793adeca299a172e3b89588399f88dce4696569844a47d1447d",
+      "bytes": 4079,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3288418.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3288418",
+      "sha256": "bb7ef54c054be19366400e3fba96f53f35124349cbf01746f20b30889e4b4bc1",
+      "bytes": 4182,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3288437.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3288437",
+      "sha256": "6c6d3666a47f24cb81220375687db7532a54459f8cce5bdf618d7a7cb0fbe411",
+      "bytes": 4172,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290158.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290158",
+      "sha256": "a93c28202054c2fca0f51f70c8e674f9c3ba232f5323524551b594a739585394",
+      "bytes": 7437,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290178.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290178",
+      "sha256": "511e64392353a4b58477d3347b01884ffdcfbd6091c07a4e29016c8ccbbb9c2e",
+      "bytes": 4166,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290201.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290201",
+      "sha256": "06220413ec39cf3650dc0b90cb6e2efb5391b3289e7f76fb77f7675cf83a2753",
+      "bytes": 27168,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290574.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290574",
+      "sha256": "06d4ce10c85951e395c568ec601bf7ead328177569f56ebb3ec185578c4ec51d",
+      "bytes": 12855,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290740.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290740",
+      "sha256": "25e8b53c840a63c8167eacfc7fc88eb873c063bf62c299d0bca7c14fea5b3f7b",
+      "bytes": 3906,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290759.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290759",
+      "sha256": "c1b3b22fd58beece4b0d7b2915b1cc7351e1bd4ea9f59d7d237abc9ca9f64425",
+      "bytes": 3947,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290776.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290776",
+      "sha256": "1538f415188b5341565229725248d7e8dc7f007a8ef5078e5ae29073658dfd6c",
+      "bytes": 4005,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3290795.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3290795",
+      "sha256": "6f41c8a851e7e86af160985bd8ec43eb74eb53b5c8101e16261e1df7cf51abf4",
+      "bytes": 3995,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3298935.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3298935",
+      "sha256": "0467d6f186f6107b320d1cb103256111ef373fef21ae0e763f835a3d790149d5",
+      "bytes": 16021,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3299223.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3299223",
+      "sha256": "108b2e97d129f582983505d6418016d022c39680dfad4c38d242781f70d52699",
+      "bytes": 4471,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3299247.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3299247",
+      "sha256": "e1944db8d4c9dca4bfabaefa837985e2694df7fd8d01db297c995626d5bc783c",
+      "bytes": 21587,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3299635.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3299635",
+      "sha256": "acffa2e6490e2eafbec96d4ee0ffcd0f81781c1704484c4fd98c9859eda7a7ae",
+      "bytes": 26306,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3349859.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3349859",
+      "sha256": "ffc969a1a94d8388851139cbe393321401cd101b3bd9bfebd019c32dbf5fe47c",
+      "bytes": 4355,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3349883.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3349883",
+      "sha256": "01ea65a4d0af2bb8c135820201daeb5971293f6b0b6c29666db6bcd427ab4f47",
+      "bytes": 31414,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3350121.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3350121",
+      "sha256": "68cb79debefce400c11dbef62d2eaafc6979888c1ebaed93a32488bcbddcc141",
+      "bytes": 9824,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3350193.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3350193",
+      "sha256": "a086f11554b3f252e9513f7fb1b3c7f135fb6ee9031b67f2d5979d33f074c622",
+      "bytes": 29844,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3350681.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3350681",
+      "sha256": "95aada0e961c49b50e2b2b227dd2c59e6fc29a134589730c5a5efed2c33be068",
+      "bytes": 18293,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3350985.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3350985",
+      "sha256": "600db07ab0fb996b2e0152bdd267c631acc584593ea3c8c5c1bfcb2d94e08c5a",
+      "bytes": 26413,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3351478.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3351478",
+      "sha256": "e9cd0447aef200cf641fe25b27036a4fd8cd8524e8c60589b7590a79df79f8f4",
+      "bytes": 44050,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3351804.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3351804",
+      "sha256": "bad912045c2689ee975c3277b14cf66722379a05cb8e74f22311243d4b41d92c",
+      "bytes": 5400,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3351904.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3351904",
+      "sha256": "e26671a4d4e3b4e1635624ca2c1a3e9a99afd8de6aff2d03310d2d011addf4db",
+      "bytes": 5450,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3351927.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3351927",
+      "sha256": "0919b584600985f9916c6bb372e8086edfac4ce7244252b0bab84e18e5f7a57b",
+      "bytes": 4324,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3351949.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3351949",
+      "sha256": "1ea0c95e155730401060ffbe20985968d9c2dd47bb1a99f743d5ed1ca524dc12",
+      "bytes": 24792,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352152.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352152",
+      "sha256": "2f190e6e938fb19d54dd467c0d369b35cebcc019816c7d2a94c91ed61f580ac8",
+      "bytes": 13633,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352243.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352243",
+      "sha256": "e25407ff25cbef878a7ddd0aaf2ae000aea6eee07404de08161e86ecae6d2be7",
+      "bytes": 4122,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352262.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352262",
+      "sha256": "43e335232277f55cf2de0b172fb17c6eba95e55bf29fb63e097d75bc13c48e64",
+      "bytes": 4180,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352281.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352281",
+      "sha256": "4dda64c2297f5bb1bbf564d86dc44d1264e10c6daf1508a0fdb25f24807916b6",
+      "bytes": 4190,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352300.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352300",
+      "sha256": "13c11764da70249ad87b5393f87538f4f5127255ad1bccc15ffdd7209b3bb2b0",
+      "bytes": 4087,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352319.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352319",
+      "sha256": "f0223034d6803da25e59cd9ab4700a191d17443353d600cfc82e074e4fcbcfb9",
+      "bytes": 20654,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352482.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352482",
+      "sha256": "947ad3f9232376ec8371117771198d7f671c500af7dae3a76b6fb732051bc072",
+      "bytes": 4175,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352506.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352506",
+      "sha256": "a84f357f40e20ef6bfee22707620c6655306189c880eefbf1a65ea1871c793b6",
+      "bytes": 31015,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/3352960.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/3352960",
+      "sha256": "60349007b01a74531b5f1ccf6401bed4dea699e4b98c5edf97792c5a554367d3",
+      "bytes": 9522,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4317155.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4317155",
+      "sha256": "036ab988a650dbcf27b230ef4c8e01c4ee7fcbd6e2368d55c88c9a03a5816ab2",
+      "bytes": 27784,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4440777.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4440777",
+      "sha256": "3a75ac35f961573f93fa16a80d88b163a035ba7a5d45ab088c95e1c09c2392b6",
+      "bytes": 7119,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4440798.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4440798",
+      "sha256": "af0d0ca6f0476f0e0af0353ce04260bdfe0b50c86c5ad3327866770d9404a1fa",
+      "bytes": 4446,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4440819.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4440819",
+      "sha256": "e58d04b57dcd93abfe314de4b5558da488792cc445030698c21abebc36450644",
+      "bytes": 27213,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4441190.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4441190",
+      "sha256": "a145a9c8d6341823fb6317f957fb61a6d49ad5ab1463e3f7d439c153594f6a9c",
+      "bytes": 17105,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4441334.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4441334",
+      "sha256": "dcf92e15538798cd8714d37d1cff917aca47b8a185707aacf9080e7a12338a90",
+      "bytes": 4378,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4441351.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4441351",
+      "sha256": "7489e4b1fc8008fb7592360278ff71ade8800cb13a83c242dd8a23221ff1af9e",
+      "bytes": 4436,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4441368.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4441368",
+      "sha256": "ad6b5600b440541534f2f0628da278d6b1c9a706fa5ff6e19038cf5c91709ade",
+      "bytes": 4343,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512187.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512187",
+      "sha256": "6b0de1e38eb86937da84efe02ff234c2f72244d6a3b6ffb24696ac95f64d79fe",
+      "bytes": 4615,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512210.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512210",
+      "sha256": "64e9efef706c7b2110fad21cdbf252efc08c61045c82a12b586dd8985846370b",
+      "bytes": 28871,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512452.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512452",
+      "sha256": "3db879343451eb40a958029849aab129fd4156fbf9a609dbeb84ed570525c614",
+      "bytes": 10415,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512550.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512550",
+      "sha256": "896b089ca1934ae7ffe0c3a03cf1aa1b5aaccee0cb03c7f6bdf5292826227a90",
+      "bytes": 5393,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512574.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512574",
+      "sha256": "7cc5a3415f55751c12bcdbabe4e5c3419dde209e32fe188d770e83aaddcd3c08",
+      "bytes": 4468,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512594.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512594",
+      "sha256": "ef31cd845054d4d84edb716d3e00e84cf01b080de60e1b4743ea37c88059d837",
+      "bytes": 19329,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512769.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512769",
+      "sha256": "3dc5cafa3ec4910125a110447639382fa926e77c1d4d5e3945a838ffe449b570",
+      "bytes": 11777,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4586944.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4586944",
+      "sha256": "a3f26059ff78b01312f23695cb718f2009ab2fda23ceb9d0f588427f99bd2415",
+      "bytes": 7075,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4586968.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4586968",
+      "sha256": "9cbe939bbdf09aa3a482af533fdb5df5c9391407d1711603b4e9ebeb614e7604",
+      "bytes": 6034,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4586989.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4586989",
+      "sha256": "576eeb450c71e4e7a9b518ccd071580719e9a8eec61a82d3773c720a70fcab0c",
+      "bytes": 40982,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4587193.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4587193",
+      "sha256": "2d77866fdf1406cb45492074274c8e546033e88c770530cbe14ee5583d12e83c",
+      "bytes": 16751,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4587269.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4587269",
+      "sha256": "a22a7eb48e220a842c69f33f864de30bcb3e1c0053bb0602311ae3bee0f2ff6a",
+      "bytes": 5770,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4587290.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4587290",
+      "sha256": "06b58de62a058529dcb6810baeb81f8fbd1d1e1a4db065a63f7edc292e14450b",
+      "bytes": 5821,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4587310.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4587310",
+      "sha256": "43c5785ea2ea97796f52a51ac1dae34f8f29a9b0b9b64a432addf08cb5c8240e",
+      "bytes": 5873,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4587331.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4587331",
+      "sha256": "ee5c51f4bf5a10d1c2a73422f38d5ee9fefd0719f3c5f0fcc829764da124ada5",
+      "bytes": 5863,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4938869.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4938869",
+      "sha256": "e483d291a9109665637b10170f2d8b12e2615619eec1588b2abb8576745a2fad",
+      "bytes": 7153,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4938891.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4938891",
+      "sha256": "c27836e12eab8ca9612a33372c54cb85c8468b8c9e08a8f41406769edddb0255",
+      "bytes": 4579,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4938910.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4938910",
+      "sha256": "41110425f1f31e8f0758bb62c3f20831f2e20dc54917b4815b727ee4b7b9e686",
+      "bytes": 32082,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4939295.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4939295",
+      "sha256": "d1d97d19c54d64124552e6283f267386ccb830fe5e5a65e17194f48733c81d01",
+      "bytes": 11655,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5325584.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5325584",
+      "sha256": "6fb03a7d7645ce4b2250c728ae03dda32d950cc9715ec06b5c3d66a08372b36d",
+      "bytes": 45620,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5325967.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5325967",
+      "sha256": "45d2759d2b646ab4806d46d6ca63de4af8f07e817c902ba017f3f742697f36d6",
+      "bytes": 10752,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5325996.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5325996",
+      "sha256": "7ba11e81e54852f666ffc8155d74b2b9d5407727fac8a384b695bc9fe214c294",
+      "bytes": 43644,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5326576.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5326576",
+      "sha256": "2f7028c5f71b0daf24a4a7ce6d37580d97db316a5c39242d6f660fef646817bc",
+      "bytes": 59724,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5327163.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5327163",
+      "sha256": "970b9b8802c7b2d05e94d26bc856010f6347d7b505112fe7fc22f465f47d8925",
+      "bytes": 16197,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5327425.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5327425",
+      "sha256": "d147480093962d52a53af427b37f79b250b816dc20c42194fa7140b9b8566b93",
+      "bytes": 8002,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5327445.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5327445",
+      "sha256": "a94d3711f2c7fab85ce78257d3bcfd77ba2c857fc32c17ec6e411bb715fa0c81",
+      "bytes": 4527,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5327466.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5327466",
+      "sha256": "509c8f88f3c5ecc1a7f78414db9b3495464ddbdcb5756716dfbd15f32ebe4216",
+      "bytes": 34797,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5327840.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5327840",
+      "sha256": "837deaad692a88c61d1b11e59255885ddbe54802034894b3a7e49973ec785d05",
+      "bytes": 14732,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328020.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328020",
+      "sha256": "34fea3e6921c09dac513396a33539f11fd4b6b88c0914737814bda831dab5186",
+      "bytes": 4263,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328037.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328037",
+      "sha256": "6275b31a56e1cab5c5a39c43fc38df93bbe1a1c2002a289b13447702e54577dc",
+      "bytes": 4366,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328054.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328054",
+      "sha256": "b8b29f5dfb9aa6458c11fed5ccecca7cf054303c1c151905c137149aafaf4c9a",
+      "bytes": 4356,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328071.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328071",
+      "sha256": "dd080d8180c935460c8749fd79372a7b5f64209ffa3289724713ef6fda43c74b",
+      "bytes": 36674,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328571.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328571",
+      "sha256": "a2dc5e3fa69030c3d722485a8631f3c1642a70c43e45c67f78b7f7e5ce115893",
+      "bytes": 19139,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5328595.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5328595",
+      "sha256": "d2f6960d9e67c5d82c1b35ab0705a383a13fcbe8c7723ddbdb35a31bcaaca6cb",
+      "bytes": 58585,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5329380.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5329380",
+      "sha256": "28595d8663be65dc20c854681221c5346518a98c1112ca4263aa17cb1e7a0421",
+      "bytes": 72379,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330166.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330166",
+      "sha256": "64444655e966467de50ddb260a4d09282d988e26d2c72999e34943cb66e2f702",
+      "bytes": 17454,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330183.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330183",
+      "sha256": "57eabbe5888eb2543037558c8f72b0e24e5a143e14c502d92bf769659314c011",
+      "bytes": 17557,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330200.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330200",
+      "sha256": "24d5a690f43431810e5a71c09755b210648518259f7e7b604814d2e0f2a86ca1",
+      "bytes": 17547,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330217.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330217",
+      "sha256": "c29b0901c58e013f248629bdbb4dfd349f90bb469ec5781cbe1bd4fc36e6a840",
+      "bytes": 19451,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330451.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330451",
+      "sha256": "c40564b24c31b579fa71ab330bb9fb8b7c8cc27636a91285cb86935b9747083a",
+      "bytes": 7542,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5330476.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5330476",
+      "sha256": "094edffa69665206062a647a9289c6c9dbac3384843691b7a318c4b649b6bd72",
+      "bytes": 56019,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331153.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331153",
+      "sha256": "9505a468fd27d97cef80a5f2a1248aa55caef73386e5357d4da6c6e7085a0935",
+      "bytes": 85528,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331849.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331849",
+      "sha256": "0e997f275a42f906aca34a435a53d2322abf62e1ab4582887021da48c39f25f8",
+      "bytes": 4878,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331866.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331866",
+      "sha256": "2285bbad369175623e6acdb8de501f3ee94bf4b9d07d8669449850b6718aab2b",
+      "bytes": 4913,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331883.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331883",
+      "sha256": "59aa069c8beb48a3d2a03214979066915a2df59974c9d34135275df6beff73a2",
+      "bytes": 4981,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331900.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331900",
+      "sha256": "343420b3d178f410e1ec8654e8ea763a803ca0ccf9ac8816f574b2e3f7e21b2a",
+      "bytes": 4971,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5331917.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5331917",
+      "sha256": "27ecf2553e1c6c956768eaa8829cc5104411bd0e9138b3c3454380110a01f2e9",
+      "bytes": 92938,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5332619.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5332619",
+      "sha256": "a43a287435accc33e5c5253161d4f84afd8f170a0333ba7abeae9eff4dce01a9",
+      "bytes": 59596,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5553913.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5553913",
+      "sha256": "4b9178ed3abea6d1ae8b779602131e83bfc5c2931376013b292028293634ad92",
+      "bytes": 6833,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5553933.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5553933",
+      "sha256": "c9016161e8c2b96c012dea08a6559f141082498ebd454fb297ece9a12077b820",
+      "bytes": 3928,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5553956.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5553956",
+      "sha256": "dddb00d6e38eac6afd5b3949a7a126e648e8060e55502bce73a77c46d51903dd",
+      "bytes": 23339,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5554328.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5554328",
+      "sha256": "2316304168c7e89a4047797f4e87608185ed1dd7b1fab9e3d345774a4f43d41f",
+      "bytes": 11248,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5554454.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5554454",
+      "sha256": "ff360d148fb157486fcabe72e9188add9d27b38f6e675c2906b5fb17083e00c3",
+      "bytes": 3867,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5554471.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5554471",
+      "sha256": "3d4dcf537028e217aeb7b42a155e35bfdd4e38dc807917d59cfb5b42235db13b",
+      "bytes": 3918,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/5554490.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/5554490",
+      "sha256": "0e5d2e80e6d842cc492107082e6e039e826aba63e029e05c1ce995b5247e74a2",
+      "bytes": 3829,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672070.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672070",
+      "sha256": "b9881b01ab20a593e884275e1cc1da17b174267f13d6956617031ffbcfa1849c",
+      "bytes": 5728,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672091.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672091",
+      "sha256": "640bf1e6db64430f8e881a55ddbce8fd05b14578e71c465581c76d936d848659",
+      "bytes": 3972,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672114.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672114",
+      "sha256": "dc77df140395ce52e43ea3ebb6d5fe4b2de26175b21ac526b602565c470dc9f1",
+      "bytes": 27208,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672488.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672488",
+      "sha256": "58e52b9957a00a9e272c3be08a804bf9f93311357b8c1789d98d6e2f03cb3bd4",
+      "bytes": 10956,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672598.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672598",
+      "sha256": "e69c2ee41e32919f03b1a3c9e777440e4613486281ff5c89ebc4b4f1f25cf657",
+      "bytes": 3911,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7672615.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7672615",
+      "sha256": "d894dcf99fb2e7f58c1c7a19a90b849fbdf0357f762f5958199ad2f497319b56",
+      "bytes": 32503,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673001.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673001",
+      "sha256": "85f1073fe99b9e2e01cd250e7374452d03f41fbc1ca77f750833175e65d97131",
+      "bytes": 3962,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673020.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673020",
+      "sha256": "93ce6d14cefe77dca73703c2196d7e81c1359732304504ff79d6afeb68dee9a6",
+      "bytes": 3869,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673039.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673039",
+      "sha256": "bcd093a4c37eb2b58aa4d9a553a824c8f05573c4fcb3da53d3424286ba2893c0",
+      "bytes": 4732,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673059.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673059",
+      "sha256": "1de856dfe5246ea9e28865eb7716363ab063a30bf06f068bcea16f24f076d10e",
+      "bytes": 4089,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673082.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673082",
+      "sha256": "ef878d09f0662a91f329af7c06659fe2de5d2f43adfa10fa69b7e6c34b04f053",
+      "bytes": 16852,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673236.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673236",
+      "sha256": "797986571c256d5770de46e92325a93763d1dce287b3a2309ac012ce5c468bfc",
+      "bytes": 9226,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673309.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673309",
+      "sha256": "15eb137f4865a3923a9b376a5516faa86b5b45fe441275f57f50596ae7fc04ec",
+      "bytes": 4000,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673328.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673328",
+      "sha256": "75a1d27277d8701d4f12912941f9bb9d1b4b9efd636dda64d10ecae7dfa87c1b",
+      "bytes": 4031,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673345.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673345",
+      "sha256": "bafc645b2d76e94e92ffb35025fc43e989906a76388cb07f79dbb82ee3f711d9",
+      "bytes": 6725,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673365.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673365",
+      "sha256": "ba08ad118a4a0f64e8a25bc0de3afa38730efb9662c596c88000017263096788",
+      "bytes": 4274,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673386.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673386",
+      "sha256": "28a8f52ebb8919276f2d31696c85fc59a2bc1dbf9d99e1a3d3dcd159af87cacb",
+      "bytes": 33688,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673820.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673820",
+      "sha256": "645d4d3de8f77ad83199d1cb449cad2138836ac848f4a4d4a1eed38332dd123e",
+      "bytes": 12063,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/7673993.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/7673993",
+      "sha256": "c2f90a5ce00b3cd9519a8a8c26fa11fb0a98a08ce6d2faa622bd40a22ce47184",
+      "bytes": 36007,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8650361.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8650361",
+      "sha256": "6c950944d26b85768a6c348dfff3f0d06d3c052b625101301c25559451cd2a1e",
+      "bytes": 5100,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8650385.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8650385",
+      "sha256": "4f1eab93b5d292f7cee484ebdcc98a3a1c0ae5021625bad180945aeeebe5c141",
+      "bytes": 29383,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8650815.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8650815",
+      "sha256": "271c02e662a416d6610fcbbec8bbcc0bb5dbd01341e90bd81856d651f8af7441",
+      "bytes": 12051,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381081.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381081",
+      "sha256": "7d8ad89bb69759bdec0dc7626551c94cc179853d07819220bfb5c7b5e1e91957",
+      "bytes": 8306,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381103.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381103",
+      "sha256": "7bbb89060267dae5241310f0da10a23029b59a2758313a38562a7fb6d7eb4a2e",
+      "bytes": 5853,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381126.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381126",
+      "sha256": "853a9f946c01d2e2cab144f6f5de44425236792d5d2b3edee49f1e635072c93c",
+      "bytes": 43331,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381502.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381502",
+      "sha256": "296039387c35f1e3a36c74b663f8782c69cb9b9c186a9a492ad2b58d97fcc646",
+      "bytes": 21759,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381627.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381627",
+      "sha256": "ddbe589b7b7a4cb31247b7de532a5356e2753abbb23510ac465369257c17f932",
+      "bytes": 5785,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381645.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381645",
+      "sha256": "f6592de215d3bc94a7f324c2289a35866d1c4293a7be222fc36d047daad7d66f",
+      "bytes": 5843,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/9381664.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/9381664",
+      "sha256": "d6fa89b5b371791a0dd796b88bfc13459c2279d0553d0913428cebd9f3de26a2",
+      "bytes": 5750,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10121092.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10121092",
+      "sha256": "24d3b735a4db626ec808688909969a56a5a5162ab397e5a3341e8abcc0e157b1",
+      "bytes": 17920,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10121459.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10121459",
+      "sha256": "cc587c137ef8425fbcbeea8502ca71e99b67dafbc417e2bd7fcc948d45f67d14",
+      "bytes": 4991,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10121483.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10121483",
+      "sha256": "e80440f9060c4909c6fdebb494ddf8361f6b51bf1682bef18b1653644bd56b58",
+      "bytes": 24034,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10121895.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10121895",
+      "sha256": "dbac3937fda2c3e7e0304d44af125f01ffc8212ecb8ea70e507cc48d8e4274fe",
+      "bytes": 30131,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10315801.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10315801",
+      "sha256": "1e601e892d6a0c99c5e020a868c061f837d458eb6598770504377800b3e67cad",
+      "bytes": 5951,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10315825.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10315825",
+      "sha256": "68ad8a1c6e66c9a5f5ba275f59762aac32307cd8479c70386313e3dbedfc3ee4",
+      "bytes": 4674,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10315846.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10315846",
+      "sha256": "48ee17a8d1120f97d20c35f69c497431725282b20fb07bb80634c5d84b09acbe",
+      "bytes": 23079,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316143.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316143",
+      "sha256": "a248b640706bedc57ed428113b40552ae04af0235e3a8400453f7f95df195c5c",
+      "bytes": 12048,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316227.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316227",
+      "sha256": "64f84552bc64dda7a60d75c3c198f93458bff3e0a6949797dc90c92514b54206",
+      "bytes": 4622,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316247.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316247",
+      "sha256": "ca8274368795b367ca96ad7d93cc97affd8bb518f57b461d5857486812c4f1c9",
+      "bytes": 4664,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316268.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316268",
+      "sha256": "88c68778543a013e6c88c861061af07fadba2bb5f07418531ef83fb3f8b241b5",
+      "bytes": 4575,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316289.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316289",
+      "sha256": "8a9b664f9afaf29364c0cc65b5f315f77b1e6b21905f077721f4610ef4702903",
+      "bytes": 7225,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316311.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316311",
+      "sha256": "3ec31f248a59814266223820f0ac08cfac4333bb36b68834cebc035efe8a1cde",
+      "bytes": 4970,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316334.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316334",
+      "sha256": "4e4b8f6a9761235efb2176087348ac3e648a6f8532577ba0fdfd68795aa2c640",
+      "bytes": 27347,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316730.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316730",
+      "sha256": "df1b8f20100f8319de1a519b1c0a6e253bd84d5f39fe0cb4f2508800b4536c94",
+      "bytes": 12630,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316869.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316869",
+      "sha256": "fa6200a95c8f0c9f0bb53ef584aa28a63c515ed72d6b464e4cdc9197a28ce012",
+      "bytes": 4902,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316888.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316888",
+      "sha256": "4184a139b6ff262cda116d7e36d2629aaf065f441176a52f07d22f0700e85f7d",
+      "bytes": 4960,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/10316907.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/10316907",
+      "sha256": "77da5c476d7292d63061400f4511dca077f11bd468de0695cb29da0ea2637b88",
+      "bytes": 4867,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12914832.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12914832",
+      "sha256": "8dc36e5e85695b7bface90bd044871c5a80b703863a643ddd37f1d826ff758ed",
+      "bytes": 5925,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12914853.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12914853",
+      "sha256": "a7a7ef06e84d30f7b0d3211c3491c12604112b51671e678a4bd6827cd283c430",
+      "bytes": 5598,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12914875.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12914875",
+      "sha256": "3152919c267e629512847e37795ba9a749e52d96e81a6ec1523a6b04055d8dd8",
+      "bytes": 14713,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12915081.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12915081",
+      "sha256": "934b35d9185580defe018572f5c2817e030c0c4d3fcc1c2db938116e1436023d",
+      "bytes": 11876,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12915152.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12915152",
+      "sha256": "2d579b322f74c42533ca76544edc6b6f825d39b22bb305d7b666b1ac39b06a54",
+      "bytes": 11558,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12915235.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12915235",
+      "sha256": "3c26fa60b88a6f2565a7b8d0b2c8b0e379040055411525abc782f6f7d0edaa92",
+      "bytes": 31683,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12915641.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12915641",
+      "sha256": "483a60f848f0471deea7566eaab664d61b6fbcd10c257af45d3779c7bbfe59b7",
+      "bytes": 12095,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12915840.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12915840",
+      "sha256": "38fa58be2a87ceda2a132ef2881a47c3fcf801cb56d00c45b93c4c8529850709",
+      "bytes": 24026,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916263.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916263",
+      "sha256": "5a63262fee18adf019b1cc3c33258a62d1382025ac9d49bce8bd876215f7c3cf",
+      "bytes": 10145,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916369.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916369",
+      "sha256": "c548d47ee7fc56914d6d808562e130f6bbf940b8a21de727a23c56dcc5036494",
+      "bytes": 4206,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916389.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916389",
+      "sha256": "772b404f3dfc94b4cb23e4e178c59ce157349ce96f8e6a319a6e27706690f0fd",
+      "bytes": 14211,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916574.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916574",
+      "sha256": "51062b78e2b089029a8742e42c75162aaba894e60217f71aee50e91d1f0b465c",
+      "bytes": 9618,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916598.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916598",
+      "sha256": "6d23a6528cf5661c0f736c226f2b2f53780fc46de8065514520c4d041fa64260",
+      "bytes": 21198,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12916840.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12916840",
+      "sha256": "2a59dc0f6efeca1124581f6e85a14e0ca42804554e9eb13a94ad40c969b7ab76",
+      "bytes": 27157,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12917110.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12917110",
+      "sha256": "7b8be112c9e6501d60a13fb6994b53308710900a065c238d1f03d586ecb55211",
+      "bytes": 5554,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12917127.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12917127",
+      "sha256": "67e05f8a93f0e1024180c2ac7407d869c4dd5738da9464cf9114ad1d39fc23c6",
+      "bytes": 29091,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12917425.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12917425",
+      "sha256": "057b8c14fd4e8b9be9e542eade3bfa807184cf9df7261d9fdb078ac436329e1b",
+      "bytes": 4886,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12917449.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12917449",
+      "sha256": "8318693092111e06c74fa1bfed541adbcc2c65b2c571de61fd4f8583628d05b2",
+      "bytes": 18913,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/12917623.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/12917623",
+      "sha256": "a5a87a6d197eec53dbdf88d65e1185c38e579e080f0112d276c990fa880fea77",
+      "bytes": 13281,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028288.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028288",
+      "sha256": "94072aa17d592c195e3d93737f2fcfc20e4229f5785c34e869bec45948a92611",
+      "bytes": 6132,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028312.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028312",
+      "sha256": "78f9751c25204e00b457ab148bcb0eb483aafa49e30577188c26e3a08194d5a7",
+      "bytes": 6159,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028333.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028333",
+      "sha256": "eeb815af7ae5f2b4533750968bdf43a82901ef0c4c148d98be2f4524c84e4332",
+      "bytes": 23956,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028603.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028603",
+      "sha256": "0082a5b0de82b54ae231514000fa1d3d826b33ec6f996de03a1d8c4339f28c3e",
+      "bytes": 14577,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028770.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028770",
+      "sha256": "a40c3d8851b3cf345e0f2395f9899da59ff2ec6e6b64d1f782c3412a84cb06f0",
+      "bytes": 5899,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028791.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028791",
+      "sha256": "15569f0c4b62fea52d4c2c5d6fb3dc613ac2e52e79e176c59d34787be920539b",
+      "bytes": 5998,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13028812.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13028812",
+      "sha256": "7c7abd632480069e67a494f6e0cd7b2123e533349d1bef1ee453ab112fc6f8f5",
+      "bytes": 5988,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13033669.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13033669",
+      "sha256": "f38edcfa68cdc5b8f82ef881ba7d55beb70711f84051ecb7da91186b72061803",
+      "bytes": 25638,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13034010.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13034010",
+      "sha256": "60ebed331db2d2e75b5505997bc2e09fab104ef1211f96cdad91352091980c1d",
+      "bytes": 16978,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13034035.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13034035",
+      "sha256": "f100b67448e4e5c064cc50e56e904cb2f6f7e53b78e6dc049b68d265bf8bc06f",
+      "bytes": 57928,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13034574.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13034574",
+      "sha256": "21fd81dc898fa79b64ecce505fc23b168681d94952bbbce95538ebaa73a7ffb9",
+      "bytes": 83574,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13035125.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13035125",
+      "sha256": "00d58f63bc5570e2175ea98443c9e4e683fcb74a5d4266fa13037eaa22b20260",
+      "bytes": 11106,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13035142.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13035142",
+      "sha256": "994030804f94378620d9b3136c1aebc569ba89401ce948d692684ac67ded2b54",
+      "bytes": 11137,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13035159.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13035159",
+      "sha256": "31a0e69f27cebe0e0ecf784db6f0d24fb003f81b85aaa870acac3afd6320b1c1",
+      "bytes": 11205,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/13035176.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/13035176",
+      "sha256": "250fbd40e996a5c21b1dea05bbf754dd991c2013096a367e2051cd47058e6f3f",
+      "bytes": 11195,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/20356899.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/20356899",
+      "sha256": "534fa88a1a8613e3f00d713ecb118ae213a9c133be5f52f6588c9076cb23a8f3",
+      "bytes": 61258,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50649567.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50649567",
+      "sha256": "3b96d3594571d8ebf5879d348e90461a64fa12f206e9ee38a5545f9377db86f7",
+      "bytes": 126071,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50650230.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50650230",
+      "sha256": "d2f49f4bc20f6e5bcbf9692b17092b2dcdbc92ee5e81b194bb34a1a751548ff9",
+      "bytes": 52561,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50650716.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50650716",
+      "sha256": "54860d71c5cf9b91891bc23ecb69f814f74c07c9d3d798f5f1f48d174e3bad1c",
+      "bytes": 53164,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50651004.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50651004",
+      "sha256": "ecfab4c848cc281cf13de953d48b0efa53295342a1672f069100cf88de05db93",
+      "bytes": 51659,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50651398.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50651398",
+      "sha256": "cf368f06d79efa389235add5e58a46179fed65770ec945134b4e9cfcc14898d4",
+      "bytes": 18156,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50651463.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50651463",
+      "sha256": "d7ffd667e5f72327efc65f592b9002ac595839cccc29629a7346e0baeec10830",
+      "bytes": 50784,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50651884.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50651884",
+      "sha256": "072939c2a403483fd230c5cbb1b1e301834ac7592f8107813f42c07193ee0f0f",
+      "bytes": 64093,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50652196.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50652196",
+      "sha256": "9860d8251191c8260810011044aa7025c1294c5d2eebd0ade1110c9c9a96e3d7",
+      "bytes": 78352,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50653167.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50653167",
+      "sha256": "a3acc9e8c38152742885a696975bc8cb8d99bc12cc98f5476953400692addbd4",
+      "bytes": 29047,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50653476.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50653476",
+      "sha256": "58ef29df6a36071c7518ac90237cb91892fa1796bf5b9131541ecd9c6007b6a9",
+      "bytes": 44075,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50653881.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50653881",
+      "sha256": "83ce759e6fa1bde684756124e2a92b09a2a69e97f097194176727b2002663c02",
+      "bytes": 56154,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50654216.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50654216",
+      "sha256": "5cdf433d1be9079ccbad92c9e7b519676918fe808d87ac7f577a610642391589",
+      "bytes": 36145,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50654625.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50654625",
+      "sha256": "4bde28c0caf9a0b1ab6664daa9838bb740a28b026f53baa5784beca1fa113ce0",
+      "bytes": 38608,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50655041.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50655041",
+      "sha256": "9602e5561d3855effc4e2474341345556e831efcaaf277b172759b1de958f317",
+      "bytes": 56487,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50655266.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50655266",
+      "sha256": "dfb4f00f01983d22d16e9dd9ee0682f7014ee741102bf55d3422256af1edb6f5",
+      "bytes": 59220,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50655794.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50655794",
+      "sha256": "d829f26280c070251f97f6a13643a3dde1acacf470a2d5596eda11955fa37846",
+      "bytes": 40064,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50655874.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50655874",
+      "sha256": "34f9bd61fac13fcce80ee43cc00a437c1a8128939d91556957131d2c84a70796",
+      "bytes": 72270,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50656369.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50656369",
+      "sha256": "68f75578c9484ab2597f49f6bc46c6e78737118cd7faed7ea39f23ed7c5833da",
+      "bytes": 35982,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50657011.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50657011",
+      "sha256": "24bc3851c8c3130158ac6876fcd81e81170da2ea6757f7f589752903e03c1310",
+      "bytes": 40037,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50657245.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50657245",
+      "sha256": "c45e42115d03940898bc061e5b0ff5fd623e3201e033c15f7d84e1973247e8bc",
+      "bytes": 43758,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50657407.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50657407",
+      "sha256": "e95377d1ca88e0f9bb7988d52a9767ef01444396c4ac99237689393458c622f0",
+      "bytes": 75354,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50657610.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50657610",
+      "sha256": "e29a2ee588ec5abb984d112a3999f26c61582a70d1c7347b9a98ab78ba7f6bd5",
+      "bytes": 57694,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50658092.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50658092",
+      "sha256": "77b07a7dc79d6f7269d4b837fb07bbdbc3373d9e7bcf65c4b5dcef7f7c3f7fda",
+      "bytes": 90211,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50658693.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50658693",
+      "sha256": "c1ac0ea11c467168507530fbad29e41edd28e564d28e7f47d72979e0e1dc2209",
+      "bytes": 131204,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50659089.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50659089",
+      "sha256": "28d5c041d91cded2290c5470ad0dad72069e89c539f00fcf62f83436a8ba43ae",
+      "bytes": 159306,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50659951.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50659951",
+      "sha256": "6c63288c093f74fa1d981cabe8c4a1b99e8cca99969fbe755397444bf5fed760",
+      "bytes": 71676,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50661236.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50661236",
+      "sha256": "084906be3aeee84150dcefa2df6a6453700e09f446d0ad542132a40d41a8ad95",
+      "bytes": 45023,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50662095.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50662095",
+      "sha256": "f08f235ffe52fcd08ac243548fc83f23bec34a6cacf3608fe6b0ddf0be9ed30b",
+      "bytes": 32600,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50662471.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50662471",
+      "sha256": "ca41167b9500255488469511a6358cdc0e01067de4439097560db017504f6c2c",
+      "bytes": 42754,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50662615.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50662615",
+      "sha256": "71d1eebdde405dc20b9d52fa4d02197cc528662ecc3531545c80a672dc1350ba",
+      "bytes": 84817,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50663436.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50663436",
+      "sha256": "df5c931f9ef6dd33f84b33d1f7e55e623f6247e6750ff70a6e057bd783294b3e",
+      "bytes": 36241,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50664030.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50664030",
+      "sha256": "f4b95250699f2888e5585ee737a50ab14adaf3dd99d8f2c99dba7149eb637757",
+      "bytes": 127693,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50664601.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50664601",
+      "sha256": "896c024906395aa1fc18a2e6733ff68c5788c7d7d3c8ee756b80bf65f5bcb584",
+      "bytes": 64196,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/54010576.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/54010576",
+      "sha256": "69e33d938f69f0f6bfc9bd6c399e9b0576255be1c7ef58caf14b337a45e138d5",
+      "bytes": 42785,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/79929984.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/79929984",
+      "sha256": "795f3fbec827753961d86ebd6f29a6129c28b1fae5085f99e4ba86949ddb30d8",
+      "bytes": 101027,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/87840229.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/87840229",
+      "sha256": "da4baf24f57fb0ab9024a06050c717e439373b63a9955938bf9b367588a78dd2",
+      "bytes": 57697,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97162455.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97162455",
+      "sha256": "8f5eb1b0c3cd4cfc128544b91c1b22d3c19e31a1ab4e9ebbff73949d4d5bf842",
+      "bytes": 101240,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97164299.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97164299",
+      "sha256": "9812568dbdc1b6473279c8fd4c815544e8cf2c33ccac555d67903f6840dc5f78",
+      "bytes": 44687,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97165437.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97165437",
+      "sha256": "51e9f0bd2d476dea5718fea0188eb9a25264cc66c37a325d99e92a980fe22969",
+      "bytes": 52686,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97211946.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97211946",
+      "sha256": "73ccf3646008c5a2619cbeb3c1ca912bfec58c03190aa685c1228e810afaa547",
+      "bytes": 57370,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97212355.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97212355",
+      "sha256": "bbc95556899eeba797d3fb86affdce0bcf4a5780fc01208a68628ea6e5b9c9ad",
+      "bytes": 45381,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97212874.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97212874",
+      "sha256": "01fc8f63aa5810ebe977f152471884004ade142792da14e55c14e8d14a2e33ad",
+      "bytes": 66252,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97215090.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97215090",
+      "sha256": "c5c64f359cb234db9096fce27530dcd592757f408f7f13d92a464f9588da2b05",
+      "bytes": 36816,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97216466.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97216466",
+      "sha256": "ec0a648db98cf722c8505790ef61fee559d1ab625e0927d24282cefa85bbf669",
+      "bytes": 37274,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/101138963.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/101138963",
+      "sha256": "2e34b16000acdc06ccd1f049c1dd1dfb10aa9a220ce1bd2e831e00014552127f",
+      "bytes": 57169,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/102421779.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/102421779",
+      "sha256": "65a45b7bfc5c64c977ae259814e47a909cce3766546a74dd7995b050234c7cbc",
+      "bytes": 160399,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/102424310.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/102424310",
+      "sha256": "67eb8918b939b3f3f13ddc940e27681e95b57a89f8730974e678455ab62065f1",
+      "bytes": 53148,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/107265605.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/107265605",
+      "sha256": "91b6d255531857aec3810ed55f0aed251ee4f9f7220276494ad1ae54326edc44",
+      "bytes": 101333,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/112910221.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/112910221",
+      "sha256": "f31e20529b46989073936a44316dd6a6cb2046cecaf10973f747776d6d4fca4a",
+      "bytes": 52861,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/115130419.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/115130419",
+      "sha256": "8c597f9f76f5e54cc206ac20d309887efd9f99ffd7685a2208d523a55ca71c48",
+      "bytes": 101895,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/121707666.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/121707666",
+      "sha256": "4ee1c04a5f979efff16b76d88dac51fe9df97a5e5f786721c19108e9f0c6623a",
+      "bytes": 59808,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/123791436.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/123791436",
+      "sha256": "5926bfd77beae32367d10f97a02a97231766cf0acc04834f6ed7e2914db037ff",
+      "bytes": 131806,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/124366642.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/124366642",
+      "sha256": "e8ba7c0d260207f884e0230cbcbbf72dd890e91f4b96910be23849bffbd791e9",
+      "bytes": 176056,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/134346234.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/134346234",
+      "sha256": "58e8a21e638d8dc579d7cd97ea8f6686bf99d15e40673319439a7d912925ed91",
+      "bytes": 71305,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/145266191.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/145266191",
+      "sha256": "2999de98ab382670cb105e9cbe6812a1b13d7fd11a312f281e43d73faf52ea48",
+      "bytes": 79365,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/154907281.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/154907281",
+      "sha256": "b04b4c4dfc0db732fc5b588c48962676e5c1b1c22a3f33c2bd56ab702a415c15",
+      "bytes": 75296,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/156536762.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/156536762",
+      "sha256": "35458686486be20a5f8fbeccada184f2a27f5281846b2f014124261f5c0a7965",
+      "bytes": 38768,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/160698029.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/160698029",
+      "sha256": "ed64572809da8acdd959eb881153057ce1f9b8dbdeae2dfb06242e842163a1b4",
+      "bytes": 161236,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/162537635.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/162537635",
+      "sha256": "97368b1c7e2fd8afdbd5ac159220cb4a7b437faa028681b5b556b87f8fa22c18",
+      "bytes": 95338,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/163991139.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/163991139",
+      "sha256": "9bc255db90f0443825219a32114b29b6382a6dc3aadc66bfce4b7e65d56e90c4",
+      "bytes": 161978,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/174111773.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/174111773",
+      "sha256": "fb9b95bf4b4160e559baa8896f9e85c86bee9d6c150d2ef274d0989096521f66",
+      "bytes": 40413,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/177350310.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/177350310",
+      "sha256": "818d2272ceb9de899052513797bc007724ca68ff0c8246d683d3a7e4b2f3f58c",
+      "bytes": 79606,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/177944648.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/177944648",
+      "sha256": "77485d131fd812280459a5d9c38e776c7d1738da7d2fa35cb709b7c358c29fe6",
+      "bytes": 71689,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/180145377.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/180145377",
+      "sha256": "3afbc044718ebc812cfcc8657cb662b5dea6a583266df56a72f32e8c47d196a0",
+      "bytes": 95898,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/181050999.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/181050999",
+      "sha256": "d144d56f53e787e9f0aba34c1e0fbfe67db143ed6fa821083e48f8643d716e28",
+      "bytes": 154953,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/198843258.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/198843258",
+      "sha256": "f86dd357bd9c482e157ab92059acebc8c4793e8fd6296b2167f062eff21f7c0d",
+      "bytes": 84149,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/200639312.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/200639312",
+      "sha256": "0aad13fb63ae34a0f8d7c05b182c1f2c21d782dc66b23f5af66ec9951412a560",
+      "bytes": 59850,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/213200674.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/213200674",
+      "sha256": "e5843f5ac510a0de52a0fca13c92b2a7e426693d0ddd3a169d163b86ec82f71f",
+      "bytes": 53502,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/214862019.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/214862019",
+      "sha256": "678e21f9b6d3b3d1179923aa54759df9498524aa675bdfc288e2ed1f5f314870",
+      "bytes": 165858,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/215195554.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/215195554",
+      "sha256": "b519e78da6443626fe58f0c9d25ec142a0750a22d340845068e5ae9fb5c30cc2",
+      "bytes": 166069,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/216872952.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/216872952",
+      "sha256": "bc4d011a84f905ed9ff829348b52acce502021fc3f11dae150bd15d2745bf864",
+      "bytes": 95967,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/218695618.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/218695618",
+      "sha256": "2242201772ec4e735c869f3a648820efe6fb958b371f4d5692be0c95b2893d93",
+      "bytes": 79299,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/221434864.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/221434864",
+      "sha256": "ee08a1671053ea19a3384abc79e3f367d74b27bb06d397fa2c7814c012fb1c26",
+      "bytes": 85271,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/223088935.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/223088935",
+      "sha256": "ec646b54b4160ba396898454755879901e934c09c35bdffd02e96affb7c81717",
+      "bytes": 26759,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/223089055.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/223089055",
+      "sha256": "78dd92c09c65ce722c2ffbadd0be4f02bd22376e4e0b93bd2cca801244f088b6",
+      "bytes": 141938,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/223139514.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/223139514",
+      "sha256": "a79e6c82f536c7913a72fb804c2f8a4a675ed58cabdc69c17aa6e3fe7abd8e24",
+      "bytes": 135347,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/223178117.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/223178117",
+      "sha256": "a8e518dc21e07efadca78f1bce02c9c80091a6820e380f618f9701f898282056",
+      "bytes": 136376,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/224982454.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/224982454",
+      "sha256": "00b93ceb58261eb207c9e7ced6e453c42d9128eff0ce8d877e336bd37bff83ea",
+      "bytes": 155442,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/226150742.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/226150742",
+      "sha256": "517c0d4c6694ce5f353f9cb9ecd5536f4d11c035a2529fbdfb669424c01326a8",
+      "bytes": 136488,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/231696234.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/231696234",
+      "sha256": "99a8a17a4ad4b41eaf3ca6413dd984f45867e08fd3fcc003fb2e4544034f6e35",
+      "bytes": 129974,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/245236583.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/245236583",
+      "sha256": "36c8dbae97cc61f5351a908c4bd86b235c5234c75b8ad4350e7452df5c7d57d6",
+      "bytes": 122829,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/247393967.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/247393967",
+      "sha256": "7a8515be409316275070819f3500349608ca0028aab30dae733c35735f63c4d3",
+      "bytes": 176524,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/254576956.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/254576956",
+      "sha256": "103feb379f71124b7e889810cdd5e0f3c1abd7946753595affa9c6b4b73b86cc",
+      "bytes": 216557,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/259025524.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/259025524",
+      "sha256": "0ee694dd4c969ab3e749e333737c8b6bc0fd6a3c6f486f46aaa37ed86c50d5ee",
+      "bytes": 176629,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/259030422.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/259030422",
+      "sha256": "c4a52349fef0f33eb1951147a2983bb2f381c09aac4741d6cbff59c6f2f6decc",
+      "bytes": 130459,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/261786289.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/261786289",
+      "sha256": "967e5c2fbaddc2217eee8a2d1abe173b8691714173f7a87b24c04f10aa8fb1a9",
+      "bytes": 85880,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/266696959.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/266696959",
+      "sha256": "b64ac84a2f38e3078b82c398502a380267eeedf80d5ea488f0995ef5b29c8e02",
+      "bytes": 133497,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/268618387.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/268618387",
+      "sha256": "3892b18f2a8a091db603a129c1c299bb72f97a5a83b1f6ea3e3777284c9b4e91",
+      "bytes": 92231,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/271716307.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/271716307",
+      "sha256": "8b2b0480e304d870a820b158ebdab11dd220abe0e24bf775294ad984c9418ca5",
+      "bytes": 5001,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/272612304.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/272612304",
+      "sha256": "678f114343bfe2fa0da2ef4e2e16bf75a3d9a8e3aeb9263f7c5bef2d3dd2cdff",
+      "bytes": 93261,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/273961103.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/273961103",
+      "sha256": "e2ba4c27d5dddc57689f6cfce652964a10d7c84daa9fdb431b81c36a26607757",
+      "bytes": 94122,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/274970607.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/274970607",
+      "sha256": "258ee2ac8e66dd424cc20601c69527520a7ae74fef68197d3e3b15cad0a64b3a",
+      "bytes": 217018,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/275326314.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/275326314",
+      "sha256": "4c40c078ae6c7555aa2b49289e569ee4b7263f3d57adf2a6624f82fe16c07678",
+      "bytes": 94596,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/280792135.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/280792135",
+      "sha256": "423a7f81edf7f9113bedd2173720629103131bd403b6b79f9dcfc15adbe19cf1",
+      "bytes": 157602,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/284507933.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/284507933",
+      "sha256": "a926cba95d59c502d2fb37f22ea6d3fd2f7b637aa9aa51a597036df6f2a2bdda",
+      "bytes": 131938,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/286147065.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/286147065",
+      "sha256": "ad8f0cc960819adadb2802da7ca77024f04b03c663ab1558d2a2e1992bd67f75",
+      "bytes": 86389,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/286153337.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/286153337",
+      "sha256": "672160d830c92c6a73e91de5dfd3fcfa367923c40a221a60adf3404b22e4e758",
+      "bytes": 217085,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/288491545.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/288491545",
+      "sha256": "9f96f53b9a4987c599baa24ab02e87d400746bec082f60b042e4ad0c98c4ed88",
+      "bytes": 6078,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/288685609.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/288685609",
+      "sha256": "e5ad20290eed9b773c1723f520b994884877a8973ca79b90c8dbe406ec33c99e",
+      "bytes": 133351,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/300410481.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/300410481",
+      "sha256": "e5af43efe6efc4bd51a69bc5b9137e040c7a5b11baa3f5c6db3367b2a429538b",
+      "bytes": 131498,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/300412366.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/300412366",
+      "sha256": "ff56c15fa2ebbaa9db378aa9ad7e143a036cbbffda43e0dc36537971a71f0a22",
+      "bytes": 93893,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/308498983.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/308498983",
+      "sha256": "56efad0852064bbf40de1277cfb06410aa517f326657a031548a6cb0e76f7da5",
+      "bytes": 158179,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    }
+  ],
+  "failures": [],
+  "taxonLookups": [
+    {
+      "mddId": "1005979",
+      "mddName": "Acinonyx jubatus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Acinonyx jubatus",
+      "iucnSisId": 219,
+      "assessmentIds": [
+        124366642,
+        247393967,
+        259025524,
+        50649567,
+        13034574,
+        13034035,
+        13033669,
+        13034010,
+        13035142,
+        13035125,
+        13035176,
+        13035159
+      ],
+      "latestGlobalIds": [
+        259025524
+      ]
+    },
+    {
+      "mddId": "1005980",
+      "mddName": "Caracal auratus",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1005981",
+      "mddName": "Caracal caracal",
+      "httpStatus": 200,
+      "iucnTaxonName": "Caracal caracal",
+      "iucnSisId": 3847,
+      "assessmentIds": [
+        102424310,
+        50650230,
+        10121895,
+        10121483,
+        10121092,
+        10121459
+      ],
+      "latestGlobalIds": [
+        102424310
+      ]
+    },
+    {
+      "mddId": "1005982",
+      "mddName": "Catopuma badia",
+      "httpStatus": 200,
+      "iucnTaxonName": "Catopuma badia",
+      "iucnSisId": 4037,
+      "assessmentIds": [
+        50650716,
+        112910221,
+        10315846,
+        10316143,
+        10315801,
+        10316227,
+        10316268,
+        10316247,
+        10315825
+      ],
+      "latestGlobalIds": [
+        112910221
+      ]
+    },
+    {
+      "mddId": "1005983",
+      "mddName": "Catopuma temminckii",
+      "httpStatus": 200,
+      "iucnTaxonName": "Catopuma temminckii",
+      "iucnSisId": 4038,
+      "assessmentIds": [
+        245236583,
+        97165437,
+        50651004,
+        10316334,
+        10316730,
+        10316289,
+        10316869,
+        10316907,
+        10316888,
+        10316311
+      ],
+      "latestGlobalIds": [
+        245236583
+      ]
+    },
+    {
+      "mddId": "1005984",
+      "mddName": "Felis bieti",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis bieti",
+      "iucnSisId": 8539,
+      "assessmentIds": [
+        213200674,
+        50651398,
+        12915152,
+        12914875,
+        12915081,
+        12914832,
+        12914853
+      ],
+      "latestGlobalIds": [
+        213200674
+      ]
+    },
+    {
+      "mddId": "1005985",
+      "mddName": "Felis catus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis catus",
+      "iucnSisId": 203895,
+      "assessmentIds": [],
+      "latestGlobalIds": []
+    },
+    {
+      "mddId": "1005986",
+      "mddName": "Felis chaus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis chaus",
+      "iucnSisId": 8540,
+      "assessmentIds": [
+        223088935,
+        50651463,
+        200639312,
+        12915235,
+        12915840,
+        12916263,
+        12915641,
+        12916369
+      ],
+      "latestGlobalIds": [
+        200639312
+      ]
+    },
+    {
+      "mddId": "1005987",
+      "mddName": "Felis lybica",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis lybica",
+      "iucnSisId": 131299383,
+      "assessmentIds": [
+        154907281
+      ],
+      "latestGlobalIds": [
+        154907281
+      ]
+    },
+    {
+      "mddId": "1005988",
+      "mddName": "Felis margarita",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis margarita",
+      "iucnSisId": 8541,
+      "assessmentIds": [
+        50651884,
+        12917127,
+        12916840,
+        12916598,
+        12916389,
+        12916574,
+        12917110
+      ],
+      "latestGlobalIds": [
+        50651884
+      ]
+    },
+    {
+      "mddId": "1005989",
+      "mddName": "Felis nigripes",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis nigripes",
+      "iucnSisId": 8542,
+      "assessmentIds": [
+        288685609,
+        50652196,
+        177944648,
+        12917449,
+        12917623,
+        12917425
+      ],
+      "latestGlobalIds": [
+        288685609
+      ]
+    },
+    {
+      "mddId": "1005990",
+      "mddName": "Felis silvestris",
+      "httpStatus": 200,
+      "iucnTaxonName": "Felis silvestris",
+      "iucnSisId": 181049859,
+      "assessmentIds": [
+        223089055,
+        181050999,
+        224982454
+      ],
+      "latestGlobalIds": [
+        224982454
+      ]
+    },
+    {
+      "mddId": "1005991",
+      "mddName": "Herpailurus yagouaroundi",
+      "httpStatus": 200,
+      "iucnTaxonName": "Herpailurus yagouaroundi",
+      "iucnSisId": 9948,
+      "assessmentIds": [
+        284507933,
+        50653167,
+        13028333,
+        13028603,
+        13028288,
+        13028770,
+        13028812,
+        13028791,
+        13028312
+      ],
+      "latestGlobalIds": [
+        284507933
+      ]
+    },
+    {
+      "mddId": "1005992",
+      "mddName": "Leopardus braccatus",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1005993",
+      "mddName": "Leopardus colocola",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1006000",
+      "mddName": "Leopardus fasciatus",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1005995",
+      "mddName": "Leopardus garleppi",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1005996",
+      "mddName": "Leopardus geoffroyi",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus geoffroyi",
+      "iucnSisId": 15310,
+      "assessmentIds": [
+        272612304,
+        300412366,
+        50657011,
+        4512210,
+        4512452,
+        4512187
+      ],
+      "latestGlobalIds": [
+        300412366
+      ]
+    },
+    {
+      "mddId": "1005997",
+      "mddName": "Leopardus guigna",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus guigna",
+      "iucnSisId": 15311,
+      "assessmentIds": [
+        273961103,
+        50657245,
+        4512594,
+        4512769,
+        4512550,
+        4512574
+      ],
+      "latestGlobalIds": [
+        273961103
+      ]
+    },
+    {
+      "mddId": "1005998",
+      "mddName": "Leopardus guttulus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus guttulus",
+      "iucnSisId": 54010476,
+      "assessmentIds": [
+        54010576
+      ],
+      "latestGlobalIds": [
+        54010576
+      ]
+    },
+    {
+      "mddId": "1005999",
+      "mddName": "Leopardus jacobita",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus jacobita",
+      "iucnSisId": 15452,
+      "assessmentIds": [
+        288491545,
+        261786289,
+        286147065,
+        50657407,
+        4586989,
+        4587193,
+        4586944,
+        4587290,
+        4587269,
+        4587331,
+        4587310,
+        4586968
+      ],
+      "latestGlobalIds": [
+        286147065
+      ]
+    },
+    {
+      "mddId": "1006001",
+      "mddName": "Leopardus pajeros",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1006002",
+      "mddName": "Leopardus pardalis",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus pardalis",
+      "iucnSisId": 11509,
+      "assessmentIds": [
+        97212355,
+        50653476,
+        3287809,
+        3288207,
+        3287766,
+        3288399,
+        3288437,
+        3288418,
+        3287786
+      ],
+      "latestGlobalIds": [
+        97212355
+      ]
+    },
+    {
+      "mddId": "1006848",
+      "mddName": "Leopardus pardinoides",
+      "httpStatus": 404,
+      "assessmentIds": [],
+      "note": "not found by exact MDD name"
+    },
+    {
+      "mddId": "1006003",
+      "mddName": "Leopardus tigrinus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus tigrinus",
+      "iucnSisId": 54012637,
+      "assessmentIds": [
+        50653881
+      ],
+      "latestGlobalIds": [
+        50653881
+      ]
+    },
+    {
+      "mddId": "1006004",
+      "mddName": "Leopardus wiedii",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leopardus wiedii",
+      "iucnSisId": 11511,
+      "assessmentIds": [
+        50654216,
+        3290201,
+        3290574,
+        3290158,
+        3290759,
+        3290740,
+        3290795,
+        3290776,
+        3290178
+      ],
+      "latestGlobalIds": [
+        50654216
+      ]
+    },
+    {
+      "mddId": "1006005",
+      "mddName": "Leptailurus serval",
+      "httpStatus": 200,
+      "iucnTaxonName": "Leptailurus serval",
+      "iucnSisId": 11638,
+      "assessmentIds": [
+        50654625,
+        156536762,
+        3299635,
+        3299247,
+        3298935,
+        3299223
+      ],
+      "latestGlobalIds": [
+        156536762
+      ]
+    },
+    {
+      "mddId": "1006006",
+      "mddName": "Lynx canadensis",
+      "httpStatus": 200,
+      "iucnTaxonName": "Lynx canadensis",
+      "iucnSisId": 12518,
+      "assessmentIds": [
+        275326314,
+        101138963,
+        50655041,
+        97211946,
+        3349883,
+        3350121,
+        3349859
+      ],
+      "latestGlobalIds": [
+        275326314
+      ]
+    },
+    {
+      "mddId": "1006007",
+      "mddName": "Lynx lynx",
+      "httpStatus": 200,
+      "iucnTaxonName": "Lynx lynx",
+      "iucnSisId": 12519,
+      "assessmentIds": [
+        216872952,
+        177350310,
+        134346234,
+        145266191,
+        121707666,
+        50655266,
+        3350193,
+        3350985,
+        3351478,
+        3350681,
+        3351804
+      ],
+      "latestGlobalIds": [
+        121707666
+      ]
+    },
+    {
+      "mddId": "1006008",
+      "mddName": "Lynx pardinus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Lynx pardinus",
+      "iucnSisId": 12520,
+      "assessmentIds": [
+        218695618,
+        218695618,
+        218695618,
+        174111773,
+        174111773,
+        50655794,
+        50655794,
+        50655794,
+        174111773,
+        3351949,
+        3351949,
+        3351949,
+        3352319,
+        3352319,
+        3352152,
+        3351904,
+        3352243,
+        3352300,
+        3352262,
+        3352281,
+        3351927
+      ],
+      "latestGlobalIds": [
+        218695618,
+        218695618,
+        218695618
+      ]
+    },
+    {
+      "mddId": "1006009",
+      "mddName": "Lynx rufus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Lynx rufus",
+      "iucnSisId": 12521,
+      "assessmentIds": [
+        50655874,
+        3352506,
+        3352960,
+        3352482
+      ],
+      "latestGlobalIds": [
+        50655874
+      ]
+    },
+    {
+      "mddId": "1006010",
+      "mddName": "Otocolobus manul",
+      "httpStatus": 200,
+      "iucnTaxonName": "Otocolobus manul",
+      "iucnSisId": 15640,
+      "assessmentIds": [
+        271716307,
+        162537635,
+        180145377,
+        87840229,
+        50657610,
+        4938910,
+        4939295,
+        4938869,
+        4938891
+      ],
+      "latestGlobalIds": [
+        180145377
+      ]
+    },
+    {
+      "mddId": "1006011",
+      "mddName": "Pardofelis marmorata",
+      "httpStatus": 200,
+      "iucnTaxonName": "Pardofelis marmorata",
+      "iucnSisId": 16218,
+      "assessmentIds": [
+        97164299,
+        50661236,
+        5553956,
+        5554328,
+        5553913,
+        5554454,
+        5554490,
+        5554471,
+        5553933
+      ],
+      "latestGlobalIds": [
+        97164299
+      ]
+    },
+    {
+      "mddId": "1006012",
+      "mddName": "Prionailurus bengalensis",
+      "httpStatus": 200,
+      "iucnTaxonName": "Prionailurus bengalensis",
+      "iucnSisId": 223138747,
+      "assessmentIds": [
+        223139514,
+        223178117,
+        226150742
+      ],
+      "latestGlobalIds": [
+        226150742
+      ]
+    },
+    {
+      "mddId": "1006013",
+      "mddName": "Prionailurus javanensis",
+      "httpStatus": 200,
+      "iucnTaxonName": "Prionailurus javanensis",
+      "iucnSisId": 223141306,
+      "assessmentIds": [],
+      "latestGlobalIds": []
+    },
+    {
+      "mddId": "1006014",
+      "mddName": "Prionailurus planiceps",
+      "httpStatus": 200,
+      "iucnTaxonName": "Prionailurus planiceps",
+      "iucnSisId": 18148,
+      "assessmentIds": [
+        50662095,
+        7672615,
+        7672114,
+        7672488,
+        7672070,
+        7672598,
+        7673020,
+        7673001,
+        7672091
+      ],
+      "latestGlobalIds": [
+        50662095
+      ]
+    },
+    {
+      "mddId": "1006015",
+      "mddName": "Prionailurus rubiginosus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Prionailurus rubiginosus",
+      "iucnSisId": 18149,
+      "assessmentIds": [
+        50662471,
+        7673082,
+        7673236,
+        7673039,
+        7673328,
+        7673309,
+        7673059
+      ],
+      "latestGlobalIds": [
+        50662471
+      ]
+    },
+    {
+      "mddId": "1006016",
+      "mddName": "Prionailurus viverrinus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Prionailurus viverrinus",
+      "iucnSisId": 18150,
+      "assessmentIds": [
+        268618387,
+        221434864,
+        50662615,
+        7673993,
+        7673386,
+        7673820,
+        7673345,
+        7673365
+      ],
+      "latestGlobalIds": [
+        268618387
+      ]
+    },
+    {
+      "mddId": "1006017",
+      "mddName": "Puma concolor",
+      "httpStatus": 200,
+      "iucnTaxonName": "Puma concolor",
+      "iucnSisId": 18868,
+      "assessmentIds": [
+        97216466,
+        50663436,
+        8650385,
+        8650815,
+        8650361
+      ],
+      "latestGlobalIds": [
+        97216466
+      ]
+    },
+    {
+      "mddId": "1006018",
+      "mddName": "Neofelis diardi",
+      "httpStatus": 200,
+      "iucnTaxonName": "Neofelis diardi",
+      "iucnSisId": 136603,
+      "assessmentIds": [
+        97212874,
+        50664601,
+        4317155
+      ],
+      "latestGlobalIds": [
+        97212874
+      ]
+    },
+    {
+      "mddId": "1006019",
+      "mddName": "Neofelis nebulosa",
+      "httpStatus": 200,
+      "iucnTaxonName": "Neofelis nebulosa",
+      "iucnSisId": 14519,
+      "assessmentIds": [
+        198843258,
+        97215090,
+        50656369,
+        4440819,
+        4441190,
+        4440777,
+        4441334,
+        4441368,
+        4441351,
+        4440798
+      ],
+      "latestGlobalIds": [
+        198843258
+      ]
+    },
+    {
+      "mddId": "1006020",
+      "mddName": "Panthera leo",
+      "httpStatus": 200,
+      "iucnTaxonName": "Panthera leo",
+      "iucnSisId": 15951,
+      "assessmentIds": [
+        308498983,
+        280792135,
+        259030422,
+        266696959,
+        231696234,
+        115130419,
+        107265605,
+        97162455,
+        79929984,
+        50658092,
+        20356899,
+        5326576,
+        5325996,
+        5325584,
+        5325967,
+        5327163
+      ],
+      "latestGlobalIds": [
+        308498983
+      ]
+    },
+    {
+      "mddId": "1006021",
+      "mddName": "Panthera onca",
+      "httpStatus": 200,
+      "iucnTaxonName": "Panthera onca",
+      "iucnSisId": 15953,
+      "assessmentIds": [
+        123791436,
+        50658693,
+        5327466,
+        5327840,
+        5327425,
+        5328020,
+        5328054,
+        5328037,
+        5327445
+      ],
+      "latestGlobalIds": [
+        123791436
+      ]
+    },
+    {
+      "mddId": "1006022",
+      "mddName": "Panthera pardus",
+      "httpStatus": 200,
+      "iucnTaxonName": "Panthera pardus",
+      "iucnSisId": 15954,
+      "assessmentIds": [
+        254576956,
+        274970607,
+        286153337,
+        215195554,
+        50659089,
+        160698029,
+        163991139,
+        102421779,
+        5329380,
+        5328595,
+        5328071,
+        5328571,
+        5330166,
+        5330200,
+        5330183
+      ],
+      "latestGlobalIds": [
+        286153337
+      ]
+    },
+    {
+      "mddId": "1006023",
+      "mddName": "Panthera tigris",
+      "httpStatus": 200,
+      "iucnTaxonName": "Panthera tigris",
+      "iucnSisId": 15955,
+      "assessmentIds": [
+        214862019,
+        50659951,
+        5332619,
+        5331917,
+        5331153,
+        5330476,
+        5330217,
+        5330451,
+        5331866,
+        5331849,
+        5331900,
+        5331883
+      ],
+      "latestGlobalIds": [
+        214862019
+      ]
+    },
+    {
+      "mddId": "1006024",
+      "mddName": "Panthera uncia",
+      "httpStatus": 200,
+      "iucnTaxonName": "Panthera uncia",
+      "iucnSisId": 22732,
+      "assessmentIds": [
+        300410481,
+        50664030,
+        9381126,
+        9381502,
+        9381081,
+        9381627,
+        9381664,
+        9381645,
+        9381103
+      ],
+      "latestGlobalIds": [
+        300410481
+      ]
+    }
+  ],
+  "notice": "Raw responses are local, Git-ignored and not for open redistribution; matching to MDD concepts requires review"
+}

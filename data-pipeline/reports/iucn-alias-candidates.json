@@ -1,0 +1,170 @@
+{
+  "redListVersion": "2026-2",
+  "files": [
+    {
+      "path": "data/raw/iucn/2026-2/alias-candidates/mdd-1005980-Caracal-aurata.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Caracal&species_name=aurata",
+      "sha256": "cf3ca3a6d407500651a675d6c6de37009d655fe5080bbec5241f7a699b4d4202",
+      "bytes": 4307,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/alias-candidates/mdd-1005993-Leopardus-colocolo.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=colocolo",
+      "sha256": "13f89ead1e78c18aaf70e2a951fa142403d0288c6f267b391f279f470d210fa0",
+      "bytes": 4167,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/alias-candidates/mdd-1006000-Leopardus-munoai.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Leopardus&species_name=munoai",
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+      "bytes": 21,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4511753.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4511753",
+      "sha256": "2cdf5005f1642d296c3c7cea6e4770bda5822f2715efbbf8939578887b90f339",
+      "bytes": 6475,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4511776.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4511776",
+      "sha256": "2b51272f979eaedb609de271ba6e8a7bf9a0ccf86f8ef9556b5a14c76f91ea77",
+      "bytes": 4556,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4511796.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4511796",
+      "sha256": "56197f549dce3c07c5d6fa043d9edd9c69fee230db835af134cb30c78177eb4c",
+      "bytes": 26160,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/4512068.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/4512068",
+      "sha256": "1412c4b33f77cb33c390224d6cf2affcc0cbba7e9340960f7819edfa8c39a921",
+      "bytes": 11478,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8020709.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8020709",
+      "sha256": "cca5eb88750fc9a6e114eaa60bb4dc16460e0b1521950f0369fce482a5d24599",
+      "bytes": 8028,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8020730.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8020730",
+      "sha256": "83623d7cecc51b3086dec8f7aba5caf4fe4c9c1f5d987ebe4010ddeb7793070f",
+      "bytes": 4648,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8020752.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8020752",
+      "sha256": "cd92b16e9e00893e696cec45d706e144e79a8bdd6fbff8367eb548cb0caac170",
+      "bytes": 21422,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/8021046.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/8021046",
+      "sha256": "27683789f6d6df1cc73220d9886964e39ee35df1b3ddf5a1efb98d97f9a1738d",
+      "bytes": 14168,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50656743.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50656743",
+      "sha256": "bf653f5b4306f9a17fdf75f8a5d712a0857495bc83b01f4b55297a347163ab9b",
+      "bytes": 48123,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/50663128.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/50663128",
+      "sha256": "539dd20819a826f4e98b42ca11a545dff5c8713c0e3f5e1dd5b7b76669fa5c00",
+      "bytes": 36044,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/97204446.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/97204446",
+      "sha256": "b170551aa6282e2530389180d3500599908be5bab381b928a597a1a43137b3ac",
+      "bytes": 48285,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    },
+    {
+      "path": "data/raw/iucn/2026-2/assessments/289488339.json",
+      "sourceUrl": "https://api.iucnredlist.org/api/v4/assessment/289488339",
+      "sha256": "2b653cc2ab12a195e446b09cde8d8ad047d05d45ae77d79f6d3aab7ed6f95cdd",
+      "bytes": 122339,
+      "rightsStatus": "restricted-local",
+      "source": "IUCN Red List API v4"
+    }
+  ],
+  "results": [
+    {
+      "mddId": "1005980",
+      "queriedName": "Caracal aurata",
+      "reason": "MDD iucnStatus old-name qualifier",
+      "httpStatus": 200,
+      "returnedName": "Caracal aurata",
+      "assessmentIds": [
+        289488339,
+        50663128,
+        8020752,
+        8021046,
+        8020709,
+        8020730
+      ],
+      "alignmentStatus": "unreviewed-candidate"
+    },
+    {
+      "mddId": "1005993",
+      "queriedName": "Leopardus colocolo",
+      "reason": "MDD iucnStatus old-name qualifier",
+      "httpStatus": 200,
+      "returnedName": "Leopardus colocolo",
+      "assessmentIds": [
+        97204446,
+        50656743,
+        4511796,
+        4512068,
+        4511753,
+        4511776
+      ],
+      "alignmentStatus": "unreviewed-candidate"
+    },
+    {
+      "mddId": "1006000",
+      "queriedName": "Leopardus munoai",
+      "reason": "MDD CMW_sciName historical taxonomy",
+      "httpStatus": 404,
+      "returnedName": null,
+      "assessmentIds": [],
+      "alignmentStatus": "unreviewed-candidate"
+    }
+  ],
+  "failures": [],
+  "warning": "Historical-name responses do not establish taxonomic identity"
+}

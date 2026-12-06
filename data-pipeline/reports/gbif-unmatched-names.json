@@ -1,0 +1,31 @@
+{
+  "queries": [
+    {
+      "mddId": "1006000",
+      "mddName": "Leopardus fasciatus",
+      "count": 0,
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?scientificName=Leopardus+fasciatus&hasCoordinate=true&limit=0",
+      "path": "data/raw/gbif/unmatched-name-queries/mdd-1006000.json",
+      "bytes": 77,
+      "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+    },
+    {
+      "mddId": "1005995",
+      "mddName": "Leopardus garleppi",
+      "count": 0,
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?scientificName=Leopardus+garleppi&hasCoordinate=true&limit=0",
+      "path": "data/raw/gbif/unmatched-name-queries/mdd-1005995.json",
+      "bytes": 77,
+      "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+    },
+    {
+      "mddId": "1006848",
+      "mddName": "Leopardus pardinoides",
+      "count": 0,
+      "sourceUrl": "https://api.gbif.org/v1/occurrence/search?scientificName=Leopardus+pardinoides&hasCoordinate=true&limit=0",
+      "path": "data/raw/gbif/unmatched-name-queries/mdd-1006848.json",
+      "bytes": 77,
+      "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+    }
+  ]
+}

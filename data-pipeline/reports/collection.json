@@ -1,0 +1,99 @@
+{
+  "startedAt": "2026-12-06T07:12:10.917726+00:00",
+  "completedAt": "2026-12-06T07:15:02.310260+00:00",
+  "files": [
+    {
+      "path": "data/raw/mdd/v2.5/zenodo-record.json",
+      "sourceUrl": "https://zenodo.org/api/records/21654811",
+      "license": "cc-by-4.0",
+      "bytes": 44870,
+      "sha256": "0623d69572197da2e108429fe144de6c6cb697cdad2b1dfad78c9d4056e662f1"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/META_v2.5.csv",
+      "sourceUrl": "https://zenodo.org/api/records/21654811/files/META_v2.5.csv/content",
+      "license": "cc-by-4.0",
+      "bytes": 28196,
+      "sha256": "de6efba79c560025582e10382a153ff400eae7123ff7f8881d6aa1a1b4d0c111"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/TypeSpecimenMetadata_v2.5.csv",
+      "sourceUrl": "https://zenodo.org/api/records/21654811/files/TypeSpecimenMetadata_v2.5.csv/content",
+      "license": "cc-by-4.0",
+      "bytes": 18862,
+      "sha256": "e0dd7cea65353317e91ae7ff6dc588831c8823281280de664005fb331b1f6c6a"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/MDD_v2.5_6904species.csv",
+      "sourceUrl": "https://zenodo.org/api/records/21654811/files/MDD_v2.5_6904species.csv/content",
+      "license": "cc-by-4.0",
+      "bytes": 9303589,
+      "sha256": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/release.toml",
+      "sourceUrl": "https://zenodo.org/api/records/21654811/files/release.toml/content",
+      "license": "cc-by-4.0",
+      "bytes": 544,
+      "sha256": "c2b5320a5cca4e581382b16c4f0c08c2c5b8d776d85f6b5a12215c3daa13398f"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/Species_Syn_v2.5.csv",
+      "sourceUrl": "https://zenodo.org/api/records/21654811/files/Species_Syn_v2.5.csv/content",
+      "license": "cc-by-4.0",
+      "bytes": 68049580,
+      "sha256": "6467d05eef4a45fddf2cab97fcd6dd19aeb1b4da3d70ff6d23e92c99351cdfd4"
+    },
+    {
+      "path": "data/raw/eltontraits/3559887/article.json",
+      "sourceUrl": "https://api.figshare.com/v2/articles/3559887",
+      "license": "CC0",
+      "bytes": 9341,
+      "sha256": "6c28428c2ce1a5437f9d7f5d83c040d68ccee51b99565704dec1b69626d2a51b"
+    },
+    {
+      "path": "data/raw/eltontraits/3559887/MamFuncDat.txt",
+      "sourceUrl": "https://ndownloader.figshare.com/files/5631084",
+      "license": "CC0",
+      "bytes": 579107,
+      "sha256": "51acbe6215b3c1f742463ff3fb37ef607150c052e0f7a9dc0d97fcaca61d3f76"
+    },
+    {
+      "path": "data/raw/eltontraits/3559887/MamFuncDatSources.txt",
+      "sourceUrl": "https://ndownloader.figshare.com/files/5631090",
+      "license": "CC0",
+      "bytes": 31927,
+      "sha256": "2fa49c7e493355201e2be5b1cc1402d3d1009f5d15c03644d54bbf87e6447c64"
+    },
+    {
+      "path": "data/raw/pantheria/3531875/article.json",
+      "sourceUrl": "https://api.figshare.com/v2/articles/3531875",
+      "license": "CC0",
+      "bytes": 9003,
+      "sha256": "723440fb57c5216556373cd2a4ac6fd6777f9db4a08d19202d6873d4638658ef"
+    },
+    {
+      "path": "data/raw/pantheria/3531875/ECOL_90_184.zip",
+      "sourceUrl": "https://ndownloader.figshare.com/files/5604752",
+      "license": "CC0",
+      "bytes": 2950934,
+      "sha256": "fe84274a39ba73b3c9b6950b78ba44c545852db9809d1549b0071cfdde46df9f"
+    },
+    {
+      "path": "data/raw/gbif/checklist-metadata/dataset.json",
+      "sourceUrl": "https://api.gbif.org/v1/dataset/649319d4-ab3a-4291-ab8e-cae1442a76ec",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "bytes": 6451,
+      "sha256": "b4c23fa584db7763c3e58f30aa218315d23f437ed3b84b6a10e6e3ae05034eaa"
+    },
+    {
+      "path": "data/raw/mdd/v2.5/Felidae_v2.5_unmodified_rows.csv",
+      "sourceUrl": "data/raw/mdd/v2.5/MDD_v2.5_6904species.csv",
+      "license": "cc-by-4.0",
+      "bytes": 113513,
+      "sha256": "73351df5f5bb799a78c680f8ce27642230028420fd3c515fc3eebe5292501d22"
+    }
+  ],
+  "failures": [],
+  "scope": "Source snapshots and unmodified MDD Felidae rows; no entity alignment or inferred facts"
+}

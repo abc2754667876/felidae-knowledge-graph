@@ -1,0 +1,289 @@
+{
+  "created": "2026-07-29T16:27:25.170422+00:00",
+  "modified": "2026-07-29T16:27:25.542870+00:00",
+  "id": 21654811,
+  "conceptrecid": "4139722",
+  "doi": "10.5281/zenodo.21654811",
+  "conceptdoi": "10.5281/zenodo.4139722",
+  "doi_url": "https://doi.org/10.5281/zenodo.21654811",
+  "metadata": {
+    "title": "Mammal Diversity Database",
+    "doi": "10.5281/zenodo.21654811",
+    "publication_date": "2026-07-28",
+    "description": "<p>Accurate taxonomy is central to the study of biological diversity, as it provides the needed evolutionary framework for taxon sampling and interpreting results. While the number of recognized species in the class Mammalia has increased through time, tabulation of those increases has relied on the sporadic release of revisionary compendia like the <em>Mammal Species of the World</em> (MSW) series. Here, we present the <strong>Mammal Diversity Database</strong> (MDD), a digital, publicly accessible, and updateable list of all mammalian species, now available online: <a href=\"https://mammaldiversity.org\">https://mammaldiversity.org</a>. The MDD will continue to be updated as manuscripts describing new species and higher taxonomic changes are released. Starting from the baseline of the 3rd edition of MSW (MSW3), we performed a review of taxonomic changes published since 2004 and digitally linked species names to their original descriptions and subsequent revisionary articles in an interactive, hierarchical database. The MDD provides the mammalogical community with an updateable online database of taxonomic changes, joining digital efforts already established for amphibians (AmphibiaWeb, AMNH&rsquo;s Amphibian Species of the World), birds (e.g., Avibase, IOC World Bird List, HBW Alive), non-avian reptiles (The Reptile Database), and fish (e.g., FishBase, Catalog of Fishes).&nbsp;Development for this work is funded primarily by the <a href=\"http://www.mammalsociety.org/\">American Society of Mammalogists</a> (ASM; 2017-present), with logistical and planning support provided related grants at different time points (2025-present: <a href=\"https://reporter.nih.gov/search/jHonNExiyEulTWBDs1zc-Q/project-details/11022146\">NIH R35</a> to Upham; 2021-2023: <a href=\"https://reporter.nih.gov/search/jHonNExiyEulTWBDs1zc-Q/project-details/10289637\">NIH R21</a> to Upham, Reeder, Sterner, Sen; 2017-2019: <a href=\"http://vertlife.org/grant/\">NSF Vertlife Terrestrial grant</a>).&nbsp;The&nbsp;<a href=\"http://www.mammalsociety.org/committees/biodiversity\">ASM Biodiversity Committee</a> compiles and maintains the MDD, curating regular releases that are downloadable in comma-delimited format. Downstream goals include expanded hosting of ecological, trait, and taxonomic data. Overall, this initiative aims to promote the ASM&rsquo;s role as a leader in high quality research on mammalian biology.</p>\n<p>A new section on <strong>Subjective Decisions</strong> has been added to the <a href=\"https://www.mammaldiversity.org/about.html\">MDD About page</a> for use in summarizing opinion-based decisions of the MDD team that depart from the most recently published peer-reviewed article on a given taxon. Some of these decisions are made in collaboration with the Global Bat Taxonomy Working Group of the <a href=\"https://www.iucnbsg.org/\">IUCN SSC Bat Specialist Group</a> to promote harmonization between the MDD and batnames.org. Future subjective decisions will also be authored by the MDD Taxonomic Subcommittees that we are assembling in early 2026.</p>\n<p><em><strong>VERSIONS</strong></em></p>\n<p><strong>Version 2.5</strong> (28 Jul 2026). This is an incremental release that documents 6,904 total species, of which 113 are recently extinct (same as previous version) and 6,791 are extant (17 domestic extant, 6,774 wild extant). There are 228 species flagged for further review (same as last version). The <strong>Cell-by-Cell Tracked Differerences</strong> file (\"Diff-AllChanges_v2.4-v2.5.csv\") lists 6,617 changes to cells in the matrix that occurred between v2.4 and v2.5 as arranged by category, column, new value, and old value.&nbsp;This detailed tracking complements the&nbsp;<strong>Summary</strong> <strong>Tracked Differences</strong> file (\"Diff_v2.4-v2.5.csv\"), which documents 79 taxonomic changes made since MDD v2.4. Differences include... </p>\n<ul>\n<li>for species: 38 new species recognized (27 de novo, 11 split), 1 de-extinction (<em>Tous ayamaruensis,&nbsp;</em>species originally named as a subfossil and now known as a living animal and moved to a new genus), 6 synonymizations (lumps), and 5 species name changes;</li>\n<li>for genera: 4 new genera recognized (de novo:&nbsp;<em>Apnoctomys</em>, <em>Tous; </em>split: <em>Dactylonax, Dasyphractus</em>), 1 genus lump (<em>Dorcopsulus</em> lumped into <em>Dorcopsis</em>), and 7 genus-level name changes;</li>\n<li>for families: 2 new families recognized (split: Euphractidae and Tolypeutidae split from Chlamyphoridae); and</li>\n<li>for other ranks recognized: 3 new tribes, 3 new subfamilies, 7 new subgenera, 1 new superfamily, and 1 new suborder.</li>\n</ul>\n<p>In total, there was a net increase of 33 species, 3 genera, and 2 families of recognized extant or recently extinct mammals since MDD v2.4.&nbsp;</p>\n<p><strong>Version 2.4</strong> (2 Jan 2026).&nbsp;This is an incremental release that documents 6,871 total species, of which 113 are recently extinct (same as previous version) and 6,758 are extant (17 domestic extant, 6,741 wild extant). There are 228 species flagged for further review (+4 from last version). The&nbsp;<strong>Cell-by-Cell Tracked Differerences</strong> file (\"Diff-AllChanges_v2.3-v2.4.csv\") lists 5,377 changes to cells in the matrix that occurred between v2.3 and v2.4 as arranged by category, column, new value, and old value. This detailed tracking complements the&nbsp;<strong>Summary</strong> <strong>Tracked Differences</strong> file (\"Diff_v2.3-v2.4.csv\"), which documents 73 taxonomic changes made since MDD v2.3. Differences include 45 new species recognized (22 de novo, 23 split), 9 synonymizations (lumps), 1 species name change, 1 species removed, 1 new genus (<em>Andinocervus</em>), 6 genera with name changes and 2 genera lumped, as well as 6 species with genus name changes, 6 subgenera changes, and 2 tribes changed. In total, there was a net increase of 35 species and -1 genera of recognized extant or recently extinct mammals since MDD v2.3.&nbsp;</p>\n<p><strong>Version 2.3</strong> (1 Sep 2025). This is an incremental release that documents 6,836 total species, of which 113 are recently extinct (+1 from previous version: <em>Galea tixiensis,&nbsp;</em>found to have gone extinct in the past 500 years) and 6,723 are extant (17 domestic extant, 6,705 wild extant). There are 224 species flagged for further review. The <strong>Cell-by-Cell Tracked Differerences</strong> file (\"Diff-AllChanges_v2.2-v2.3.csv\") lists 1,325 changes to cells in the matrix that occurred between v2.2 and v2.3 as arranged by column, new value, and old value. This detailed tracking complements the&nbsp;<strong>Summary</strong> <strong>Tracked Differences</strong> file (\"Diff_v2.2-v2.3.csv\"), which documents 65 taxonomic changes made since MDD v2.2. Differences include 27 new species recognized (16 de novo, 11 split), 7 synonymizations (lumps), 4 genera newly added (<em>Nagasorex,</em><em> Breviforamen, Incanomys, Aethalodelphis</em>) and 2 genera lumped (<em>Sagmatias--</em>changed to <em>Aethalodelphis</em>; and <em>Maxomys</em>--all species transferred to <em>Crunomys</em>), as well as 27 species with genus name changes and 3 tribes added. The <strong>typeVoucher</strong> field is now filled for 6,189 accepted species, with corresponding <strong>typeKind</strong> categorizations for all those (e.g., holotype, lectotype, neotype, syntype). Hyperlinks to those type specimens are available in <strong>typeVoucherURIs</strong> for 3,682 species. Links to authority species citations in the <strong>authoritySpeciesLink</strong> field are now available for 6,442 species. In total, there was a net increase of 21 species and 2 genera of recognized extant or recently extinct mammals since MDD v2.2. Note also that the 1500th species of bat was also recognized in MDD v2.3 -- <em>Pipistrellus etula</em> described by Torrent et al. (2025) -- see press release by Bat Conservational International (forthcoming).</p>\n<p><strong>Version 2.2</strong> (13 Jun 2025). This is an incremental release that documents 6,815 total species, of which 112 are recently extinct (identical to previous version) and 6,703 are extant (17 domestic extant, 6,686 wild extant). There are still 223 species flagged for further review. The <strong>Cell-by-Cell Tracked Differerences</strong> file (\"Diff-AllChanges_v2.1-v2.2.csv\") lists 6,638 changes to cells in the matrix that occurred between v2.1 and v2.2 as arranged by column, new value, and old value. The majority of these changes are to higher taxonomic categories that were a focus of the curation this version (tribe: 533 changes; superorder: 133; superfamily: 1,541; suborder: 1,764; subgenus: 445; subfamily: 415; subclass: 5; specificEpithet: 8; parvorder: 572; infraorder: 287; genus: 20). This detailed tracking complements the <strong>Summary</strong> <strong>Tracked Differences</strong> file (\"Diff_v2.1-v2.2.csv\"), which documents 382 taxonomic changes made since MDD v2.1. Differences include 14 new species recognized (13 de novo, 4 split), 3 synonymizations (lumps),&nbsp;2 genera split and newly added (<em>Pipistrellus</em> to <em>Alionoctula;</em> <em>Phodopus</em> to <em>Cricetiscus</em>), 20 species with genus name changes, 2 species epithet changes, 340 higher taxonomy changes (as mentioned above), and 107 species with common name changes (spelling or geographic consistency).&nbsp;The&nbsp;<strong>typeVoucher</strong> field is now filled for 5,948 accepted species, with corresponding&nbsp;<strong>typeKind</strong> categorizations for all those (e.g., holotype, lectotype, neotype, syntype). Hyperlinks to those type specimens are available in <strong>typeVoucherURIs</strong> for&nbsp;3,649 species. Links to authority species citations in the <strong>authoritySpeciesLink</strong> field are now available for 6,420 species. In total, there was a net increase of 14 species and 2 genera of recognized extant or recently extinct mammals since MDD v2.1.</p>\n<p><strong>Version 2.1</strong> (6 Apr 2025). This is an incremental release that documents 6,801 total species, of which 112 are recently extinct (compared to 113 previously; <em>Lagostomus crassus</em> was lumped into <em>L. maximus</em>) and 6,689 are extant (17 domestic extant, 6,672 wild extant). There are now 223 species flagged for further review. A new addition to the MDD in v2.1 is the inclusion of a <strong>Cell-by-Cell Tracked Differerences</strong> file (\"Diff-AllChanges_v2.0-v2.1.csv\"), which lists 4,683 changes to cells in the matrix that occurred between v2.0 and v2.1 as arranged by column, new value, and old value. This detailed tracking complements the <strong>Summary</strong> <strong>Tracked Differences</strong> file (\"Diff_v2.0-v2.1.csv\"), which documents 215 taxonomic changes made since the MDD v2.0 taxonomic cutoff of 15 Aug 2024. Differences include 57 new species recognized (26 de novo, 31 split), 14 synonymizations (lumps), 1 species removal for unavailable name, 4 genera split and newly added (<em>Afropipistrellus, Casiomys, Megascapheus, Nyctinomus</em>), 20 species with genus name changes, 6 spelling changes, 2 tribe changes, and 114 species with common name changes (spelling or geographic consistency). The&nbsp;<strong>typeVoucher</strong> field is now filled for 5,918 accepted species, with corresponding <strong>typeKind</strong> categorizations for all those (e.g., holotype, lectotype, neotype, syntype). Hyperlinks to those type specimens are available in <strong>typeVoucherURIs</strong> for 3,641 species. Links to authority species citations in the <strong>authoritySpeciesLink</strong> field are now available for 6,406 species. In total, there was a net increase of 42 species and 4 genera of recognized extant or recently extinct mammals since MDD v2.0.</p>\n<p><strong>Version 2.0</strong> (15 Aug 2024 cutoff date &mdash; 11 Mar 2025 publication date). This is a major release &ndash; MDD2 &ndash; that documents 7 years of taxonomic curation efforts since the taxonomic cutoff of MDD v1.0 (15 Aug 2017). The MDD2 includes 6,759 total species, of which 113 are recently extinct and 6,646 are extant (17 domestic extant, 6,629 wild extant). There are now 217 species flagged for further review (125 Artiodactyla, 57 Primates, 12 Lagomorpha, 7 Rodentia, 8 Carnivora, 6 Perissodactyla, 1 Microbiotheria, 1 Diprotodontia).&nbsp;Key updates in MDD2 include:</p>\n<ol>\n<li>Codings of US state, country, continent, and biogeographic realm geographic categories for each species (fields of <strong>subregionDistribution</strong>, <strong>countryDistribution</strong>, <strong>continentDistribution</strong>, <strong>biogeographicRealm</strong>, respectively);</li>\n<li>Curated <strong>Species-level Synonyms</strong> file (\"Species_Syn_v2.0.csv\") containing 50,230 valid and synonymous species-rank names, including name combinations and type locality and specimen information for the first time; and</li>\n<li>Integration between the MDD and the databases Hesperomys and Batnames for greater data accuracy and completeness.</li>\n<li>Updated data presentations by MDD student programmer <a href=\"https://www.hhandika.com/\">Heru Handika</a>:\n<ol>\n<li>Improved website at <a href=\"https://www.mammaldiversity.org/\">https://www.mammaldiversity.org/</a> that is fully re-written, including a migration from Jekyll (<a href=\"https://jekyllrb.com/\">https://jekyllrb.com/</a>) to the Astro web-framework (<a href=\"https://astro.build/\">https://astro.build/</a>) with TypeScript (<a href=\"https://www.typescriptlang.org/\">https://www.typescriptlang.org/</a>), and Tailwind CSS (<a href=\"https://tailwindcss.com/\">https://tailwindcss.com/</a>) integration</li>\n<li>New MDD app wrote using the Flutter framework (<a href=\"https://flutter.dev/\">https://flutter.dev/</a>) and the Rust programming language (<a href=\"https://www.rust-lang.org/\">https://www.rust-lang.org/</a>). It supports iOS, iPadOS, Android, Windows, Linux, and macOS. Details on installing the app are available at <a href=\"https://github.com/mammaldiversity/mdd_app\">https://github.com/mammaldiversity/mdd_app</a>.</li>\n</ol>\n</li>\n</ol>\n<p>The <strong>typeVoucher</strong> field (formerly called 'holotypeVoucher') is now filled for 5,837 accepted species, with corresponding <strong>typeKind</strong> categorizations for all those (e.g., holotype, lectotype, neotype, syntype). Hyperlinks to those type specimens are available in <strong>typeVoucherURIs</strong> for 3,617 species. Links to authority species citations in the&nbsp;<strong>authoritySpeciesLink</strong> field are now available for 6,072 species.&nbsp;The&nbsp;<strong>Tracked Differences</strong> file (\"Diff_v1.13-v2.0.csv\") documents taxonomic changes made since the last MDD version, including 41 during the one month between taxonomic cutoffs. Differences include 6 new species recognized (2 de novo, 4 split), 0 synonymizations (lumps), 0 species with genus or other name changes, and 35 species with common name spelling changes (including 25 to add accent marks). In total, there was a net increase of 6 species and 0 genera of recognized extant or recently extinct mammals since MDD v1.13.</p>\n<p><strong>Version 1.13</strong> (13 July 2024). This is an incremental release that documents 6,753 total species, of which 113 are recently extinct (addition of 6 species since v1.12) and 6,640 are extant (17 domestic extant, 6,623 wild extant). There are still 27 species flagged for further review. The <strong>typeVoucher</strong> field (formerly called 'holotypeVoucher') is now filled for an incredible 5,801 accepted species, as compared to 2,727 species previously, thanks to the efforts of the MDD team with expanding the field to non-holotypes. The new field <strong>typeKind</strong> denotes which kind of type specimen is listed (e.g., holotype, lectotype, neotype, syntype). Also newly expanded is the direct link to authority species citations in the <strong>authoritySpeciesLink</strong> field &mdash; which went from 2,782 in the v1.12 to 6,057 links in the present version!&nbsp;The&nbsp;<strong>Tracked Differences</strong> file (\"Diff_v1.12.1-v1.13.csv\") documents taxonomic changes made since the last MDD version, including 85 during the last 6 months (compares to 115 changes from v1.11-v1.12). Differences include 49 new species recognized (24 de novo, 25 split), 12 synonymizations (lumps), 2 species with genus name changes, 2 genus additions (<em>Pudu</em> to <em>Pudella</em>, <em>Petinomys</em> to <em>Olisthomys</em>), 2 species with epithet changes (based on priority/preoccupation), 12 species with epithet spelling changes (based on gender matching), and 2 species of Ctenomys that were removed due to unavailable names (to help flag that available names need to be proposed). In total, there was a net increase of 35 species and 2 genera of recognized extant or recently extinct mammals since MDD v1.12.</p>\n<p><strong>Version 1.12.1</strong> (30 January 2024). This is minor release that fixes a spelling error in a new species to <em>Euryoryzomys cerqueirai </em>(from <em>E. cerqueriai</em>). This version is also the first to display country-based maps on the per species pages as populated from the 'countryDistribution' field (e.g., see: https://www.mammaldiversity.org/explore.html#genus=Peromyscus&amp;species=maniculatus&amp;id=1002307). Thanks to Jorrit Poelen for some stellar work here!</p>\n<p><strong>Version 1.12</strong> (5 January 2024). This is an incremental release that documents 6,718 total species, of which 107 are recently extinct (addition of 2 species since v1.11) and 6,611 are extant (17 domestic extant, 6,594 wild extant). There are now 27 species flagged for further review. The <strong>holotypeVoucher</strong> field is filled for 2,727 accepted species thanks to the efforts of the MDD team (35 NA's indicate a real lack of actual voucher--in need of neotype). The&nbsp;<strong>Tracked Differences</strong> file (\"Diff_v1.11-v1.12.csv\") documents taxonomic changes made since the last MDD version, which include 115 changes during the last 8 months (compares to 194 changes from v1.10-v1.11 and 117 changes from v1.9 to v1.10, and ~30 changes between versions before that). Differences include 77 new species recognized (38 de novo, 38 split, 1 revalidation), 8 synonymizations (lumps), 31 species with genus name changes, 7 genus additions (<em>Bisbalus, Passalites, Subulo, Neoeptesicus, Mictomys, Cnephaeus, Cordimus</em>) and 1 genus lump <em>(Nesoromys</em>), and 1 removed domestic species (<em>Homo sapiens</em>, given a revised MDD definition of domestication to be 'domesticated by human artificial selection'; see About page). In total, there was a net increase of 69 species and net increase of 6 genera of recognized extant or recently extinct mammals since MDD v1.11.</p>\n<p><strong>Version 1.11</strong> (15 April 2023). This is an incremental release that documents 6,649 total species, of which 105 are recently extinct (addition of 4 species since v1.10) and 6,544 are extant (18 domestic extant, 6,526 wild extant). There are now only 21 species flagged for further review. The <strong>holotypeVoucher</strong> field is filled for 2,731 accepted species thanks to the efforts of the MDD team (NA's indicate a real lack of actual voucher--in need of neotype). The <strong>Tracked Differences</strong> file (\"Diff_v1.10-v1.11.csv\") documents taxonomic changes made since the last MDD version, which have been extensive recently due to enhanced activity, leading to a whopping 194 changes during the last 4 months (compares to 117 changes in the last version, and ~30 changes between previous versions). Differences include 64 new species recognized (15 de novo, 49 split), 29 synonymizations (lumps, including 2 domestic species<em>: Bos domesticus</em> into <em>Bos javanicus</em>, and <em>Bos indicus</em> into <em>Bos taurus</em>), 1 species removal (<em>Makalata obscura</em>, now considered nomen dubium), 36 species with genus name changes, 5 genus additions (<em>Otohylomys, Baeodon, Neusticomys, Poecilictis, </em>and <em>Parachoerus</em>) and 7 genus lumps (<em>Crossogale, Aeorestes, Dasypterus, Koopmania, Pediolagus, Petropseudes, Catagonus</em>), 5 species epithet changes to clear up confusion, 47 species epithet spelling changes to match gender or the original description (this was a major emphasis of this version&ndash; to come into harmony with batnames.org and hesperomys.com), and 1 error fix in the spelling of the common name \"Australian Humpback Dolphin\". In total, there was a net increase of 34 species and net decrease of 2 genera of recognized extant or recently extinct mammals since MDD v1.10.</p>\n<p><strong>Version 1.10</strong> (3 Dec 2022). This is an incremental release that documents 6,615 total species, of which 101 are recently extinct and 6,514 are extant (20 domestic extant, 6,494 wild extant). There are now 33 species flagged for further review (subtraction of <em>Dromiciops mondaca</em>, which was synonymized under <em>D. gliroides</em>). The <strong>holotypeVoucher</strong> field is now filled for 2,731 accepted species thanks to the continued efforts of Ingrid Rochon, Connor Burgin, and also now Bruce Patterson (NA's indicate a real lack of actual voucher--in need of neotype). The <strong>Tracked Differences</strong> file (\"Diff_v1.9-v1.10.csv\") documents taxonomic changes made since the last MDD version, which was 8 months ago (1 April 2022) so 117 changes are included now versus the ~30 changes between previous versions. Differences include 49 new species recognized (22 de novo, 27 split), 30 synonymizations (lumps), 29 species with genus name changes (affecting <em>Lissonycteris -&gt; Myonycteris, Aonyx/Lutrogale -&gt; Lutra, Eothenomys -&gt; Anteliomys, Ellobius -&gt; Bramus, Proedromys -&gt; Mictomicrotus, Lasiopodomys </em>back to <em>Stenocranius, and Cephalophus -&gt; Cephalophorus</em>), 3 species epithet changes to clear up confusion, 5 species epithet spelling changes to match gender or the original description, and 1 error fix shifting <em>Capra hircus</em> to domestic status as the domestic form of <em>C. aegagrus</em>. In total, there was a net increase of 19 species and 5 genera of recognized extant or recently extinct mammals since MDD v1.9.</p>\n<p><strong>Version 1.9.1</strong> (29 Jun 2022). This is a patch release that adds the field '<strong>holotypeVoucherURIs</strong>' to the MDD taxonomy file for use in linking the type specimens to external website(s), including the hosting museum collection. Currently this feature is experimental. The taxonomy still includes 6,596 total species, of which 101 are recently extinct &amp; 6,495 are extant (19 domestic extant, 6,476 wild extant).</p>\n<p><strong>Version 1.9</strong> (1 Apr 2022). This is an incremental release that documents 6,596 total species, of which 101 are recently extinct and 6,495 are extant (19 domestic extant, 6,476 wild extant). There are now 34 species flagged for further review (addition of 6 species related to the split of <em>Lagenorhynchus</em> dolphins, along with the previous inclusion of some Cebus species). The <strong>holotypeVoucher</strong> field is now filled for 2,662 accepted species thanks to the continued efforts of Ingrid Rochon and Connor Burgin (NA's indicate a real lack of actual voucher--in need of neotype). The <strong>Tracked Differences</strong> file (\"Diff_v1.8-v1.9.csv\") documents taxonomic changes made since the last MDD version, and here includes 15 new species recognized (8 de novo, 7 split), 10 synonymizations (lumps), 2 species with genus name changes (<em>Brachylagus idahoensis</em> to <em>Sylvilagus idahoensis </em>and <em>Nycticebus pygmaeus</em> to <em>Xanthonycticebus pygmaeus</em>), and 1 range extension (for <em>Marmosa alstoni</em> extended to Panama; https://doi.org/10.5281/zenodo.6374907). In total, there was a net increase of 5 recognized species of extant or recently extinct mammals since MDD v1.8.</p>\n<p><strong>Version 1.8</strong> (1 Feb 2022). This is an incremental release that documents 6,591 total species, of which 101 are recently extinct and 6,490 are extant (19 domestic extant, 6,471 wild extant). There are still 28 species flagged for further review (e.g., some Cebus species). The <strong>holotypeVoucher</strong> field is now filled for 2,665 accepted species thanks to the continued efforts of Ingrid Rochon and Connor Burgin (NA's indicate a real lack of actual voucher--in need of neotype). The <strong>Tracked Differences</strong> file (\"Diff_v1.7-v1.8.csv\") documents taxonomic changes made since the last MDD version, and here includes 27 new species recognized (21 de novo, 6 split), 3 synonymizations, 1 genus change (Nasuella into Nasua, resulting in a reduction in the total number of genera), and 3 species name changes (2 based on new genetic evidence and naming priority, 1 on a spelling change). In total, there was a net increase of 24 recognized species of extant or recently extinct mammals since MDD v1.7.</p>\n<p><strong>Version 1.7</strong> (6 Nov 2021). This is an incremental release that documents 6,567 total species, of which 101 are recently extinct and 6,466 are extant (19 domestic extant, 6,447 wild extant). There are now 28 species flagged for further review (e.g., some Cebus species). The <strong>holotypeVoucher</strong> field is now filled for 2,512 accepted species thanks to the continued efforts of Ingrid Rochon and Connor Burgin (including a reduction of NA's from 103 to 26). The <strong>Tracked Differences</strong> file (\"Diff_v1.6-v1.7.csv\") documents taxonomic changes made since the last MDD version, and here includes 19 new species recognized (13 de novo, 6 split), 9 synonymizations, 12 genus changes, and 2 de-extinctions due to taxonomic changes (extinct <em>Gazella bilkis</em> synonymized under extant <em>Gazella arabica</em> following B&auml;rmann et al. 2013<em>; </em>extinct <em>Pseudomys gouldii </em>changed to extant since extant <em>Pseudomys fieldi</em> was synonymized under it in the MDD v1.6 following Roycroft et al. 2021). In total, there was a net increase of 10 recognized species of extant or recently extinct mammals since MDD v1.6.</p>\n<p><strong>Version 1.6</strong> (10 Aug 2021). This is an incremental release that documents 6,557 total species, of which 103 are recently extinct and 6,454 are extant (19 domestic extant, 6,435 wild extant). There are 29 species still flagged for further review (e.g., some Cebus species). The <strong>holotypeVoucher</strong> field is now filled for 2,548 accepted species thanks to the continued efforts of Ingrid Rochon. The <strong>Tracked Differences</strong> file (\"Diff_v1.5-v1.6.csv\") documents taxonomic changes made since the last MDD version, and here includes 9 new species recognized (5 de novo, 4 split), 5 synonymizations, 1 removal (<em>Dryomys yarkandensis</em> invalid while in pre-print), and 18 genus changes.</p>\n<p><strong>Version 1.5</strong> (11 Jun 2021). This is an incremental release that documents 6,554 total species, of which 103 are recently extinct and 6,451 are extant (19 domestic extant, 6,432 wild extant). There are 29 species still flagged for further review (e.g., some Cebus species). The <strong>holotypeVoucher</strong> field, which now filled for 2,459 accepted species thanks to the continued efforts of Ingrid Rochon. We also continue to maintain the <strong>Tracked Differences</strong> file (\"Diff_v1.4-v1.5.csv\") which documents which taxonomic changes were made per species since the last MDD version. We still plan to retrospectively assemble these diff files for previous versions as well.</p>\n<p><strong>Version 1.4</strong> (11 Apr 2021). This is an incremental release that documents 6,533 total species, of which 103 are recently extinct, 19 are domestic extant, and 6,411 are wild extant. There are 29 species still flagged for further review (e.g., some Cebus species). Especially improved in this version is the <strong>holotypeVoucher</strong> field, which now filled for 2,153 accepted species thanks to the heroic efforts of Ingrid Rochon (nearly 1/3 of mammals!!). Additionally, this time we added a <strong>Tracked Differences</strong> file (\"Diff_v1.31-v1.4.csv\") which documents which taxonomic changes were made per species since the last MDD version. We plan to retrospectively assemble these diff files for previous versions as well. Note also that the per-species notes (<strong>taxonomyNotes</strong>) are now updated through all mammals including Chiroptera thanks to the careful efforts of David Huckaby and Connor Burgin. Those notes should help clarify changes since MSW3, which is the well-recognized baseline for mammal taxonomy from which the MDD is updating.</p>\n<p><strong>Version 1.3.1</strong> (8 Jan 2021). This is an patch release that, like v1.3, documents 6,513 total species, but also (i) fixes some bugs in the type locality listings; and (ii) completes the improved documentation in the <strong>per-species notes</strong> across all orders including Chiroptera (carefully curated by David Huckaby and Connor Burgin; thanks both!). These completed notes clarify changes since MSW3, which is the well-recognized baseline for mammal taxonomy from which the MDD is updating.</p>\n<p><strong>Version 1.3</strong> (28 Dec 2020). This is an incremental release that documents 6,513 total species, of which 103 are recently extinct, 19 are domestic extant, and 6,391 are wild extant. There are 29 species still flagged for further review (e.g., some Cebus species). Especially improved in this version are the <strong>per-species notes</strong>, which have been carefully curated by David Huckaby and Connor Burgin for all mammal orders except Chiroptera (expect those updates in the next version). These notes were written to help clarify changes since MSW3, which is the well-recognized baseline for mammal taxonomy from which the MDD is updating.</p>\n<p><strong>Version 1.2</strong> (24 Sep 2020). This is a major update, though still incremental toward a more definitive forthcoming release. This release documents 6,485 total species, of which 103 are recently extinct, 19 are domestic extant, and 6,363 are wild extant. Ten species are still \"flagged\" for further review. This taxonomy and associated data (type locality, authorities, common names) are improved by reference to the <em>Handbook of the Mammals of the World</em> series. Additionally, justifications and citations are now provided for any subjective decisions made, the most substantial of which has been the recommendations of Groves and Grubb (2011)&rsquo;s compendium <em>Ungulate Taxonomy</em>. That taxonomy of Perissodactyla and non-cetacean Artiodactyla was fully included in the v1.0 release of the MDD (Burgin et al. 2018). However, since Groves and Grubb (2011) was based primarily on qualitative morphological diagnoses with small sample sizes, it has since become controversial in the mammalogical community (e.g., (Holbrook 2013; Guti&eacute;rrez and Garbino 2018)). Many specialists have subsequently reverted to the taxonomic arrangement presented by Peter Grubb in MSW3. In current versions of the MDD, we use MSW3 as a baseline for ungulate taxonomy, leaving out all changes made by Groves and Grubb (2011) with the exception of those supported by other published research. Note: this MDD v1.2 taxonomy is also paired with <strong>species-level geographic range maps</strong> for 6,362 species, available at <a href=\"https://doi.org/10.5281/zenodo.6644198\">https://doi.org/10.5281/zenodo.6644198</a> as mirrored from the data publication of Marsh et al. 2022 (<a href=\"https://doi.org/10.1111/jbi.14330\">https://doi.org/10.1111/jbi.14330</a>). This range map data set differs from the 6,485 total species in MDD v1.2, as follows:</p>\n<ul>\n<li>excludes all recently extinct (103) and domestic species (20; correcting for <em>Capra hircus</em> that was coded as 'domestic=0' rather than 'domestic=1' originally);</li>\n<li>excludes 2 species for which no spatial information was available (<em>Nycticeius aenobarbus</em> and <em>Phoniscus aerosus</em>); and</li>\n<li>includes 2 species<em> </em>(<em>Elaphurus davidianus</em> and <em>Oryx dammah</em>) that are extinct in the wild (EW) in IUCN, but which have recent range information and were coded in the MDD as extant.</li>\n</ul>\n<p><strong>Version 1.1</strong> (29 Mar 2019). This is an incremental release that documents 6,526 total species, of which 100 are recently extinct, 17 are domestic extant, and 6,409 are wild extant.&nbsp; Of those, 212 species are \"flagged\" for further review (mostly ungulates from Groves &amp; Grubb, 2011).</p>\n<p><strong>Version 1.0</strong> (1 Feb 2018; described in <a href=\"https://doi.org/10.1093/jmammal/gyx147\">https://doi.org/10.1093/jmammal/gyx147</a>). We found 6,495 species of currently recognized mammals (96 recently extinct, 6,399 extant), compared to 5,416 in MSW3 (75 extinct, 5,341 extant)&mdash;an increase of 1,079 species in about 13 years, including 11 species newly described as having gone extinct in the last 500 years. We tabulate 1,251 new species recognitions, at least 172 unions, and multiple major, higher-level changes, including an additional 88 genera (1,314 now, compared to 1,226 in MSW3) and 14 newly recognized families (167 compared to 153). Analyses of the description of new species through time and across biogeographic regions show a long-term global rate of ~25 species recognized per year, with the Indomalayan biogeographic region as the overall most species-dense for mammals globally (127.1 species/km<sup>2</sup>), followed by Australasia-Oceania (90.6) and the Neotropics (85.1).</p>\n<p>&nbsp;</p>\n<p><em><strong>CITATIONS</strong></em></p>\n<p>BURGIN, C. J., J. P. COLELLA, P. L. KAHN, AND N. S. UPHAM. 2018. How many species of mammals are there? Journal of Mammalogy 99:1&ndash;14.</p>\n<p>GROVES, C., AND P. GRUBB. 2011. Ungulate Taxonomy. JHU Press.</p>\n<p>GUTI&Eacute;RREZ, E. E., AND G. S. T. GARBINO. 2018. Species delimitation based on diagnosis and monophyly, and its importance for advancing mammalian taxonomy. Zoological Research:97.</p>\n<p>HOLBROOK, L. T. 2013. Taxonomy Interrupted. Journal of Mammalian Evolution 20:153&ndash;154.</p>\n<p>WILSON, D. E., AND D. M. REEDER. 2005. Mammal species of the world: a taxonomic and geographic reference, 3rd ed. 3rd edition. Johns Hopkins University Press, Baltimore, MD.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Mammal Diversity Database",
+        "affiliation": "American Society of Mammalogists"
+      }
+    ],
+    "contributors": [
+      {
+        "name": "Upham, Nathan",
+        "affiliation": "Arizona State University",
+        "type": "ProjectLeader",
+        "orcid": "0000-0001-5412-9342"
+      },
+      {
+        "name": "Burgin, Connor",
+        "affiliation": null,
+        "type": "Researcher",
+        "orcid": "0000-0001-6577-2739"
+      },
+      {
+        "name": "Widness, Jane",
+        "affiliation": null,
+        "type": "Researcher",
+        "orcid": "0000-0002-9284-2066"
+      },
+      {
+        "name": "Liphardt, Schuyler",
+        "affiliation": null,
+        "type": "Researcher"
+      },
+      {
+        "name": "Parker, Camila",
+        "affiliation": null,
+        "type": "Researcher"
+      },
+      {
+        "name": "Becker, Madeleine",
+        "affiliation": null,
+        "type": "Researcher",
+        "orcid": "0000-0003-2051-2911"
+      },
+      {
+        "name": "Rochon, Ingrid",
+        "affiliation": null,
+        "type": "Researcher"
+      },
+      {
+        "name": "Huckaby, David",
+        "affiliation": null,
+        "type": "Researcher"
+      },
+      {
+        "name": "Zijlstra, Jelle",
+        "affiliation": null,
+        "type": "Researcher",
+        "orcid": "0000-0003-1577-6568"
+      }
+    ],
+    "keywords": [
+      "Mammalia",
+      "Species",
+      "Diversity",
+      "Checklist",
+      "Rodentia",
+      "Chiroptera",
+      "Artiodactyla",
+      "Richness",
+      "Evolution",
+      "Ecology",
+      "Conservation"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.1093/jmammal/gyx147",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1101/2025.02.27.640393",
+        "relation": "isDerivedFrom",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      }
+    ],
+    "version": "v2.5",
+    "language": "eng",
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "grants": [
+      {
+        "code": "1441737",
+        "internal_id": "10.13039/100000001::1441737",
+        "funder": {
+          "name": "U.S. National Science Foundation",
+          "doi": "10.13039/100000001",
+          "acronym": "NSF"
+        },
+        "title": "Collaborative Research: VertLife Terrestrial: A complete, global assembly of phylogenetic, trait, spatial and environment characteristics for a model clade",
+        "program": "BIO/OAD"
+      },
+      {
+        "code": "5R21AI164268-02",
+        "internal_id": "10.13039/100000002::5R21AI164268-02",
+        "funder": {
+          "name": "National Institutes of Health",
+          "doi": "10.13039/100000002",
+          "acronym": "NIH"
+        },
+        "title": "Intelligently predicting viral spillover risks from bats and other wild mammals",
+        "program": "NATIONAL_INSTITUTE_OF_ALLERGY_AND_INFECTIOUS_DISEASES"
+      },
+      {
+        "code": "1R21AI164268-01",
+        "internal_id": "10.13039/100000002::1R21AI164268-01",
+        "funder": {
+          "name": "National Institutes of Health",
+          "doi": "10.13039/100000002",
+          "acronym": "NIH"
+        },
+        "title": "Intelligently predicting viral spillover risks from bats and other wild mammals",
+        "program": "NATIONAL_INSTITUTE_OF_ALLERGY_AND_INFECTIOUS_DISEASES"
+      },
+      {
+        "code": "1R35GM156919-01",
+        "internal_id": "10.13039/100000002::1R35GM156919-01",
+        "funder": {
+          "name": "National Institutes of Health",
+          "doi": "10.13039/100000002",
+          "acronym": "NIH"
+        },
+        "title": "Mammal-virus evolution from global to local scales",
+        "url": "https://reporter.nih.gov/search/jHonNExiyEulTWBDs1zc-Q/project-details/11022146"
+      }
+    ],
+    "relations": {
+      "version": [
+        {
+          "index": 22,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "4139722"
+          }
+        }
+      ]
+    },
+    "notes": "<p>This is a real-time versioned upload of the MDD taxonomy published on the mammaldiversity.org website. Funded by the American Society of Mammalogists with logistics supported by the following grants:</p>\n<ul>\n<li>NIH 1R35GM156919-01&nbsp;Mammal-virus evolution from global to local scales&nbsp;(https://reporter.nih.gov/search/jHonNExiyEulTWBDs1zc-Q/project-details/11022146)</li>\n<li>NIH 1R21AI164268-01/02 Intelligently predicting viral spillover risks from bats and other wild mammals (https://reporter.nih.gov/search/jHonNExiyEulTWBDs1zc-Q/project-details/10289637)</li>\n<li>NSF DEB-1441737 Collaborative Research: VertLife Terrestrial: A complete, global assembly of phylogenetic, trait, spatial and environment characteristics for a model clade (https://www.nsf.gov/awardsearch/showAward?AWD_ID=1441737&amp;HistoricalAwards=false)</li>\n</ul>"
+  },
+  "title": "Mammal Diversity Database",
+  "links": {
+    "self": "https://zenodo.org/api/records/21654811",
+    "self_html": "https://zenodo.org/records/21654811",
+    "preview_html": "https://zenodo.org/records/21654811?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.21654811",
+    "self_doi": "https://doi.org/10.5281/zenodo.21654811",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.21654811",
+    "reserve_doi": "https://zenodo.org/api/records/21654811/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/4139722",
+    "parent_html": "https://zenodo.org/records/4139722",
+    "parent_doi": "https://doi.org/10.5281/zenodo.4139722",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4139722",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:21654811/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:21654811/sequence/default",
+    "files": "https://zenodo.org/api/records/21654811/files",
+    "media_files": "https://zenodo.org/api/records/21654811/media-files",
+    "latest": "https://zenodo.org/api/records/21654811/versions/latest",
+    "latest_html": "https://zenodo.org/records/21654811/latest",
+    "versions": "https://zenodo.org/api/records/21654811/versions",
+    "draft": "https://zenodo.org/api/records/21654811/draft",
+    "access_links": "https://zenodo.org/api/records/21654811/access/links",
+    "access_grants": "https://zenodo.org/api/records/21654811/access/grants",
+    "access_users": "https://zenodo.org/api/records/21654811/access/users",
+    "access_request": "https://zenodo.org/api/records/21654811/access/request",
+    "access": "https://zenodo.org/api/records/21654811/access",
+    "communities": "https://zenodo.org/api/records/21654811/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/21654811/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/21654811/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/21654811/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/21654811/quota-increase",
+    "requests": "https://zenodo.org/api/records/21654811/requests"
+  },
+  "updated": "2026-07-29T16:27:25.542870+00:00",
+  "recid": "21654811",
+  "revision": 4,
+  "files": [
+    {
+      "id": "08b0d734-d38f-426c-a8e7-e47fa15ca5a7",
+      "key": "META_v2.5.csv",
+      "size": 28196,
+      "checksum": "md5:2c013cde9933dd2b7dd93e990df49006",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/META_v2.5.csv/content"
+      }
+    },
+    {
+      "id": "49d30c1a-5872-4af8-a999-e6d59ea90465",
+      "key": "TypeSpecimenMetadata_v2.5.csv",
+      "size": 18862,
+      "checksum": "md5:17065428c5163a058c93ecf2fbb071b9",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/TypeSpecimenMetadata_v2.5.csv/content"
+      }
+    },
+    {
+      "id": "a96d37eb-7925-409b-a99a-a8f8f1dfe1c5",
+      "key": "MDD_v2.5_6904species.csv",
+      "size": 9303589,
+      "checksum": "md5:533e662fd5b8f66a5f56c191e7efac44",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/MDD_v2.5_6904species.csv/content"
+      }
+    },
+    {
+      "id": "f71e435e-4811-4b6b-aa92-6702bc0163b8",
+      "key": "Diff-AllChanges_v2.4-v2.5.csv",
+      "size": 1884336,
+      "checksum": "md5:07f99483e16693d6c03bb0de2bfc36be",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/Diff-AllChanges_v2.4-v2.5.csv/content"
+      }
+    },
+    {
+      "id": "6cc17643-cd1b-4db0-a2f7-756f4224b598",
+      "key": "release.toml",
+      "size": 544,
+      "checksum": "md5:6670ccf2f7ff84134866813a89a22c4e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/release.toml/content"
+      }
+    },
+    {
+      "id": "c23242f7-8162-406a-9e59-36b6e990e1ef",
+      "key": "Diff_v2.4-v2.5.csv",
+      "size": 29755,
+      "checksum": "md5:24fe2a885701227f9f21084681819261",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/Diff_v2.4-v2.5.csv/content"
+      }
+    },
+    {
+      "id": "aea5559f-7bd7-4d39-b992-21078018b345",
+      "key": "Species_Syn_v2.5.csv",
+      "size": 68049580,
+      "checksum": "md5:018ab2df0e2f18b7aa032965511e3e11",
+      "links": {
+        "self": "https://zenodo.org/api/records/21654811/files/Species_Syn_v2.5.csv/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "103571"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 67288,
+    "unique_downloads": 58749,
+    "views": 90927,
+    "unique_views": 81985,
+    "version_downloads": 7335,
+    "version_unique_downloads": 6836,
+    "version_unique_views": 3010,
+    "version_views": 3430
+  },
+  "state": "done",
+  "submitted": true
+}

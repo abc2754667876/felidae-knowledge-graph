@@ -1,0 +1,53 @@
+# 猫科动物原始数据采集
+
+本目录只保存来源原档和有明确边界的原始响应。`data/raw/` 中的文件不做名称统一、单位转换、保护等级推断或关系融合。采集记录和 SHA-256 位于 `reports/collection.json`、`reports/api-collection.json`。
+
+## 运行
+
+```sh
+python3 data-pipeline/scripts/collect/collect.py
+python3 data-pipeline/scripts/collect/collect_api.py
+python3 data-pipeline/scripts/collect/collect_globi.py
+python3 data-pipeline/scripts/collect/collect_iucn.py  # 从环境变量 IUCN_API_KEY 读取
+python3 data-pipeline/scripts/collect/collect_iucn_aliases.py
+python3 data-pipeline/scripts/collect/build_iucn_index.py
+python3 data-pipeline/scripts/collect/verify.py
+```
+
+脚本仅依赖 Python 标准库。IUCN 脚本从进程环境读取 `IUCN_API_KEY`，不要把密钥写入源码、命令行参数或提交记录。现有快照若与来源重取结果不同会报错，需用新的快照目录保存新版本。MDD 固定 v2.5；Wikidata、GBIF API 是抓取时的动态快照，重新抓取应更换目录，不能把新版覆盖成旧版。
+
+## 已采集范围
+
+| 来源 | 原始内容 | 许可与限制 |
+|---|---|---|
+| MDD v2.5 | 主表、META、物种同义名称表、模式标本元数据、发布配置；另附 46 行 Felidae 原字段切片 | Zenodo 记录 CC BY 4.0；须署名和标明修改 |
+| Wikidata | 46 个 MDD 学名的 P225 查询结果及匹配实体完整 JSON | 结构化数据 CC0；匹配仅是候选，别名、状态、图片需单独审阅 |
+| GBIF | 源文档所链名录的元数据、46 个学名匹配响应、每个匹配物种最多 300 条有坐标的 API 样本；另有 DOI 归档 780,569 条观测 | 名录元数据与观测记录许可不同；每条观测保留其 `license`；观测不代表完整范围 |
+| EltonTraits 1.0 | 哺乳动物特征表及来源表原档 | Figshare 数据项 CC0；插补值、旧名需在后续处理时标记 |
+| PanTHERIA | 完整 Figshare ZIP 原档 | Figshare 数据项 CC0；旧分类、缺失码、单位需后续核查 |
+| GloBI | 按 46 个 MDD 学名查询 `eats` 的有上限互动候选响应 | 底层研究权利、目标分类与证据尚未审阅；不能直接生成捕食关系 |
+| IUCN Red List v4 | 46 个 MDD 学名的查询响应，以及检索到的正式评估详情；`reports/iucn-collection.json` 登记版本、覆盖、来源与校验和 | 原响应保存在 Git 忽略的 `data/raw/iucn/`，仅供账号持有人非商业使用；需核实旧名和分类概念后再入图 |
+
+## 尚不能作为开放原始快照的来源
+
+- IUCN Red List v4 的原响应不进入公开 Git 或开放数据包；MDD 的 `iucnStatus` 仍是来源转引字段，不能冒充正式评估。公开展示、缓存与再发布须遵守 IUCN 的具体条件。
+- ADW 文本为 CC BY-NC-SA 条件、图片逐件授权；Cat Specialist Group 未确认批量复用许可。未批量镜像页面。
+- GloBI 汇聚的互动记录许可随底层贡献者变化；当前仅保存内部候选，在核对单条来源和许可前不把它们当作可公开捕食关系。
+- Commons、iNaturalist、Pexels、Sketchfab、Freesound 等媒体逐项授权。未将图片搜索结果或外链作为可发布素材。
+- GBIF 全量观测已通过带 DOI 的异步下载取得；早期 API 样本仍保留，每物种最多 300 条，`api-collection.json` 保存抓取时的搜索计数。
+
+## GBIF 全量观测下载
+
+运行 `prepare_gbif_download.py` 生成 `config/gbif-download-request.json` 和 `reports/gbif-download-plan.json`。查询固定为先前采样所用的 43 个 GBIF Backbone 物种键，且要求有坐标；3 个未匹配的 MDD 学名列在计划中。GBIF 搜索 API 单页最多 300 条、最多检索到第 100,000 条，因此全量使用官方异步下载并取得 DOI。参见 [GBIF API 下载指南](https://techdocs.gbif.org/en/data-use/api-downloads)。
+
+拥有 GBIF 账号后，可从环境变量设置 `GBIF_USERNAME`（用户名，不是邮箱）和 `GBIF_PASSWORD`，运行 `submit_gbif_download.py`；也可登录网页，打开计划文件中的 `websiteSearchUrl` 并从页面创建下载。下载任务完成后运行：
+
+```sh
+python3 data-pipeline/scripts/collect/fetch_gbif_download.py 下载任务key
+```
+
+脚本会校验 ZIP、记录数、唯一 GBIF ID、坐标范围、物种键、每条记录许可统计、SHA-256 和 DOI。完整 ZIP 保存在 Git 忽略的 `data/raw/gbif/downloads/`；Git 只保存下载请求、报告和可重复获取的 DOI。观测记录仍须经过数据质量、圈养与位置敏感性筛选才可上地图。
+
+本次下载编号 `0004592-261203113834103`，DOI：[10.15468/dl.tgugve](https://doi.org/10.15468/dl.tgugve)。GBIF 元数据写 780,594 条；归档按带引号的 TSV/CSV 规则解析为 **780,569 条唯一记录**。2 条记录的 `locality` 字段含 25 个换行，恰好解释两种计数之差。以解析后的记录数为数据处理基数，详情见 `reports/gbif-full-download.json`。这 43 个查询分类键在归档的 `speciesKey` 字段中表现为 41 个键：`Felis lybica` 与 `Prionailurus javanensis` 的异名键归并到已包含的接受物种键；3 个未匹配的 MDD 学名仍未纳入下载。
+
+后续数据清洗、实体对齐和图导出应在 `interim/`、`processed/`、`exports/` 中另建输出，保留原始快照不变。

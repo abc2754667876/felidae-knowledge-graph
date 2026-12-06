@@ -1,0 +1,234 @@
+{
+  "files": [
+    {
+      "id": 5631078,
+      "name": "default.htm",
+      "size": 8547,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631078",
+      "supplied_md5": "87225659a56b0c97b91202c32bb0e064",
+      "computed_md5": "87225659a56b0c97b91202c32bb0e064",
+      "mimetype": "text/html"
+    },
+    {
+      "id": 5631081,
+      "name": "BirdFuncDat.txt",
+      "size": 2199507,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631081",
+      "supplied_md5": "d6197b2cd90ca3ece0a7393abbf8b7fc",
+      "computed_md5": "d6197b2cd90ca3ece0a7393abbf8b7fc",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 5631084,
+      "name": "MamFuncDat.txt",
+      "size": 579107,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631084",
+      "supplied_md5": "59c3eee29d3ed0a33a002975a5a8cc75",
+      "computed_md5": "59c3eee29d3ed0a33a002975a5a8cc75",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 5631087,
+      "name": "BirdFuncDatSources.txt",
+      "size": 7667,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631087",
+      "supplied_md5": "e4793ab8baa813bba7d168a3d2d6b6a7",
+      "computed_md5": "e4793ab8baa813bba7d168a3d2d6b6a7",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 5631090,
+      "name": "MamFuncDatSources.txt",
+      "size": 31927,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631090",
+      "supplied_md5": "0c67fa8bf6b6ccb7a38fc5229f84508b",
+      "computed_md5": "0c67fa8bf6b6ccb7a38fc5229f84508b",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 5631093,
+      "name": "metadata.htm",
+      "size": 51747,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/5631093",
+      "supplied_md5": "03779ecd83873d08ff7def0249e93456",
+      "computed_md5": "03779ecd83873d08ff7def0249e93456",
+      "mimetype": "text/html"
+    }
+  ],
+  "folder_structure": {},
+  "authors": [
+    {
+      "id": 2927844,
+      "full_name": "Hamish Wilman",
+      "first_name": "Hamish",
+      "last_name": "Wilman",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2916338,
+      "full_name": "Jonathan Belmaker",
+      "first_name": "Jonathan",
+      "last_name": "Belmaker",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2927841,
+      "full_name": "Jennifer Simpson",
+      "first_name": "Jennifer",
+      "last_name": "Simpson",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2927838,
+      "full_name": "Carolina de la Rosa",
+      "first_name": "Carolina",
+      "last_name": "de la Rosa",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 2916929,
+      "full_name": "Marcelo M. Rivadeneira",
+      "first_name": "Marcelo M.",
+      "last_name": "Rivadeneira",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 175506,
+      "full_name": "Walter Jetz",
+      "first_name": "Walter",
+      "last_name": "Jetz",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [],
+  "figshare_url": "https://wiley.figshare.com/articles/dataset/Data_Paper_Data_Paper/3559887",
+  "download_disabled": false,
+  "description": "<h2>File List</h2><div>\n            <p><a href=\"BirdFuncDat.txt\">BirdFuncDat.txt</a>  (MD5:  d6197b2cd90ca3ece0a7393abbf8b7fc)</p>\n            <p><a href=\"MamFuncDat.txt\">MamFuncDat.txt</a>  (MD5:  59c3eee29d3ed0a33a002975a5a8cc75)</p>\n            <p><a href=\"BirdFuncDatSources.txt\">BirdFuncDatSources.txt</a>  (MD5:  e4793ab8baa813bba7d168a3d2d6b6a7)</p>\n            <p><a href=\"MamFuncDatSources.txt\">MamFuncDatSources.txt</a>  (MD5:  0c67fa8bf6b6ccb7a38fc5229f84508b)</p>\n        </div><h2>Description</h2><div>\n            <p>Species are characterized by physiological, behavioral, and ecological attributes that are all subject to varying evolutionary and ecological constraints and jointly determine their role and function in ecosystems. Attributes such as diet, foraging strata, foraging time, and body size, in particular, determine a large portion of the “Eltonian” niches of species. Here we present a global species-level compilation of these key attributes for all 9993 and 5400 extant bird and mammal species derived from key literature sources. Global handbooks and monographs allowed the consistent sourcing of attributes for most species. For diet and foraging stratum we followed a defined protocol to translate the verbal descriptions into standardized, semiquantitative information about relative importance of different categories. Together with body size (continuous) and activity time (categorical) this enables a much finer distinction of species’ foraging ecology than typical categorical guild assignments allow. Attributes lacking information for specific species were flagged, and interpolated values based on taxonomy were provided instead. The presented data set is limited by, among others, these select cases missing observed data, by errors and uncertainty in the expert assessment as presented in the literature, and by the lack of intraspecific information. However, the standardized and transparent nature and complete global coverage of the data set should support an array of potential studies in biogeography, community ecology, macroevolution, global change biology, and conservation. Potential uses include comparative work involving these traits as focal or secondary variables, ecological research on the trait or trophic structure of communities, or conservation science concerned with the loss of function among species or in ecosystems in a changing world. We hope that this publication will spur the sharing, collaborative curation, and extension of data to the benefit of a more integrative, rigorous, and global biodiversity science.\n          </p>\n            <p>\n                <i>Key words</i>: <i>bird; body size; diet; eco-informatics; foraging; function; mammal; mass; niche; stratum; traits; vertebrate.</i>\n            </p>\n        </div>",
+  "funding": null,
+  "funding_list": [],
+  "version": 1,
+  "status": "public",
+  "size": 2878502,
+  "created_date": "2016-08-10T06:33:46Z",
+  "modified_date": "2023-05-30T13:45:59Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": 2,
+    "name": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "tags": [
+    "function",
+    "niche",
+    "foraging",
+    "vertebrate",
+    "diet",
+    "eco-informatics",
+    "traits",
+    "mass",
+    "body size",
+    "stratum",
+    "mammal",
+    "bird",
+    "Environmental Science",
+    "Ecology"
+  ],
+  "keywords": [
+    "function",
+    "niche",
+    "foraging",
+    "vertebrate",
+    "diet",
+    "eco-informatics",
+    "traits",
+    "mass",
+    "body size",
+    "stratum",
+    "mammal",
+    "bird",
+    "Environmental Science",
+    "Ecology"
+  ],
+  "categories": [
+    {
+      "id": 26998,
+      "title": "Other environmental sciences not elsewhere classified",
+      "parent_id": 26995,
+      "path": "/26863/26995/26998",
+      "source_id": "419999",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 24238,
+      "title": "Ecology not elsewhere classified",
+      "parent_id": 24211,
+      "path": "/24130/24211/24238",
+      "source_id": "310399",
+      "taxonomy_id": 100
+    }
+  ],
+  "references": [
+    "https://doi.org/10.1890/13-1917.1"
+  ],
+  "has_linked_file": false,
+  "citation": "Wilman, Hamish; Belmaker, Jonathan; Simpson, Jennifer; de la Rosa, Carolina; Rivadeneira, Marcelo M.; Jetz, Walter (2016). Data Paper. Data Paper. Wiley. Dataset. https://doi.org/10.6084/m9.figshare.3559887.v1",
+  "related_materials": [
+    {
+      "id": 1701209,
+      "identifier": "10.1890/13-1917.1",
+      "title": "EltonTraits 1.0: Species-level foraging attributes of the world's birds and mammals",
+      "relation": "IsSupplementTo",
+      "identifier_type": "DOI",
+      "is_linkout": true,
+      "link": "https://doi.org/10.1890/13-1917.1"
+    }
+  ],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": null,
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 3559887,
+  "title": "Data Paper. Data Paper",
+  "doi": "10.6084/m9.figshare.3559887.v1",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/3559887",
+  "published_date": "2016-08-10T06:33:46Z",
+  "thumb": "",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": 6415,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/3559887",
+  "url_public_api": "https://api.figshare.com/v2/articles/3559887",
+  "url_private_html": "https://figshare.com/account/articles/3559887",
+  "url_public_html": "https://wiley.figshare.com/articles/dataset/Data_Paper_Data_Paper/3559887",
+  "timeline": {
+    "posted": "2016-08-10T06:33:46",
+    "firstOnline": "2016-08-10"
+  },
+  "resource_title": "EltonTraits 1.0: Species-level foraging attributes of the world's birds and mammals",
+  "resource_doi": "10.1890/13-1917.1"
+}

@@ -1,0 +1,606 @@
+{
+  "files": [
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005979.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Acinonyx+jubatus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 90626,
+      "sha256": "2a0460c661d464767b3d5c84f7048986ddb3f8a5e07822a3adcbc11590c3f339"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005980.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Caracal+auratus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 730,
+      "sha256": "f2b14c2ed64eea9fc9070da940a62618e56c7bb1be8364313db35b1a1397fe44"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005981.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Caracal+caracal&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 67520,
+      "sha256": "ffe230d669f3d89da85c795de4878c8095bf82454036148a6c868b9d4ded8c67"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005982.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Catopuma+badia&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 3856,
+      "sha256": "1e1bb97b05bcf954b05e7bab3ab729a478e2337324c5f4f4cdded0b951165d8b"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005983.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Catopuma+temminckii&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 14024,
+      "sha256": "9180518c80681420615506753fc5d3b6a3eb43e0e6dcb2bc13a65e3711b26976"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005984.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+bieti&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 2580,
+      "sha256": "8b01ed408862cf823fade6de908658a262ef406d646d4341a46b67aa304ebe1b"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005985.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+catus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 692485,
+      "sha256": "fd20d1804bbafd75b58ff5861999ea570f966fa1ba151afecf2eeacc836b38c2"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005986.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+chaus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 282371,
+      "sha256": "2e5e07de25d6e4d9425117a0ad2407e3fe187c59edcb7b9c27f0fb7936405194"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005987.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+lybica&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 1564,
+      "sha256": "156b77c117e49d0460693e266f18503888225709dfbaacc7cf42c9ebb6151991"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005988.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+margarita&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 48728,
+      "sha256": "e9e8dedccad61cfb1f9a6a145009ba2c45e2e2ac3f44360053f7ac1beb8bb8c7"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005989.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+nigripes&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 26308,
+      "sha256": "a110d794149d6eacbc30e448fc4488b0a85938540fe3e512331c83b0280618bf"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005990.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Felis+silvestris&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 727400,
+      "sha256": "2d8c4027bd97b8e7dcfb974551c76f0db11c44adcd4e93e7475cfcf8c6aa3170"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005991.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Herpailurus+yagouaroundi&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 61643,
+      "sha256": "02829be8a34e3ad1e5dfbccc0673cf2cb6e12b4b91be983ca38e6f52891161e7"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005992.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+braccatus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 730,
+      "sha256": "f2b14c2ed64eea9fc9070da940a62618e56c7bb1be8364313db35b1a1397fe44"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005993.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+colocola&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 38205,
+      "sha256": "b88a8777685413d92ce35945194e6961dc979136cb52830a34687fdea30458d8"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006000.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+fasciatus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 730,
+      "sha256": "f2b14c2ed64eea9fc9070da940a62618e56c7bb1be8364313db35b1a1397fe44"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005995.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+garleppi&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 730,
+      "sha256": "f2b14c2ed64eea9fc9070da940a62618e56c7bb1be8364313db35b1a1397fe44"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005996.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+geoffroyi&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 74537,
+      "sha256": "3f97c8ac282390f17289b7b366d4857d1f0bdf8fdee02b6d4cae53fd7736d011"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005997.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+guigna&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 15987,
+      "sha256": "d38b557134a98c0287229596b01a2af4d0c7e203fa88cdd65f90e750d81c482b"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005998.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+guttulus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 6475,
+      "sha256": "14c2c578c1f2877b81a53cb350e716f24daec6d4044d1d8fd8946b2f7141e87c"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1005999.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+jacobita&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 17731,
+      "sha256": "d3b17ef049838a99f0712c590481ba5f210096ddbc0e83e539542cc748568122"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006001.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+pajeros&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 1554,
+      "sha256": "27e2bf9e058587db09f3fa9a91ed721519e8f7eba8b582ee3ddcc07f2814063a"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006002.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+pardalis&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 128907,
+      "sha256": "5c556a5684dacd474499244dd363f74160fc02de79d8bd6fa894cd84d1bb15fa"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006848.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+pardinoides&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 1439,
+      "sha256": "d3a71b4d0c6b04af00f4d5baabe5e26ea04bdd8c158106988044c10f0f56fb79"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006003.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+tigrinus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 62297,
+      "sha256": "50b0d51c3efd4260a9f530d4a238430dfb610b00466e251a4d3b43f005d96ad9"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006004.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leopardus+wiedii&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 69747,
+      "sha256": "76536f22e97ec7a69c719a8185a5540c55c8b410dfd68dc9d3da5dfc4a67302d"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006005.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Leptailurus+serval&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 35538,
+      "sha256": "d905c5fb5abfde81c36739dba937d0980e9e156dec82163e760b8205407ee772"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006006.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Lynx+canadensis&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 20268,
+      "sha256": "f3a1c7173664d01314401d8ea4e7b60cd877bec2c0ce78e864325899ac13d404"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006007.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Lynx+lynx&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 233020,
+      "sha256": "51f366c780ac017834e54e110f0ea6efc7475ac544e4791d12fb235d8ba3c2d4"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006008.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Lynx+pardinus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 49161,
+      "sha256": "ed6e0204c2d0f513cfea0097b070b53617f161b70c60a0340f267222ab2ddfd6"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006009.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Lynx+rufus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 388443,
+      "sha256": "89b2c6e24a644fa6c7deb137f0a6a16f7d2b4ef73a7b8e0e2d077d65f2e55983"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006010.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Otocolobus+manul&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 13791,
+      "sha256": "98e95ac7026efef643674d801eaf85f82049b68bb774ccee4e1598e5779e2b9d"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006011.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Pardofelis+marmorata&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 6865,
+      "sha256": "143c1970a9d2e1ada076b75d22c066fe78d92f2ac4e98e5f59fa592ca991cbb9"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006012.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Prionailurus+bengalensis&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 78837,
+      "sha256": "9e71a8f726406a28a811be7c59251fe5fc0287ed2d694612ee8356fadd35d607"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006013.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Prionailurus+javanensis&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 730,
+      "sha256": "f2b14c2ed64eea9fc9070da940a62618e56c7bb1be8364313db35b1a1397fe44"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006014.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Prionailurus+planiceps&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 4711,
+      "sha256": "df2887e806794d6f6c6bbf326fb7bcd5e355f44d070edba9f881ed011e36727c"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006015.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Prionailurus+rubiginosus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 2869,
+      "sha256": "d2e5161f10baf778e982944b2733c8f64b5e0774131b3abeb93f6e2809ed8283"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006016.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Prionailurus+viverrinus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 14468,
+      "sha256": "da81df8a0be7a00adb13b95b74d9031a1c853e566be62f8985a2fa13c3a52d71"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006017.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Puma+concolor&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 253550,
+      "sha256": "f26ecf0e3b7d4918f44897067a932802dfc6b81cfcf793f565dcf95ca951042c"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006018.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Neofelis+diardi&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 2455,
+      "sha256": "6b4df99c04a5dfab639dd934c02ddf7f841187e1850e68d11c44c45dc1b23454"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006019.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Neofelis+nebulosa&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 18701,
+      "sha256": "38142bc3c62c4b20708fb6246ae0bc8e806fdfb84a011c754b50ef39b5a5c2cb"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006020.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Panthera+leo&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 169134,
+      "sha256": "63fcd5d2762a7d7700d4e68fc50f5c325d3c9ccec939a69ac3ad599d17915af5"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006021.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Panthera+onca&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 208229,
+      "sha256": "91752ab2e327576f4991484c06b8c08b80db382872535cdfe10570b4c5747b90"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006022.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Panthera+pardus&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 564809,
+      "sha256": "6bb844a701f77da7fc5e9a5e785bbf0fffc14532db6999ec39f3437ddc221c3b"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006023.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Panthera+tigris&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 182027,
+      "sha256": "fe649d0447038b0e189fccf1fe128f6838eb41f0458dabbdd45c460888b869a3"
+    },
+    {
+      "path": "data/raw/globi/mdd-v2.5-eats-candidates/mdd-1006024.json",
+      "sourceUrl": "https://api.globalbioticinteractions.org/interaction?sourceTaxon=Panthera+uncia&interactionType=eats&limit=1000",
+      "license": "Underlying study rights unverified; internal candidate only",
+      "bytes": 158331,
+      "sha256": "6876a8b65607031b0bd1a81501cccf7d25a6df4d211a1a0227bc849a44edc343"
+    }
+  ],
+  "failures": [],
+  "counts": [
+    {
+      "mddId": "1005979",
+      "scientificName": "Acinonyx jubatus",
+      "rows": 116,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005980",
+      "scientificName": "Caracal auratus",
+      "rows": 0,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005981",
+      "scientificName": "Caracal caracal",
+      "rows": 91,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005982",
+      "scientificName": "Catopuma badia",
+      "rows": 4,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005983",
+      "scientificName": "Catopuma temminckii",
+      "rows": 20,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005984",
+      "scientificName": "Felis bieti",
+      "rows": 2,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005985",
+      "scientificName": "Felis catus",
+      "rows": 1000,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005986",
+      "scientificName": "Felis chaus",
+      "rows": 400,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005987",
+      "scientificName": "Felis lybica",
+      "rows": 1,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005988",
+      "scientificName": "Felis margarita",
+      "rows": 53,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005989",
+      "scientificName": "Felis nigripes",
+      "rows": 35,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005990",
+      "scientificName": "Felis silvestris",
+      "rows": 1000,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005991",
+      "scientificName": "Herpailurus yagouaroundi",
+      "rows": 82,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005992",
+      "scientificName": "Leopardus braccatus",
+      "rows": 0,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005993",
+      "scientificName": "Leopardus colocola",
+      "rows": 52,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006000",
+      "scientificName": "Leopardus fasciatus",
+      "rows": 0,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005995",
+      "scientificName": "Leopardus garleppi",
+      "rows": 0,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005996",
+      "scientificName": "Leopardus geoffroyi",
+      "rows": 104,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005997",
+      "scientificName": "Leopardus guigna",
+      "rows": 21,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005998",
+      "scientificName": "Leopardus guttulus",
+      "rows": 8,
+      "limit": 1000
+    },
+    {
+      "mddId": "1005999",
+      "scientificName": "Leopardus jacobita",
+      "rows": 23,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006001",
+      "scientificName": "Leopardus pajeros",
+      "rows": 1,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006002",
+      "scientificName": "Leopardus pardalis",
+      "rows": 177,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006848",
+      "scientificName": "Leopardus pardinoides",
+      "rows": 1,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006003",
+      "scientificName": "Leopardus tigrinus",
+      "rows": 89,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006004",
+      "scientificName": "Leopardus wiedii",
+      "rows": 91,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006005",
+      "scientificName": "Leptailurus serval",
+      "rows": 46,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006006",
+      "scientificName": "Lynx canadensis",
+      "rows": 28,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006007",
+      "scientificName": "Lynx lynx",
+      "rows": 317,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006008",
+      "scientificName": "Lynx pardinus",
+      "rows": 56,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006009",
+      "scientificName": "Lynx rufus",
+      "rows": 440,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006010",
+      "scientificName": "Otocolobus manul",
+      "rows": 18,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006011",
+      "scientificName": "Pardofelis marmorata",
+      "rows": 9,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006012",
+      "scientificName": "Prionailurus bengalensis",
+      "rows": 113,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006013",
+      "scientificName": "Prionailurus javanensis",
+      "rows": 0,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006014",
+      "scientificName": "Prionailurus planiceps",
+      "rows": 6,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006015",
+      "scientificName": "Prionailurus rubiginosus",
+      "rows": 3,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006016",
+      "scientificName": "Prionailurus viverrinus",
+      "rows": 16,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006017",
+      "scientificName": "Puma concolor",
+      "rows": 354,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006018",
+      "scientificName": "Neofelis diardi",
+      "rows": 2,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006019",
+      "scientificName": "Neofelis nebulosa",
+      "rows": 25,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006020",
+      "scientificName": "Panthera leo",
+      "rows": 218,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006021",
+      "scientificName": "Panthera onca",
+      "rows": 270,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006022",
+      "scientificName": "Panthera pardus",
+      "rows": 704,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006023",
+      "scientificName": "Panthera tigris",
+      "rows": 227,
+      "limit": 1000
+    },
+    {
+      "mddId": "1006024",
+      "scientificName": "Panthera uncia",
+      "rows": 177,
+      "limit": 1000
+    }
+  ],
+  "warning": "Candidates may include coarse target taxa, synonyms and disputed interactions; no accepted PREYS_ON facts"
+}

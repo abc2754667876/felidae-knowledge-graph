@@ -50,6 +50,13 @@ pnpm-debug.log*
 !.env.*.template
 *.local
 
+# IUCN API responses are licensed for non-commercial use; keep local snapshots private.
+data-pipeline/data/raw/iucn/
+data-pipeline/data/interim/iucn/
+
+# GBIF full occurrence downloads can be large; publish the DOI and manifest, not archive bytes.
+data-pipeline/data/raw/gbif/downloads/
+
 # 编辑器临时文件
 *.swp
 *.swo

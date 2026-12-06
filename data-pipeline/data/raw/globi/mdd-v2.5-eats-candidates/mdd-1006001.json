@@ -1,0 +1,52 @@
+{
+  "columns": [
+    "source_taxon_external_id",
+    "source_taxon_name",
+    "source_taxon_path",
+    "source_specimen_occurrence_id",
+    "source_specimen_institution_code",
+    "source_specimen_collection_code",
+    "source_specimen_catalog_number",
+    "source_specimen_life_stage",
+    "source_specimen_basis_of_record",
+    "interaction_type",
+    "target_taxon_external_id",
+    "target_taxon_name",
+    "target_taxon_path",
+    "target_specimen_occurrence_id",
+    "target_specimen_institution_code",
+    "target_specimen_collection_code",
+    "target_specimen_catalog_number",
+    "target_specimen_life_stage",
+    "target_specimen_basis_of_record",
+    "latitude",
+    "longitude",
+    "study_title"
+  ],
+  "data": [
+    [
+      "COL:3T78C",
+      "Leopardus pajeros",
+      "Eukaryota | Animalia | Chordata | Vertebrata | Gnathostomata | Osteichthyes | Tetrapoda | Mammalia | Theria | Eutheria | Carnivora | Feliformia | Felidae | Felinae | Leopardus | Leopardus pajeros",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "parasiteOf",
+      "NCBI:6941",
+      "Rhipicephalus microplus",
+      "root | cellular organisms | Eukaryota | Opisthokonta | Metazoa | Eumetazoa | Bilateria | Protostomia | Ecdysozoa | Panarthropoda | Arthropoda | Chelicerata | Arachnida | Acari | Parasitiformes | Ixodida | Ixodoidea | Ixodidae | Rhipicephalinae | Rhipicephalus | Boophilus | Rhipicephalus microplus",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}
