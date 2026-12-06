@@ -53,6 +53,8 @@ pnpm-debug.log*
 # IUCN API responses are licensed for non-commercial use; keep local snapshots private.
 data-pipeline/data/raw/iucn/
 data-pipeline/data/interim/iucn/
+data-pipeline/data/interim/taxon-mapping/
+data-pipeline/data/interim/gbif/
 
 # GBIF full occurrence downloads can be large; publish the DOI and manifest, not archive bytes.
 data-pipeline/data/raw/gbif/downloads/

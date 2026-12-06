@@ -51,3 +51,19 @@ python3 data-pipeline/scripts/collect/fetch_gbif_download.py 下载任务key
 本次下载编号 `0004592-261203113834103`，DOI：[10.15468/dl.tgugve](https://doi.org/10.15468/dl.tgugve)。GBIF 元数据写 780,594 条；归档按带引号的 TSV/CSV 规则解析为 **780,569 条唯一记录**。2 条记录的 `locality` 字段含 25 个换行，恰好解释两种计数之差。以解析后的记录数为数据处理基数，详情见 `reports/gbif-full-download.json`。这 43 个查询分类键在归档的 `speciesKey` 字段中表现为 41 个键：`Felis lybica` 与 `Prionailurus javanensis` 的异名键归并到已包含的接受物种键；3 个未匹配的 MDD 学名仍未纳入下载。
 
 后续数据清洗、实体对齐和图导出应在 `interim/`、`processed/`、`exports/` 中另建输出，保留原始快照不变。
+
+## 首轮清洗
+
+按顺序运行（仅使用 Python 标准库）：
+
+```sh
+python3 data-pipeline/scripts/clean/clean_mdd.py
+python3 data-pipeline/scripts/clean/build_taxon_mapping.py
+python3 data-pipeline/scripts/clean/clean_gbif_occurrences.py
+python3 -m unittest discover -s data-pipeline/tests
+```
+
+- MDD 输出 `data/interim/mdd/v2.5/`：物种与国家分布声明。`?` 保留为 `uncertain`，`Domesticated` 不作国家。
+- 映射输出 `data/interim/taxon-mapping/v2.5/candidates.csv`：GBIF、Wikidata、IUCN 候选与匹配状态。含受限 IUCN 派生字段，已被 Git 忽略；即使学名精确匹配，中文名及分类概念仍需审阅。
+- GBIF 输出 `data/interim/gbif/<downloadKey>/occurrences.csv`：逐条保留来源 ID、日期、坐标、许可、质量类别与原因码。`accepted` 只表示满足本轮普通野生观测点规则，不代表许可已获公开批准。`coarse_only` 可用于适当的粗粒度分析，`review` 与 `excluded` 不进入默认点地图。`Felis catus` 归入 `excluded`，但仍保留记录供其他用途。
+- 汇总报告位于 `reports/mdd-cleaning.json`、`reports/taxon-mapping.json`、`reports/gbif-cleaning.json`。GBIF 点图的 10 km 不确定度阈值是首轮可调整规则，改变后须重跑并比较报告。

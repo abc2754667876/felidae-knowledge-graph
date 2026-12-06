@@ -1,0 +1,757 @@
+mddId,countryNameRaw,countryName,presenceQualifier
+1005979,Algeria,Algeria,reported
+1005979,Angola,Angola,reported
+1005979,Benin,Benin,reported
+1005979,Botswana,Botswana,reported
+1005979,Burkina Faso,Burkina Faso,reported
+1005979,Central African Republic,Central African Republic,reported
+1005979,Chad,Chad,reported
+1005979,Eswatini,Eswatini,reported
+1005979,Ethiopia,Ethiopia,reported
+1005979,Iran,Iran,reported
+1005979,Kenya,Kenya,reported
+1005979,Mali,Mali,reported
+1005979,Mozambique,Mozambique,reported
+1005979,Namibia,Namibia,reported
+1005979,Niger,Niger,reported
+1005979,South Africa,South Africa,reported
+1005979,South Sudan,South Sudan,reported
+1005979,Tanzania,Tanzania,reported
+1005979,Uganda,Uganda,reported
+1005979,Zambia,Zambia,reported
+1005979,Zimbabwe,Zimbabwe,reported
+1005979,Djibouti?,Djibouti,uncertain
+1005979,Egypt?,Egypt,uncertain
+1005979,Eritrea?,Eritrea,uncertain
+1005979,Libya?,Libya,uncertain
+1005979,Somalia?,Somalia,uncertain
+1005979,Sudan?,Sudan,uncertain
+1005979,Togo?,Togo,uncertain
+1005980,Angola,Angola,reported
+1005980,Cameroon,Cameroon,reported
+1005980,Central African Republic,Central African Republic,reported
+1005980,Cote d'Ivoire,Cote d'Ivoire,reported
+1005980,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1005980,Equatorial Guinea,Equatorial Guinea,reported
+1005980,Gabon,Gabon,reported
+1005980,Ghana,Ghana,reported
+1005980,Guinea,Guinea,reported
+1005980,Liberia,Liberia,reported
+1005980,Nigeria,Nigeria,reported
+1005980,Republic of the Congo,Republic of the Congo,reported
+1005980,Sierra Leone,Sierra Leone,reported
+1005980,Uganda,Uganda,reported
+1005980,Benin?,Benin,uncertain
+1005980,Burundi?,Burundi,uncertain
+1005980,Gambia?,Gambia,uncertain
+1005980,Guinea-Bissau?,Guinea-Bissau,uncertain
+1005980,Kenya?,Kenya,uncertain
+1005980,Rwanda?,Rwanda,uncertain
+1005980,Senegal?,Senegal,uncertain
+1005980,Sudan?,Sudan,uncertain
+1005980,Togo?,Togo,uncertain
+1005981,Afghanistan,Afghanistan,reported
+1005981,Algeria,Algeria,reported
+1005981,Angola,Angola,reported
+1005981,Benin,Benin,reported
+1005981,Botswana,Botswana,reported
+1005981,Burkina Faso,Burkina Faso,reported
+1005981,Cameroon,Cameroon,reported
+1005981,Central African Republic,Central African Republic,reported
+1005981,Chad,Chad,reported
+1005981,Cote d'Ivoire,Cote d'Ivoire,reported
+1005981,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1005981,Djibouti,Djibouti,reported
+1005981,Egypt,Egypt,reported
+1005981,Eritrea,Eritrea,reported
+1005981,Eswatini,Eswatini,reported
+1005981,Ethiopia,Ethiopia,reported
+1005981,Gambia,Gambia,reported
+1005981,Ghana,Ghana,reported
+1005981,Guinea,Guinea,reported
+1005981,Guinea-Bissau,Guinea-Bissau,reported
+1005981,India,India,reported
+1005981,Iran,Iran,reported
+1005981,Iraq,Iraq,reported
+1005981,Israel,Israel,reported
+1005981,Jordan,Jordan,reported
+1005981,Kazakhstan,Kazakhstan,reported
+1005981,Kenya,Kenya,reported
+1005981,Kuwait,Kuwait,reported
+1005981,Lebanon,Lebanon,reported
+1005981,Lesotho,Lesotho,reported
+1005981,Libya,Libya,reported
+1005981,Malawi,Malawi,reported
+1005981,Mali,Mali,reported
+1005981,Mauritania,Mauritania,reported
+1005981,Morocco,Morocco,reported
+1005981,Mozambique,Mozambique,reported
+1005981,Namibia,Namibia,reported
+1005981,Niger,Niger,reported
+1005981,Nigeria,Nigeria,reported
+1005981,Oman,Oman,reported
+1005981,Pakistan,Pakistan,reported
+1005981,Palestine,Palestine,reported
+1005981,Saudi Arabia,Saudi Arabia,reported
+1005981,Senegal,Senegal,reported
+1005981,Somalia,Somalia,reported
+1005981,South Africa,South Africa,reported
+1005981,South Sudan,South Sudan,reported
+1005981,Sudan,Sudan,reported
+1005981,Syria,Syria,reported
+1005981,Tajikistan,Tajikistan,reported
+1005981,Tanzania,Tanzania,reported
+1005981,Togo,Togo,reported
+1005981,Tunisia,Tunisia,reported
+1005981,Turkey,Turkey,reported
+1005981,Turkmenistan,Turkmenistan,reported
+1005981,Uganda,Uganda,reported
+1005981,United Arab Emirates,United Arab Emirates,reported
+1005981,Uzbekistan,Uzbekistan,reported
+1005981,Yemen,Yemen,reported
+1005981,Zambia,Zambia,reported
+1005981,Zimbabwe,Zimbabwe,reported
+1005981,Burundi?,Burundi,uncertain
+1005982,Brunei,Brunei,reported
+1005982,Indonesia,Indonesia,reported
+1005982,Malaysia,Malaysia,reported
+1005983,Bangladesh,Bangladesh,reported
+1005983,Bhutan,Bhutan,reported
+1005983,Cambodia,Cambodia,reported
+1005983,China,China,reported
+1005983,India,India,reported
+1005983,Indonesia,Indonesia,reported
+1005983,Laos,Laos,reported
+1005983,Malaysia,Malaysia,reported
+1005983,Myanmar,Myanmar,reported
+1005983,Nepal,Nepal,reported
+1005983,Thailand,Thailand,reported
+1005983,Vietnam,Vietnam,reported
+1005984,China,China,reported
+1005986,Afghanistan,Afghanistan,reported
+1005986,Armenia,Armenia,reported
+1005986,Azerbaijan,Azerbaijan,reported
+1005986,Bangladesh,Bangladesh,reported
+1005986,Bhutan,Bhutan,reported
+1005986,Cambodia,Cambodia,reported
+1005986,China,China,reported
+1005986,Egypt,Egypt,reported
+1005986,Georgia,Georgia,reported
+1005986,India,India,reported
+1005986,Iran,Iran,reported
+1005986,Iraq,Iraq,reported
+1005986,Israel,Israel,reported
+1005986,Jordan,Jordan,reported
+1005986,Kazakhstan,Kazakhstan,reported
+1005986,Laos,Laos,reported
+1005986,Lebanon,Lebanon,reported
+1005986,Myanmar,Myanmar,reported
+1005986,Nepal,Nepal,reported
+1005986,Pakistan,Pakistan,reported
+1005986,Palestine,Palestine,reported
+1005986,Russia,Russia,reported
+1005986,Sri Lanka,Sri Lanka,reported
+1005986,Syria,Syria,reported
+1005986,Tajikistan,Tajikistan,reported
+1005986,Thailand,Thailand,reported
+1005986,Turkey,Turkey,reported
+1005986,Turkmenistan,Turkmenistan,reported
+1005986,Uzbekistan,Uzbekistan,reported
+1005986,Vietnam,Vietnam,reported
+1005986,Kyrgyzstan?,Kyrgyzstan,uncertain
+1005987,Afghanistan,Afghanistan,reported
+1005987,Algeria,Algeria,reported
+1005987,Angola,Angola,reported
+1005987,Armenia,Armenia,reported
+1005987,Azerbaijan,Azerbaijan,reported
+1005987,Benin,Benin,reported
+1005987,Botswana,Botswana,reported
+1005987,Burkina Faso,Burkina Faso,reported
+1005987,Cameroon,Cameroon,reported
+1005987,Central African Republic,Central African Republic,reported
+1005987,Chad,Chad,reported
+1005987,China,China,reported
+1005987,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1005987,Djibouti,Djibouti,reported
+1005987,Egypt,Egypt,reported
+1005987,Eritrea,Eritrea,reported
+1005987,Eswatini,Eswatini,reported
+1005987,Ethiopia,Ethiopia,reported
+1005987,France,France,reported
+1005987,Gambia,Gambia,reported
+1005987,Ghana,Ghana,reported
+1005987,Greece,Greece,reported
+1005987,Guinea,Guinea,reported
+1005987,Guinea-Bissau,Guinea-Bissau,reported
+1005987,India,India,reported
+1005987,Iran,Iran,reported
+1005987,Iraq,Iraq,reported
+1005987,Israel,Israel,reported
+1005987,Italy,Italy,reported
+1005987,Jordan,Jordan,reported
+1005987,Kazakhstan,Kazakhstan,reported
+1005987,Kenya,Kenya,reported
+1005987,Kyrgyzstan,Kyrgyzstan,reported
+1005987,Lebanon,Lebanon,reported
+1005987,Lesotho,Lesotho,reported
+1005987,Libya,Libya,reported
+1005987,Malawi,Malawi,reported
+1005987,Mali,Mali,reported
+1005987,Mauritania,Mauritania,reported
+1005987,Mongolia,Mongolia,reported
+1005987,Morocco,Morocco,reported
+1005987,Mozambique,Mozambique,reported
+1005987,Namibia,Namibia,reported
+1005987,Niger,Niger,reported
+1005987,Nigeria,Nigeria,reported
+1005987,Oman,Oman,reported
+1005987,Pakistan,Pakistan,reported
+1005987,Palestine,Palestine,reported
+1005987,Republic of the Congo,Republic of the Congo,reported
+1005987,Saudi Arabia,Saudi Arabia,reported
+1005987,Senegal,Senegal,reported
+1005987,Sierra Leone,Sierra Leone,reported
+1005987,Somalia,Somalia,reported
+1005987,South Africa,South Africa,reported
+1005987,South Sudan,South Sudan,reported
+1005987,Sudan,Sudan,reported
+1005987,Syria,Syria,reported
+1005987,Tajikistan,Tajikistan,reported
+1005987,Tanzania,Tanzania,reported
+1005987,Togo,Togo,reported
+1005987,Tunisia,Tunisia,reported
+1005987,Turkey,Turkey,reported
+1005987,Turkmenistan,Turkmenistan,reported
+1005987,Uganda,Uganda,reported
+1005987,United Arab Emirates,United Arab Emirates,reported
+1005987,Uzbekistan,Uzbekistan,reported
+1005987,Yemen,Yemen,reported
+1005987,Zambia,Zambia,reported
+1005987,Zimbabwe,Zimbabwe,reported
+1005987,Cote d'Ivoire?,Cote d'Ivoire,uncertain
+1005987,Kuwait?,Kuwait,uncertain
+1005988,Algeria,Algeria,reported
+1005988,Chad,Chad,reported
+1005988,Egypt,Egypt,reported
+1005988,Iran,Iran,reported
+1005988,Iraq,Iraq,reported
+1005988,Jordan,Jordan,reported
+1005988,Kazakhstan,Kazakhstan,reported
+1005988,Kuwait,Kuwait,reported
+1005988,Mali,Mali,reported
+1005988,Mauritania,Mauritania,reported
+1005988,Morocco,Morocco,reported
+1005988,Niger,Niger,reported
+1005988,Oman,Oman,reported
+1005988,Saudi Arabia,Saudi Arabia,reported
+1005988,Sudan,Sudan,reported
+1005988,Syria,Syria,reported
+1005988,Turkmenistan,Turkmenistan,reported
+1005988,United Arab Emirates,United Arab Emirates,reported
+1005988,Uzbekistan,Uzbekistan,reported
+1005988,Israel?,Israel,uncertain
+1005988,Pakistan?,Pakistan,uncertain
+1005988,Qatar?,Qatar,uncertain
+1005988,Yemen?,Yemen,uncertain
+1005989,Botswana,Botswana,reported
+1005989,Namibia,Namibia,reported
+1005989,South Africa,South Africa,reported
+1005989,Angola?,Angola,uncertain
+1005989,Eswatini?,Eswatini,uncertain
+1005989,Lesotho?,Lesotho,uncertain
+1005989,Zimbabwe?,Zimbabwe,uncertain
+1005990,Albania,Albania,reported
+1005990,Armenia,Armenia,reported
+1005990,Austria,Austria,reported
+1005990,Azerbaijan,Azerbaijan,reported
+1005990,Belarus,Belarus,reported
+1005990,Belgium,Belgium,reported
+1005990,Bosnia and Herzegovina,Bosnia and Herzegovina,reported
+1005990,Bulgaria,Bulgaria,reported
+1005990,Croatia,Croatia,reported
+1005990,France,France,reported
+1005990,Georgia,Georgia,reported
+1005990,Germany,Germany,reported
+1005990,Greece,Greece,reported
+1005990,Hungary,Hungary,reported
+1005990,Italy,Italy,reported
+1005990,Kosovo,Kosovo,reported
+1005990,Luxembourg,Luxembourg,reported
+1005990,Moldova,Moldova,reported
+1005990,Montenegro,Montenegro,reported
+1005990,North Macedonia,North Macedonia,reported
+1005990,Poland,Poland,reported
+1005990,Portugal,Portugal,reported
+1005990,Romania,Romania,reported
+1005990,Russia,Russia,reported
+1005990,Serbia,Serbia,reported
+1005990,Slovakia,Slovakia,reported
+1005990,Slovenia,Slovenia,reported
+1005990,Spain,Spain,reported
+1005990,Switzerland,Switzerland,reported
+1005990,Turkey,Turkey,reported
+1005990,Ukraine,Ukraine,reported
+1005990,United Kingdom,United Kingdom,reported
+1005990,Czech Republic?,Czech Republic,uncertain
+1005991,Argentina,Argentina,reported
+1005991,Belize,Belize,reported
+1005991,Bolivia,Bolivia,reported
+1005991,Brazil,Brazil,reported
+1005991,Colombia,Colombia,reported
+1005991,Costa Rica,Costa Rica,reported
+1005991,Ecuador,Ecuador,reported
+1005991,El Salvador,El Salvador,reported
+1005991,French Guiana,French Guiana,reported
+1005991,Guatemala,Guatemala,reported
+1005991,Guyana,Guyana,reported
+1005991,Honduras,Honduras,reported
+1005991,Mexico,Mexico,reported
+1005991,Nicaragua,Nicaragua,reported
+1005991,Panama,Panama,reported
+1005991,Paraguay,Paraguay,reported
+1005991,Peru,Peru,reported
+1005991,Suriname,Suriname,reported
+1005991,Venezuela,Venezuela,reported
+1005991,United States?,United States,uncertain
+1005991,Uruguay?,Uruguay,uncertain
+1005992,Argentina,Argentina,reported
+1005992,Bolivia,Bolivia,reported
+1005992,Brazil,Brazil,reported
+1005992,Paraguay,Paraguay,reported
+1005993,Chile,Chile,reported
+1006000,Argentina,Argentina,reported
+1006000,Brazil,Brazil,reported
+1006000,Uruguay,Uruguay,reported
+1005995,Argentina,Argentina,reported
+1005995,Bolivia,Bolivia,reported
+1005995,Chile,Chile,reported
+1005995,Ecuador,Ecuador,reported
+1005995,Peru,Peru,reported
+1005995,Colombia?,Colombia,uncertain
+1005996,Argentina,Argentina,reported
+1005996,Bolivia,Bolivia,reported
+1005996,Brazil,Brazil,reported
+1005996,Chile,Chile,reported
+1005996,Paraguay,Paraguay,reported
+1005996,Uruguay,Uruguay,reported
+1005997,Argentina,Argentina,reported
+1005997,Chile,Chile,reported
+1005998,Argentina,Argentina,reported
+1005998,Brazil,Brazil,reported
+1005998,Paraguay,Paraguay,reported
+1005999,Argentina,Argentina,reported
+1005999,Bolivia,Bolivia,reported
+1005999,Chile,Chile,reported
+1005999,Peru,Peru,reported
+1006001,Argentina,Argentina,reported
+1006001,Chile,Chile,reported
+1006002,Argentina,Argentina,reported
+1006002,Belize,Belize,reported
+1006002,Bolivia,Bolivia,reported
+1006002,Brazil,Brazil,reported
+1006002,Colombia,Colombia,reported
+1006002,Costa Rica,Costa Rica,reported
+1006002,Ecuador,Ecuador,reported
+1006002,El Salvador,El Salvador,reported
+1006002,French Guiana,French Guiana,reported
+1006002,Guatemala,Guatemala,reported
+1006002,Guyana,Guyana,reported
+1006002,Honduras,Honduras,reported
+1006002,Mexico,Mexico,reported
+1006002,Nicaragua,Nicaragua,reported
+1006002,Panama,Panama,reported
+1006002,Paraguay,Paraguay,reported
+1006002,Peru,Peru,reported
+1006002,Suriname,Suriname,reported
+1006002,United States,United States,reported
+1006002,Venezuela,Venezuela,reported
+1006848,Argentina,Argentina,reported
+1006848,Bolivia,Bolivia,reported
+1006848,Colombia,Colombia,reported
+1006848,Costa Rica,Costa Rica,reported
+1006848,Ecuador,Ecuador,reported
+1006848,Panama,Panama,reported
+1006848,Peru,Peru,reported
+1006848,Venezuela,Venezuela,reported
+1006003,Brazil,Brazil,reported
+1006003,French Guiana,French Guiana,reported
+1006003,Guyana,Guyana,reported
+1006003,Suriname,Suriname,reported
+1006003,Venezuela,Venezuela,reported
+1006003,Bolivia?,Bolivia,uncertain
+1006003,Paraguay?,Paraguay,uncertain
+1006004,Argentina,Argentina,reported
+1006004,Belize,Belize,reported
+1006004,Bolivia,Bolivia,reported
+1006004,Brazil,Brazil,reported
+1006004,Colombia,Colombia,reported
+1006004,Costa Rica,Costa Rica,reported
+1006004,Ecuador,Ecuador,reported
+1006004,El Salvador,El Salvador,reported
+1006004,French Guiana,French Guiana,reported
+1006004,Guatemala,Guatemala,reported
+1006004,Guyana,Guyana,reported
+1006004,Honduras,Honduras,reported
+1006004,Mexico,Mexico,reported
+1006004,Nicaragua,Nicaragua,reported
+1006004,Panama,Panama,reported
+1006004,Paraguay,Paraguay,reported
+1006004,Peru,Peru,reported
+1006004,Suriname,Suriname,reported
+1006004,Uruguay,Uruguay,reported
+1006004,Venezuela,Venezuela,reported
+1006004,United States?,United States,uncertain
+1006005,Angola,Angola,reported
+1006005,Benin,Benin,reported
+1006005,Botswana,Botswana,reported
+1006005,Burkina Faso,Burkina Faso,reported
+1006005,Burundi,Burundi,reported
+1006005,Cameroon,Cameroon,reported
+1006005,Central African Republic,Central African Republic,reported
+1006005,Chad,Chad,reported
+1006005,Cote d'Ivoire,Cote d'Ivoire,reported
+1006005,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1006005,Djibouti,Djibouti,reported
+1006005,Eritrea,Eritrea,reported
+1006005,Eswatini,Eswatini,reported
+1006005,Ethiopia,Ethiopia,reported
+1006005,Gabon,Gabon,reported
+1006005,Gambia,Gambia,reported
+1006005,Ghana,Ghana,reported
+1006005,Guinea,Guinea,reported
+1006005,Guinea-Bissau,Guinea-Bissau,reported
+1006005,Kenya,Kenya,reported
+1006005,Liberia,Liberia,reported
+1006005,Malawi,Malawi,reported
+1006005,Mali,Mali,reported
+1006005,Morocco,Morocco,reported
+1006005,Mozambique,Mozambique,reported
+1006005,Namibia,Namibia,reported
+1006005,Niger,Niger,reported
+1006005,Nigeria,Nigeria,reported
+1006005,Republic of the Congo,Republic of the Congo,reported
+1006005,Rwanda,Rwanda,reported
+1006005,Senegal,Senegal,reported
+1006005,Sierra Leone,Sierra Leone,reported
+1006005,Somalia,Somalia,reported
+1006005,South Africa,South Africa,reported
+1006005,South Sudan,South Sudan,reported
+1006005,Sudan,Sudan,reported
+1006005,Tanzania,Tanzania,reported
+1006005,Togo,Togo,reported
+1006005,Tunisia,Tunisia,reported
+1006005,Uganda,Uganda,reported
+1006005,Zambia,Zambia,reported
+1006005,Zimbabwe,Zimbabwe,reported
+1006005,Algeria?,Algeria,uncertain
+1006005,Lesotho?,Lesotho,uncertain
+1006006,Canada,Canada,reported
+1006006,United States,United States,reported
+1006007,Afghanistan,Afghanistan,reported
+1006007,Armenia,Armenia,reported
+1006007,Austria,Austria,reported
+1006007,Azerbaijan,Azerbaijan,reported
+1006007,Bosnia and Herzegovina,Bosnia and Herzegovina,reported
+1006007,Bulgaria,Bulgaria,reported
+1006007,China,China,reported
+1006007,Croatia,Croatia,reported
+1006007,Czech Republic,Czech Republic,reported
+1006007,Estonia,Estonia,reported
+1006007,Finland,Finland,reported
+1006007,France,France,reported
+1006007,Georgia,Georgia,reported
+1006007,Germany,Germany,reported
+1006007,Hungary,Hungary,reported
+1006007,India,India,reported
+1006007,Iran,Iran,reported
+1006007,Iraq,Iraq,reported
+1006007,Kazakhstan,Kazakhstan,reported
+1006007,Kyrgyzstan,Kyrgyzstan,reported
+1006007,Latvia,Latvia,reported
+1006007,Liechtenstein,Liechtenstein,reported
+1006007,Lithuania,Lithuania,reported
+1006007,Mongolia,Mongolia,reported
+1006007,Nepal,Nepal,reported
+1006007,North Korea,North Korea,reported
+1006007,Norway,Norway,reported
+1006007,Pakistan,Pakistan,reported
+1006007,Poland,Poland,reported
+1006007,Romania,Romania,reported
+1006007,Russia,Russia,reported
+1006007,Slovakia,Slovakia,reported
+1006007,Slovenia,Slovenia,reported
+1006007,Sweden,Sweden,reported
+1006007,Switzerland,Switzerland,reported
+1006007,Tajikistan,Tajikistan,reported
+1006007,Turkey,Turkey,reported
+1006007,Turkmenistan,Turkmenistan,reported
+1006007,Ukraine,Ukraine,reported
+1006007,Uzbekistan,Uzbekistan,reported
+1006007,Bhutan?,Bhutan,uncertain
+1006007,Greece?,Greece,uncertain
+1006007,Kosovo?,Kosovo,uncertain
+1006007,Moldova?,Moldova,uncertain
+1006007,Montenegro?,Montenegro,uncertain
+1006007,Serbia?,Serbia,uncertain
+1006008,Portugal,Portugal,reported
+1006008,Spain,Spain,reported
+1006009,Canada,Canada,reported
+1006009,Mexico,Mexico,reported
+1006009,United States,United States,reported
+1006010,Afghanistan,Afghanistan,reported
+1006010,Armenia,Armenia,reported
+1006010,Bhutan,Bhutan,reported
+1006010,China,China,reported
+1006010,India,India,reported
+1006010,Iran,Iran,reported
+1006010,Kazakhstan,Kazakhstan,reported
+1006010,Kyrgyzstan,Kyrgyzstan,reported
+1006010,Mongolia,Mongolia,reported
+1006010,Nepal,Nepal,reported
+1006010,Pakistan,Pakistan,reported
+1006010,Russia,Russia,reported
+1006010,Turkmenistan,Turkmenistan,reported
+1006010,Azerbaijan?,Azerbaijan,uncertain
+1006010,Tajikistan?,Tajikistan,uncertain
+1006010,Uzbekistan?,Uzbekistan,uncertain
+1006011,Bangladesh,Bangladesh,reported
+1006011,Bhutan,Bhutan,reported
+1006011,Brunei,Brunei,reported
+1006011,Cambodia,Cambodia,reported
+1006011,China,China,reported
+1006011,India,India,reported
+1006011,Indonesia,Indonesia,reported
+1006011,Laos,Laos,reported
+1006011,Malaysia,Malaysia,reported
+1006011,Myanmar,Myanmar,reported
+1006011,Nepal,Nepal,reported
+1006011,Thailand,Thailand,reported
+1006011,Vietnam,Vietnam,reported
+1006012,Afghanistan,Afghanistan,reported
+1006012,Bangladesh,Bangladesh,reported
+1006012,Bhutan,Bhutan,reported
+1006012,Cambodia,Cambodia,reported
+1006012,China,China,reported
+1006012,India,India,reported
+1006012,Japan,Japan,reported
+1006012,Laos,Laos,reported
+1006012,Malaysia,Malaysia,reported
+1006012,Myanmar,Myanmar,reported
+1006012,Nepal,Nepal,reported
+1006012,North Korea,North Korea,reported
+1006012,Pakistan,Pakistan,reported
+1006012,Russia,Russia,reported
+1006012,Singapore,Singapore,reported
+1006012,South Korea,South Korea,reported
+1006012,Taiwan,Taiwan,reported
+1006012,Thailand,Thailand,reported
+1006012,Vietnam,Vietnam,reported
+1006013,Brunei,Brunei,reported
+1006013,Indonesia,Indonesia,reported
+1006013,Malaysia,Malaysia,reported
+1006013,Philippines,Philippines,reported
+1006014,Brunei,Brunei,reported
+1006014,Indonesia,Indonesia,reported
+1006014,Malaysia,Malaysia,reported
+1006014,Thailand,Thailand,reported
+1006015,India,India,reported
+1006015,Nepal,Nepal,reported
+1006015,Sri Lanka,Sri Lanka,reported
+1006016,Bangladesh,Bangladesh,reported
+1006016,Cambodia,Cambodia,reported
+1006016,India,India,reported
+1006016,Myanmar,Myanmar,reported
+1006016,Nepal,Nepal,reported
+1006016,Pakistan,Pakistan,reported
+1006016,Sri Lanka,Sri Lanka,reported
+1006016,Thailand,Thailand,reported
+1006016,Indonesia?,Indonesia,uncertain
+1006016,Vietnam?,Vietnam,uncertain
+1006017,Argentina,Argentina,reported
+1006017,Belize,Belize,reported
+1006017,Bolivia,Bolivia,reported
+1006017,Brazil,Brazil,reported
+1006017,Canada,Canada,reported
+1006017,Chile,Chile,reported
+1006017,Colombia,Colombia,reported
+1006017,Costa Rica,Costa Rica,reported
+1006017,Ecuador,Ecuador,reported
+1006017,El Salvador,El Salvador,reported
+1006017,French Guiana,French Guiana,reported
+1006017,Guatemala,Guatemala,reported
+1006017,Guyana,Guyana,reported
+1006017,Honduras,Honduras,reported
+1006017,Mexico,Mexico,reported
+1006017,Nicaragua,Nicaragua,reported
+1006017,Panama,Panama,reported
+1006017,Paraguay,Paraguay,reported
+1006017,Peru,Peru,reported
+1006017,Suriname,Suriname,reported
+1006017,United States,United States,reported
+1006017,Venezuela,Venezuela,reported
+1006017,Uruguay?,Uruguay,uncertain
+1006018,Brunei,Brunei,reported
+1006018,Indonesia,Indonesia,reported
+1006018,Malaysia,Malaysia,reported
+1006019,Bangladesh,Bangladesh,reported
+1006019,Bhutan,Bhutan,reported
+1006019,Cambodia,Cambodia,reported
+1006019,China,China,reported
+1006019,India,India,reported
+1006019,Laos,Laos,reported
+1006019,Malaysia,Malaysia,reported
+1006019,Myanmar,Myanmar,reported
+1006019,Nepal,Nepal,reported
+1006019,Thailand,Thailand,reported
+1006019,Vietnam,Vietnam,reported
+1006020,Angola,Angola,reported
+1006020,Benin,Benin,reported
+1006020,Botswana,Botswana,reported
+1006020,Burkina Faso,Burkina Faso,reported
+1006020,Cameroon,Cameroon,reported
+1006020,Central African Republic,Central African Republic,reported
+1006020,Chad,Chad,reported
+1006020,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1006020,Eswatini,Eswatini,reported
+1006020,Ethiopia,Ethiopia,reported
+1006020,Guinea-Bissau,Guinea-Bissau,reported
+1006020,India,India,reported
+1006020,Kenya,Kenya,reported
+1006020,Malawi,Malawi,reported
+1006020,Mozambique,Mozambique,reported
+1006020,Namibia,Namibia,reported
+1006020,Niger,Niger,reported
+1006020,Nigeria,Nigeria,reported
+1006020,Senegal,Senegal,reported
+1006020,Somalia,Somalia,reported
+1006020,South Africa,South Africa,reported
+1006020,South Sudan,South Sudan,reported
+1006020,Sudan,Sudan,reported
+1006020,Tanzania,Tanzania,reported
+1006020,Uganda,Uganda,reported
+1006020,Zambia,Zambia,reported
+1006020,Zimbabwe,Zimbabwe,reported
+1006020,Cote d'Ivoire?,Cote d'Ivoire,uncertain
+1006020,Ghana?,Ghana,uncertain
+1006020,Guinea?,Guinea,uncertain
+1006020,Mali?,Mali,uncertain
+1006020,Rwanda?,Rwanda,uncertain
+1006020,Togo?,Togo,uncertain
+1006021,Argentina,Argentina,reported
+1006021,Belize,Belize,reported
+1006021,Bolivia,Bolivia,reported
+1006021,Brazil,Brazil,reported
+1006021,Colombia,Colombia,reported
+1006021,Costa Rica,Costa Rica,reported
+1006021,Ecuador,Ecuador,reported
+1006021,French Guiana,French Guiana,reported
+1006021,Guatemala,Guatemala,reported
+1006021,Guyana,Guyana,reported
+1006021,Honduras,Honduras,reported
+1006021,Mexico,Mexico,reported
+1006021,Nicaragua,Nicaragua,reported
+1006021,Panama,Panama,reported
+1006021,Paraguay,Paraguay,reported
+1006021,Peru,Peru,reported
+1006021,Suriname,Suriname,reported
+1006021,United States,United States,reported
+1006021,Venezuela,Venezuela,reported
+1006022,Afghanistan,Afghanistan,reported
+1006022,Angola,Angola,reported
+1006022,Armenia,Armenia,reported
+1006022,Azerbaijan,Azerbaijan,reported
+1006022,Bangladesh,Bangladesh,reported
+1006022,Benin,Benin,reported
+1006022,Bhutan,Bhutan,reported
+1006022,Botswana,Botswana,reported
+1006022,Burkina Faso,Burkina Faso,reported
+1006022,Burundi,Burundi,reported
+1006022,Cambodia,Cambodia,reported
+1006022,Cameroon,Cameroon,reported
+1006022,Central African Republic,Central African Republic,reported
+1006022,Chad,Chad,reported
+1006022,China,China,reported
+1006022,Cote d'Ivoire,Cote d'Ivoire,reported
+1006022,Democratic Republic of the Congo,Democratic Republic of the Congo,reported
+1006022,Djibouti,Djibouti,reported
+1006022,Egypt,Egypt,reported
+1006022,Equatorial Guinea,Equatorial Guinea,reported
+1006022,Eritrea,Eritrea,reported
+1006022,Eswatini,Eswatini,reported
+1006022,Ethiopia,Ethiopia,reported
+1006022,Gabon,Gabon,reported
+1006022,Ghana,Ghana,reported
+1006022,Guinea,Guinea,reported
+1006022,Guinea-Bissau,Guinea-Bissau,reported
+1006022,India,India,reported
+1006022,Indonesia,Indonesia,reported
+1006022,Iran,Iran,reported
+1006022,Iraq,Iraq,reported
+1006022,Kenya,Kenya,reported
+1006022,Liberia,Liberia,reported
+1006022,Malawi,Malawi,reported
+1006022,Malaysia,Malaysia,reported
+1006022,Mali,Mali,reported
+1006022,Mozambique,Mozambique,reported
+1006022,Myanmar,Myanmar,reported
+1006022,Namibia,Namibia,reported
+1006022,Nepal,Nepal,reported
+1006022,Niger,Niger,reported
+1006022,Nigeria,Nigeria,reported
+1006022,Oman,Oman,reported
+1006022,Pakistan,Pakistan,reported
+1006022,Republic of the Congo,Republic of the Congo,reported
+1006022,Russia,Russia,reported
+1006022,Rwanda,Rwanda,reported
+1006022,Saudi Arabia,Saudi Arabia,reported
+1006022,Senegal,Senegal,reported
+1006022,Sierra Leone,Sierra Leone,reported
+1006022,Somalia,Somalia,reported
+1006022,South Africa,South Africa,reported
+1006022,South Sudan,South Sudan,reported
+1006022,Sri Lanka,Sri Lanka,reported
+1006022,Sudan,Sudan,reported
+1006022,Tanzania,Tanzania,reported
+1006022,Thailand,Thailand,reported
+1006022,Turkey,Turkey,reported
+1006022,Turkmenistan,Turkmenistan,reported
+1006022,Uganda,Uganda,reported
+1006022,Yemen,Yemen,reported
+1006022,Zambia,Zambia,reported
+1006022,Zimbabwe,Zimbabwe,reported
+1006022,Algeria?,Algeria,uncertain
+1006022,Gambia?,Gambia,uncertain
+1006022,Georgia?,Georgia,uncertain
+1006022,Israel?,Israel,uncertain
+1006022,Laos?,Laos,uncertain
+1006022,Lesotho?,Lesotho,uncertain
+1006022,North Korea?,North Korea,uncertain
+1006022,Palestine?,Palestine,uncertain
+1006022,Tajikistan?,Tajikistan,uncertain
+1006022,Vietnam?,Vietnam,uncertain
+1006023,Bangladesh,Bangladesh,reported
+1006023,Bhutan,Bhutan,reported
+1006023,China,China,reported
+1006023,India,India,reported
+1006023,Indonesia,Indonesia,reported
+1006023,Laos,Laos,reported
+1006023,Malaysia,Malaysia,reported
+1006023,Myanmar,Myanmar,reported
+1006023,Nepal,Nepal,reported
+1006023,Russia,Russia,reported
+1006023,Thailand,Thailand,reported
+1006023,Cambodia?,Cambodia,uncertain
+1006023,North Korea?,North Korea,uncertain
+1006023,Vietnam?,Vietnam,uncertain
+1006024,Afghanistan,Afghanistan,reported
+1006024,Bhutan,Bhutan,reported
+1006024,China,China,reported
+1006024,India,India,reported
+1006024,Kazakhstan,Kazakhstan,reported
+1006024,Kyrgyzstan,Kyrgyzstan,reported
+1006024,Mongolia,Mongolia,reported
+1006024,Nepal,Nepal,reported
+1006024,Pakistan,Pakistan,reported
+1006024,Russia,Russia,reported
+1006024,Tajikistan,Tajikistan,reported
+1006024,Uzbekistan,Uzbekistan,reported

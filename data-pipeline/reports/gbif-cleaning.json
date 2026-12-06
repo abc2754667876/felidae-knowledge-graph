@@ -1,0 +1,38 @@
+{
+  "downloadKey": "0004592-261203113834103",
+  "doi": "10.15468/dl.tgugve",
+  "inputRecords": 780569,
+  "qualityClasses": {
+    "accepted": 158181,
+    "coarse_only": 259453,
+    "excluded": 240951,
+    "review": 121984
+  },
+  "reasonCounts": {
+    "coordinate_uncertainty_gt_10km": 77815,
+    "domestic_taxon": 238026,
+    "establishment_introduced": 45783,
+    "establishment_uncertain": 7496,
+    "fossil_specimen": 1069,
+    "gbif_coordinate_precision_invalid": 35349,
+    "gbif_country_coordinate_mismatch": 2425,
+    "gbif_country_mismatch": 3008,
+    "gbif_geodetic_datum_invalid": 2308,
+    "gbif_recorded_date_invalid": 11196,
+    "gbif_taxon_match_fuzzy": 10773,
+    "invalid_or_zero_coordinate": 1328,
+    "living_specimen": 5,
+    "missing_coordinate_uncertainty": 309842,
+    "missing_event_date": 12224,
+    "missing_year": 30671,
+    "not_detected": 866,
+    "taxon_ambiguous": 70858,
+    "taxon_mapping_review": 6715
+  },
+  "rules": {
+    "pointUncertaintyMaxMeters": 10000,
+    "taxon": "unique exact accepted MDD/GBIF mapping only",
+    "date": "no future year relative to download creation date",
+    "licenses": "preserved per occurrence; publication rights require separate review"
+  }
+}

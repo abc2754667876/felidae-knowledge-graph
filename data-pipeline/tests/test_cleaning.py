@@ -1,0 +1,38 @@
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/clean"))
+from clean_gbif_occurrences import classify
+
+
+class GbifCleaningTests(unittest.TestCase):
+    def setUp(self):
+        self.row = {"speciesKey": "1", "occurrenceStatus": "DETECTED", "basisOfRecord": "HUMAN_OBSERVATION",
+                    "establishmentMeans": "native", "decimalLatitude": "35", "decimalLongitude": "100",
+                    "year": "2020", "eventDate": "2020-01-01", "coordinateUncertaintyInMeters": "100",
+                    "issue": "", "license": "CC0_1_0"}
+        self.mapping = {"1": [{"mddId": "42", "gbifMappingStatus": "auto_exact_accepted", "isDomestic": "0"}]}
+
+    def test_clean_point_is_accepted(self):
+        self.assertEqual(classify(self.row, self.mapping, date(2026, 12, 6)), ("42", "accepted", []))
+
+    def test_synonym_collision_requires_review(self):
+        mapping = {"1": self.mapping["1"] + [{"mddId": "43", "gbifMappingStatus": "review", "isDomestic": "0"}]}
+        self.assertEqual(classify(self.row, mapping, date(2026, 12, 6))[1], "review")
+
+    def test_domestic_and_not_detected_are_excluded(self):
+        self.mapping["1"][0]["isDomestic"] = "1"
+        self.row["occurrenceStatus"] = "NOT_DETECTED"
+        _, quality, reasons = classify(self.row, self.mapping, date(2026, 12, 6))
+        self.assertEqual(quality, "excluded")
+        self.assertEqual(reasons, ["domestic_taxon", "not_detected"])
+
+    def test_missing_precision_is_coarse_only(self):
+        self.row["coordinateUncertaintyInMeters"] = ""
+        self.assertEqual(classify(self.row, self.mapping, date(2026, 12, 6))[1], "coarse_only")
+
+
+if __name__ == "__main__":
+    unittest.main()

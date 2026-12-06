@@ -1,0 +1,15 @@
+{
+  "source": "data/raw/mdd/v2.5/Felidae_v2.5_unmodified_rows.csv",
+  "species": 46,
+  "wild": 45,
+  "domestic": 1,
+  "genera": 14,
+  "subfamilies": 2,
+  "countryClaims": 756,
+  "issues": {
+    "domesticated_distribution_not_country": 1,
+    "status_under_other_name": 2,
+    "subspecies_missing": 22,
+    "uncertain_country": 68
+  }
+}
