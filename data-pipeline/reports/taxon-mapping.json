@@ -3,9 +3,12 @@
   "gbifExactAccepted": 35,
   "gbifReview": 8,
   "gbifUnmatched": 3,
+  "gbifApprovedNameChanges": 5,
+  "gbifHeldConceptSplits": 3,
   "wikidataSingleNameCandidates": 46,
   "wikidataZhCandidates": 41,
   "iucnDirect": 37,
+  "iucnApprovedAliasNameChanges": 1,
   "iucnIndexAvailable": true,
   "note": "Candidate IDs and Chinese names require concept/name review before publication"
 }

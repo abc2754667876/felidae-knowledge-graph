@@ -6,17 +6,18 @@
     "mddRegionClaims": 756,
     "gbifOccurrences": 780569,
     "iucnSpeciesIndex": 46,
+    "iucnAlignedAssessments": 38,
     "globiInteractions": 6400,
     "selectedTraitValues": 744
   },
   "remainingReview": {
-    "taxonConceptReviewSpecies": 16,
+    "taxonAndNameReviewSpecies": 12,
     "gbifAmbiguousOccurrenceRecords": 70858,
-    "iucnWithoutDirectLatestGlobalAssessment": 9,
+    "wildSpeciesWithoutAlignedIucnAssessment": 7,
     "wikidataChineseNameCandidatesAwaitingReview": 41,
     "globiPredationCandidatesAwaitingEvidenceRightsReview": 6148,
     "traitValuesAwaitingContextReview": 744,
-    "gbifQualityAcceptedButPublicationUnapproved": 158181
+    "gbifQualityAcceptedButPublicationUnapproved": 159843
   },
   "additionalScope": [
     "MDD subspecies, type locality and free-text notes are preserved in raw but not curated",

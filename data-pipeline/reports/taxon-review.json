@@ -1,13 +1,14 @@
 {
   "speciesReviewed": 46,
-  "queueRows": 16,
+  "allNonExactGbifCandidatesDecided": true,
+  "queueRows": 12,
   "reasonCounts": {
     "chinese_name_missing": 5,
-    "gbif_review": 8,
+    "gbif_hold_concept_split": 3,
     "gbif_species_key_collision": 4,
     "gbif_unmatched": 3,
-    "iucn_no_direct_latest_global": 9,
+    "iucn_no_direct_latest_global": 7,
     "mdd_iucn_status_difference": 1
   },
-  "note": "IUCN-linked queue stays in Git-ignored interim; differences are not resolved automatically"
+  "note": "Queue contains held concept splits, missing names and source differences with explicit decisions; IUCN-linked detail stays in Git-ignored interim"
 }

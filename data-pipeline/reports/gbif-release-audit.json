@@ -2,14 +2,14 @@
   "doi": "10.15468/dl.tgugve",
   "licensesByQuality": {
     "accepted": {
-      "CC0_1_0": 5663,
-      "CC_BY_4_0": 114169,
-      "CC_BY_NC_4_0": 38349
+      "CC0_1_0": 5805,
+      "CC_BY_4_0": 114520,
+      "CC_BY_NC_4_0": 39518
     },
     "coarse_only": {
-      "CC0_1_0": 143429,
-      "CC_BY_4_0": 43729,
-      "CC_BY_NC_4_0": 72295
+      "CC0_1_0": 143509,
+      "CC_BY_4_0": 44952,
+      "CC_BY_NC_4_0": 74118
     },
     "excluded": {
       "CC0_1_0": 9423,
@@ -17,28 +17,28 @@
       "CC_BY_NC_4_0": 135649
     },
     "review": {
-      "CC0_1_0": 11198,
-      "CC_BY_4_0": 87728,
-      "CC_BY_NC_4_0": 23058
+      "CC0_1_0": 10976,
+      "CC_BY_4_0": 86154,
+      "CC_BY_NC_4_0": 20066
     }
   },
   "basisByQuality": {
     "accepted": {
-      "HUMAN_OBSERVATION": 72534,
-      "MACHINE_OBSERVATION": 77674,
-      "MATERIAL_CITATION": 423,
-      "MATERIAL_SAMPLE": 8,
+      "HUMAN_OBSERVATION": 73861,
+      "MACHINE_OBSERVATION": 77770,
+      "MATERIAL_CITATION": 436,
+      "MATERIAL_SAMPLE": 9,
       "OBSERVATION": 3,
       "OCCURRENCE": 104,
-      "PRESERVED_SPECIMEN": 7435
+      "PRESERVED_SPECIMEN": 7660
     },
     "coarse_only": {
-      "HUMAN_OBSERVATION": 93640,
-      "MACHINE_OBSERVATION": 152315,
-      "MATERIAL_CITATION": 2736,
-      "MATERIAL_SAMPLE": 817,
-      "OCCURRENCE": 706,
-      "PRESERVED_SPECIMEN": 9239
+      "HUMAN_OBSERVATION": 95120,
+      "MACHINE_OBSERVATION": 153599,
+      "MATERIAL_CITATION": 2823,
+      "MATERIAL_SAMPLE": 866,
+      "OCCURRENCE": 737,
+      "PRESERVED_SPECIMEN": 9434
     },
     "excluded": {
       "FOSSIL_SPECIMEN": 1069,
@@ -51,19 +51,19 @@
       "PRESERVED_SPECIMEN": 1809
     },
     "review": {
-      "HUMAN_OBSERVATION": 100507,
+      "HUMAN_OBSERVATION": 97700,
       "LIVING_SPECIMEN": 5,
-      "MACHINE_OBSERVATION": 13007,
-      "MATERIAL_CITATION": 850,
-      "MATERIAL_SAMPLE": 3354,
+      "MACHINE_OBSERVATION": 11627,
+      "MATERIAL_CITATION": 750,
+      "MATERIAL_SAMPLE": 3304,
       "OBSERVATION": 193,
-      "OCCURRENCE": 148,
-      "PRESERVED_SPECIMEN": 3920
+      "OCCURRENCE": 117,
+      "PRESERVED_SPECIMEN": 3500
     }
   },
   "acceptedWithSelectedIssueFlags": {
-    "COORDINATE_ROUNDED": 56610,
-    "GEODETIC_DATUM_ASSUMED_WGS84": 21023
+    "COORDINATE_ROUNDED": 57227,
+    "GEODETIC_DATUM_ASSUMED_WGS84": 21214
   },
   "sensitivityColumnsPresent": [
     "coordinateUncertaintyInMeters"

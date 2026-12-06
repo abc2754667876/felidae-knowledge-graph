@@ -1,0 +1,28 @@
+{
+  "taxonomyAuthority": "MDD v2.5",
+  "evidence": "data/raw/mdd/v2.5/Felidae_v2.5_unmodified_rows.csv taxonomyNotes and data/raw/gbif/mdd-v2.5-match/responses.json",
+  "gbif": {
+    "1005980": {"decision": "accept_name_change", "expectedMatchedName": "Caracal aurata", "mddNoteContains": "Epithet changed from aurata to auratus", "reason": "MDD records a gender-agreement spelling change and genus move, without a species split"},
+    "1005987": {"decision": "hold_concept_split", "expectedMatchedName": "Felis lybica", "mddNoteContains": "split from F. silvestris", "reason": "GBIF speciesKey represents Felis silvestris, which MDD split"},
+    "1005991": {"decision": "accept_name_change", "expectedMatchedName": "Herpailurus yagouaroundi", "mddNoteContains": "moved back to Herpailurus from Puma", "reason": "MDD records a genus move without a species split"},
+    "1005993": {"decision": "hold_concept_split", "expectedMatchedName": "Leopardus colocola", "mddNoteContains": "previously included L. braccatus", "reason": "GBIF accepted Leopardus colocolo may encompass MDD split species"},
+    "1005995": {"decision": "unmatched", "expectedMatchedName": "", "mddNoteContains": "split from L. pajeros", "reason": "No GBIF species match for the MDD split species"},
+    "1005999": {"decision": "accept_name_change", "expectedMatchedName": "Leopardus jacobitus", "mddNoteContains": "spelling changed for gender agreement", "reason": "MDD records an epithet spelling change, not a species split"},
+    "1006000": {"decision": "unmatched", "expectedMatchedName": "", "mddNoteContains": "split from L. braccatus", "reason": "No GBIF species match for the MDD split species"},
+    "1006010": {"decision": "accept_name_change", "expectedMatchedName": "Otocolobus manul", "mddNoteContains": "moved from Felis to Otocolobus", "reason": "MDD records a genus move without a species split"},
+    "1006013": {"decision": "hold_concept_split", "expectedMatchedName": "Prionailurus javanensis", "mddNoteContains": "split from P. bengalensis", "reason": "GBIF speciesKey represents Prionailurus bengalensis, which MDD split"},
+    "1006024": {"decision": "accept_name_change", "expectedMatchedName": "Panthera uncia", "mddNoteContains": "moved from Uncia to Panthera", "reason": "MDD records a genus move without a species split"},
+    "1006848": {"decision": "unmatched", "expectedMatchedName": "", "mddNoteContains": "split from L. tigrinus", "reason": "No GBIF species match for the MDD split species"}
+  },
+  "iucn": {
+    "1005980": {"decision": "accept_alias_name_change", "aliasName": "Caracal aurata", "mddNoteContains": "Epithet changed from aurata to auratus", "reason": "MDD explicitly reports the status under this old spelling; the local IUCN response has a latest global assessment"},
+    "1005985": {"decision": "not_applicable_domestic", "reason": "MDD marks Felis catus as domestic; absence of a wild-species global assessment is not a missing grade"},
+    "1005992": {"decision": "hold_no_direct_assessment", "reason": "MDD split species lacks a direct latest global assessment"},
+    "1005993": {"decision": "hold_broad_concept", "aliasName": "Leopardus colocolo", "mddNoteContains": "previously included L. braccatus", "reason": "The IUCN assessment predates MDD's split of the colocola complex"},
+    "1006001": {"decision": "hold_no_direct_assessment", "reason": "No direct latest global assessment under the MDD name"},
+    "1005995": {"decision": "hold_no_direct_assessment", "reason": "MDD split species lacks a direct latest global assessment"},
+    "1006000": {"decision": "hold_no_direct_assessment", "reason": "MDD split species lacks a direct latest global assessment"},
+    "1006013": {"decision": "hold_no_direct_assessment", "reason": "MDD split species lacks a direct latest global assessment"},
+    "1006848": {"decision": "hold_no_direct_assessment", "reason": "MDD split species lacks a direct latest global assessment"}
+  }
+}

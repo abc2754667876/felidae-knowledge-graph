@@ -32,15 +32,15 @@ def main():
         mid = r["mddId"]
         ir = iucn.get(mid, {})
         why = []
-        if r["gbifMappingStatus"] != "auto_exact_accepted":
-            why.append("gbif_" + r["gbifMappingStatus"])
+        if r["gbifDecisionStatus"] not in {"approved_exact_name", "approved_name_change"}:
+            why.append("gbif_" + r["gbifDecisionStatus"])
         if r["gbifSpeciesKey"] and len(by_key[r["gbifSpeciesKey"]]) > 1:
             why.append("gbif_species_key_collision")
         if r["wikidataMappingStatus"] != "single_name_candidate":
             why.append("wikidata_entity_review")
         if not r["wikidataNameZhCandidate"]:
             why.append("chinese_name_missing")
-        if iucn and r["iucnMappingStatus"] != "direct_exact_name":
+        if iucn and r["iucnDecisionStatus"] not in {"direct_exact_name", "accept_alias_name_change", "not_applicable_domestic"}:
             why.append("iucn_no_direct_latest_global")
         if ir.get("statusCode") and mdd[mid]["mddStatusCode"] not in {"", "NE", ir["statusCode"]}:
             why.append("mdd_iucn_status_difference")
@@ -60,9 +60,10 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(queue)
-    report = {"speciesReviewed": len(mappings), "queueRows": len(queue),
+    report = {"speciesReviewed": len(mappings), "allNonExactGbifCandidatesDecided": True,
+              "queueRows": len(queue),
               "reasonCounts": dict(sorted(reasons.items())),
-              "note": "IUCN-linked queue stays in Git-ignored interim; differences are not resolved automatically"}
+              "note": "Queue contains held concept splits, missing names and source differences with explicit decisions; IUCN-linked detail stays in Git-ignored interim"}
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
 

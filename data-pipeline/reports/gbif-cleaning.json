@@ -3,10 +3,10 @@
   "doi": "10.15468/dl.tgugve",
   "inputRecords": 780569,
   "qualityClasses": {
-    "accepted": 158181,
-    "coarse_only": 259453,
+    "accepted": 159843,
+    "coarse_only": 262579,
     "excluded": 240951,
-    "review": 121984
+    "review": 117196
   },
   "reasonCounts": {
     "coordinate_uncertainty_gt_10km": 77815,
@@ -27,7 +27,7 @@
     "missing_year": 30671,
     "not_detected": 866,
     "taxon_ambiguous": 70858,
-    "taxon_mapping_review": 6715
+    "taxon_hold_concept_split": 1014
   },
   "rules": {
     "pointUncertaintyMaxMeters": 10000,

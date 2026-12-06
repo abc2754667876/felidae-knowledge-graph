@@ -40,8 +40,8 @@ def classify(r, by_key, snapshot_day):
     mdd_id = ""
     if len(candidates) != 1:
         review.add("taxon_ambiguous" if candidates else "taxon_unmatched")
-    elif candidates[0]["gbifMappingStatus"] != "auto_exact_accepted":
-        review.add("taxon_mapping_review")
+    elif candidates[0]["gbifDecisionStatus"] not in {"approved_exact_name", "approved_name_change"}:
+        review.add("taxon_" + candidates[0]["gbifDecisionStatus"])
     else:
         mdd_id = candidates[0]["mddId"]
         if candidates[0]["isDomestic"] == "1":

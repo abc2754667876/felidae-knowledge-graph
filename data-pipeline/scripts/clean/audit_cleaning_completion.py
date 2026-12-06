@@ -25,10 +25,13 @@ def main():
     gbif_release = report("gbif-release-audit.json")
     collision = report("gbif-collision-audit.json")
     iucn = report("iucn-index-validation.json")
+    iucn_aligned = report("iucn-alias-alignment.json")
     globi = report("globi-cleaning.json")
     traits = report("traits-cleaning.json")
     if not (mdd["species"] == mapping["mddSpecies"] == wikidata["mddSpecies"] == iucn["speciesIndexRows"] == 46):
         raise RuntimeError("Species counts disagree")
+    if iucn_aligned["alignedLatestGlobal"] != iucn["directLatestGlobalAssessments"] + iucn_aligned["approvedAliasNameChange"]:
+        raise RuntimeError("IUCN aligned assessment count differs")
     if regions["claims"] != mdd["countryClaims"] or row_count("data/interim/mdd/v2.5/region_distribution.csv") != regions["claims"]:
         raise RuntimeError("MDD region claims disagree")
     if gbif["inputRecords"] != sum(gbif["qualityClasses"].values()) or gbif["inputRecords"] != 780569:
@@ -41,9 +44,9 @@ def main():
     if globi["inputRows"] != sum(globi["statusCounts"].values()) or traits["candidateValues"] != sum(traits["bySource"].values()):
         raise RuntimeError("Ecology candidate counts disagree")
     blockers = {
-        "taxonConceptReviewSpecies": report("taxon-review.json")["queueRows"],
+        "taxonAndNameReviewSpecies": report("taxon-review.json")["queueRows"],
         "gbifAmbiguousOccurrenceRecords": gbif["reasonCounts"]["taxon_ambiguous"],
-        "iucnWithoutDirectLatestGlobalAssessment": iucn["withoutDirectAssessment"],
+        "wildSpeciesWithoutAlignedIucnAssessment": iucn_aligned["wildWithoutAlignedAssessment"],
         "wikidataChineseNameCandidatesAwaitingReview": wikidata["chineseLabelCandidates"],
         "globiPredationCandidatesAwaitingEvidenceRightsReview": globi["statusCounts"]["review"],
         "traitValuesAwaitingContextReview": traits["candidateValues"],
@@ -52,6 +55,7 @@ def main():
     result = {"implementedScopeValidationPassed": True, "overallDataCleaningComplete": False,
               "inputCoverage": {"mddSpecies": 46, "mddRegionClaims": regions["claims"],
                                 "gbifOccurrences": gbif["inputRecords"], "iucnSpeciesIndex": iucn["speciesIndexRows"],
+                                "iucnAlignedAssessments": iucn_aligned["alignedLatestGlobal"],
                                 "globiInteractions": globi["inputRows"], "selectedTraitValues": traits["candidateValues"]},
               "remainingReview": blockers,
               "additionalScope": ["MDD subspecies, type locality and free-text notes are preserved in raw but not curated",

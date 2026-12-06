@@ -101,3 +101,18 @@ python3 data-pipeline/scripts/clean/audit_cleaning_completion.py
 - Wikidata `P225` 选取未弃用的精确学名声明，保存 QID、声明 GUID、修订号和中文标签候选。中文名仍须人工确认。
 - 特征候选对数值字段做基本范围校验，解析 EltonTraits 来源表，标出属/科平均值；仅保留源表明确给出的单位，其他单位与统计口径待审核。
 - `reports/cleaning-completion.json` 核对已实施范围的跨来源数量与尚待审事项。当前范围的自动校验通过，但全量字段、科学证据及公开权利审阅尚未完成，不能把候选关系或地图点作为已批准的正式图谱事实。
+
+## 分类概念决策
+
+`config/taxon-decisions-v2.5.json` 固定 MDD v2.5 与 GBIF/IUCN 的名称决策，并由 `build_taxon_mapping.py` 对 MDD 分类说明及 GBIF 原响应逐项验证。五个仅因属名或词尾变动产生的 GBIF 匹配已批准；三个涉及 MDD 物种拆分的 GBIF 映射及三个未匹配名称维持隔离。`Felis lybica/F. silvestris`、`Prionailurus javanensis/P. bengalensis` 共用的 GBIF 分类键仍按键隔离，原始学名只作审阅证据，不自动改写物种概念。
+
+```sh
+python3 data-pipeline/scripts/clean/build_taxon_mapping.py
+python3 data-pipeline/scripts/clean/audit_taxon_mapping.py
+python3 data-pipeline/scripts/clean/align_iucn_alias.py
+python3 data-pipeline/scripts/clean/clean_gbif_occurrences.py
+python3 data-pipeline/scripts/clean/audit_gbif_release.py
+python3 data-pipeline/scripts/clean/audit_cleaning_completion.py
+```
+
+IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Caracal auratus` 对齐，写入 Git 忽略的 `data/interim/iucn/2026-2/clean/aligned_latest_global_assessments.csv`；其余未直接匹配的评估不跨拆分物种归并。`Felis catus` 为家养物种，不将其无野生全球评估视作缺失。对齐并不授予 IUCN 数据公开导出的权利。
