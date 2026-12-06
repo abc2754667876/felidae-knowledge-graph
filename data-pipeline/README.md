@@ -122,3 +122,5 @@ IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Ca
 `python3 data-pipeline/scripts/clean/build_core_release.py` 生成 `data/processed/mdd-v2.5-core/`：63 个分类节点（1 科、2 亚科、14 属、46 物种）、756 条来源报告的地区声明和含 SHA-256、来源 DOI、CC BY 4.0 署名及修改说明的清单。此核心数据只使用 MDD，能够独立用于分类图；其他来源仍保留各自审阅和授权门槛，不能借核心数据的许可发布。
 
 `python3 data-pipeline/scripts/clean/project_conservation_status.py` 在 Git 忽略的 IUCN 本地清洗层生成 46 行状态投影：38 行有已对齐的正式全球评估、1 行家养不适用、1 行仅有 MDD 旧概念转引、6 行无已对齐正式评估。正式 IUCN 等级与 MDD 二手快照分别保留；该投影不进入开放核心数据。
+
+本机保有 Git 忽略的 IUCN 原快照时，可运行 `python3 data-pipeline/scripts/clean/run_cleaning.py` 顺序重建全部当前清洗产物、校验原始文件和执行测试。脚本最后读取 `reports/cleaning-completion.json`，明确区分核心数据已可用与整体清洗尚未完成。
