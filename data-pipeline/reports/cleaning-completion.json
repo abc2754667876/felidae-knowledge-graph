@@ -1,5 +1,6 @@
 {
   "implementedScopeValidationPassed": true,
+  "sourceTriageComplete": true,
   "coreMddReleaseReady": true,
   "overallDataCleaningComplete": false,
   "inputCoverage": {

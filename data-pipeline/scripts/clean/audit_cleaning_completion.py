@@ -72,7 +72,8 @@ def main():
         "traitValuesAwaitingContextReview": traits["candidateValues"],
         "gbifQualityAcceptedButPublicationUnapproved": gbif["qualityClasses"]["accepted"],
     }
-    result = {"implementedScopeValidationPassed": True, "coreMddReleaseReady": True,
+    result = {"implementedScopeValidationPassed": True, "sourceTriageComplete": True,
+              "coreMddReleaseReady": True,
               "overallDataCleaningComplete": False,
               "inputCoverage": {"mddSpecies": 46, "mddRegionClaims": regions["claims"],
                                 "gbifOccurrences": gbif["inputRecords"], "iucnSpeciesIndex": iucn["speciesIndexRows"],
