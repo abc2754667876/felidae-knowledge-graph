@@ -1,0 +1,12 @@
+{
+  "species": 46,
+  "projectionClasses": {
+    "formal_iucn_global": 38,
+    "domestic_not_applicable": 1,
+    "mdd_old_concept_only": 1,
+    "no_aligned_formal_assessment": 6
+  },
+  "mddVsFormalStatusConflicts": 1,
+  "publicExportApproved": false,
+  "note": "Formal IUCN values take precedence in the restricted local projection; MDD status remains a separate secondary snapshot"
+}

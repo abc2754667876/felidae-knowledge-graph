@@ -116,3 +116,9 @@ python3 data-pipeline/scripts/clean/audit_cleaning_completion.py
 ```
 
 IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Caracal auratus` 对齐，写入 Git 忽略的 `data/interim/iucn/2026-2/clean/aligned_latest_global_assessments.csv`；其余未直接匹配的评估不跨拆分物种归并。`Felis catus` 为家养物种，不将其无野生全球评估视作缺失。对齐并不授予 IUCN 数据公开导出的权利。
+
+## 可用的首版核心数据
+
+`python3 data-pipeline/scripts/clean/build_core_release.py` 生成 `data/processed/mdd-v2.5-core/`：63 个分类节点（1 科、2 亚科、14 属、46 物种）、756 条来源报告的地区声明和含 SHA-256、来源 DOI、CC BY 4.0 署名及修改说明的清单。此核心数据只使用 MDD，能够独立用于分类图；其他来源仍保留各自审阅和授权门槛，不能借核心数据的许可发布。
+
+`python3 data-pipeline/scripts/clean/project_conservation_status.py` 在 Git 忽略的 IUCN 本地清洗层生成 46 行状态投影：38 行有已对齐的正式全球评估、1 行家养不适用、1 行仅有 MDD 旧概念转引、6 行无已对齐正式评估。正式 IUCN 等级与 MDD 二手快照分别保留；该投影不进入开放核心数据。

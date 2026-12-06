@@ -1,0 +1,757 @@
+speciesId,regionCode,regionCodeSystem,presenceQualifier,sourceRegionName,sourceDoi
+mdd:v2.5:species:1005979,DZ,ISO_3166_1_ALPHA2,reported,Algeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,DJ,ISO_3166_1_ALPHA2,uncertain,Djibouti?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,EG,ISO_3166_1_ALPHA2,uncertain,Egypt?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,ER,ISO_3166_1_ALPHA2,uncertain,Eritrea?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,LY,ISO_3166_1_ALPHA2,uncertain,Libya?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,SO,ISO_3166_1_ALPHA2,uncertain,Somalia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,SD,ISO_3166_1_ALPHA2,uncertain,Sudan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005979,TG,ISO_3166_1_ALPHA2,uncertain,Togo?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,CI,ISO_3166_1_ALPHA2,reported,Cote d'Ivoire,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GQ,ISO_3166_1_ALPHA2,reported,Equatorial Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GA,ISO_3166_1_ALPHA2,reported,Gabon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GH,ISO_3166_1_ALPHA2,reported,Ghana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GN,ISO_3166_1_ALPHA2,reported,Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,LR,ISO_3166_1_ALPHA2,reported,Liberia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,CG,ISO_3166_1_ALPHA2,reported,Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,SL,ISO_3166_1_ALPHA2,reported,Sierra Leone,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,BJ,ISO_3166_1_ALPHA2,uncertain,Benin?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,BI,ISO_3166_1_ALPHA2,uncertain,Burundi?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GM,ISO_3166_1_ALPHA2,uncertain,Gambia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,GW,ISO_3166_1_ALPHA2,uncertain,Guinea-Bissau?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,KE,ISO_3166_1_ALPHA2,uncertain,Kenya?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,RW,ISO_3166_1_ALPHA2,uncertain,Rwanda?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,SN,ISO_3166_1_ALPHA2,uncertain,Senegal?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,SD,ISO_3166_1_ALPHA2,uncertain,Sudan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005980,TG,ISO_3166_1_ALPHA2,uncertain,Togo?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,DZ,ISO_3166_1_ALPHA2,reported,Algeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,CI,ISO_3166_1_ALPHA2,reported,Cote d'Ivoire,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,DJ,ISO_3166_1_ALPHA2,reported,Djibouti,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,EG,ISO_3166_1_ALPHA2,reported,Egypt,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ER,ISO_3166_1_ALPHA2,reported,Eritrea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,GM,ISO_3166_1_ALPHA2,reported,Gambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,GH,ISO_3166_1_ALPHA2,reported,Ghana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,GN,ISO_3166_1_ALPHA2,reported,Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,GW,ISO_3166_1_ALPHA2,reported,Guinea-Bissau,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,IL,ISO_3166_1_ALPHA2,reported,Israel,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,JO,ISO_3166_1_ALPHA2,reported,Jordan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,KW,ISO_3166_1_ALPHA2,reported,Kuwait,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,LB,ISO_3166_1_ALPHA2,reported,Lebanon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,LS,ISO_3166_1_ALPHA2,reported,Lesotho,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,LY,ISO_3166_1_ALPHA2,reported,Libya,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,MW,ISO_3166_1_ALPHA2,reported,Malawi,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,MR,ISO_3166_1_ALPHA2,reported,Mauritania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,MA,ISO_3166_1_ALPHA2,reported,Morocco,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,OM,ISO_3166_1_ALPHA2,reported,Oman,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,PS,ISO_3166_1_ALPHA2,reported,Palestine,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SA,ISO_3166_1_ALPHA2,reported,Saudi Arabia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SN,ISO_3166_1_ALPHA2,reported,Senegal,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SO,ISO_3166_1_ALPHA2,reported,Somalia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,SY,ISO_3166_1_ALPHA2,reported,Syria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TJ,ISO_3166_1_ALPHA2,reported,Tajikistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TG,ISO_3166_1_ALPHA2,reported,Togo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TN,ISO_3166_1_ALPHA2,reported,Tunisia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,AE,ISO_3166_1_ALPHA2,reported,United Arab Emirates,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,YE,ISO_3166_1_ALPHA2,reported,Yemen,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1005981,BI,ISO_3166_1_ALPHA2,uncertain,Burundi?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005982,BN,ISO_3166_1_ALPHA2,reported,Brunei,10.5281/zenodo.21654811
+mdd:v2.5:species:1005982,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005982,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1005983,VN,ISO_3166_1_ALPHA2,reported,Vietnam,10.5281/zenodo.21654811
+mdd:v2.5:species:1005984,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,AZ,ISO_3166_1_ALPHA2,reported,Azerbaijan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,EG,ISO_3166_1_ALPHA2,reported,Egypt,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,GE,ISO_3166_1_ALPHA2,reported,Georgia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,IL,ISO_3166_1_ALPHA2,reported,Israel,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,JO,ISO_3166_1_ALPHA2,reported,Jordan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,LB,ISO_3166_1_ALPHA2,reported,Lebanon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,PS,ISO_3166_1_ALPHA2,reported,Palestine,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,LK,ISO_3166_1_ALPHA2,reported,Sri Lanka,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,SY,ISO_3166_1_ALPHA2,reported,Syria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,TJ,ISO_3166_1_ALPHA2,reported,Tajikistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,VN,ISO_3166_1_ALPHA2,reported,Vietnam,10.5281/zenodo.21654811
+mdd:v2.5:species:1005986,KG,ISO_3166_1_ALPHA2,uncertain,Kyrgyzstan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,DZ,ISO_3166_1_ALPHA2,reported,Algeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,AZ,ISO_3166_1_ALPHA2,reported,Azerbaijan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,DJ,ISO_3166_1_ALPHA2,reported,Djibouti,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,EG,ISO_3166_1_ALPHA2,reported,Egypt,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ER,ISO_3166_1_ALPHA2,reported,Eritrea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,FR,ISO_3166_1_ALPHA2,reported,France,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,GM,ISO_3166_1_ALPHA2,reported,Gambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,GH,ISO_3166_1_ALPHA2,reported,Ghana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,GR,ISO_3166_1_ALPHA2,reported,Greece,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,GN,ISO_3166_1_ALPHA2,reported,Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,GW,ISO_3166_1_ALPHA2,reported,Guinea-Bissau,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,IL,ISO_3166_1_ALPHA2,reported,Israel,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,IT,ISO_3166_1_ALPHA2,reported,Italy,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,JO,ISO_3166_1_ALPHA2,reported,Jordan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,KG,ISO_3166_1_ALPHA2,reported,Kyrgyzstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,LB,ISO_3166_1_ALPHA2,reported,Lebanon,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,LS,ISO_3166_1_ALPHA2,reported,Lesotho,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,LY,ISO_3166_1_ALPHA2,reported,Libya,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,MW,ISO_3166_1_ALPHA2,reported,Malawi,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,MR,ISO_3166_1_ALPHA2,reported,Mauritania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,MN,ISO_3166_1_ALPHA2,reported,Mongolia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,MA,ISO_3166_1_ALPHA2,reported,Morocco,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,OM,ISO_3166_1_ALPHA2,reported,Oman,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,PS,ISO_3166_1_ALPHA2,reported,Palestine,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CG,ISO_3166_1_ALPHA2,reported,Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SA,ISO_3166_1_ALPHA2,reported,Saudi Arabia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SN,ISO_3166_1_ALPHA2,reported,Senegal,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SL,ISO_3166_1_ALPHA2,reported,Sierra Leone,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SO,ISO_3166_1_ALPHA2,reported,Somalia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,SY,ISO_3166_1_ALPHA2,reported,Syria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TJ,ISO_3166_1_ALPHA2,reported,Tajikistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TG,ISO_3166_1_ALPHA2,reported,Togo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TN,ISO_3166_1_ALPHA2,reported,Tunisia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,AE,ISO_3166_1_ALPHA2,reported,United Arab Emirates,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,YE,ISO_3166_1_ALPHA2,reported,Yemen,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,CI,ISO_3166_1_ALPHA2,uncertain,Cote d'Ivoire?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005987,KW,ISO_3166_1_ALPHA2,uncertain,Kuwait?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,DZ,ISO_3166_1_ALPHA2,reported,Algeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,EG,ISO_3166_1_ALPHA2,reported,Egypt,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,JO,ISO_3166_1_ALPHA2,reported,Jordan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,KW,ISO_3166_1_ALPHA2,reported,Kuwait,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,MR,ISO_3166_1_ALPHA2,reported,Mauritania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,MA,ISO_3166_1_ALPHA2,reported,Morocco,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,OM,ISO_3166_1_ALPHA2,reported,Oman,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,SA,ISO_3166_1_ALPHA2,reported,Saudi Arabia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,SY,ISO_3166_1_ALPHA2,reported,Syria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,AE,ISO_3166_1_ALPHA2,reported,United Arab Emirates,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,IL,ISO_3166_1_ALPHA2,uncertain,Israel?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,PK,ISO_3166_1_ALPHA2,uncertain,Pakistan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,QA,ISO_3166_1_ALPHA2,uncertain,Qatar?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005988,YE,ISO_3166_1_ALPHA2,uncertain,Yemen?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,AO,ISO_3166_1_ALPHA2,uncertain,Angola?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,SZ,ISO_3166_1_ALPHA2,uncertain,Eswatini?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,LS,ISO_3166_1_ALPHA2,uncertain,Lesotho?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005989,ZW,ISO_3166_1_ALPHA2,uncertain,Zimbabwe?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,AL,ISO_3166_1_ALPHA2,reported,Albania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,AT,ISO_3166_1_ALPHA2,reported,Austria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,AZ,ISO_3166_1_ALPHA2,reported,Azerbaijan,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,BY,ISO_3166_1_ALPHA2,reported,Belarus,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,BE,ISO_3166_1_ALPHA2,reported,Belgium,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,BA,ISO_3166_1_ALPHA2,reported,Bosnia and Herzegovina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,BG,ISO_3166_1_ALPHA2,reported,Bulgaria,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,HR,ISO_3166_1_ALPHA2,reported,Croatia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,FR,ISO_3166_1_ALPHA2,reported,France,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,GE,ISO_3166_1_ALPHA2,reported,Georgia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,DE,ISO_3166_1_ALPHA2,reported,Germany,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,GR,ISO_3166_1_ALPHA2,reported,Greece,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,HU,ISO_3166_1_ALPHA2,reported,Hungary,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,IT,ISO_3166_1_ALPHA2,reported,Italy,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,XK,CLDR_REGION,reported,Kosovo,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,LU,ISO_3166_1_ALPHA2,reported,Luxembourg,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,MD,ISO_3166_1_ALPHA2,reported,Moldova,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,ME,ISO_3166_1_ALPHA2,reported,Montenegro,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,MK,ISO_3166_1_ALPHA2,reported,North Macedonia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,PL,ISO_3166_1_ALPHA2,reported,Poland,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,PT,ISO_3166_1_ALPHA2,reported,Portugal,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,RO,ISO_3166_1_ALPHA2,reported,Romania,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,RS,ISO_3166_1_ALPHA2,reported,Serbia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,SK,ISO_3166_1_ALPHA2,reported,Slovakia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,SI,ISO_3166_1_ALPHA2,reported,Slovenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,ES,ISO_3166_1_ALPHA2,reported,Spain,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,CH,ISO_3166_1_ALPHA2,reported,Switzerland,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,UA,ISO_3166_1_ALPHA2,reported,Ukraine,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,GB,ISO_3166_1_ALPHA2,reported,United Kingdom,10.5281/zenodo.21654811
+mdd:v2.5:species:1005990,CZ,ISO_3166_1_ALPHA2,uncertain,Czech Republic?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,BZ,ISO_3166_1_ALPHA2,reported,Belize,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,SV,ISO_3166_1_ALPHA2,reported,El Salvador,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,GT,ISO_3166_1_ALPHA2,reported,Guatemala,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,HN,ISO_3166_1_ALPHA2,reported,Honduras,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,NI,ISO_3166_1_ALPHA2,reported,Nicaragua,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,US,ISO_3166_1_ALPHA2,uncertain,United States?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005991,UY,ISO_3166_1_ALPHA2,uncertain,Uruguay?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005992,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005992,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005992,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1005992,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005993,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1006000,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006000,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006000,UY,ISO_3166_1_ALPHA2,reported,Uruguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1005995,CO,ISO_3166_1_ALPHA2,uncertain,Colombia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005996,UY,ISO_3166_1_ALPHA2,reported,Uruguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005997,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005997,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1005998,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005998,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1005998,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1005999,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1005999,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1005999,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1005999,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006001,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006001,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,BZ,ISO_3166_1_ALPHA2,reported,Belize,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,SV,ISO_3166_1_ALPHA2,reported,El Salvador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,GT,ISO_3166_1_ALPHA2,reported,Guatemala,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,HN,ISO_3166_1_ALPHA2,reported,Honduras,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,NI,ISO_3166_1_ALPHA2,reported,Nicaragua,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,US,ISO_3166_1_ALPHA2,reported,United States,10.5281/zenodo.21654811
+mdd:v2.5:species:1006002,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006848,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,BO,ISO_3166_1_ALPHA2,uncertain,Bolivia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006003,PY,ISO_3166_1_ALPHA2,uncertain,Paraguay?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,BZ,ISO_3166_1_ALPHA2,reported,Belize,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,SV,ISO_3166_1_ALPHA2,reported,El Salvador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,GT,ISO_3166_1_ALPHA2,reported,Guatemala,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,HN,ISO_3166_1_ALPHA2,reported,Honduras,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,NI,ISO_3166_1_ALPHA2,reported,Nicaragua,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,UY,ISO_3166_1_ALPHA2,reported,Uruguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006004,US,ISO_3166_1_ALPHA2,uncertain,United States?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,BI,ISO_3166_1_ALPHA2,reported,Burundi,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,CI,ISO_3166_1_ALPHA2,reported,Cote d'Ivoire,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,DJ,ISO_3166_1_ALPHA2,reported,Djibouti,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ER,ISO_3166_1_ALPHA2,reported,Eritrea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,GA,ISO_3166_1_ALPHA2,reported,Gabon,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,GM,ISO_3166_1_ALPHA2,reported,Gambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,GH,ISO_3166_1_ALPHA2,reported,Ghana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,GN,ISO_3166_1_ALPHA2,reported,Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,GW,ISO_3166_1_ALPHA2,reported,Guinea-Bissau,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,LR,ISO_3166_1_ALPHA2,reported,Liberia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,MW,ISO_3166_1_ALPHA2,reported,Malawi,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,MA,ISO_3166_1_ALPHA2,reported,Morocco,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,CG,ISO_3166_1_ALPHA2,reported,Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,RW,ISO_3166_1_ALPHA2,reported,Rwanda,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SN,ISO_3166_1_ALPHA2,reported,Senegal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SL,ISO_3166_1_ALPHA2,reported,Sierra Leone,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SO,ISO_3166_1_ALPHA2,reported,Somalia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,TG,ISO_3166_1_ALPHA2,reported,Togo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,TN,ISO_3166_1_ALPHA2,reported,Tunisia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,DZ,ISO_3166_1_ALPHA2,uncertain,Algeria?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006005,LS,ISO_3166_1_ALPHA2,uncertain,Lesotho?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006006,CA,ISO_3166_1_ALPHA2,reported,Canada,10.5281/zenodo.21654811
+mdd:v2.5:species:1006006,US,ISO_3166_1_ALPHA2,reported,United States,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,AT,ISO_3166_1_ALPHA2,reported,Austria,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,AZ,ISO_3166_1_ALPHA2,reported,Azerbaijan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,BA,ISO_3166_1_ALPHA2,reported,Bosnia and Herzegovina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,BG,ISO_3166_1_ALPHA2,reported,Bulgaria,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,HR,ISO_3166_1_ALPHA2,reported,Croatia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,CZ,ISO_3166_1_ALPHA2,reported,Czech Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,EE,ISO_3166_1_ALPHA2,reported,Estonia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,FI,ISO_3166_1_ALPHA2,reported,Finland,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,FR,ISO_3166_1_ALPHA2,reported,France,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,GE,ISO_3166_1_ALPHA2,reported,Georgia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,DE,ISO_3166_1_ALPHA2,reported,Germany,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,HU,ISO_3166_1_ALPHA2,reported,Hungary,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,KG,ISO_3166_1_ALPHA2,reported,Kyrgyzstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,LV,ISO_3166_1_ALPHA2,reported,Latvia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,LI,ISO_3166_1_ALPHA2,reported,Liechtenstein,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,LT,ISO_3166_1_ALPHA2,reported,Lithuania,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,MN,ISO_3166_1_ALPHA2,reported,Mongolia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,KP,ISO_3166_1_ALPHA2,reported,North Korea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,NO,ISO_3166_1_ALPHA2,reported,Norway,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,PL,ISO_3166_1_ALPHA2,reported,Poland,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,RO,ISO_3166_1_ALPHA2,reported,Romania,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,SK,ISO_3166_1_ALPHA2,reported,Slovakia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,SI,ISO_3166_1_ALPHA2,reported,Slovenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,SE,ISO_3166_1_ALPHA2,reported,Sweden,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,CH,ISO_3166_1_ALPHA2,reported,Switzerland,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,TJ,ISO_3166_1_ALPHA2,reported,Tajikistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,UA,ISO_3166_1_ALPHA2,reported,Ukraine,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,BT,ISO_3166_1_ALPHA2,uncertain,Bhutan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,GR,ISO_3166_1_ALPHA2,uncertain,Greece?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,XK,CLDR_REGION,uncertain,Kosovo?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,MD,ISO_3166_1_ALPHA2,uncertain,Moldova?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,ME,ISO_3166_1_ALPHA2,uncertain,Montenegro?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006007,RS,ISO_3166_1_ALPHA2,uncertain,Serbia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006008,PT,ISO_3166_1_ALPHA2,reported,Portugal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006008,ES,ISO_3166_1_ALPHA2,reported,Spain,10.5281/zenodo.21654811
+mdd:v2.5:species:1006009,CA,ISO_3166_1_ALPHA2,reported,Canada,10.5281/zenodo.21654811
+mdd:v2.5:species:1006009,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1006009,US,ISO_3166_1_ALPHA2,reported,United States,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,KG,ISO_3166_1_ALPHA2,reported,Kyrgyzstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,MN,ISO_3166_1_ALPHA2,reported,Mongolia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,AZ,ISO_3166_1_ALPHA2,uncertain,Azerbaijan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,TJ,ISO_3166_1_ALPHA2,uncertain,Tajikistan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006010,UZ,ISO_3166_1_ALPHA2,uncertain,Uzbekistan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,BN,ISO_3166_1_ALPHA2,reported,Brunei,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006011,VN,ISO_3166_1_ALPHA2,reported,Vietnam,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,JP,ISO_3166_1_ALPHA2,reported,Japan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,KP,ISO_3166_1_ALPHA2,reported,North Korea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,SG,ISO_3166_1_ALPHA2,reported,Singapore,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,KR,ISO_3166_1_ALPHA2,reported,South Korea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,TW,ISO_3166_1_ALPHA2,reported,Taiwan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006012,VN,ISO_3166_1_ALPHA2,reported,Vietnam,10.5281/zenodo.21654811
+mdd:v2.5:species:1006013,BN,ISO_3166_1_ALPHA2,reported,Brunei,10.5281/zenodo.21654811
+mdd:v2.5:species:1006013,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006013,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006013,PH,ISO_3166_1_ALPHA2,reported,Philippines,10.5281/zenodo.21654811
+mdd:v2.5:species:1006014,BN,ISO_3166_1_ALPHA2,reported,Brunei,10.5281/zenodo.21654811
+mdd:v2.5:species:1006014,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006014,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006014,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006015,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006015,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006015,LK,ISO_3166_1_ALPHA2,reported,Sri Lanka,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,LK,ISO_3166_1_ALPHA2,reported,Sri Lanka,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,ID,ISO_3166_1_ALPHA2,uncertain,Indonesia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006016,VN,ISO_3166_1_ALPHA2,uncertain,Vietnam?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,BZ,ISO_3166_1_ALPHA2,reported,Belize,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,CA,ISO_3166_1_ALPHA2,reported,Canada,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,CL,ISO_3166_1_ALPHA2,reported,Chile,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,SV,ISO_3166_1_ALPHA2,reported,El Salvador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,GT,ISO_3166_1_ALPHA2,reported,Guatemala,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,HN,ISO_3166_1_ALPHA2,reported,Honduras,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,NI,ISO_3166_1_ALPHA2,reported,Nicaragua,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,US,ISO_3166_1_ALPHA2,reported,United States,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006017,UY,ISO_3166_1_ALPHA2,uncertain,Uruguay?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006018,BN,ISO_3166_1_ALPHA2,reported,Brunei,10.5281/zenodo.21654811
+mdd:v2.5:species:1006018,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006018,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006019,VN,ISO_3166_1_ALPHA2,reported,Vietnam,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,GW,ISO_3166_1_ALPHA2,reported,Guinea-Bissau,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,MW,ISO_3166_1_ALPHA2,reported,Malawi,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,SN,ISO_3166_1_ALPHA2,reported,Senegal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,SO,ISO_3166_1_ALPHA2,reported,Somalia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,CI,ISO_3166_1_ALPHA2,uncertain,Cote d'Ivoire?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,GH,ISO_3166_1_ALPHA2,uncertain,Ghana?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,GN,ISO_3166_1_ALPHA2,uncertain,Guinea?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,ML,ISO_3166_1_ALPHA2,uncertain,Mali?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,RW,ISO_3166_1_ALPHA2,uncertain,Rwanda?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006020,TG,ISO_3166_1_ALPHA2,uncertain,Togo?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,AR,ISO_3166_1_ALPHA2,reported,Argentina,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,BZ,ISO_3166_1_ALPHA2,reported,Belize,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,BO,ISO_3166_1_ALPHA2,reported,Bolivia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,BR,ISO_3166_1_ALPHA2,reported,Brazil,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,CO,ISO_3166_1_ALPHA2,reported,Colombia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,CR,ISO_3166_1_ALPHA2,reported,Costa Rica,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,EC,ISO_3166_1_ALPHA2,reported,Ecuador,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,GF,ISO_3166_1_ALPHA2,reported,French Guiana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,GT,ISO_3166_1_ALPHA2,reported,Guatemala,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,GY,ISO_3166_1_ALPHA2,reported,Guyana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,HN,ISO_3166_1_ALPHA2,reported,Honduras,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,MX,ISO_3166_1_ALPHA2,reported,Mexico,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,NI,ISO_3166_1_ALPHA2,reported,Nicaragua,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,PA,ISO_3166_1_ALPHA2,reported,Panama,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,PY,ISO_3166_1_ALPHA2,reported,Paraguay,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,PE,ISO_3166_1_ALPHA2,reported,Peru,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,SR,ISO_3166_1_ALPHA2,reported,Suriname,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,US,ISO_3166_1_ALPHA2,reported,United States,10.5281/zenodo.21654811
+mdd:v2.5:species:1006021,VE,ISO_3166_1_ALPHA2,reported,Venezuela,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,AO,ISO_3166_1_ALPHA2,reported,Angola,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,AM,ISO_3166_1_ALPHA2,reported,Armenia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,AZ,ISO_3166_1_ALPHA2,reported,Azerbaijan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BJ,ISO_3166_1_ALPHA2,reported,Benin,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BW,ISO_3166_1_ALPHA2,reported,Botswana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BF,ISO_3166_1_ALPHA2,reported,Burkina Faso,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,BI,ISO_3166_1_ALPHA2,reported,Burundi,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,KH,ISO_3166_1_ALPHA2,reported,Cambodia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CM,ISO_3166_1_ALPHA2,reported,Cameroon,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CF,ISO_3166_1_ALPHA2,reported,Central African Republic,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TD,ISO_3166_1_ALPHA2,reported,Chad,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CI,ISO_3166_1_ALPHA2,reported,Cote d'Ivoire,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CD,ISO_3166_1_ALPHA2,reported,Democratic Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,DJ,ISO_3166_1_ALPHA2,reported,Djibouti,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,EG,ISO_3166_1_ALPHA2,reported,Egypt,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GQ,ISO_3166_1_ALPHA2,reported,Equatorial Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ER,ISO_3166_1_ALPHA2,reported,Eritrea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SZ,ISO_3166_1_ALPHA2,reported,Eswatini,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ET,ISO_3166_1_ALPHA2,reported,Ethiopia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GA,ISO_3166_1_ALPHA2,reported,Gabon,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GH,ISO_3166_1_ALPHA2,reported,Ghana,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GN,ISO_3166_1_ALPHA2,reported,Guinea,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GW,ISO_3166_1_ALPHA2,reported,Guinea-Bissau,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,IR,ISO_3166_1_ALPHA2,reported,Iran,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,IQ,ISO_3166_1_ALPHA2,reported,Iraq,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,KE,ISO_3166_1_ALPHA2,reported,Kenya,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,LR,ISO_3166_1_ALPHA2,reported,Liberia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,MW,ISO_3166_1_ALPHA2,reported,Malawi,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ML,ISO_3166_1_ALPHA2,reported,Mali,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,MZ,ISO_3166_1_ALPHA2,reported,Mozambique,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,NA,ISO_3166_1_ALPHA2,reported,Namibia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,NE,ISO_3166_1_ALPHA2,reported,Niger,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,NG,ISO_3166_1_ALPHA2,reported,Nigeria,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,OM,ISO_3166_1_ALPHA2,reported,Oman,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,CG,ISO_3166_1_ALPHA2,reported,Republic of the Congo,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,RW,ISO_3166_1_ALPHA2,reported,Rwanda,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SA,ISO_3166_1_ALPHA2,reported,Saudi Arabia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SN,ISO_3166_1_ALPHA2,reported,Senegal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SL,ISO_3166_1_ALPHA2,reported,Sierra Leone,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SO,ISO_3166_1_ALPHA2,reported,Somalia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ZA,ISO_3166_1_ALPHA2,reported,South Africa,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SS,ISO_3166_1_ALPHA2,reported,South Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,LK,ISO_3166_1_ALPHA2,reported,Sri Lanka,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,SD,ISO_3166_1_ALPHA2,reported,Sudan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TZ,ISO_3166_1_ALPHA2,reported,Tanzania,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TR,ISO_3166_1_ALPHA2,reported,Turkey,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TM,ISO_3166_1_ALPHA2,reported,Turkmenistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,UG,ISO_3166_1_ALPHA2,reported,Uganda,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,YE,ISO_3166_1_ALPHA2,reported,Yemen,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ZM,ISO_3166_1_ALPHA2,reported,Zambia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,ZW,ISO_3166_1_ALPHA2,reported,Zimbabwe,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,DZ,ISO_3166_1_ALPHA2,uncertain,Algeria?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GM,ISO_3166_1_ALPHA2,uncertain,Gambia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,GE,ISO_3166_1_ALPHA2,uncertain,Georgia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,IL,ISO_3166_1_ALPHA2,uncertain,Israel?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,LA,ISO_3166_1_ALPHA2,uncertain,Laos?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,LS,ISO_3166_1_ALPHA2,uncertain,Lesotho?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,KP,ISO_3166_1_ALPHA2,uncertain,North Korea?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,PS,ISO_3166_1_ALPHA2,uncertain,Palestine?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,TJ,ISO_3166_1_ALPHA2,uncertain,Tajikistan?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006022,VN,ISO_3166_1_ALPHA2,uncertain,Vietnam?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,BD,ISO_3166_1_ALPHA2,reported,Bangladesh,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,ID,ISO_3166_1_ALPHA2,reported,Indonesia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,LA,ISO_3166_1_ALPHA2,reported,Laos,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,MY,ISO_3166_1_ALPHA2,reported,Malaysia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,MM,ISO_3166_1_ALPHA2,reported,Myanmar,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,TH,ISO_3166_1_ALPHA2,reported,Thailand,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,KH,ISO_3166_1_ALPHA2,uncertain,Cambodia?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,KP,ISO_3166_1_ALPHA2,uncertain,North Korea?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006023,VN,ISO_3166_1_ALPHA2,uncertain,Vietnam?,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,AF,ISO_3166_1_ALPHA2,reported,Afghanistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,BT,ISO_3166_1_ALPHA2,reported,Bhutan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,CN,ISO_3166_1_ALPHA2,reported,China,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,IN,ISO_3166_1_ALPHA2,reported,India,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,KZ,ISO_3166_1_ALPHA2,reported,Kazakhstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,KG,ISO_3166_1_ALPHA2,reported,Kyrgyzstan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,MN,ISO_3166_1_ALPHA2,reported,Mongolia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,NP,ISO_3166_1_ALPHA2,reported,Nepal,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,PK,ISO_3166_1_ALPHA2,reported,Pakistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,RU,ISO_3166_1_ALPHA2,reported,Russia,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,TJ,ISO_3166_1_ALPHA2,reported,Tajikistan,10.5281/zenodo.21654811
+mdd:v2.5:species:1006024,UZ,ISO_3166_1_ALPHA2,reported,Uzbekistan,10.5281/zenodo.21654811

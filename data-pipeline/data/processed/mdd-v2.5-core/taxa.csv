@@ -1,0 +1,64 @@
+id,rank,scientificName,parentId,mddId,commonNameEn,isDomestic
+mdd:v2.5:family:Felidae,family,Felidae,,,,
+mdd:v2.5:subfamily:Felinae,subfamily,Felinae,mdd:v2.5:family:Felidae,,,
+mdd:v2.5:subfamily:Pantherinae,subfamily,Pantherinae,mdd:v2.5:family:Felidae,,,
+mdd:v2.5:genus:Acinonyx,genus,Acinonyx,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Caracal,genus,Caracal,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Catopuma,genus,Catopuma,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Felis,genus,Felis,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Herpailurus,genus,Herpailurus,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Leopardus,genus,Leopardus,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Leptailurus,genus,Leptailurus,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Lynx,genus,Lynx,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Neofelis,genus,Neofelis,mdd:v2.5:subfamily:Pantherinae,,,
+mdd:v2.5:genus:Otocolobus,genus,Otocolobus,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Panthera,genus,Panthera,mdd:v2.5:subfamily:Pantherinae,,,
+mdd:v2.5:genus:Pardofelis,genus,Pardofelis,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Prionailurus,genus,Prionailurus,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:genus:Puma,genus,Puma,mdd:v2.5:subfamily:Felinae,,,
+mdd:v2.5:species:1005979,species,Acinonyx jubatus,mdd:v2.5:genus:Acinonyx,1005979,Cheetah,0
+mdd:v2.5:species:1005980,species,Caracal auratus,mdd:v2.5:genus:Caracal,1005980,African Golden Cat,0
+mdd:v2.5:species:1005981,species,Caracal caracal,mdd:v2.5:genus:Caracal,1005981,Caracal,0
+mdd:v2.5:species:1005982,species,Catopuma badia,mdd:v2.5:genus:Catopuma,1005982,Bay Cat,0
+mdd:v2.5:species:1005983,species,Catopuma temminckii,mdd:v2.5:genus:Catopuma,1005983,Asian Golden Cat,0
+mdd:v2.5:species:1005984,species,Felis bieti,mdd:v2.5:genus:Felis,1005984,Chinese Mountain Cat,0
+mdd:v2.5:species:1005985,species,Felis catus,mdd:v2.5:genus:Felis,1005985,Domestic Cat,1
+mdd:v2.5:species:1005986,species,Felis chaus,mdd:v2.5:genus:Felis,1005986,Jungle Cat,0
+mdd:v2.5:species:1005987,species,Felis lybica,mdd:v2.5:genus:Felis,1005987,African Wildcat,0
+mdd:v2.5:species:1005988,species,Felis margarita,mdd:v2.5:genus:Felis,1005988,Sand Cat,0
+mdd:v2.5:species:1005989,species,Felis nigripes,mdd:v2.5:genus:Felis,1005989,Black-footed Cat,0
+mdd:v2.5:species:1005990,species,Felis silvestris,mdd:v2.5:genus:Felis,1005990,European Wildcat,0
+mdd:v2.5:species:1005991,species,Herpailurus yagouaroundi,mdd:v2.5:genus:Herpailurus,1005991,Jaguarundi,0
+mdd:v2.5:species:1005992,species,Leopardus braccatus,mdd:v2.5:genus:Leopardus,1005992,Pantanal Cat,0
+mdd:v2.5:species:1005993,species,Leopardus colocola,mdd:v2.5:genus:Leopardus,1005993,Central Chilean Colocolo,0
+mdd:v2.5:species:1005995,species,Leopardus garleppi,mdd:v2.5:genus:Leopardus,1005995,Northern Colocolo,0
+mdd:v2.5:species:1005996,species,Leopardus geoffroyi,mdd:v2.5:genus:Leopardus,1005996,Geoffroy's Cat,0
+mdd:v2.5:species:1005997,species,Leopardus guigna,mdd:v2.5:genus:Leopardus,1005997,Kodkod,0
+mdd:v2.5:species:1005998,species,Leopardus guttulus,mdd:v2.5:genus:Leopardus,1005998,Atlantic Forest Oncilla,0
+mdd:v2.5:species:1005999,species,Leopardus jacobita,mdd:v2.5:genus:Leopardus,1005999,Andean Mountain Cat,0
+mdd:v2.5:species:1006000,species,Leopardus fasciatus,mdd:v2.5:genus:Leopardus,1006000,Uruguayan Colocolo,0
+mdd:v2.5:species:1006001,species,Leopardus pajeros,mdd:v2.5:genus:Leopardus,1006001,Southern Colocolo,0
+mdd:v2.5:species:1006002,species,Leopardus pardalis,mdd:v2.5:genus:Leopardus,1006002,Ocelot,0
+mdd:v2.5:species:1006003,species,Leopardus tigrinus,mdd:v2.5:genus:Leopardus,1006003,Savanna Oncilla,0
+mdd:v2.5:species:1006004,species,Leopardus wiedii,mdd:v2.5:genus:Leopardus,1006004,Margay,0
+mdd:v2.5:species:1006005,species,Leptailurus serval,mdd:v2.5:genus:Leptailurus,1006005,Serval,0
+mdd:v2.5:species:1006006,species,Lynx canadensis,mdd:v2.5:genus:Lynx,1006006,Canadian Lynx,0
+mdd:v2.5:species:1006007,species,Lynx lynx,mdd:v2.5:genus:Lynx,1006007,Eurasian Lynx,0
+mdd:v2.5:species:1006008,species,Lynx pardinus,mdd:v2.5:genus:Lynx,1006008,Iberian Lynx,0
+mdd:v2.5:species:1006009,species,Lynx rufus,mdd:v2.5:genus:Lynx,1006009,Bobcat,0
+mdd:v2.5:species:1006010,species,Otocolobus manul,mdd:v2.5:genus:Otocolobus,1006010,Pallas's Cat,0
+mdd:v2.5:species:1006011,species,Pardofelis marmorata,mdd:v2.5:genus:Pardofelis,1006011,Marbled Cat,0
+mdd:v2.5:species:1006012,species,Prionailurus bengalensis,mdd:v2.5:genus:Prionailurus,1006012,Mainland Leopard Cat,0
+mdd:v2.5:species:1006013,species,Prionailurus javanensis,mdd:v2.5:genus:Prionailurus,1006013,Sunda Leopard Cat,0
+mdd:v2.5:species:1006014,species,Prionailurus planiceps,mdd:v2.5:genus:Prionailurus,1006014,Flat-headed Cat,0
+mdd:v2.5:species:1006015,species,Prionailurus rubiginosus,mdd:v2.5:genus:Prionailurus,1006015,Rusty-spotted Cat,0
+mdd:v2.5:species:1006016,species,Prionailurus viverrinus,mdd:v2.5:genus:Prionailurus,1006016,Fishing Cat,0
+mdd:v2.5:species:1006017,species,Puma concolor,mdd:v2.5:genus:Puma,1006017,Puma,0
+mdd:v2.5:species:1006018,species,Neofelis diardi,mdd:v2.5:genus:Neofelis,1006018,Sunda Clouded Leopard,0
+mdd:v2.5:species:1006019,species,Neofelis nebulosa,mdd:v2.5:genus:Neofelis,1006019,Mainland Clouded Leopard,0
+mdd:v2.5:species:1006020,species,Panthera leo,mdd:v2.5:genus:Panthera,1006020,Lion,0
+mdd:v2.5:species:1006021,species,Panthera onca,mdd:v2.5:genus:Panthera,1006021,Jaguar,0
+mdd:v2.5:species:1006022,species,Panthera pardus,mdd:v2.5:genus:Panthera,1006022,Leopard,0
+mdd:v2.5:species:1006023,species,Panthera tigris,mdd:v2.5:genus:Panthera,1006023,Tiger,0
+mdd:v2.5:species:1006024,species,Panthera uncia,mdd:v2.5:genus:Panthera,1006024,Snow Leopard,0
+mdd:v2.5:species:1006848,species,Leopardus pardinoides,mdd:v2.5:genus:Leopardus,1006848,Clouded Oncilla,0

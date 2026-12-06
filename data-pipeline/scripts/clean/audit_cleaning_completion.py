@@ -1,5 +1,6 @@
 """Check the implemented cleaning scope and list remaining scientific/release blockers."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -26,12 +27,22 @@ def main():
     collision = report("gbif-collision-audit.json")
     iucn = report("iucn-index-validation.json")
     iucn_aligned = report("iucn-alias-alignment.json")
+    status_projection = report("conservation-status-projection.json")
     globi = report("globi-cleaning.json")
     traits = report("traits-cleaning.json")
+    core_path = ROOT / "data/processed/mdd-v2.5-core/manifest.json"
+    core = json.loads(core_path.read_text())
+    if core["counts"] != {"taxa": 63, "family": 1, "subfamilies": 2, "genera": 14, "species": 46, "regionClaims": 756}:
+        raise RuntimeError("Core release counts differ")
+    for filename, digest in core["files"].items():
+        if hashlib.sha256((core_path.parent / filename).read_bytes()).hexdigest() != digest:
+            raise RuntimeError(f"Core release checksum differs: {filename}")
     if not (mdd["species"] == mapping["mddSpecies"] == wikidata["mddSpecies"] == iucn["speciesIndexRows"] == 46):
         raise RuntimeError("Species counts disagree")
     if iucn_aligned["alignedLatestGlobal"] != iucn["directLatestGlobalAssessments"] + iucn_aligned["approvedAliasNameChange"]:
         raise RuntimeError("IUCN aligned assessment count differs")
+    if status_projection["species"] != 46 or status_projection["projectionClasses"]["formal_iucn_global"] != iucn_aligned["alignedLatestGlobal"]:
+        raise RuntimeError("Conservation status projection count differs")
     if regions["claims"] != mdd["countryClaims"] or row_count("data/interim/mdd/v2.5/region_distribution.csv") != regions["claims"]:
         raise RuntimeError("MDD region claims disagree")
     if gbif["inputRecords"] != sum(gbif["qualityClasses"].values()) or gbif["inputRecords"] != 780569:
@@ -52,7 +63,8 @@ def main():
         "traitValuesAwaitingContextReview": traits["candidateValues"],
         "gbifQualityAcceptedButPublicationUnapproved": gbif["qualityClasses"]["accepted"],
     }
-    result = {"implementedScopeValidationPassed": True, "overallDataCleaningComplete": False,
+    result = {"implementedScopeValidationPassed": True, "coreMddReleaseReady": True,
+              "overallDataCleaningComplete": False,
               "inputCoverage": {"mddSpecies": 46, "mddRegionClaims": regions["claims"],
                                 "gbifOccurrences": gbif["inputRecords"], "iucnSpeciesIndex": iucn["speciesIndexRows"],
                                 "iucnAlignedAssessments": iucn_aligned["alignedLatestGlobal"],

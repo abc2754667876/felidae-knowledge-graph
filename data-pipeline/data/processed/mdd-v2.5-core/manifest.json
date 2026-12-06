@@ -1,0 +1,22 @@
+{
+  "release": "mdd-v2.5-core",
+  "source": "Mammal Diversity Database v2.5",
+  "sourceDoi": "10.5281/zenodo.21654811",
+  "license": "CC BY 4.0",
+  "attribution": "Mammal Diversity Database, American Society of Mammalogists",
+  "modifications": "Felidae extraction, field cleanup, stable taxon IDs, region code mapping; uncertain distribution preserved",
+  "sourceFileSha256": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493",
+  "counts": {
+    "taxa": 63,
+    "family": 1,
+    "subfamilies": 2,
+    "genera": 14,
+    "species": 46,
+    "regionClaims": 756
+  },
+  "files": {
+    "taxa.csv": "2a905587c19b089c030ea5ef6ed8288ba247d26b1d5bd89acd807e9bedddea37",
+    "region_claims.csv": "1971598babab4b27e0e8c64a474331a2623537d75b3003750fd8efdc7b9d2565"
+  },
+  "scope": "MDD taxonomy and source-reported country/territory distribution only; no GBIF point, IUCN assessment, Wikidata name, GloBI relation or trait candidate"
+}

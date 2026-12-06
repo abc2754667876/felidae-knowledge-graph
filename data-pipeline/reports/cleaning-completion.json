@@ -1,5 +1,6 @@
 {
   "implementedScopeValidationPassed": true,
+  "coreMddReleaseReady": true,
   "overallDataCleaningComplete": false,
   "inputCoverage": {
     "mddSpecies": 46,
