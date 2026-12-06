@@ -138,3 +138,9 @@ IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Ca
 公开核心有 63 个分类节点、819 条国家／大洲分布投影及来源声明；本机扩展有 38 份正式评估与 159,843 条不公开观测，候选和拒绝记录单独对账。此为 `passed_with_quarantine` 交付，不能把待核实科学证据或授权解释为已批准。
 
 完整范围、复验及后续导入方法见 [Neo4j 导入前数据包验收说明](../documents/Neo4j导入前数据包验收说明.md)。
+
+### 课程汇报统一导入入口
+
+`exports/neo4j-preimport/formal/` 已合并 public 与 private 的全部已接纳图数据，不需要再分别导入。合计 482,939 个节点、969,095 条关系，包括分类、地区分布、正式保护评估、栖息地、威胁及合格观测。`private/review/` 候选不参与合并。
+
+`python3 data-pipeline/scripts/prepare/import_package.py` 默认预检 formal；以后实际入库时加 `--execute`。formal 是独立的节点／关系包，保留原有溯源、许可与坐标标记，本地生成且不纳入 Git；完整重建命令会自动重新生成并验收。

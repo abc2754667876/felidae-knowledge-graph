@@ -161,7 +161,7 @@ def validate(path, write_report=True):
         checks += ['unique_ids_and_relationships', 'typed_properties', 'taxonomy_acyclic_unique_parent',
                    '46_species_45_wild_1_domestic', 'checksums_and_input_freshness', 'manifest_counts', 'public_rights_separation']
         # Reconcile every GBIF input record, including records withheld from graph projection.
-        if path.name == 'private':
+        if (path / 'occurrence-disposition.csv').exists():
             dispositions = Counter(r['disposition'] for r in rows(path / 'occurrence-disposition.csv'))
             if sum(dispositions.values()) != 780569 or dispositions['local_only'] != own_counts['nodes/Occurrence']:
                 raise ValueError('GBIF accounting mismatch')
@@ -177,5 +177,5 @@ def validate(path, write_report=True):
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('package', nargs='?', type=Path, default=BASE / 'public')
+    p = argparse.ArgumentParser(); p.add_argument('package', nargs='?', type=Path, default=BASE / 'formal')
     print(json.dumps(validate(p.parse_args().package), ensure_ascii=False, indent=2))

@@ -70,6 +70,8 @@ data-pipeline/data/raw/gbif/downloads/
 
 # Local preimport overlays contain restricted IUCN data and unpublished coordinates.
 data-pipeline/exports/neo4j-preimport/private/
+# Unified local graph includes the same large occurrence and assessment tables.
+data-pipeline/exports/neo4j-preimport/formal/
 
 # Python runtime caches
 __pycache__/

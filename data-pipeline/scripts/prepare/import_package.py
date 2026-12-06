@@ -38,7 +38,7 @@ def chunks(iterator, size=500):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('package', nargs='?', type=Path, default=BASE / 'public')
+    parser.add_argument('package', nargs='?', type=Path, default=BASE / 'formal')
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args(); package = args.package.resolve()
     result = validate(package)

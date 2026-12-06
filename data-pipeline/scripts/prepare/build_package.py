@@ -369,12 +369,66 @@ def normalize_and_quarantine():
     mp.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n')
 
 
+def merge_formal(base=BASE):
+    """Materialize one independent graph, excluding the review directory."""
+    manifests = {name: json.loads((base / name / 'manifest.json').read_text())
+                 for name in ('public', 'private')}
+    formal = base / 'formal'
+    if formal.exists():
+        shutil.rmtree(formal)
+    formal.mkdir(parents=True)
+    merged = dict(manifests['public'])
+    merged.update(package='formal', release=VERSION + '-formal', dependencies=[],
+                  counts={}, inputs={}, files={}, purpose='Course project: unified formal import',
+                  mergedFrom={name: sha(base / name / 'manifest.json') for name in manifests},
+                  excludedCandidatesDirectory='../private/review')
+    counts = Counter()
+    for name, manifest in manifests.items():
+        for key in ('temporalTypes', 'pointTypes'):
+            if manifest[key] != merged[key]:
+                raise ValueError('Incompatible property type contracts')
+        counts.update(manifest['counts'])
+        for relative, checksum in manifest['inputs'].items():
+            if relative in merged['inputs'] and merged['inputs'][relative] != checksum:
+                raise ValueError('Conflicting source snapshots: ' + relative)
+            merged['inputs'][relative] = checksum
+        for kind in ('nodes', 'relationships'):
+            (formal / kind).mkdir(exist_ok=True)
+            for source in sorted((base / name / kind).glob('*.csv')):
+                relative = str(source.relative_to(base / name))
+                if sha(source) != manifest['files'][relative]:
+                    raise ValueError('Source package checksum failed: ' + relative)
+                target = formal / relative
+                with source.open('rb') as src:
+                    header = src.readline()
+                    if target.exists():
+                        with target.open('rb') as existing:
+                            if existing.readline() != header:
+                                raise ValueError('Incompatible CSV headers: ' + relative)
+                        with target.open('ab') as dst:
+                            shutil.copyfileobj(src, dst)
+                    else:
+                        with target.open('wb') as dst:
+                            dst.write(header)
+                            shutil.copyfileobj(src, dst)
+    for name in ('occurrence-disposition.csv', 'occurrence-summary.json'):
+        source = base / 'private' / name
+        if sha(source) != manifests['private']['files'][name]:
+            raise ValueError('Occurrence accounting checksum failed')
+        shutil.copyfile(source, formal / name)
+    merged['counts'] = dict(sorted(counts.items()))
+    merged['files'] = {str(p.relative_to(formal)): sha(p) for p in sorted(formal.rglob('*')) if p.is_file()}
+    (formal / 'manifest.json').write_text(json.dumps(merged, ensure_ascii=False, indent=2) + '\n')
+    return merged
+
+
 def main():
     if BASE.exists():
         shutil.rmtree(BASE)
     species = public_graph()
     local_graph(species)
     normalize_and_quarantine()
+    merge_formal()
     shutil.copyfile(Path(__file__).with_name('README-package.md'), BASE / 'README.md')
     print('Built:', BASE)
 

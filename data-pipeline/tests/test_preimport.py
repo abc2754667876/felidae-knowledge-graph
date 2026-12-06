@@ -10,12 +10,54 @@ from pathlib import Path
 
 PREPARE = Path(__file__).resolve().parents[1] / 'scripts/prepare'
 sys.path.insert(0, str(PREPARE))
-from build_package import BASE, boolean, rows, sha
+from build_package import BASE, boolean, rows, sha, merge_formal
 from validate_package import validate, properties
 from import_package import chunks, converted
 
 
 class PreimportTests(unittest.TestCase):
+    def merge_fixture(self, base):
+        for name, mid in [('public', 'one'), ('private', 'two')]:
+            folder = base / name
+            (folder / 'nodes').mkdir(parents=True)
+            (folder / 'relationships').mkdir()
+            file = folder / 'nodes/Species.csv'
+            with file.open('w', newline='') as f:
+                w = csv.writer(f); w.writerow(['id', 'labels', 'propertiesJson'])
+                w.writerow([mid, 'Entity;Taxon;Species', json.dumps({'rawValue': 'line1\nline2'})])
+            files = {'nodes/Species.csv': sha(file)}
+            if name == 'private':
+                for filename in ('occurrence-disposition.csv', 'occurrence-summary.json'):
+                    path = folder / filename; path.write_text('sample\n')
+                    files[filename] = sha(path)
+                (folder / 'review').mkdir()
+                (folder / 'review/candidate.csv').write_text('excluded\n')
+            m = dict(dependencies=['../public'] if name == 'private' else [],
+                     counts={'nodes/Species': 1}, inputs={}, files=files,
+                     temporalTypes={}, pointTypes=[])
+            (folder / 'manifest.json').write_text(json.dumps(m))
+
+    def test_formal_merge_keeps_multiline_records_and_excludes_review(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td); self.merge_fixture(base)
+            manifest = merge_formal(base)
+            self.assertEqual(manifest['dependencies'], [])
+            self.assertEqual(manifest['counts'], {'nodes/Species': 2})
+            self.assertFalse((base / 'formal/review').exists())
+            shutil.rmtree(base / 'public'); shutil.rmtree(base / 'private')
+            data = list(rows(base / 'formal/nodes/Species.csv'))
+            self.assertEqual([r['id'] for r in data], ['one', 'two'])
+            self.assertEqual(json.loads(data[1]['propertiesJson'])['rawValue'], 'line1\nline2')
+            for filename, checksum in manifest['files'].items():
+                self.assertEqual(sha(base / 'formal' / filename), checksum)
+
+    def test_formal_merge_rejects_changed_source_package(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td); self.merge_fixture(base)
+            (base / 'private/nodes/Species.csv').write_text('corrupted\n')
+            with self.assertRaisesRegex(ValueError, 'checksum failed'):
+                merge_formal(base)
+
     def test_real_public_package(self):
         self.assertTrue(validate(BASE / 'public', write_report=False)['passed'])
 

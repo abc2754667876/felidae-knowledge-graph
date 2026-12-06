@@ -4,6 +4,24 @@
 
 本交付完成**可接纳数据范围**的标准化、实体对齐与融合、属性图构建、离线质量验证。不能通过科学概念或权利审查的输入也有明确去向，保留在本机复核区，不声称全部候选已获准。原始快照保持不变。本包不以“无报错”代替完整覆盖：GBIF 全部 780,569 条输入均有逐条处置记录。
 
+## 0. 当前正式入口：formal
+
+按课程技术展示需求，`data-pipeline/exports/neo4j-preimport/formal/` 为默认正式导入包。它物理合并 public 和 private 的全部已接纳节点、关系，合计 **482,939 个节点、969,095 条关系**，manifest.dependencies 为空；导入不再依赖另两包的 CSV。public/private 保留为来源分层和重建输入。
+
+formal 包含 46 个物种、38 份正式全球保护评估、53 个栖息地类别、79 个威胁类别、159,843 条合格观测，以及完整证据链。private/review 中的候选不参与合并。原始来源、rightsStatus、license 和 isPublic 值保持不变；合并不改变事实内容或把坐标自动设置为公开。
+
+正式包附带全量 GBIF 处置表、逐表数量、SHA-256 清单和独立质量报告；生成产物保存在本机，构建代码与汇总验收报告可由 Git 跟踪。
+
+```sh
+# 默认预检统一正式包；不会连接 Neo4j
+python3 data-pipeline/scripts/prepare/import_package.py
+
+# 单独验收正式包
+python3 data-pipeline/scripts/prepare/validate_package.py
+```
+
+下文 public/private 的内容数量仍描述各来源层；实际课程入库直接使用 formal。
+
 ## 1. 交付目录和数量
 
 项目根目录下 `data-pipeline/exports/neo4j-preimport/`：
@@ -72,7 +90,7 @@ Wikidata 的 46 条学名／名称候选、216 条其他声明保留 QID、GUID�
 以下命令从项目根目录运行。完整重建需要本机被忽略的 GBIF、IUCN 原档；无 API 密钥也可离线重建，不会联网重新采集。
 
 ```sh
-# 校验原档 → 重建清洗 → 构建双包 → 验收双包 → 运行测试
+# 校验原档 → 重建清洗 → 构建来源分层和正式包 → 分别验收 → 运行测试
 python3 data-pipeline/scripts/prepare/run_preimport.py
 
 # 仅复用当前清洗层，重新构建和验收
@@ -83,12 +101,12 @@ python3 data-pipeline/scripts/prepare/validate_package.py data-pipeline/exports/
 python3 data-pipeline/scripts/prepare/validate_package.py data-pipeline/exports/neo4j-preimport/private
 
 # 默认仅离线预检；不连接数据库
-python3 data-pipeline/scripts/prepare/import_package.py data-pipeline/exports/neo4j-preimport/public
+python3 data-pipeline/scripts/prepare/import_package.py
 ```
 
 CSV 不属于 neo4j-admin 的带类型表头格式：节点为 `id,labels,propertiesJson`，关系为 `sourceId,targetId,factKey,propertiesJson`；JSON 保存布尔、数值、列表等类型。请使用配套 Driver 适配器，不把 propertiesJson 当作一个字符串属性直接载入。实现不依赖 APOC。
 
-未来正式导入时，安装 `scripts/prepare/requirements-import.txt`，通过环境变量提供 NEO4J_URI、NEO4J_USERNAME、NEO4J_PASSWORD，可选 NEO4J_DATABASE，并在上述 importer 命令末尾显式加 `--execute`。私有包会先导入 public 依赖。当前任务没有执行此操作。
+未来正式导入时，安装 `scripts/prepare/requirements-import.txt`，通过环境变量提供 NEO4J_URI、NEO4J_USERNAME、NEO4J_PASSWORD，可选 NEO4J_DATABASE，并在上述 importer 命令末尾显式加 `--execute`。默认 formal 已包含全部已接纳数据，无须依赖导入；若显式指定旧 private 包，则仍先导入 public 依赖。当前任务没有执行此操作。
 
 导入器每批 500 行，节点使用 Entity.id MERGE，createdAt 仅首次写入；关系以 factKey MERGE。端点缺失导致事务回滚，不允许 MATCH 静默丢行。包校验和标记在首批前落下，失败可对同一包继续；相同包 ID 校验和变化会拒绝写入。运行单个串行导入任务，使用专用数据库。改变数据版本需创建新包版本或新数据库；本版不提供删除旧事实的增量迁移机制。
 
