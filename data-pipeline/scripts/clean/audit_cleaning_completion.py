@@ -19,9 +19,11 @@ def row_count(path):
 
 def main():
     mdd = report("mdd-cleaning.json")
+    mdd_aux = report("mdd-auxiliary-cleaning.json")
     regions = report("mdd-region-normalization.json")
     mapping = report("taxon-mapping.json")
     wikidata = report("wikidata-cleaning.json")
+    wd_claims = report("wikidata-claims-audit.json")
     gbif = report("gbif-cleaning.json")
     gbif_release = report("gbif-release-audit.json")
     collision = report("gbif-collision-audit.json")
@@ -30,6 +32,7 @@ def main():
     status_projection = report("conservation-status-projection.json")
     globi = report("globi-cleaning.json")
     traits = report("traits-cleaning.json")
+    trait_inventory = report("trait-field-inventory.json")
     core_path = ROOT / "data/processed/mdd-v2.5-core/manifest.json"
     core = json.loads(core_path.read_text())
     if core["counts"] != {"taxa": 63, "family": 1, "subfamilies": 2, "genera": 14, "species": 46, "regionClaims": 756}:
@@ -39,6 +42,10 @@ def main():
             raise RuntimeError(f"Core release checksum differs: {filename}")
     if not (mdd["species"] == mapping["mddSpecies"] == wikidata["mddSpecies"] == iucn["speciesIndexRows"] == 46):
         raise RuntimeError("Species counts disagree")
+    if mdd_aux["species"] != 46 or mdd_aux["subspeciesTextRows"] != 24:
+        raise RuntimeError("MDD auxiliary count differs")
+    if wd_claims["species"] != 46:
+        raise RuntimeError("Wikidata claim inventory count differs")
     if iucn_aligned["alignedLatestGlobal"] != iucn["directLatestGlobalAssessments"] + iucn_aligned["approvedAliasNameChange"]:
         raise RuntimeError("IUCN aligned assessment count differs")
     if status_projection["species"] != 46 or status_projection["projectionClasses"]["formal_iucn_global"] != iucn_aligned["alignedLatestGlobal"]:
@@ -54,6 +61,8 @@ def main():
         raise RuntimeError("GBIF collision count differs")
     if globi["inputRows"] != sum(globi["statusCounts"].values()) or traits["candidateValues"] != sum(traits["bySource"].values()):
         raise RuntimeError("Ecology candidate counts disagree")
+    if trait_inventory["totalCandidateCells"] != sum(trait_inventory["presentCellCounts"].values()):
+        raise RuntimeError("Trait field inventory count differs")
     blockers = {
         "taxonAndNameReviewSpecies": report("taxon-review.json")["queueRows"],
         "gbifAmbiguousOccurrenceRecords": gbif["reasonCounts"]["taxon_ambiguous"],
@@ -68,11 +77,12 @@ def main():
               "inputCoverage": {"mddSpecies": 46, "mddRegionClaims": regions["claims"],
                                 "gbifOccurrences": gbif["inputRecords"], "iucnSpeciesIndex": iucn["speciesIndexRows"],
                                 "iucnAlignedAssessments": iucn_aligned["alignedLatestGlobal"],
-                                "globiInteractions": globi["inputRows"], "selectedTraitValues": traits["candidateValues"]},
+                                "globiInteractions": globi["inputRows"], "selectedTraitValues": traits["candidateValues"],
+                                "allTraitCandidateCells": trait_inventory["totalCandidateCells"]},
               "remainingReview": blockers,
-              "additionalScope": ["MDD subspecies, type locality and free-text notes are preserved in raw but not curated",
-                                  "Wikidata non-name claims and media rights are not reviewed",
-                                  "EltonTraits and PanTHERIA fields outside the selected first-pass set are not normalized"],
+              "additionalScope": ["MDD subspecies text remains unparsed into validated taxa; type localities and notes are separated but not promoted to graph facts",
+                                  "Wikidata non-name claims are inventoried but media rights and taxon concepts are not approved",
+                                  "EltonTraits and PanTHERIA fields are inventoried; fields outside the selected first-pass set still lack semantic normalization"],
               "reason": "The implemented scope validates, but taxonomic concepts, ecological evidence, numerical context, publication rights and remaining source fields need further work"}
     REPORT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))

@@ -9,7 +9,8 @@
     "iucnSpeciesIndex": 46,
     "iucnAlignedAssessments": 38,
     "globiInteractions": 6400,
-    "selectedTraitValues": 744
+    "selectedTraitValues": 744,
+    "allTraitCandidateCells": 2031
   },
   "remainingReview": {
     "taxonAndNameReviewSpecies": 12,
@@ -21,9 +22,9 @@
     "gbifQualityAcceptedButPublicationUnapproved": 159843
   },
   "additionalScope": [
-    "MDD subspecies, type locality and free-text notes are preserved in raw but not curated",
-    "Wikidata non-name claims and media rights are not reviewed",
-    "EltonTraits and PanTHERIA fields outside the selected first-pass set are not normalized"
+    "MDD subspecies text remains unparsed into validated taxa; type localities and notes are separated but not promoted to graph facts",
+    "Wikidata non-name claims are inventoried but media rights and taxon concepts are not approved",
+    "EltonTraits and PanTHERIA fields are inventoried; fields outside the selected first-pass set still lack semantic normalization"
   ],
   "reason": "The implemented scope validates, but taxonomic concepts, ecological evidence, numerical context, publication rights and remaining source fields need further work"
 }

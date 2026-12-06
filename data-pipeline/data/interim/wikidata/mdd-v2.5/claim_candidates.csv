@@ -1,0 +1,217 @@
+mddId,mddName,qid,property,statementGuid,rank,valueRaw,referenceCount,reviewStatus,reason
+1005979,Acinonyx jubatus,Q23907,P18,q23907$54C08A6A-29E5-4DBE-8010-3AA004C104C1,normal,"""Cheetah (Acinonyx jubatus) female 2.jpg""",0,review,media_file_rights_unverified
+1005979,Acinonyx jubatus,Q23907,P18,Q23907$265D9225-767C-48A5-B1DC-88C785CC98F7,preferred,"""TheCheethcat.jpg""",0,review,media_file_rights_unverified
+1005979,Acinonyx jubatus,Q23907,P18,Q23907$000b2024-49fe-0858-6f18-187727b99c70,normal,"""Acinonyx.jubatus-1-ZOO.Olomouc.jpg""",0,review,media_file_rights_unverified
+1005979,Acinonyx jubatus,Q23907,P18,Q23907$d2430fd8-44b1-881a-7733-22d22abbf369,normal,"""Herberstein Gepard 029.jpg""",0,review,media_file_rights_unverified
+1005979,Acinonyx jubatus,Q23907,P141,q23907$98826355-A662-419B-BED4-AB236FE1778E,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005979,Acinonyx jubatus,Q23907,P171,Q23907$92935160-2DE8-4FCD-B3EB-88A3675B77D6,normal,"{""entity-type"": ""item"", ""numeric-id"": 481907, ""id"": ""Q481907""}",2,review,parent_taxon_concept_review
+1005979,Acinonyx jubatus,Q23907,P105,q23907$A646A91C-2C88-4F82-A639-605833F60668,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005980,Caracal auratus,Q134355622,P18,Q134355622$e1eed75e-4910-93ff-10d8-524b712b7ebd,normal,"""FelisAurataKeulemans.jpg""",0,review,media_file_rights_unverified
+1005980,Caracal auratus,Q134355622,P141,Q134355622$d53cc886-430e-8c93-c963-3f67c4aa51c1,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",0,review,secondary_conservation_status_no_assessment_scope
+1005980,Caracal auratus,Q134355622,P171,Q134355622$6164B40C-6A91-4204-880D-57DEF7E9652E,normal,"{""entity-type"": ""item"", ""numeric-id"": 2937805, ""id"": ""Q2937805""}",0,review,parent_taxon_concept_review
+1005980,Caracal auratus,Q134355622,P105,Q134355622$2DFA1B52-BAA7-4D56-9D68-42D21C71A904,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005981,Caracal caracal,Q30847,P18,q30847$6AED7511-D551-4B37-AD0D-8EC6C15CB5CC,normal,"""Caracal Caracal-001.jpg""",0,review,media_file_rights_unverified
+1005981,Caracal caracal,Q30847,P18,Q30847$3A146DE7-0EE7-4596-A99B-B37F50A0ADE4,normal,"""Lightmatter caracal.jpg""",0,review,media_file_rights_unverified
+1005981,Caracal caracal,Q30847,P141,q30847$D413C08E-E96F-4836-8715-00F5E6A388CB,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005981,Caracal caracal,Q30847,P171,Q30847$721AC9FB-8803-44AC-8B79-AE1159E17D3A,normal,"{""entity-type"": ""item"", ""numeric-id"": 2937805, ""id"": ""Q2937805""}",2,review,parent_taxon_concept_review
+1005981,Caracal caracal,Q30847,P105,q30847$FDEDA0FE-DE56-4602-9B5F-AF8A0BD99EF5,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005982,Catopuma badia,Q23772801,P18,Q23772801$3cfdb9c5-484b-6812-bc86-60e75e9631e5,normal,"""Bay cat 1 Jim Sanderson-cropped.jpg""",0,review,media_file_rights_unverified
+1005982,Catopuma badia,Q23772801,P141,Q23772801$26b0f858-47d7-6a7f-0783-d39b5a43b26b,normal,"{""entity-type"": ""item"", ""numeric-id"": 96377276, ""id"": ""Q96377276""}",1,review,secondary_conservation_status_no_assessment_scope
+1005982,Catopuma badia,Q23772801,P171,Q23772801$b8445f4d-4c98-5d72-1c03-c66984893753,normal,"{""entity-type"": ""item"", ""numeric-id"": 1419858, ""id"": ""Q1419858""}",0,review,parent_taxon_concept_review
+1005982,Catopuma badia,Q23772801,P105,Q23772801$4956b3ef-4da9-4663-a30c-5126dbbdfb95,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005983,Catopuma temminckii,Q23772769,P18,Q23772769$CDA1F527-3561-4EC6-924E-1D039D08EF09,preferred,"""Asian Golden cat.jpg""",0,review,media_file_rights_unverified
+1005983,Catopuma temminckii,Q23772769,P18,Q23772769$8397b1b1-4c0e-5748-d1cf-c6f1258382ce,normal,"""Asian golden cat at Edinburgh Zoo (cropped).jpg""",0,review,media_file_rights_unverified
+1005983,Catopuma temminckii,Q23772769,P141,Q23772769$0e01aa80-4f71-bfd3-cdfd-ed1136d73e47,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1005983,Catopuma temminckii,Q23772769,P141,Q23772769$BBC6B8AE-E633-4B13-AD4A-07AD0E0617DF,preferred,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005983,Catopuma temminckii,Q23772769,P171,Q23772769$ed0ebe41-4164-5f79-e6e8-4230e2b9031d,normal,"{""entity-type"": ""item"", ""numeric-id"": 1419858, ""id"": ""Q1419858""}",0,review,parent_taxon_concept_review
+1005983,Catopuma temminckii,Q23772769,P105,Q23772769$cabc2595-4497-8001-c6a8-06f653d3feb4,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",1,review,rank_taxon_concept_review
+1005984,Felis bieti,Q204322,P18,Q204322$3370c191-867c-4c80-a341-7eb45a5ec838,normal,"""Chinese Mountain Cat (Felis Bieti) in XiNing Wild Zoo 2.jpg""",0,review,media_file_rights_unverified
+1005984,Felis bieti,Q204322,P141,q204322$41C536C3-8153-4BF9-8D31-AD4CF5E31829,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005984,Felis bieti,Q204322,P171,q204322$d254d2ad-43d8-6d22-8733-5d28bb1a0262,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005984,Felis bieti,Q204322,P105,q204322$0B503C57-8A21-4B98-AEAC-2B6908899343,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1005985,Felis catus,Q20980826,P18,Q20980826$DF5E3A22-21F5-4971-90EB-5CCD7CF197F7,normal,"""Cat November 2010-1a.jpg""",0,review,media_file_rights_unverified
+1005985,Felis catus,Q20980826,P171,Q20980826$35fa9398-497e-c3ee-1ad6-b95ea1fef9ad,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005985,Felis catus,Q20980826,P105,Q20980826$b6c8770f-4bf3-6b08-68c3-94b549c10c4f,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",1,review,rank_taxon_concept_review
+1005986,Felis chaus,Q42623,P18,Q42623$4c34e183-4bdd-9924-d3d0-77206448fba2,normal,"""FelisChausMunsiari1.jpg""",0,review,media_file_rights_unverified
+1005986,Felis chaus,Q42623,P141,q42623$D40C8DA6-8D53-4E58-AB20-8FBBADA90F0B,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005986,Felis chaus,Q42623,P171,Q42623$1A59F0C2-D7BA-4C4A-BD5C-D5511236BBDE,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005986,Felis chaus,Q42623,P105,q42623$10BE6525-3C61-4294-91DD-FD26F9F44DB0,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1005987,Felis lybica,Q47482585,P18,Q47482585$7F847D7E-22A9-4FBD-A1D9-A1E18C4D5015,normal,"""Parc des Felins Chat de Gordoni 28082013 2.jpg""",0,review,media_file_rights_unverified
+1005987,Felis lybica,Q47482585,P18,Q47482585$177039e9-4852-81e7-8ba7-6851957591fe,normal,"""Felis silvestris lybica 1.jpg""",0,review,media_file_rights_unverified
+1005987,Felis lybica,Q47482585,P141,Q47482585$234F90A6-D4EE-4120-8D4B-A8DD9193F19D,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005987,Felis lybica,Q47482585,P171,Q47482585$aeec4ed5-4eb6-6a21-957f-51d3c3614d40,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",0,review,parent_taxon_concept_review
+1005987,Felis lybica,Q47482585,P105,Q47482585$8b6ce757-409d-13aa-2fb8-2b83871798c5,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005988,Felis margarita,Q175329,P18,Q175329$9A75ED3B-C8F2-4E5E-A009-DC08E4EFFEBF,normal,"""SandCat12.jpg""",0,review,media_file_rights_unverified
+1005988,Felis margarita,Q175329,P141,q175329$15737CB7-C13D-448E-9439-9B1992DE1A98,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005988,Felis margarita,Q175329,P171,Q175329$91C772C7-99A5-45B4-85A8-B6942FCAF8BF,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005988,Felis margarita,Q175329,P105,q175329$7F0F1758-6D27-4F10-B96D-8DEB61B689FB,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005989,Felis nigripes,Q204814,P18,q204814$3A00443A-668D-4D77-A360-9B7D672F87D6,normal,"""Zoo Wuppertal Schwarzfusskatze.jpg""",0,review,media_file_rights_unverified
+1005989,Felis nigripes,Q204814,P141,q204814$28C32AEC-D7D3-481A-8E69-8B329C67C88A,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005989,Felis nigripes,Q204814,P171,Q204814$A0856690-89D3-4FE5-95E2-FE36589C8795,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005989,Felis nigripes,Q204814,P105,q204814$F835CE55-FECC-4478-BFF8-BB6B713435AB,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005990,Felis silvestris,Q43576,P18,q43576$91EC0EDA-92D9-4780-8D87-7A4A2E631BE0,normal,"""Wildcat at British Wildlife Centre.jpg""",0,review,media_file_rights_unverified
+1005990,Felis silvestris,Q43576,P18,Q43576$AAC26CC3-5A8A-4FA8-ADC3-ECB73500DE72,normal,"""Wildkatze 002.jpg""",0,review,media_file_rights_unverified
+1005990,Felis silvestris,Q43576,P18,Q43576$43d54116-43d0-fe2b-6bbb-41800b9428f6,preferred,"""Felis silvestris silvestris Luc Viatour.jpg""",0,review,media_file_rights_unverified
+1005990,Felis silvestris,Q43576,P141,Q43576$1341BF4B-F570-4B15-916A-A286867F6280,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005990,Felis silvestris,Q43576,P171,q43576$1A096309-7115-49B9-8E52-376D9A74A420,normal,"{""entity-type"": ""item"", ""numeric-id"": 228283, ""id"": ""Q228283""}",2,review,parent_taxon_concept_review
+1005990,Felis silvestris,Q43576,P105,q43576$92665DA0-C0C5-42BB-9303-433F4984DBCB,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1005991,Herpailurus yagouaroundi,Q27450846,P18,Q27450846$866abed2-48c1-b4af-e7c1-d4b353c9fe7e,normal,"""Herpailurus yagouaroundi 26409745.jpeg""",0,review,media_file_rights_unverified
+1005991,Herpailurus yagouaroundi,Q27450846,P141,Q27450846$70C296F2-DCD5-4415-A54F-F346DEA3DC10,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005991,Herpailurus yagouaroundi,Q27450846,P141,Q27450846$9014BAE0-12CB-4909-B448-CD20F653F659,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",0,review,secondary_conservation_status_no_assessment_scope
+1005991,Herpailurus yagouaroundi,Q27450846,P171,Q27450846$584b21c9-4298-b476-0536-e5c763c2ad0a,normal,"{""entity-type"": ""item"", ""numeric-id"": 27450850, ""id"": ""Q27450850""}",0,review,parent_taxon_concept_review
+1005991,Herpailurus yagouaroundi,Q27450846,P105,Q27450846$7d104aa4-48af-c699-9e43-c4ff5dacde29,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005992,Leopardus braccatus,Q133763,P18,Q133763$F9865D9B-5BE3-4BE9-8DD7-159BE003191E,normal,"""Novos mamíferos são as atrações do mês no Jardim Zoológico.jpg""",0,review,media_file_rights_unverified
+1005992,Leopardus braccatus,Q133763,P171,Q133763$BC0D6104-10C1-4FC9-B83A-366B9E397AF5,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1005992,Leopardus braccatus,Q133763,P105,Q133763$1C441FCE-77AE-4C7A-B38C-B8E53A7BA919,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005993,Leopardus colocola,Q210314,P18,Q210314$3f778087-4b45-45cf-8962-5d144e730e5c,normal,"""Lydekker - Colocolo.JPG""",0,review,media_file_rights_unverified
+1005993,Leopardus colocola,Q210314,P18,Q210314$3d8d14ac-46f9-040b-ae16-109a1b33f039,preferred,"""Gato palheiro no Zoológico de Brasília março de 2025.jpg""",0,review,media_file_rights_unverified
+1005993,Leopardus colocola,Q210314,P141,Q210314$67860187-470A-4680-8C18-0F301F40E746,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1005993,Leopardus colocola,Q210314,P171,Q210314$49650C60-842C-4E47-BB0E-1422D1C18F1A,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1005993,Leopardus colocola,Q210314,P105,Q210314$4A43BCFC-BD20-42A2-8978-01792A9002E5,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006000,Leopardus fasciatus,Q123039002,P18,Q123039002$bb59f9f7-4d1b-2309-7447-edbc53837fb2,normal,"""Uruguayan Pantanal Cat imported from iNaturalist photo 117171659 on 2 August 2024.jpg""",0,review,media_file_rights_unverified
+1006000,Leopardus fasciatus,Q123039002,P171,Q123039002$4df5b7bf-4a4e-320a-33be-35dd1a86ed4d,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",0,review,parent_taxon_concept_review
+1006000,Leopardus fasciatus,Q123039002,P105,Q123039002$3c17a66f-4cf9-d460-ce6c-41e59db7dd4c,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005995,Leopardus garleppi,Q96575311,P18,Q96575311$ab64d952-4323-ece6-149c-36d45276efb0,normal,"""Leopardus garleppi.jpg""",0,review,media_file_rights_unverified
+1005995,Leopardus garleppi,Q96575311,P171,Q96575311$c9f07847-4194-9127-9065-b53306ace432,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",0,review,parent_taxon_concept_review
+1005995,Leopardus garleppi,Q96575311,P105,Q96575311$b759537c-41c6-e506-ba73-82818fce9153,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005996,Leopardus geoffroyi,Q42682,P18,q42682$132151C0-AFCF-44B8-8F56-A600B2D85FC2,normal,"""Geoffrey'sCat2.jpg""",0,review,media_file_rights_unverified
+1005996,Leopardus geoffroyi,Q42682,P18,Q42682$f536dfff-42b9-cd45-4894-39da7ea03a54,normal,"""Leopardus geoffroyi 118958505.jpg""",0,review,media_file_rights_unverified
+1005996,Leopardus geoffroyi,Q42682,P141,q42682$BCC2095D-4B97-4281-841F-5AB8FC12EBF4,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005996,Leopardus geoffroyi,Q42682,P171,Q42682$2DA82026-9C8A-4A9D-A4DA-7A4BDF014605,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1005996,Leopardus geoffroyi,Q42682,P171,Q42682$7635cc58-43d8-1501-4d9b-dd4eb32e6193,normal,"{""entity-type"": ""item"", ""numeric-id"": 2569639, ""id"": ""Q2569639""}",0,review,parent_taxon_concept_review
+1005996,Leopardus geoffroyi,Q42682,P105,q42682$FE54D28F-40FC-4B45-868C-34FBA32D8B34,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005997,Leopardus guigna,Q211042,P18,q211042$45D70F2C-9189-4E48-B1D5-82489E81BEEB,normal,"""Leopardus guigna.jpeg""",0,review,media_file_rights_unverified
+1005997,Leopardus guigna,Q211042,P18,Q211042$a5ace422-4dbb-937d-b595-5429acd78bd4,normal,"""Guigna Jim Sanderson cropped.JPG""",0,review,media_file_rights_unverified
+1005997,Leopardus guigna,Q211042,P141,q211042$2A54AAC6-B6F6-4F78-92E1-29765FE366DE,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005997,Leopardus guigna,Q211042,P141,Q211042$6FC63575-E586-4974-86D2-DDDD72BCE16A,preferred,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1005997,Leopardus guigna,Q211042,P171,Q211042$3713F537-74BC-4C32-AFD9-D5A621E8B7C8,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1005997,Leopardus guigna,Q211042,P171,Q211042$34ea5799-4d8d-6977-037b-59c239b992ec,normal,"{""entity-type"": ""item"", ""numeric-id"": 2569639, ""id"": ""Q2569639""}",0,review,parent_taxon_concept_review
+1005997,Leopardus guigna,Q211042,P105,q211042$55969619-489D-4F55-BDD0-895BA65D2357,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1005998,Leopardus guttulus,Q16590235,P18,Q16590235$662ee68b-495c-9e30-92a2-a5b41fdc6c01,normal,"""Leopardus guttulus-REBIO Municipal da Serra do Japi-Marcelo Figueiroa(001).jpg""",0,review,media_file_rights_unverified
+1005998,Leopardus guttulus,Q16590235,P141,Q16590235$7BD1B2A2-6B72-404D-BC96-D704A46AC502,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1005998,Leopardus guttulus,Q16590235,P171,Q16590235$1573162a-02e0-475d-ab32-6be372e11f3c,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",0,review,parent_taxon_concept_review
+1005998,Leopardus guttulus,Q16590235,P171,Q16590235$79fb11e9-4b35-7581-587e-c6926a2fd7d2,normal,"{""entity-type"": ""item"", ""numeric-id"": 2569639, ""id"": ""Q2569639""}",0,review,parent_taxon_concept_review
+1005998,Leopardus guttulus,Q16590235,P105,Q16590235$90d04687-621b-4156-84c1-1d44e4cf84cd,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1005999,Leopardus jacobita,Q213047,P18,q213047$691AB4A3-C800-438E-B9C7-D085D466643F,normal,"""Andean cat 1 Jim Sanderson.jpg""",0,review,media_file_rights_unverified
+1005999,Leopardus jacobita,Q213047,P18,Q213047$69f8f465-448e-9a21-ae5f-7d9c0be02e9e,normal,"""Gato andino.jpg""",0,review,media_file_rights_unverified
+1005999,Leopardus jacobita,Q213047,P141,q213047$441CA2AF-9239-43A5-97FC-5D09682AD171,normal,"{""entity-type"": ""item"", ""numeric-id"": 96377276, ""id"": ""Q96377276""}",1,review,secondary_conservation_status_no_assessment_scope
+1005999,Leopardus jacobita,Q213047,P171,Q213047$8B70989D-B971-4E62-B2FE-2E8413E86D22,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1005999,Leopardus jacobita,Q213047,P105,q213047$18F6F334-C809-4D99-9C17-0641DB293202,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006001,Leopardus pajeros,Q311417,P18,q311417$939AD558-879B-415C-88A0-704297EC4DF2,normal,"""Leopardus pajeros 20101006.jpg""",0,review,media_file_rights_unverified
+1006001,Leopardus pajeros,Q311417,P18,Q311417$BA01FC04-7371-4FC3-ACD5-C9EF882D990F,normal,"""Catpampaspajeros.png""",0,review,media_file_rights_unverified
+1006001,Leopardus pajeros,Q311417,P171,Q311417$8B8A8988-0431-4D3D-851C-0CB7FE4951A5,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1006001,Leopardus pajeros,Q311417,P105,Q311417$5BB26EA0-E3FD-4EE9-93B3-9E924969C419,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006002,Leopardus pardalis,Q33261,P18,q33261$86B51FDB-1D8F-4FAE-83C1-05EFF991D544,preferred,"""081 Ocelot in Encontro das Águas State Park Photo by Giles Laurent.jpg""",0,review,media_file_rights_unverified
+1006002,Leopardus pardalis,Q33261,P18,Q33261$B9F3D60B-2038-4050-8CEC-1FB90102A4AF,normal,"""Ocelot 01.jpg""",0,review,media_file_rights_unverified
+1006002,Leopardus pardalis,Q33261,P141,q33261$607835C0-7B41-4640-B33E-B7CA4CE37E8C,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006002,Leopardus pardalis,Q33261,P171,Q33261$69D283B1-9D22-4958-B881-987BB1114490,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1006002,Leopardus pardalis,Q33261,P105,q33261$2F64599F-52A3-4472-A61D-1B617F8F631A,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006848,Leopardus pardinoides,Q124399735,P18,Q124399735$a62c0522-4000-3b31-3cf4-65228c831844,normal,"""Leopardus pardinoides 338585769.jpg""",0,review,media_file_rights_unverified
+1006848,Leopardus pardinoides,Q124399735,P141,Q124399735$DF3298E3-9C4A-4D40-9B16-64128EF19C90,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",0,review,secondary_conservation_status_no_assessment_scope
+1006848,Leopardus pardinoides,Q124399735,P171,Q124399735$bbb37ba8-4f41-f481-9500-6a5eecc4de96,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",0,review,parent_taxon_concept_review
+1006848,Leopardus pardinoides,Q124399735,P171,Q124399735$30bafa45-42f6-b9b7-099d-7d4280bfa10a,normal,"{""entity-type"": ""item"", ""numeric-id"": 2569639, ""id"": ""Q2569639""}",0,review,parent_taxon_concept_review
+1006848,Leopardus pardinoides,Q124399735,P105,Q124399735$6e71888e-4167-c0f1-2e6f-d661eb614110,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1006003,Leopardus tigrinus,Q205948,P18,q205948$A2FC8C9A-970B-4D6D-ACAF-D1C99CAB1430,normal,"""Snethlage's Tigrina imported from iNaturalist photo 354017009 on 2 August 2024 (cropped).jpg""",0,review,media_file_rights_unverified
+1006003,Leopardus tigrinus,Q205948,P141,q205948$EFA52F77-E286-4063-B7EE-E66E29830102,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006003,Leopardus tigrinus,Q205948,P171,Q205948$620C932E-FBE3-498A-B42E-747F72C513A2,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1006003,Leopardus tigrinus,Q205948,P171,Q205948$915c74ca-4315-4b91-78ae-a0a01257b94e,normal,"{""entity-type"": ""item"", ""numeric-id"": 2569639, ""id"": ""Q2569639""}",0,review,parent_taxon_concept_review
+1006003,Leopardus tigrinus,Q205948,P105,q205948$3935D4A9-D25C-4F14-BDFC-2B0A57606B1C,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006004,Leopardus wiedii,Q192421,P18,q192421$FCA2D0D2-4480-4170-A2B9-F5C16B78572B,preferred,"""Margay in Costa Rica.jpg""",0,review,media_file_rights_unverified
+1006004,Leopardus wiedii,Q192421,P18,Q192421$b7ae32e7-4329-7a9f-a181-e531f45245ee,normal,"""Tika2009Jan24.jpg""",0,review,media_file_rights_unverified
+1006004,Leopardus wiedii,Q192421,P141,q192421$563E4CDB-937A-4BE3-A7C9-EC4ABC947D5B,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1006004,Leopardus wiedii,Q192421,P171,Q192421$A20B1B97-B275-43BE-9FF3-738A637263D1,normal,"{""entity-type"": ""item"", ""numeric-id"": 318414, ""id"": ""Q318414""}",2,review,parent_taxon_concept_review
+1006004,Leopardus wiedii,Q192421,P105,q192421$375CB406-27D0-405E-80E9-74A281FE13A7,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006005,Leptailurus serval,Q42699,P18,Q42699$6e13c413-464c-d619-b8cc-e02e6ca3b36a,preferred,"""Leptailurus serval 61666728, crop.jpg""",0,review,media_file_rights_unverified
+1006005,Leptailurus serval,Q42699,P18,Q42699$8ee0bdd6-4267-bb42-5b92-3530dd9e7f8d,normal,"""Leptailurus serval ssp. serval.jpg""",0,review,media_file_rights_unverified
+1006005,Leptailurus serval,Q42699,P18,Q42699$04d69cb4-4070-6100-74c0-d1f99ab8c08f,normal,"""Leptailurus serval lipostictus 684102757.jpg""",0,review,media_file_rights_unverified
+1006005,Leptailurus serval,Q42699,P18,Q42699$a2514eb7-4623-de91-57a1-d47ab21f6a11,normal,"""Serval - side (square).jpg""",0,review,media_file_rights_unverified
+1006005,Leptailurus serval,Q42699,P141,q42699$432AED07-E753-4044-957B-0B958D120AEC,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006005,Leptailurus serval,Q42699,P171,Q42699$C919F9FD-DAC2-4D2F-A07A-5CE73C330C91,normal,"{""entity-type"": ""item"", ""numeric-id"": 10859013, ""id"": ""Q10859013""}",2,review,parent_taxon_concept_review
+1006005,Leptailurus serval,Q42699,P105,q42699$B1B6DB80-19B2-4BF8-8DB0-2FA93FB02452,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006006,Lynx canadensis,Q146457,P18,q146457$84D2761B-DCC2-41CB-A854-5EEA64A1B314,normal,"""Canada lynx by Michael Zahra.jpg""",0,review,media_file_rights_unverified
+1006006,Lynx canadensis,Q146457,P18,Q146457$E049C7F0-08D0-4843-84AE-3FD303549A54,normal,"""Lynx-canadensis.jpg""",0,review,media_file_rights_unverified
+1006006,Lynx canadensis,Q146457,P141,q146457$72DECB20-7F0B-45E7-8DA3-BF0F473819B1,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006006,Lynx canadensis,Q146457,P171,Q146457$19BE8622-EB53-4F0F-ADD3-4571632B03C6,normal,"{""entity-type"": ""item"", ""numeric-id"": 677014, ""id"": ""Q677014""}",2,review,parent_taxon_concept_review
+1006006,Lynx canadensis,Q146457,P105,q146457$826BD923-B67C-4885-BA22-6FA781C90D10,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006007,Lynx lynx,Q43375,P18,q43375$6B892202-0AEA-4261-A222-85DAE38791AD,normal,"""Lynx lynx poing.jpg""",0,review,media_file_rights_unverified
+1006007,Lynx lynx,Q43375,P18,Q43375$80a44019-4dd8-1aff-54b1-2ccde034c19e,preferred,"""Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg""",0,review,media_file_rights_unverified
+1006007,Lynx lynx,Q43375,P18,Q43375$4cdec656-4d0c-3a97-37d0-23cb49182d7a,normal,"""Lynx lynx 1 (Martin Mecnarowski) (cropped).jpg""",0,review,media_file_rights_unverified
+1006007,Lynx lynx,Q43375,P141,q43375$5AAF3C74-BA37-4B00-B5A4-68A9A4088CD6,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006007,Lynx lynx,Q43375,P171,Q43375$402A02FB-8C9B-4F42-97F6-050110739845,normal,"{""entity-type"": ""item"", ""numeric-id"": 677014, ""id"": ""Q677014""}",2,review,parent_taxon_concept_review
+1006007,Lynx lynx,Q43375,P105,q43375$66E4D3AD-9489-48BB-9AC0-DF81A3822B30,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006008,Lynx pardinus,Q129727,P18,q129727$EB938E18-95BE-4BC8-ABF5-58CB66BE3821,normal,"""Lince ibérico (Lynx pardinus), Almuradiel, Ciudad Real, España, 2021-12-19, DD 07.jpg""",0,review,media_file_rights_unverified
+1006008,Lynx pardinus,Q129727,P141,q129727$D168F222-B50B-42E3-8DF1-D6E5F12FD551,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006008,Lynx pardinus,Q129727,P171,Q129727$0A304C2F-F1BF-48AF-93D3-C0192F0C334B,normal,"{""entity-type"": ""item"", ""numeric-id"": 677014, ""id"": ""Q677014""}",2,review,parent_taxon_concept_review
+1006008,Lynx pardinus,Q129727,P105,q129727$BA0DCA37-8312-48ED-8339-57407873D93C,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006009,Lynx rufus,Q131907,P18,q131907$63E3485F-478E-4618-B1DA-4C15E530D2DA,normal,"""Bobcat at Columbus Zoo Boo.jpg""",0,review,media_file_rights_unverified
+1006009,Lynx rufus,Q131907,P141,q131907$9DD4ACDF-8DDE-424D-A1EC-BEB8DD3AF456,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006009,Lynx rufus,Q131907,P171,Q131907$10B1A024-CF43-4AA4-BEB7-DFE31269C3AC,normal,"{""entity-type"": ""item"", ""numeric-id"": 677014, ""id"": ""Q677014""}",2,review,parent_taxon_concept_review
+1006009,Lynx rufus,Q131907,P105,q131907$50B0C78B-A6AE-4DB3-AA85-A125BC39BE9B,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006010,Otocolobus manul,Q166794,P18,q166794$69B60D78-92C8-426A-A290-BC512B60F44B,normal,"""WhfPallasCat.JPG""",0,review,media_file_rights_unverified
+1006010,Otocolobus manul,Q166794,P18,Q166794$B6968E53-3493-4EBD-BA92-D76958B106AC,normal,"""Otocolobus manul -Zurich Zoo-8a.jpg""",0,review,media_file_rights_unverified
+1006010,Otocolobus manul,Q166794,P141,q166794$9180DC3C-3449-48A7-9370-88D0F62417A1,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006010,Otocolobus manul,Q166794,P171,Q166794$96C38AAA-1C65-4BA7-B36E-B8E933640B9F,normal,"{""entity-type"": ""item"", ""numeric-id"": 19819898, ""id"": ""Q19819898""}",1,review,parent_taxon_concept_review
+1006010,Otocolobus manul,Q166794,P105,q166794$E079F6D5-9D7D-41F6-BC29-FD8AB7F5CAA8,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",1,review,rank_taxon_concept_review
+1006011,Pardofelis marmorata,Q80191,P18,Q80191$119BB5FF-47C7-4673-972D-028DEB276C86,normal,"""Marbled cat borneo.jpg""",0,review,media_file_rights_unverified
+1006011,Pardofelis marmorata,Q80191,P141,q80191$2A9EEF8C-C50B-4A87-85FA-24EFF065C9BD,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1006011,Pardofelis marmorata,Q80191,P171,Q80191$A78DD8C0-D4B5-4C87-A752-14EDCB53A383,normal,"{""entity-type"": ""item"", ""numeric-id"": 134690, ""id"": ""Q134690""}",2,review,parent_taxon_concept_review
+1006011,Pardofelis marmorata,Q80191,P105,q80191$3F530B43-552F-4A47-8A92-5375C6221C7A,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006012,Prionailurus bengalensis,Q42627,P18,Q42627$a8c361d6-485c-95a2-b505-c0020ca839df,normal,"""Close-up of a Leopard Cat in Sundarban.jpg""",0,review,media_file_rights_unverified
+1006012,Prionailurus bengalensis,Q42627,P141,q42627$7279D329-DF20-4E93-8887-5585831FA0D5,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006012,Prionailurus bengalensis,Q42627,P171,Q42627$78c791ac-48e0-c9ac-c17c-8b9dbc61e303,normal,"{""entity-type"": ""item"", ""numeric-id"": 42592, ""id"": ""Q42592""}",2,review,parent_taxon_concept_review
+1006012,Prionailurus bengalensis,Q42627,P105,q42627$A5DF2C06-99EB-4F23-B7B7-991DFC91CC34,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006013,Prionailurus javanensis,Q30693726,P18,Q30693726$F1599034-53CA-478A-B086-3F8021A9CF64,normal,"""Lydekker - Leopard Cat (Javan variety).JPG""",0,review,media_file_rights_unverified
+1006013,Prionailurus javanensis,Q30693726,P18,Q30693726$10d212ab-4fd3-5bf7-c49a-4e778e634148,preferred,"""Sunda Leopard Cat (Sabah, Borneo).jpg""",0,review,media_file_rights_unverified
+1006013,Prionailurus javanensis,Q30693726,P171,Q30693726$5668e02f-4adf-52aa-a813-2d7e3be11fb8,normal,"{""entity-type"": ""item"", ""numeric-id"": 42592, ""id"": ""Q42592""}",0,review,parent_taxon_concept_review
+1006013,Prionailurus javanensis,Q30693726,P105,Q30693726$0a3cb8cd-445b-ac8f-4831-e0c0cc52ddd2,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1006014,Prionailurus planiceps,Q274177,P18,q274177$44BA1CA1-B731-48EE-B2BE-BC0075E1F7E1,normal,"""Flat-headed cat 1 Jim Sanderson 2.jpg""",0,review,media_file_rights_unverified
+1006014,Prionailurus planiceps,Q274177,P18,Q274177$C01FD608-4EF9-4EA4-9289-86FC9381FB28,normal,"""Prionailurus planiceps cropped.png""",0,review,media_file_rights_unverified
+1006014,Prionailurus planiceps,Q274177,P141,q274177$ACA71187-335E-4EC7-A70B-A7B8B1FDAF17,normal,"{""entity-type"": ""item"", ""numeric-id"": 96377276, ""id"": ""Q96377276""}",1,review,secondary_conservation_status_no_assessment_scope
+1006014,Prionailurus planiceps,Q274177,P171,Q274177$06CCE781-68E9-4608-BAF0-B7E87A266D8C,normal,"{""entity-type"": ""item"", ""numeric-id"": 42592, ""id"": ""Q42592""}",2,review,parent_taxon_concept_review
+1006014,Prionailurus planiceps,Q274177,P105,q274177$08EC1E6C-3838-48E3-8F71-0E1E48AF34ED,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006015,Prionailurus rubiginosus,Q309274,P18,q309274$D1F8FB64-5B2D-4416-B7E3-76F3B54020FC,normal,"""Rostkatze.JPG""",0,review,media_file_rights_unverified
+1006015,Prionailurus rubiginosus,Q309274,P141,q309274$C03336B5-F5AB-4EEC-A6A0-22F62AC325A7,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1006015,Prionailurus rubiginosus,Q309274,P171,Q309274$BC358DE7-0897-45F6-A9B7-2DF2057841A0,normal,"{""entity-type"": ""item"", ""numeric-id"": 42592, ""id"": ""Q42592""}",2,review,parent_taxon_concept_review
+1006015,Prionailurus rubiginosus,Q309274,P105,q309274$CAED6519-329A-4638-87CF-4D4B5DB965BD,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006016,Prionailurus viverrinus,Q190674,P18,q190674$EC609300-3A7E-4A3E-9095-7F2F641D0EF4,normal,"""Prionailurus viverrinus 01.jpg""",0,review,media_file_rights_unverified
+1006016,Prionailurus viverrinus,Q190674,P141,q190674$F3B32769-4141-4A45-ABB4-0DA826455EC3,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006016,Prionailurus viverrinus,Q190674,P171,Q190674$B3053784-91F7-45A2-8A41-4AE9D87447ED,normal,"{""entity-type"": ""item"", ""numeric-id"": 42592, ""id"": ""Q42592""}",2,review,parent_taxon_concept_review
+1006016,Prionailurus viverrinus,Q190674,P105,q190674$2E588DA6-08F5-4010-A0FF-330C38000371,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006017,Puma concolor,Q35255,P18,Q35255$66688f1c-44b8-be21-908e-d2259a1ab702,normal,"""Puma - 49044464307.jpg""",0,review,media_file_rights_unverified
+1006017,Puma concolor,Q35255,P141,q35255$6F08ABE8-1DC6-4EA5-AD03-32B2FC720D71,normal,"{""entity-type"": ""item"", ""numeric-id"": 211005, ""id"": ""Q211005""}",1,review,secondary_conservation_status_no_assessment_scope
+1006017,Puma concolor,Q35255,P171,Q35255$D9BDE3FB-DEA4-42A3-A3D0-CAFD39EF231B,normal,"{""entity-type"": ""item"", ""numeric-id"": 270748, ""id"": ""Q270748""}",2,review,parent_taxon_concept_review
+1006017,Puma concolor,Q35255,P105,q35255$06916722-BD0C-4D88-B08B-7CDC67D2F7E8,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006018,Neofelis diardi,Q275163,P18,Q275163$4F9AF274-21E7-4688-82C2-D76D8AF1AD6C,normal,"""Borneo clouded leopard.jpg""",0,review,media_file_rights_unverified
+1006018,Neofelis diardi,Q275163,P141,q275163$BCBE7147-0B87-4AF0-98BB-8DA11D5124C2,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006018,Neofelis diardi,Q275163,P171,Q275163$33AF25D7-EA43-4D48-AB87-83B15C01C299,normal,"{""entity-type"": ""item"", ""numeric-id"": 269871, ""id"": ""Q269871""}",0,review,parent_taxon_concept_review
+1006018,Neofelis diardi,Q275163,P105,q275163$36F57073-2CA9-42FF-8D86-ADD75E5E6A80,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",0,review,rank_taxon_concept_review
+1006019,Neofelis nebulosa,Q36135,P18,q36135$534198D6-8625-412F-B7B0-47DC0C8B2573,normal,"""Clouded Leopard (205918213).jpeg""",0,review,media_file_rights_unverified
+1006019,Neofelis nebulosa,Q36135,P141,q36135$B0B0E462-FB6B-465F-AE9E-DB0DA9EBEA08,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006019,Neofelis nebulosa,Q36135,P171,Q36135$61AFB44B-1442-43DA-9477-778F920B5D22,normal,"{""entity-type"": ""item"", ""numeric-id"": 269871, ""id"": ""Q269871""}",2,review,parent_taxon_concept_review
+1006019,Neofelis nebulosa,Q36135,P105,q36135$8A4B7EB6-E0CA-46D2-BA99-D88295F9C2E1,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006020,Panthera leo,Q140,P18,q140$5903FDF3-DBBD-4527-A738-450EAEAA45CB,normal,"""Lion in masai mara.jpg""",0,review,media_file_rights_unverified
+1006020,Panthera leo,Q140,P18,Q140$4da15225-f7dc-4942-a685-0669e5d3af14,normal,"""Okonjima Lioness.jpg""",0,review,media_file_rights_unverified
+1006020,Panthera leo,Q140,P18,Q140$57c6625a-4c91-89e6-df8f-9fa3f00699a6,preferred,"""PZ lion pride.jpg""",0,review,media_file_rights_unverified
+1006020,Panthera leo,Q140,P141,q140$B12A2FD5-692F-4D9A-8FC7-144AA45A16F8,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006020,Panthera leo,Q140,P171,q140$C1CA40D8-39C3-4DB4-B763-207A22796D85,normal,"{""entity-type"": ""item"", ""numeric-id"": 127960, ""id"": ""Q127960""}",1,review,parent_taxon_concept_review
+1006020,Panthera leo,Q140,P105,q140$CD2903E5-743A-4B4F-AE9E-9C0C83426B11,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",1,review,rank_taxon_concept_review
+1006021,Panthera onca,Q35694,P18,Q35694$9b0765d6-42bc-fe55-e8c0-fcdef6d6ad25,preferred,"""Onça-pintada-PE Encontro das Águas-Thiagomarcelcampi(001).jpg""",0,review,media_file_rights_unverified
+1006021,Panthera onca,Q35694,P18,Q35694$0a00d1f4-43a3-92ea-7801-c45ed4d97a30,normal,"""Panthera onca ,Yaguareté macho , 27.09.2023 , Bioparque de Fundacion Temaiken , Escobar , Buenos aires , Argentina.jpg""",0,review,media_file_rights_unverified
+1006021,Panthera onca,Q35694,P141,q35694$88884DA9-9B28-4C21-8508-B3EFACF440C5,normal,"{""entity-type"": ""item"", ""numeric-id"": 719675, ""id"": ""Q719675""}",1,review,secondary_conservation_status_no_assessment_scope
+1006021,Panthera onca,Q35694,P171,q35694$b0a962ae-4e4c-2ac0-35a0-e76ad55c4d9f,normal,"{""entity-type"": ""item"", ""numeric-id"": 127960, ""id"": ""Q127960""}",2,review,parent_taxon_concept_review
+1006021,Panthera onca,Q35694,P171,Q35694$bb24a955-4f31-3eb7-0617-6649013179f7,normal,"{""entity-type"": ""item"", ""numeric-id"": 138662846, ""id"": ""Q138662846""}",1,review,parent_taxon_concept_review
+1006021,Panthera onca,Q35694,P105,q35694$32B8B5B2-634B-46D6-8D6D-FA0D3B6EB727,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",2,review,rank_taxon_concept_review
+1006022,Panthera pardus,Q34706,P18,Q34706$141D077E-94F7-4186-AFED-3D1B325711E4,preferred,"""Male leopard - Mara.jpg""",0,review,media_file_rights_unverified
+1006022,Panthera pardus,Q34706,P141,q34706$01C1CD4E-B7F6-4654-9964-3D0F14A80B4D,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006022,Panthera pardus,Q34706,P171,Q34706$412C7070-C16F-4303-99C3-E9D75DCA03A3,normal,"{""entity-type"": ""item"", ""numeric-id"": 127960, ""id"": ""Q127960""}",2,review,parent_taxon_concept_review
+1006022,Panthera pardus,Q34706,P105,q34706$68BE183F-DB02-4301-9314-72DAE59B202A,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006023,Panthera tigris,Q19939,P18,q19939$4EDA4AC9-D2D1-40C4-B8B3-556BD7595A7D,normal,"""Adult male Royal Bengal tiger.jpg""",0,review,media_file_rights_unverified
+1006023,Panthera tigris,Q19939,P18,Q19939$1781bd9a-468c-e141-da25-d62ec2685bf1,normal,"""Bengal tiger (Panthera tigris tigris) female 3.jpg""",0,review,media_file_rights_unverified
+1006023,Panthera tigris,Q19939,P141,q19939$CDD8BC37-6522-41FB-B186-C424E7E2965D,normal,"{""entity-type"": ""item"", ""numeric-id"": 96377276, ""id"": ""Q96377276""}",1,review,secondary_conservation_status_no_assessment_scope
+1006023,Panthera tigris,Q19939,P171,Q19939$11E0A01E-19B1-4B43-842C-F1B8F4E12282,normal,"{""entity-type"": ""item"", ""numeric-id"": 127960, ""id"": ""Q127960""}",2,review,parent_taxon_concept_review
+1006023,Panthera tigris,Q19939,P105,q19939$B0AA9F23-E9B4-49A4-AE0D-A7F54ADB328E,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",3,review,rank_taxon_concept_review
+1006024,Panthera uncia,Q30197,P18,q30197$8D010E4F-C990-4CFB-849D-2405991D1131,preferred,"""Uncia uncia.jpg""",0,review,media_file_rights_unverified
+1006024,Panthera uncia,Q30197,P18,Q30197$114a5842-4e2a-4612-cfd3-2cc0cb7d2e54,normal,"""Uncia uncia - A tail and a cat cropped.jpg""",0,review,media_file_rights_unverified
+1006024,Panthera uncia,Q30197,P141,q30197$7398A536-B7E4-4C1D-97EA-E66EE7370885,normal,"{""entity-type"": ""item"", ""numeric-id"": 278113, ""id"": ""Q278113""}",1,review,secondary_conservation_status_no_assessment_scope
+1006024,Panthera uncia,Q30197,P171,Q30197$8D5C4829-6F49-4103-87B2-9FBD7D2B4BAC,normal,"{""entity-type"": ""item"", ""numeric-id"": 127960, ""id"": ""Q127960""}",0,review,parent_taxon_concept_review
+1006024,Panthera uncia,Q30197,P105,q30197$B668AABC-C879-4277-81F4-560508F66B40,normal,"{""entity-type"": ""item"", ""numeric-id"": 7432, ""id"": ""Q7432""}",1,review,rank_taxon_concept_review

@@ -1,0 +1,12 @@
+{
+  "species": 46,
+  "candidateClaimsByProperty": {
+    "P105": 46,
+    "P141": 43,
+    "P171": 52,
+    "P18": 75
+  },
+  "deprecatedClaimsSkipped": 0,
+  "approvedNonNameClaims": 0,
+  "note": "Wikidata claims are source candidates; Commons file permissions and assessment context must be checked separately"
+}

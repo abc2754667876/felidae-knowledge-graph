@@ -1,0 +1,20 @@
+{
+  "sourceRows": {
+    "EltonTraits": 40,
+    "PanTHERIA": 40
+  },
+  "fieldCounts": {
+    "EltonTraits": 23,
+    "PanTHERIA": 50
+  },
+  "presentCellCounts": {
+    "EltonTraits": 880,
+    "PanTHERIA": 1151
+  },
+  "missingCellCounts": {
+    "EltonTraits": 40,
+    "PanTHERIA": 849
+  },
+  "totalCandidateCells": 2031,
+  "note": "All non-ID source fields are inventoried; only selected fields have numeric validation in clean_traits.py"
+}

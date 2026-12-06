@@ -124,3 +124,9 @@ IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Ca
 `python3 data-pipeline/scripts/clean/project_conservation_status.py` 在 Git 忽略的 IUCN 本地清洗层生成 46 行状态投影：38 行有已对齐的正式全球评估、1 行家养不适用、1 行仅有 MDD 旧概念转引、6 行无已对齐正式评估。正式 IUCN 等级与 MDD 二手快照分别保留；该投影不进入开放核心数据。
 
 本机保有 Git 忽略的 IUCN 原快照时，可运行 `python3 data-pipeline/scripts/clean/run_cleaning.py` 顺序重建全部当前清洗产物、校验原始文件和执行测试。脚本最后读取 `reports/cleaning-completion.json`，明确区分核心数据已可用与整体清洗尚未完成。
+
+`clean_mdd_auxiliary.py` 另外分离 46 条模式产地、66 条英文别名和 24 条亚种原文。模式产地中 5 条有源文件坐标，但都标明不是一般观测点；亚种原文含异名及化石内容，未审核为规范亚种节点。
+
+`audit_wikidata_claims.py` 单列 P18 媒体、P141 状态、P171 上级分类及 P105 等级候选，保留声明 GUID 与引用数量。Commons 文件授权、评估范围及跨分类概念仍需审查，故这些声明不进入开放核心数据。
+
+`inventory_trait_fields.py` 盘点 EltonTraits 与 PanTHERIA 的全部非身份字段，共 2,031 个非缺失单元格；`clean_traits.py` 对其中选定的 744 个数值候选执行字段级校验。盘点表不是可直接导入的生物事实，其余字段仍需数据字典、单位和统计口径审阅。

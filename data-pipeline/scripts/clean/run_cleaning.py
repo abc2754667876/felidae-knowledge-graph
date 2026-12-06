@@ -6,11 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN = Path(__file__).resolve().parent
-SCRIPTS = ["clean_mdd.py", "normalize_mdd_regions.py", "build_taxon_mapping.py",
+SCRIPTS = ["clean_mdd.py", "clean_mdd_auxiliary.py", "normalize_mdd_regions.py", "build_taxon_mapping.py",
            "audit_taxon_mapping.py", "validate_iucn_index.py", "align_iucn_alias.py",
-           "project_conservation_status.py", "clean_wikidata.py", "clean_gbif_occurrences.py",
+           "project_conservation_status.py", "clean_wikidata.py", "audit_wikidata_claims.py", "clean_gbif_occurrences.py",
            "audit_gbif_collisions.py", "audit_gbif_release.py", "clean_globi.py",
-           "clean_traits.py", "build_core_release.py", "audit_cleaning_completion.py"]
+           "clean_traits.py", "inventory_trait_fields.py", "build_core_release.py", "audit_cleaning_completion.py"]
 
 
 def main():
