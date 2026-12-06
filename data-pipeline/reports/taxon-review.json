@@ -1,0 +1,13 @@
+{
+  "speciesReviewed": 46,
+  "queueRows": 16,
+  "reasonCounts": {
+    "chinese_name_missing": 5,
+    "gbif_review": 8,
+    "gbif_species_key_collision": 4,
+    "gbif_unmatched": 3,
+    "iucn_no_direct_latest_global": 9,
+    "mdd_iucn_status_difference": 1
+  },
+  "note": "IUCN-linked queue stays in Git-ignored interim; differences are not resolved automatically"
+}

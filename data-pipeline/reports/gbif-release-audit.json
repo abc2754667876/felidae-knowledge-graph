@@ -1,0 +1,78 @@
+{
+  "doi": "10.15468/dl.tgugve",
+  "licensesByQuality": {
+    "accepted": {
+      "CC0_1_0": 5663,
+      "CC_BY_4_0": 114169,
+      "CC_BY_NC_4_0": 38349
+    },
+    "coarse_only": {
+      "CC0_1_0": 143429,
+      "CC_BY_4_0": 43729,
+      "CC_BY_NC_4_0": 72295
+    },
+    "excluded": {
+      "CC0_1_0": 9423,
+      "CC_BY_4_0": 95879,
+      "CC_BY_NC_4_0": 135649
+    },
+    "review": {
+      "CC0_1_0": 11198,
+      "CC_BY_4_0": 87728,
+      "CC_BY_NC_4_0": 23058
+    }
+  },
+  "basisByQuality": {
+    "accepted": {
+      "HUMAN_OBSERVATION": 72534,
+      "MACHINE_OBSERVATION": 77674,
+      "MATERIAL_CITATION": 423,
+      "MATERIAL_SAMPLE": 8,
+      "OBSERVATION": 3,
+      "OCCURRENCE": 104,
+      "PRESERVED_SPECIMEN": 7435
+    },
+    "coarse_only": {
+      "HUMAN_OBSERVATION": 93640,
+      "MACHINE_OBSERVATION": 152315,
+      "MATERIAL_CITATION": 2736,
+      "MATERIAL_SAMPLE": 817,
+      "OCCURRENCE": 706,
+      "PRESERVED_SPECIMEN": 9239
+    },
+    "excluded": {
+      "FOSSIL_SPECIMEN": 1069,
+      "HUMAN_OBSERVATION": 180386,
+      "MACHINE_OBSERVATION": 27265,
+      "MATERIAL_CITATION": 59,
+      "MATERIAL_SAMPLE": 590,
+      "OBSERVATION": 4883,
+      "OCCURRENCE": 24890,
+      "PRESERVED_SPECIMEN": 1809
+    },
+    "review": {
+      "HUMAN_OBSERVATION": 100507,
+      "LIVING_SPECIMEN": 5,
+      "MACHINE_OBSERVATION": 13007,
+      "MATERIAL_CITATION": 850,
+      "MATERIAL_SAMPLE": 3354,
+      "OBSERVATION": 193,
+      "OCCURRENCE": 148,
+      "PRESERVED_SPECIMEN": 3920
+    }
+  },
+  "acceptedWithSelectedIssueFlags": {
+    "COORDINATE_ROUNDED": 56610,
+    "GEODETIC_DATUM_ASSUMED_WGS84": 21023
+  },
+  "sensitivityColumnsPresent": [
+    "coordinateUncertaintyInMeters"
+  ],
+  "publicationApprovedRecords": 0,
+  "publicationBlockers": [
+    "no record-level sensitive-location review",
+    "CC BY attribution and CC BY-NC use conditions not implemented in display/export",
+    "source dataset restrictions and generalized coordinates not reviewed"
+  ],
+  "note": "Quality-class accepted records are not automatically publishable"
+}

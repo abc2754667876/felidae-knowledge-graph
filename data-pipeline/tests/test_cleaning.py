@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/clean"))
 from clean_gbif_occurrences import classify
+from clean_traits import match
 
 
 class GbifCleaningTests(unittest.TestCase):
@@ -32,6 +33,11 @@ class GbifCleaningTests(unittest.TestCase):
     def test_missing_precision_is_coarse_only(self):
         self.row["coordinateUncertaintyInMeters"] = ""
         self.assertEqual(classify(self.row, self.mapping, date(2026, 12, 6))[1], "coarse_only")
+
+    def test_historical_name_stays_under_review(self):
+        self.assertEqual(match("Old name", {}, {"Old name": ["42"]}), ("42", "historical_name_review"))
+        self.assertEqual(match("Old name", {}, {"Old name": ["42", "43"]}),
+                         (None, "unmatched_or_ambiguous"))
 
 
 if __name__ == "__main__":

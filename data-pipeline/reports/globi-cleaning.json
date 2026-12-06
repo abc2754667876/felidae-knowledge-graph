@@ -1,0 +1,16 @@
+{
+  "inputRows": 6400,
+  "statusCounts": {
+    "review": 6148,
+    "excluded": 252
+  },
+  "reasonCounts": {
+    "duplicate_candidate_signature": 65,
+    "not_predation_interaction": 252,
+    "source_name_concept_review": 298,
+    "study_reference_missing": 6400,
+    "target_granularity_review": 1759
+  },
+  "approvedPreyRelations": 0,
+  "note": "GloBI API rows lack study_title and per-record rights evidence; candidates are not published facts"
+}

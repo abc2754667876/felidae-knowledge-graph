@@ -55,6 +55,8 @@ data-pipeline/data/raw/iucn/
 data-pipeline/data/interim/iucn/
 data-pipeline/data/interim/taxon-mapping/
 data-pipeline/data/interim/gbif/
+data-pipeline/data/interim/globi/
+data-pipeline/data/interim/traits/
 
 # GBIF full occurrence downloads can be large; publish the DOI and manifest, not archive bytes.
 data-pipeline/data/raw/gbif/downloads/

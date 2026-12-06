@@ -67,3 +67,19 @@ python3 -m unittest discover -s data-pipeline/tests
 - 映射输出 `data/interim/taxon-mapping/v2.5/candidates.csv`：GBIF、Wikidata、IUCN 候选与匹配状态。含受限 IUCN 派生字段，已被 Git 忽略；即使学名精确匹配，中文名及分类概念仍需审阅。
 - GBIF 输出 `data/interim/gbif/<downloadKey>/occurrences.csv`：逐条保留来源 ID、日期、坐标、许可、质量类别与原因码。`accepted` 只表示满足本轮普通野生观测点规则，不代表许可已获公开批准。`coarse_only` 可用于适当的粗粒度分析，`review` 与 `excluded` 不进入默认点地图。`Felis catus` 归入 `excluded`，但仍保留记录供其他用途。
 - 汇总报告位于 `reports/mdd-cleaning.json`、`reports/taxon-mapping.json`、`reports/gbif-cleaning.json`。GBIF 点图的 10 km 不确定度阈值是首轮可调整规则，改变后须重跑并比较报告。
+
+## 第二轮候选清洗与发布审计
+
+首轮结束后运行：
+
+```sh
+python3 data-pipeline/scripts/clean/audit_taxon_mapping.py
+python3 data-pipeline/scripts/clean/audit_gbif_release.py
+python3 data-pipeline/scripts/clean/clean_globi.py
+python3 data-pipeline/scripts/clean/clean_traits.py
+```
+
+- 分类审阅队列写入 Git 忽略的 `data/interim/taxon-mapping/v2.5/review_queue.csv`；列出 GBIF 分类键碰撞、旧名、缺中文名、IUCN 无直接全球评估及跨版本等级差异。`reports/taxon-review.json` 只公开汇总数量。自动脚本不判定分类概念相同。
+- `reports/gbif-release-audit.json` 按质量类别交叉统计许可和记录类型。当前 GBIF 简单 CSV 没有 `informationWithheld` 或 `dataGeneralizations`，所以不批准观测点公开发布；点位敏感性、来源数据集限制与署名展示需单独审阅。
+- GloBI 候选写入 Git 忽略的 `data/interim/globi/`；只保留 `eats`、`preysOn` 作为待审捕食候选，`parasiteOf` 排除。原响应没有逐行研究标题及权利证据，因此没有已批准捕食关系。
+- EltonTraits 和 PanTHERIA 候选写入 Git 忽略的 `data/interim/traits/`。只从 PanTHERIA 字段后缀读取单位，将 `-999` 当缺失码；旧学名、数据来源、插补、统计口径与跨来源冲突仍须核对，当前没有已批准的数值事实。
