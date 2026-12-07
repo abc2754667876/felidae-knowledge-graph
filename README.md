@@ -5,18 +5,17 @@
 - `data-pipeline/`：数据处理目录。
 - `documents/`：项目文档目录。
 
-## 本地开发
+## 开发与部署
 
 要求 Node.js `^22.18.0 || >=24.12.0`、npm 和 Go 1.26.1 或更高版本。
 
-终端一，启动后端：
+后端通常部署在服务器运行。修改后端后，从本机执行：
 
 ```sh
-cd backend
-NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
+./backend/deploy/deploy.sh
 ```
 
-终端二，启动前端：
+如需在本机单独调试后端，可在本机 Neo4j 可用时按[后端说明](backend/README.md)运行。启动前端：
 
 ```sh
 cd fronted
@@ -26,6 +25,8 @@ npm run dev
 
 打开 `http://localhost:5173`，点击“检查后端连接”验证连通性。
 后端默认连接本机 `bolt://localhost:7687`，使用 `neo4j` 数据库；其他连接配置见 [后端说明](backend/README.md)。后端默认端口为 `8080`，健康检查接口为 `GET /api/health`，数据库就绪检查为 `GET /api/ready`。
+
+日常后端部署在服务器上运行；从本机执行 `./backend/deploy/deploy.sh` 交叉编译并发布，详见[后端部署说明](backend/README.md#服务器部署)。
 
 ## 验证与构建
 

@@ -30,6 +30,25 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 
 API 不存在时也返回相同的 JSON 错误结构。后续业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/项目结构.md](docs/项目结构.md)。
 
+## 服务器部署
+
+后端日常运行在 `39.102.208.5`，本机只负责构建和发布。首次部署及后续更新均从仓库运行：
+
+```sh
+./backend/deploy/deploy.sh
+```
+
+脚本使用本机 Go 交叉编译 Linux x86_64 程序，通过 SSH 上传到 `/opt/felidae-backend/releases/`，再由 systemd 以 `felidae-backend` 用户运行。Neo4j 位于同一台服务器，服务通过 `bolt://127.0.0.1:7687` 访问。systemd 从服务器已有的 `/opt/neo4j/neo4j_auth.txt` 加载凭据；部署时不传输或打印密码。部署脚本会检查服务器本机的 `/api/ready`；失败时恢复上一版本。
+
+部署后可用以下命令检查：
+
+```sh
+ssh root@39.102.208.5 'systemctl status felidae-backend --no-pager'
+ssh root@39.102.208.5 'curl -fsS http://127.0.0.1:8080/api/ready'
+```
+
+可用 `DEPLOY_TARGET` 指定其他 SSH 目标。脚本需要本机 Go、SSH、SCP，以及目标服务器上的 systemd、curl 和现有 Neo4j 凭据文件。它只验证服务器本机访问；是否从公网访问 8080 端口取决于服务器防火墙和安全组配置。
+
 检查与构建：
 
 ```sh
