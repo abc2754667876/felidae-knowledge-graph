@@ -5,59 +5,128 @@
     "standardization": "accepted_scope_complete",
     "alignmentAndFusion": "accepted_scope_complete",
     "graphConstruction": "complete",
-    "qualityValidation": "passed"
+    "qualityValidation": "passed",
+    "displayLocalization": "zh-v1 accepted with documented unresolved items"
   },
   "defaultPackage": "formal",
   "formalCounts": {
     "nodes/Assessment": 38,
     "nodes/ConservationStatus": 5,
-    "nodes/DatasetRelease": 3,
+    "nodes/DatasetRelease": 4,
     "nodes/Family": 1,
     "nodes/Genus": 14,
     "nodes/Habitat": 53,
     "nodes/ImportRun": 2,
     "nodes/Occurrence": 159843,
     "nodes/Region": 157,
-    "nodes/Source": 3,
-    "nodes/SourceRecord": 159927,
+    "nodes/Source": 4,
+    "nodes/SourceRecord": 160294,
     "nodes/Species": 46,
-    "nodes/Statement": 162766,
+    "nodes/Statement": 163160,
     "nodes/Subfamily": 2,
     "nodes/Threat": 79,
     "relationships/CHILD_OF": 62,
-    "relationships/FROM_SOURCE": 3,
+    "relationships/FROM_SOURCE": 4,
     "relationships/HAS_ASSESSMENT": 38,
     "relationships/HAS_OCCURRENCE": 159843,
     "relationships/HAS_STATUS": 38,
     "relationships/IDENTIFIES_THREAT": 612,
-    "relationships/INGESTED_IN": 159927,
-    "relationships/IN_RELEASE": 159927,
+    "relationships/INGESTED_IN": 160294,
+    "relationships/IN_RELEASE": 160294,
     "relationships/OBJECT": 161914,
     "relationships/OCCUPIES": 380,
     "relationships/REPORTED_IN": 819,
-    "relationships/SUBJECT": 162766,
-    "relationships/SUPPORTED_BY": 162766
+    "relationships/SUBJECT": 163160,
+    "relationships/SUPPORTED_BY": 163160
+  },
+  "zhLocalization": {
+    "release": "preimport-3-zh-formal",
+    "vocabularyFingerprint": "14db6e99c42f09b87708aa6c7b81c2aad367e8ec3c90f5500f59779a8453f729",
+    "coverage": {
+      "species": {
+        "entityCount": 46,
+        "chineseCount": 45,
+        "missingCount": 1,
+        "displayProperty": "nameZh",
+        "missingEntities": [
+          {
+            "id": "1005995",
+            "scientificName": "Leopardus garleppi",
+            "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
+          }
+        ]
+      },
+      "regions": {
+        "entityCount": 157,
+        "chineseCount": 157,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
+      },
+      "habitats": {
+        "entityCount": 53,
+        "chineseCount": 53,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
+      },
+      "threats": {
+        "entityCount": 79,
+        "chineseCount": 79,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
+      },
+      "higherTaxa": {
+        "entityCount": 17,
+        "chineseCount": 17,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
+      },
+      "conservationStatus": {
+        "entityCount": 5,
+        "chineseCount": 5,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
+      },
+      "populationTrend": {
+        "entityCount": 38,
+        "chineseCount": 38,
+        "missingCount": 0,
+        "displayProperty": "populationTrendZh"
+      }
+    },
+    "editorialLayer": {
+      "editorialSourceRecords": 367,
+      "editorialStatements": 394
+    },
+    "unresolved": [
+      {
+        "category": "species",
+        "key": "1005995",
+        "name": "Leopardus garleppi",
+        "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
+      }
+    ],
+    "report": "reports/zh-coverage.json"
   },
   "publicCounts": {
     "nodes/ConservationStatus": 5,
-    "nodes/DatasetRelease": 1,
+    "nodes/DatasetRelease": 2,
     "nodes/Family": 1,
     "nodes/Genus": 14,
     "nodes/ImportRun": 1,
     "nodes/Region": 157,
-    "nodes/Source": 1,
-    "nodes/SourceRecord": 46,
+    "nodes/Source": 2,
+    "nodes/SourceRecord": 277,
     "nodes/Species": 46,
-    "nodes/Statement": 1627,
+    "nodes/Statement": 1851,
     "nodes/Subfamily": 2,
     "relationships/CHILD_OF": 62,
-    "relationships/FROM_SOURCE": 1,
-    "relationships/INGESTED_IN": 46,
-    "relationships/IN_RELEASE": 46,
+    "relationships/FROM_SOURCE": 2,
+    "relationships/INGESTED_IN": 277,
+    "relationships/IN_RELEASE": 277,
     "relationships/OBJECT": 1003,
     "relationships/REPORTED_IN": 819,
-    "relationships/SUBJECT": 1627,
-    "relationships/SUPPORTED_BY": 1627
+    "relationships/SUBJECT": 1851,
+    "relationships/SUPPORTED_BY": 1851
   },
   "privateCounts": {
     "nodes/Assessment": 38,
@@ -66,23 +135,27 @@
     "nodes/ImportRun": 1,
     "nodes/Occurrence": 159843,
     "nodes/Source": 2,
-    "nodes/SourceRecord": 159881,
-    "nodes/Statement": 161139,
+    "nodes/SourceRecord": 160017,
+    "nodes/Statement": 161309,
     "nodes/Threat": 79,
     "relationships/FROM_SOURCE": 2,
     "relationships/HAS_ASSESSMENT": 38,
     "relationships/HAS_OCCURRENCE": 159843,
     "relationships/HAS_STATUS": 38,
     "relationships/IDENTIFIES_THREAT": 612,
-    "relationships/INGESTED_IN": 159881,
-    "relationships/IN_RELEASE": 159881,
+    "relationships/INGESTED_IN": 160017,
+    "relationships/IN_RELEASE": 160017,
     "relationships/OBJECT": 160911,
     "relationships/OCCUPIES": 380,
-    "relationships/SUBJECT": 161139,
-    "relationships/SUPPORTED_BY": 161139
+    "relationships/SUBJECT": 161309,
+    "relationships/SUPPORTED_BY": 161309
   },
   "checks": {
     "public": [
+      "editorial_layer_independent_counts",
+      "editorial_statements_have_editorial_evidence",
+      "editorial_records_in_separate_release",
+      "no_undeclared_display_statements",
       "no_dangling_endpoints",
       "Statement_SUBJECT_cardinality",
       "SourceRecord_IN_RELEASE_cardinality",
@@ -103,6 +176,10 @@
       "public_rights_separation"
     ],
     "private": [
+      "editorial_layer_independent_counts",
+      "editorial_statements_have_editorial_evidence",
+      "editorial_records_in_separate_release",
+      "no_undeclared_display_statements",
       "no_dangling_endpoints",
       "Statement_SUBJECT_cardinality",
       "SourceRecord_IN_RELEASE_cardinality",
@@ -124,6 +201,12 @@
       "all_780569_gbif_records_accounted"
     ],
     "formal": [
+      "editorial_layer_independent_counts",
+      "editorial_statements_have_editorial_evidence",
+      "editorial_records_in_separate_release",
+      "no_undeclared_display_statements",
+      "original_fact_baseline_482939_nodes_969095_relationships",
+      "original_fact_content_26_tables_sha256",
       "no_dangling_endpoints",
       "Statement_SUBJECT_cardinality",
       "SourceRecord_IN_RELEASE_cardinality",

@@ -1,0 +1,178 @@
+{
+  "authority": "MDD v2.5",
+  "category": "higherTaxa",
+  "entries": {
+    "family:Felidae": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "猫科",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "family",
+      "scientificName": "Felidae",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Acinonyx": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "猎豹属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Acinonyx",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Caracal": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "狞猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Caracal",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Catopuma": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "金猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Catopuma",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Felis": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Felis",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Herpailurus": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "细腰猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Herpailurus",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Leopardus": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "虎猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Leopardus",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Leptailurus": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "薮猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Leptailurus",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Lynx": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "猞猁属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Lynx",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Neofelis": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "云豹属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Neofelis",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Otocolobus": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "兔狲属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Otocolobus",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Panthera": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "豹属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Panthera",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Pardofelis": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "云猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Pardofelis",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Prionailurus": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "豹猫属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Prionailurus",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "genus:Puma": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "美洲狮属",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "genus",
+      "scientificName": "Puma",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "subfamily:Felinae": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "猫亚科",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "subfamily",
+      "scientificName": "Felinae",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "subfamily:Pantherinae": {
+      "basis": "中文动物学与科普资料对该分类单元的通行译名；MDD v2.5 学名与等级固定，中文仅作展示",
+      "method": "项目译名（动物学通行译名）",
+      "nameZh": "豹亚科",
+      "note": "不含命名人；不改变 mdd:2.5:<rank>:<name> 业务 ID",
+      "rank": "subfamily",
+      "scientificName": "Pantherinae",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    }
+  },
+  "note": "科、亚科、属中文名为通行译名（项目整理），不是 MDD 官方中文字段；未列条目保留学名。",
+  "version": "zh-v2"
+}

@@ -1,0 +1,83 @@
+{
+  "version": "zh-v2",
+  "package": "formal",
+  "release": "preimport-3-zh-formal",
+  "vocabularyFingerprint": "14db6e99c42f09b87708aa6c7b81c2aad367e8ec3c90f5500f59779a8453f729",
+  "coverage": {
+    "species": {
+      "entityCount": 46,
+      "chineseCount": 45,
+      "missingCount": 1,
+      "displayProperty": "nameZh",
+      "missingEntities": [
+        {
+          "id": "1005995",
+          "scientificName": "Leopardus garleppi",
+          "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
+        }
+      ]
+    },
+    "regions": {
+      "entityCount": 157,
+      "chineseCount": 157,
+      "missingCount": 0,
+      "displayProperty": "nameZh"
+    },
+    "habitats": {
+      "entityCount": 53,
+      "chineseCount": 53,
+      "missingCount": 0,
+      "displayProperty": "nameZh"
+    },
+    "threats": {
+      "entityCount": 79,
+      "chineseCount": 79,
+      "missingCount": 0,
+      "displayProperty": "nameZh"
+    },
+    "higherTaxa": {
+      "entityCount": 17,
+      "chineseCount": 17,
+      "missingCount": 0,
+      "displayProperty": "nameZh"
+    },
+    "conservationStatus": {
+      "entityCount": 5,
+      "chineseCount": 5,
+      "missingCount": 0,
+      "displayProperty": "nameZh"
+    },
+    "populationTrend": {
+      "entityCount": 38,
+      "chineseCount": 38,
+      "missingCount": 0,
+      "displayProperty": "populationTrendZh"
+    }
+  },
+  "editorialLayer": {
+    "editorialSourceRecords": 367,
+    "editorialStatements": 394
+  },
+  "fallbackPolicy": {
+    "nameZhRegion": [
+      "name"
+    ],
+    "nameZhSpecies": [
+      "nameEn",
+      "scientificName"
+    ],
+    "nameZhTerm": [
+      "nameEn"
+    ],
+    "note": "nameZh 缺失或审核状态非 accepted 时按序回退；不得把拉丁学名或英文原值写成已完成的 nameZh。"
+  },
+  "unresolved": [
+    {
+      "category": "species",
+      "key": "1005995",
+      "name": "Leopardus garleppi",
+      "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
+    }
+  ],
+  "note": "Counts are post-localization. Editorial provenance nodes/relationships are reported separately; original biological fact counts are unchanged."
+}

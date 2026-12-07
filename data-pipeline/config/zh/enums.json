@@ -1,0 +1,296 @@
+{
+  "category": "enums",
+  "groups": {
+    "conservationStatus": {
+      "displayProperty": "nameZh",
+      "entries": {
+        "CR": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "极危",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "CR"
+        },
+        "DD": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "数据缺乏",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "DD"
+        },
+        "EN": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "濒危",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "EN"
+        },
+        "EW": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "野外灭绝",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "EW"
+        },
+        "EX": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "灭绝",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "EX"
+        },
+        "LC": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "无危",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "LC"
+        },
+        "NE": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "未评估",
+          "note": "NE 可作字典项，但不据此生成正式 Assessment",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "NE"
+        },
+        "NT": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "近危",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "NT"
+        },
+        "VU": {
+          "basis": "复用现有构建脚本中 IUCN 类别中文名；仅作展示映射，不改变评估范围或是否正式评估",
+          "method": "既有项目映射（复用）",
+          "nameZh": "易危",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/categories-and-criteria",
+          "status": "accepted",
+          "valueEn": "VU"
+        }
+      },
+      "keyField": "valueEn"
+    },
+    "populationTrend": {
+      "displayProperty": "populationTrendZh",
+      "entries": {
+        "0": {
+          "basis": "IUCN 评估字段 populationTrend 的代码 0/1/2/3；本地 38 份评估清洗层按唯一取值整理",
+          "method": "项目翻译（IUCN 种群趋势代码）",
+          "nameZh": "增加",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines",
+          "status": "accepted",
+          "valueEn": "Increasing"
+        },
+        "1": {
+          "basis": "同上",
+          "method": "项目翻译（IUCN 种群趋势代码）",
+          "nameZh": "减少",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines",
+          "status": "accepted",
+          "valueEn": "Decreasing"
+        },
+        "2": {
+          "basis": "同上",
+          "method": "项目翻译（IUCN 种群趋势代码）",
+          "nameZh": "稳定",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines",
+          "status": "accepted",
+          "valueEn": "Stable"
+        },
+        "3": {
+          "basis": "来源明确为 Unknown 时映射为“未知”；缺失值不填入任何趋势",
+          "method": "项目翻译（IUCN 种群趋势代码）",
+          "nameZh": "未知",
+          "note": "未知是来源取值，不等同于缺失；缺失保持属性不存在",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines",
+          "status": "accepted",
+          "valueEn": "Unknown"
+        }
+      },
+      "keyField": "valueEn",
+      "sourceProperty": "populationTrend"
+    },
+    "season": {
+      "displayProperty": "seasonZh",
+      "entries": {
+        "Passage": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 seasonality 选项",
+          "method": "项目翻译（IUCN 栖息地季节性选项）",
+          "nameZh": "途经",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Passage"
+        },
+        "Resident": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 seasonality 选项",
+          "method": "项目翻译（IUCN 栖息地季节性选项）",
+          "nameZh": "留居",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Resident"
+        },
+        "Seasonal Occurrence Unknown": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 seasonality 选项",
+          "method": "项目翻译（IUCN 栖息地季节性选项）",
+          "nameZh": "季节性出现情况未知",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Seasonal Occurrence Unknown"
+        }
+      },
+      "keyField": "valueEn"
+    },
+    "suitability": {
+      "displayProperty": "suitabilityZh",
+      "entries": {
+        "Marginal": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 suitability 选项",
+          "method": "项目翻译（IUCN 栖息地重要性选项）",
+          "nameZh": "边缘",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Marginal"
+        },
+        "Suitable": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 suitability 选项",
+          "method": "项目翻译（IUCN 栖息地重要性选项）",
+          "nameZh": "适宜",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Suitable"
+        },
+        "Unknown": {
+          "basis": "IUCN Habitats Classification Scheme v3.1 的 suitability 选项",
+          "method": "项目翻译（IUCN 栖息地重要性选项）",
+          "nameZh": "未知",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Unknown"
+        }
+      },
+      "keyField": "valueEn"
+    },
+    "threatScope": {
+      "displayProperty": "scopeZh",
+      "entries": {
+        "Majority (50-90%)": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 scope 选项",
+          "method": "项目翻译（IUCN 威胁范围选项）",
+          "nameZh": "多数（50–90%）",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Majority (50-90%)"
+        },
+        "Minority (<50%)": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 scope 选项",
+          "method": "项目翻译（IUCN 威胁范围选项）",
+          "nameZh": "少数（<50%）",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Minority (<50%)"
+        },
+        "Unknown": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 scope 选项",
+          "method": "项目翻译（IUCN 威胁范围选项）",
+          "nameZh": "未知",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Unknown"
+        },
+        "Whole (>90%)": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 scope 选项",
+          "method": "项目翻译（IUCN 威胁范围选项）",
+          "nameZh": "几乎全部（>90%）",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Whole (>90%)"
+        }
+      },
+      "keyField": "valueEn"
+    },
+    "threatTiming": {
+      "displayProperty": "timingZh",
+      "entries": {
+        "Future": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 timing 选项",
+          "method": "项目翻译（IUCN 威胁时间选项）",
+          "nameZh": "未来",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Future"
+        },
+        "Ongoing": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 timing 选项",
+          "method": "项目翻译（IUCN 威胁时间选项）",
+          "nameZh": "持续",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Ongoing"
+        },
+        "Past, Likely to Return": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 timing 选项",
+          "method": "项目翻译（IUCN 威胁时间选项）",
+          "nameZh": "过去、可能再现",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Past, Likely to Return"
+        },
+        "Past, Unlikely to Return": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 timing 选项",
+          "method": "项目翻译（IUCN 威胁时间选项）",
+          "nameZh": "过去、不太可能再现",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Past, Unlikely to Return"
+        },
+        "Unknown": {
+          "basis": "IUCN Threats Classification Scheme v3.3 的 timing 选项",
+          "method": "项目翻译（IUCN 威胁时间选项）",
+          "nameZh": "未知",
+          "note": "",
+          "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+          "status": "accepted",
+          "valueEn": "Unknown"
+        }
+      },
+      "keyField": "valueEn"
+    }
+  },
+  "note": "固定中文枚举映射；未知来源值映射为“未知”，缺失值不补成稳定/无危等默认项；属性名、代码、方案与数值不变。",
+  "version": "zh-v2"
+}

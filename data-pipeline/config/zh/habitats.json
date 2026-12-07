@@ -1,0 +1,538 @@
+{
+  "authority": "IUCN Red List 分类体系（数据快照 2026-2）",
+  "category": "Habitat",
+  "entries": {
+    "13_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Marine Coastal/Supratidal - Coastal Brackish/Saline Lagoons/Marine Lakes",
+      "nameZh": "海洋海岸/潮上带—海岸半咸水/盐潟湖/海洋湖泊",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Arable Land",
+      "nameZh": "人工/陆地—耕地",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Pastureland",
+      "nameZh": "人工/陆地—牧场",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Plantations",
+      "nameZh": "人工/陆地—种植园",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Rural Gardens",
+      "nameZh": "人工/陆地—乡村花园",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_5": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Urban Areas",
+      "nameZh": "人工/陆地—城市区域",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "14_6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Terrestrial - Subtropical/Tropical Heavily Degraded Former Forest",
+      "nameZh": "人工/陆地—亚热带/热带严重退化的原森林",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Water Storage Areas (over 8ha)",
+      "nameZh": "人工/水域—蓄水区（超过8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Ponds (below 8ha)",
+      "nameZh": "人工/水域—池塘（低于8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Aquaculture Ponds",
+      "nameZh": "人工/水域—养殖塘",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_7": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Irrigated Land (includes irrigation channels)",
+      "nameZh": "人工/水域—灌溉土地（含灌溉渠）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_8": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Seasonally Flooded Agricultural Land",
+      "nameZh": "人工/水域—季节性淹水农地",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "15_9": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Artificial/Aquatic - Canals and Drainage Channels, Ditches",
+      "nameZh": "人工/水域—运河、排水渠与沟渠",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "16": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Introduced vegetation",
+      "nameZh": "引入植被",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "17": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Other",
+      "nameZh": "其他",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Boreal",
+      "nameZh": "森林—寒带",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subarctic",
+      "nameZh": "森林—亚北极",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subantarctic",
+      "nameZh": "森林—亚南极",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Temperate",
+      "nameZh": "森林—温带",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_5": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subtropical/Tropical Dry",
+      "nameZh": "森林—亚热带/热带干燥",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subtropical/Tropical Moist Lowland",
+      "nameZh": "森林—亚热带/热带湿润低地",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_7": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subtropical/Tropical Mangrove Vegetation Above High Tide Level",
+      "nameZh": "森林—亚热带/热带高潮位以上红树林植被",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_8": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subtropical/Tropical Swamp",
+      "nameZh": "森林—亚热带/热带沼泽",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_9": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Forest - Subtropical/Tropical Moist Montane",
+      "nameZh": "森林—亚热带/热带湿润山地",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Savanna",
+      "nameZh": "稀树草原",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Savanna - Dry",
+      "nameZh": "稀树草原—干燥",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Savanna - Moist",
+      "nameZh": "稀树草原—湿润",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Subantarctic",
+      "nameZh": "灌丛—亚南极",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Boreal",
+      "nameZh": "灌丛—寒带",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Temperate",
+      "nameZh": "灌丛—温带",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_5": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Subtropical/Tropical Dry",
+      "nameZh": "灌丛—亚热带/热带干燥",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Subtropical/Tropical Moist",
+      "nameZh": "灌丛—亚热带/热带湿润",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_7": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Subtropical/Tropical High Altitude",
+      "nameZh": "灌丛—亚热带/热带高海拔",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_8": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shrubland - Mediterranean-type Shrubby Vegetation",
+      "nameZh": "灌丛—地中海型灌木植被",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Grassland - Subantarctic",
+      "nameZh": "草地—亚南极",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Grassland - Temperate",
+      "nameZh": "草地—温带",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_5": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Grassland - Subtropical/Tropical Dry",
+      "nameZh": "草地—亚热带/热带干燥",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Grassland - Subtropical/Tropical Seasonally Wet/Flooded",
+      "nameZh": "草地—亚热带/热带季节性湿润/淹水",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_7": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Grassland - Subtropical/Tropical High Altitude",
+      "nameZh": "草地—亚热带/热带高海拔",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Permanent Rivers/Streams/Creeks (includes waterfalls)",
+      "nameZh": "湿地（内陆）—常年河流/溪流/小河（含瀑布）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_13": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Permanent Inland Deltas",
+      "nameZh": "湿地（内陆）—常年内陆三角洲",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Seasonal/Intermittent/Irregular Rivers/Streams/Creeks",
+      "nameZh": "湿地（内陆）—季节性/间歇性/不规则河流/溪流/小河",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Shrub Dominated Wetlands",
+      "nameZh": "湿地（内陆）—灌木主导湿地",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_4": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Bogs, Marshes, Swamps, Fens, Peatlands",
+      "nameZh": "湿地（内陆）—泥炭地、沼泽与草本沼泽",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_5": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Permanent Freshwater Lakes (over 8ha)",
+      "nameZh": "湿地（内陆）—常年淡水湖（超过8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Seasonal/Intermittent Freshwater Lakes (over 8ha)",
+      "nameZh": "湿地（内陆）—季节性/间歇性淡水湖（超过8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_7": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Permanent Freshwater Marshes/Pools (under 8ha)",
+      "nameZh": "湿地（内陆）—常年淡水沼泽/池塘（低于8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_8": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Seasonal/Intermittent Freshwater Marshes/Pools (under 8ha)",
+      "nameZh": "湿地（内陆）—季节性/间歇性淡水沼泽/池塘（低于8公顷）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_9": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Wetlands (inland) - Freshwater Springs and Oases",
+      "nameZh": "湿地（内陆）—淡水泉与绿洲",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "6": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Rocky areas (eg. inland cliffs, mountain peaks)",
+      "nameZh": "岩石地带（如内陆悬崖、山峰）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_1": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Desert - Hot",
+      "nameZh": "荒漠—热荒漠",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_2": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Desert - Temperate",
+      "nameZh": "荒漠—温带荒漠",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_3": {
+      "basis": "IUCN Habitats Classification Scheme v3.1 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Desert - Cold",
+      "nameZh": "荒漠—冷荒漠",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/habitat-classification-scheme",
+      "status": "accepted"
+    }
+  },
+  "note": "一类只翻译一次；nameEn、scheme、code 原样保留；中文不扩大或缩小原分类含义，不改动物种/评估/关系上下文。",
+  "version": "zh-v2"
+}

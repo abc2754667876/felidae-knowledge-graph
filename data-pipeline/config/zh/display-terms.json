@@ -1,0 +1,298 @@
+{
+  "category": "displayTerms",
+  "fallbackPolicy": {
+    "nameZhRegion": [
+      "name"
+    ],
+    "nameZhSpecies": [
+      "nameEn",
+      "scientificName"
+    ],
+    "nameZhTerm": [
+      "nameEn"
+    ],
+    "note": "nameZh 缺失或审核状态非 accepted 时按序回退；不得把拉丁学名或英文原值写成已完成的 nameZh。"
+  },
+  "fields": {
+    "aliases": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "别名",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "assessmentDate": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "评估日期",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "code": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "代码",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "createdAt": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "创建时间",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "datasetKey": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "数据集标识",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "factKey": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "事实键",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "gbifId": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "GBIF 标识",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "id": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "标识",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "isDomestic": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "家养",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "isExtinct": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "灭绝",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "isGeospatiallyValid": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "地理有效",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "isPublic": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "是否公开",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "license": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "许可",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "location": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "位置",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "mddId": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "MDD 标识",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "nameEn": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "英文名",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "nameZh": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "中文名",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "populationTrend": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "种群趋势（原值）",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "populationTrendZh": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "种群趋势",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "rank": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "分类等级",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "rightsStatus": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "权利状态",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "scheme": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "分类体系",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "scientificName": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "学名",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "statementIds": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "声明标识",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "taxonomyVersion": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "分类版本",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    },
+    "updatedAt": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "更新时间",
+      "note": "底层属性名不变",
+      "status": "accepted"
+    }
+  },
+  "note": "仅用于展示层；不改变底层关系类型、属性名、代码或事实语义。来源报告分布、观测记录与正式评估保持不同措辞。",
+  "relations": {
+    "ADMIN_WITHIN": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "行政隶属于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "CHILD_OF": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "隶属于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "EXHIBITS": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "表现行为",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "FROM_SOURCE": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "来源于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "HAS_ASSESSMENT": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "具有保护评估",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "HAS_MEDIA": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "具有媒体资料",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "HAS_OCCURRENCE": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "具有观测记录",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "HAS_RANGE": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "具有分布范围",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "HAS_STATUS": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "具有保护等级",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "IDENTIFIES_THREAT": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "指出威胁",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "INGESTED_IN": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "导入于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "IN_CONTINENT": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "位于大洲",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "IN_RELEASE": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "属于发布",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "LOCATED_IN": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "位于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "OBJECT": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "客体",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "OCCUPIES": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "栖息于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "PREYS_ON": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "捕食",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "REPORTED_IN": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "来源报告分布于",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "SUBJECT": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "主体",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    },
+    "SUPPORTED_BY": {
+      "method": "项目译名（展示词表）",
+      "nameZh": "由…支持",
+      "note": "底层关系类型与属性名不变",
+      "status": "accepted"
+    }
+  },
+  "version": "zh-v2"
+}

@@ -141,6 +141,19 @@ IUCN 的 `Caracal aurata` 最新全球评估按 MDD 明载的名称变更与 `Ca
 
 ### 课程汇报统一导入入口
 
-`exports/neo4j-preimport/formal/` 已合并 public 与 private 的全部已接纳图数据，不需要再分别导入。合计 482,939 个节点、969,095 条关系，包括分类、地区分布、正式保护评估、栖息地、威胁及合格观测。`private/review/` 候选不参与合并。
+`exports/neo4j-preimport/formal/` 已合并 public 与 private 的全部已接纳图数据，不需要再分别导入。原始事实仍为 482,939 个节点、969,095 条关系，包括分类、地区分布、正式保护评估、栖息地、威胁及合格观测；`preimport-3-zh` 另加独立的中文展示层节点／关系（编辑层统计见 manifest），`private/review/` 候选不参与合并。
 
 `python3 data-pipeline/scripts/prepare/import_package.py` 默认预检 formal；以后实际入库时加 `--execute`。formal 是独立的节点／关系包，保留原有溯源、许可与坐标标记，本地生成且不纳入 Git；完整重建命令会自动重新生成并验收。
+
+### 中文展示词表与重建
+
+`config/zh/` 保存逐条可审阅的中文词表（物种、高阶分类、地区、IUCN 栖息地/威胁、枚举与展示术语），含原始名称、中文名、依据链接、采用方式、审核状态与备注。`scripts/prepare/localization.py` 在构建时读取词表，向节点和关系增补 `nameZh`、`populationTrendZh`、`suitabilityZh` 等展示字段；中文名来源写入独立的 `source:localization` / `localization:zh-v2` 发布链，不混入 MDD/IUCN/GBIF 生物事实来源。46 个物种中 45 个有中文名，`Leopardus garleppi` 因缺少可靠依据保留缺失并先回退英文名，再回退学名。
+
+```sh
+python3 data-pipeline/scripts/prepare/run_preimport.py --from-interim
+# 覆盖率与未解决项：data-pipeline/reports/zh-coverage.json
+```
+
+词表修正后只需重建，不要手工改 `exports/` 中的 CSV。中文名不作为唯一键；底层 ID、代码、关系类型、数值、坐标与 factKey 不变。词表说明见 `config/zh/README.md`。
+
+中文词表修正为 `zh-v2`：威胁分类译名结合 IUCN 父级语义，拆分种中文名使用可定位的中文资料；`config/zh/fact-baseline.json` 用逐表内容指纹核对中文化前的原始事实。

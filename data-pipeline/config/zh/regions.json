@@ -1,0 +1,1578 @@
+{
+  "authority": "MDD v2.5 + config/mdd-region-codes.json",
+  "category": "regions",
+  "entries": {
+    "AE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "United Arab Emirates",
+      "nameZh": "阿联酋",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AF": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Afghanistan",
+      "nameZh": "阿富汗",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AL": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Albania",
+      "nameZh": "阿尔巴尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Armenia",
+      "nameZh": "亚美尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Angola",
+      "nameZh": "安哥拉",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Argentina",
+      "nameZh": "阿根廷",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Austria",
+      "nameZh": "奥地利",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "AZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Azerbaijan",
+      "nameZh": "阿塞拜疆",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Bosnia and Herzegovina",
+      "nameZh": "波斯尼亚和黑塞哥维那",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BD": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Bangladesh",
+      "nameZh": "孟加拉国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Belgium",
+      "nameZh": "比利时",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BF": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Burkina Faso",
+      "nameZh": "布基纳法索",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Bulgaria",
+      "nameZh": "保加利亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Burundi",
+      "nameZh": "布隆迪",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BJ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Benin",
+      "nameZh": "贝宁",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Brunei",
+      "nameZh": "文莱",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Bolivia",
+      "nameZh": "玻利维亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Brazil",
+      "nameZh": "巴西",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Bhutan",
+      "nameZh": "不丹",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Botswana",
+      "nameZh": "博茨瓦纳",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Belarus",
+      "nameZh": "白俄罗斯",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "BZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Belize",
+      "nameZh": "伯利兹",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Canada",
+      "nameZh": "加拿大",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CD": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Democratic Republic of the Congo",
+      "nameZh": "刚果民主共和国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CF": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Central African Republic",
+      "nameZh": "中非共和国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Republic of the Congo",
+      "nameZh": "刚果共和国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CH": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Switzerland",
+      "nameZh": "瑞士",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Cote d'Ivoire",
+      "nameZh": "科特迪瓦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CL": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Chile",
+      "nameZh": "智利",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Cameroon",
+      "nameZh": "喀麦隆",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "China",
+      "nameZh": "中国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Colombia",
+      "nameZh": "哥伦比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Costa Rica",
+      "nameZh": "哥斯达黎加",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "CZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Czech Republic",
+      "nameZh": "捷克",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "DE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Germany",
+      "nameZh": "德国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "DJ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Djibouti",
+      "nameZh": "吉布提",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "DZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Algeria",
+      "nameZh": "阿尔及利亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "EC": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Ecuador",
+      "nameZh": "厄瓜多尔",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "EE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Estonia",
+      "nameZh": "爱沙尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "EG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Egypt",
+      "nameZh": "埃及",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ER": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Eritrea",
+      "nameZh": "厄立特里亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ES": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Spain",
+      "nameZh": "西班牙",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ET": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Ethiopia",
+      "nameZh": "埃塞俄比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "FI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Finland",
+      "nameZh": "芬兰",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "FR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "France",
+      "nameZh": "法国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Gabon",
+      "nameZh": "加蓬",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GB": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "United Kingdom",
+      "nameZh": "英国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Georgia",
+      "nameZh": "格鲁吉亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GF": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "French Guiana",
+      "nameZh": "法属圭亚那",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GH": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Ghana",
+      "nameZh": "加纳",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Gambia",
+      "nameZh": "冈比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Guinea",
+      "nameZh": "几内亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GQ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Equatorial Guinea",
+      "nameZh": "赤道几内亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Greece",
+      "nameZh": "希腊",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Guatemala",
+      "nameZh": "危地马拉",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Guinea-Bissau",
+      "nameZh": "几内亚比绍",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "GY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Guyana",
+      "nameZh": "圭亚那",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "HN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Honduras",
+      "nameZh": "洪都拉斯",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "HR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Croatia",
+      "nameZh": "克罗地亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "HU": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Hungary",
+      "nameZh": "匈牙利",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ID": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Indonesia",
+      "nameZh": "印度尼西亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "IL": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Israel",
+      "nameZh": "以色列",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "IN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "India",
+      "nameZh": "印度",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "IQ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Iraq",
+      "nameZh": "伊拉克",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "IR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Iran",
+      "nameZh": "伊朗",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "IT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Italy",
+      "nameZh": "意大利",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "JO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Jordan",
+      "nameZh": "约旦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "JP": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Japan",
+      "nameZh": "日本",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Kenya",
+      "nameZh": "肯尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Kyrgyzstan",
+      "nameZh": "吉尔吉斯斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KH": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Cambodia",
+      "nameZh": "柬埔寨",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KP": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "North Korea",
+      "nameZh": "朝鲜",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "South Korea",
+      "nameZh": "韩国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Kuwait",
+      "nameZh": "科威特",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "KZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Kazakhstan",
+      "nameZh": "哈萨克斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Laos",
+      "nameZh": "老挝",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LB": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Lebanon",
+      "nameZh": "黎巴嫩",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Liechtenstein",
+      "nameZh": "列支敦士登",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LK": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Sri Lanka",
+      "nameZh": "斯里兰卡",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Liberia",
+      "nameZh": "利比里亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LS": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Lesotho",
+      "nameZh": "莱索托",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Lithuania",
+      "nameZh": "立陶宛",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LU": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Luxembourg",
+      "nameZh": "卢森堡",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LV": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Latvia",
+      "nameZh": "拉脱维亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "LY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Libya",
+      "nameZh": "利比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Morocco",
+      "nameZh": "摩洛哥",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MD": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Moldova",
+      "nameZh": "摩尔多瓦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ME": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Montenegro",
+      "nameZh": "黑山",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MK": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "North Macedonia",
+      "nameZh": "北马其顿",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ML": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Mali",
+      "nameZh": "马里",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Myanmar",
+      "nameZh": "缅甸",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Mongolia",
+      "nameZh": "蒙古",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Mauritania",
+      "nameZh": "毛里塔尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Malawi",
+      "nameZh": "马拉维",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MX": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Mexico",
+      "nameZh": "墨西哥",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Malaysia",
+      "nameZh": "马来西亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "MZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Mozambique",
+      "nameZh": "莫桑比克",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Namibia",
+      "nameZh": "纳米比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Niger",
+      "nameZh": "尼日尔",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Nigeria",
+      "nameZh": "尼日利亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Nicaragua",
+      "nameZh": "尼加拉瓜",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Norway",
+      "nameZh": "挪威",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "NP": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Nepal",
+      "nameZh": "尼泊尔",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "OM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Oman",
+      "nameZh": "阿曼",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Panama",
+      "nameZh": "巴拿马",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Peru",
+      "nameZh": "秘鲁",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PH": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Philippines",
+      "nameZh": "菲律宾",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PK": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Pakistan",
+      "nameZh": "巴基斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PL": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Poland",
+      "nameZh": "波兰",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PS": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Palestine",
+      "nameZh": "巴勒斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PT": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Portugal",
+      "nameZh": "葡萄牙",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "PY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Paraguay",
+      "nameZh": "巴拉圭",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "QA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Qatar",
+      "nameZh": "卡塔尔",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "RO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Romania",
+      "nameZh": "罗马尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "RS": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Serbia",
+      "nameZh": "塞尔维亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "RU": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Russia",
+      "nameZh": "俄罗斯",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "RW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Rwanda",
+      "nameZh": "卢旺达",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Saudi Arabia",
+      "nameZh": "沙特阿拉伯",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SD": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Sudan",
+      "nameZh": "苏丹",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Sweden",
+      "nameZh": "瑞典",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Singapore",
+      "nameZh": "新加坡",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SI": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Slovenia",
+      "nameZh": "斯洛文尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SK": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Slovakia",
+      "nameZh": "斯洛伐克",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SL": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Sierra Leone",
+      "nameZh": "塞拉利昂",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Senegal",
+      "nameZh": "塞内加尔",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SO": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Somalia",
+      "nameZh": "索马里",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Suriname",
+      "nameZh": "苏里南",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SS": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "South Sudan",
+      "nameZh": "南苏丹",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SV": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "El Salvador",
+      "nameZh": "萨尔瓦多",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Syria",
+      "nameZh": "叙利亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "SZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Eswatini",
+      "nameZh": "埃斯瓦蒂尼",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TD": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Chad",
+      "nameZh": "乍得",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Togo",
+      "nameZh": "多哥",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TH": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Thailand",
+      "nameZh": "泰国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TJ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Tajikistan",
+      "nameZh": "塔吉克斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Turkmenistan",
+      "nameZh": "土库曼斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Tunisia",
+      "nameZh": "突尼斯",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TR": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Turkey",
+      "nameZh": "土耳其",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Taiwan",
+      "nameZh": "中国台湾",
+      "note": "展示使用“中国台湾”；来源名称 Taiwan 与代码 TW 保持不变，中文不改动地区身份或编码",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "TZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Tanzania",
+      "nameZh": "坦桑尼亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "UA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Ukraine",
+      "nameZh": "乌克兰",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "UG": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Uganda",
+      "nameZh": "乌干达",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "US": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "United States",
+      "nameZh": "美国",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "UY": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Uruguay",
+      "nameZh": "乌拉圭",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "UZ": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Uzbekistan",
+      "nameZh": "乌兹别克斯坦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "VE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Venezuela",
+      "nameZh": "委内瑞拉",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "VN": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Vietnam",
+      "nameZh": "越南",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "XK": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "CLDR_REGION",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Kosovo",
+      "nameZh": "科索沃",
+      "note": "CLDR XK 标记保持不变；中文仅为展示译名，不改变地区身份或代码",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "YE": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Yemen",
+      "nameZh": "也门",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ZA": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "South Africa",
+      "nameZh": "南非",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ZM": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Zambia",
+      "nameZh": "赞比亚",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "ZW": {
+      "basis": "MDD v2.5 countryDistribution 原地名 + config/mdd-region-codes.json 代码；中文为项目展示译名",
+      "codeSystem": "ISO_3166_1_ALPHA2",
+      "method": "项目译名（ISO/CLDR 中文地理名称）",
+      "nameEn": "Zimbabwe",
+      "nameZh": "津巴布韦",
+      "note": "中文为展示译名；iso2 与来源名称均保持不变",
+      "sourceUrl": "https://www.unicode.org/cldr/charts/latest/region_territories.html",
+      "status": "accepted"
+    },
+    "continent:Africa": {
+      "basis": "MDD v2.5 continentDistribution 原 token；中文为展示译名，不生成或改变地区代码",
+      "codeSystem": "MDD continent token",
+      "method": "项目译名（大洲通行中文名）",
+      "nameEn": "Africa",
+      "nameZh": "非洲",
+      "note": "continent:<token> 业务 ID 不变",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "continent:Asia": {
+      "basis": "MDD v2.5 continentDistribution 原 token；中文为展示译名，不生成或改变地区代码",
+      "codeSystem": "MDD continent token",
+      "method": "项目译名（大洲通行中文名）",
+      "nameEn": "Asia",
+      "nameZh": "亚洲",
+      "note": "continent:<token> 业务 ID 不变",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "continent:Europe": {
+      "basis": "MDD v2.5 continentDistribution 原 token；中文为展示译名，不生成或改变地区代码",
+      "codeSystem": "MDD continent token",
+      "method": "项目译名（大洲通行中文名）",
+      "nameEn": "Europe",
+      "nameZh": "欧洲",
+      "note": "continent:<token> 业务 ID 不变",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "continent:North America": {
+      "basis": "MDD v2.5 continentDistribution 原 token；中文为展示译名，不生成或改变地区代码",
+      "codeSystem": "MDD continent token",
+      "method": "项目译名（大洲通行中文名）",
+      "nameEn": "North America",
+      "nameZh": "北美洲",
+      "note": "continent:<token> 业务 ID 不变",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    },
+    "continent:South America": {
+      "basis": "MDD v2.5 continentDistribution 原 token；中文为展示译名，不生成或改变地区代码",
+      "codeSystem": "MDD continent token",
+      "method": "项目译名（大洲通行中文名）",
+      "nameEn": "South America",
+      "nameZh": "南美洲",
+      "note": "continent:<token> 业务 ID 不变",
+      "sourceUrl": "https://www.mammaldiversity.org/",
+      "status": "accepted"
+    }
+  },
+  "note": "按现有 ISO/CLDR 代码匹配中文展示名；Kosovo 保持 CLDR XK；不从中文反推地区身份。缺失时回退 name。",
+  "version": "zh-v2"
+}

@@ -12,10 +12,13 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import localization as zh
+import fact_baseline
+
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'exports/neo4j-preimport'
 STAMP = '2026-12-06T00:00:00+08:00'  # logical release time; not a fabricated retrieval time
-VERSION = 'preimport-1'
+VERSION = 'preimport-3-zh'  # new immutable release: display-layer localization added
 MDD = 'data/raw/mdd/v2.5/MDD_v2.5_6904species.csv'
 
 
@@ -59,7 +62,9 @@ class Graph:
         self.counts = Counter()
         self.small = {}
         self.inputs = {}
-        self.retrievals = {}
+        self.retrievals = {'editorial': STAMP}
+        self.stamp = STAMP
+        self.extra = {}
         self.run = f'run:{VERSION}:{name}'
         self.node('ImportRun', self.run, pipelineVersion=VERSION, startedAt=STAMP,
                   status='prepared', reportUri='quality.json')
@@ -68,7 +73,8 @@ class Graph:
         identity = kind, key
         if identity not in self.handles:
             folder = self.path / kind
-            folder.mkdir(exist_ok=True)
+            if not folder.exists():
+                folder.mkdir(parents=True, exist_ok=True)
             f = (folder / f'{key}.csv').open('w', encoding='utf-8', newline='')
             w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
             w.writeheader()
@@ -139,9 +145,11 @@ class Graph:
             self.edge('OBJECT', sid, obj)
         return sid
 
-    def project(self, kind, start, end, statements, **context):
+    def project(self, kind, start, end, statements, display=None, **context):
+        # Display-only properties are not part of factKey identity.
         self.edge(kind, start, end, factKey=digest(start, kind, end, context),
-                  statementIds=sorted(set(statements)), taxonomyVersion='MDD-2.5', updatedAt=STAMP, **context)
+                  statementIds=sorted(set(statements)), taxonomyVersion='MDD-2.5', updatedAt=STAMP,
+                  **context, **(display or {}))
 
     def finish(self):
         for f, _ in self.handles.values():
@@ -153,12 +161,18 @@ class Graph:
                         temporalTypes={'createdAt': 'datetime', 'updatedAt': 'datetime', 'retrievedAt': 'datetime',
                                        'startedAt': 'datetime', 'assessmentDate': 'date', 'eventDate': 'date'},
                         pointTypes=['location', 'typeLocalityPoint'])
+        manifest.update(self.extra)
         (self.path / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
         return manifest
 
 
-def public_graph():
+def public_graph(vocab, stats):
     g = Graph('public')
+    for name in zh.FILES:
+        g.input('config/zh/' + name)
+    g.input('config/zh/README.md')
+    zh.register_release(g, vocab)
+    stats['editorialSourceRecords'] += len(zh.FILES)  # one source record per vocabulary file
     collection = json.loads((ROOT / 'reports/collection.json').read_text())
     retrieved = collection['completedAt']
     rel = g.release('mdd', 'Mammal Diversity Database v2.5 — American Society of Mammalogists',
@@ -173,12 +187,17 @@ def public_graph():
     records = {mid: g.record(rel, MDD, mid, retrievedAt=retrieved, license='CC-BY-4.0') for mid in raw}
     parent_evidence = defaultdict(list)
     high = {}
+    status_cache = {}
+    region_cache = {}
     for s in species:
         mid = s['mddId']; sid = 'mdd:' + mid; r = raw[mid]; rec = records[mid]
         parent = None
         for rank in ('family', 'subfamily', 'genus'):
             name = s[rank]; tid = f'mdd:2.5:{rank}:{name}'
-            high[tid] = (rank.title(), dict(rank=rank, scientificName=name, taxonomyVersion='MDD-2.5'))
+            if tid not in high:
+                high_props = zh.apply_name(g, tid, dict(rank=rank, scientificName=name, taxonomyVersion='MDD-2.5'),
+                                           vocab, 'higherTaxa', f'{rank}:{name}', stats)
+                high[tid] = (rank.title(), high_props)
             g.statement(tid, rec, rank, 'scientificName', name, raw=r[rank])
             if parent:
                 st = g.statement(tid, rec, rank, 'CHILD_OF', obj=parent)
@@ -207,14 +226,17 @@ def public_graph():
             props['aliases'] = sorted(set(aliases))
             for alias in props['aliases']:
                 g.statement(sid, rec, 'otherCommonNames', 'alias', alias, raw=r['otherCommonNames'])
+        props = zh.apply_name(g, sid, props, vocab, 'species', mid, stats)
         g.node('Species', sid, **props)
         st = g.statement(sid, rec, 'genus', 'CHILD_OF', obj=parent)
         parent_evidence[sid, parent].append(st)
         code = s['mddStatusCode']
         if code:
             cid = 'iucn:status:' + code
-            g.node('ConservationStatus', cid, unique=True, code=code, scheme='IUCN',
-                   nameZh=dict(EX='灭绝', EW='野外灭绝', CR='极危', EN='濒危', VU='易危', NT='近危', LC='无危', DD='数据缺乏', NE='未评估')[code])
+            if code not in status_cache:
+                status_cache[code] = zh.apply_enum(g, cid, dict(code=code, scheme='IUCN'), vocab,
+                                                   'conservationStatus', code, 'nameZh', stats)
+                g.node('ConservationStatus', cid, unique=True, **status_cache[code])
             g.statement(sid, rec, 'iucnStatus', 'reportedConservationStatus', obj=cid, raw=s['mddStatusRaw'],
                         qualifiers={'asName': s['mddStatusAsName'], 'sourceSnapshot': 'IUCN 2025-2 via MDD'},
                         taxonNameAtSource=s['mddStatusAsName'] or s['scientificName'])
@@ -222,7 +244,10 @@ def public_graph():
             if name == 'Domesticated':
                 continue
             rid = 'continent:' + name
-            g.node('Region', rid, unique=True, kind='continent', name=name)
+            if rid not in region_cache:
+                region_cache[rid] = zh.apply_name(g, rid, dict(kind='continent', name=name), vocab,
+                                                  'regions', rid, stats)
+                g.node('Region', rid, unique=True, **region_cache[rid])
             st = g.statement(sid, rec, 'continentDistribution', 'REPORTED_IN', obj=rid, raw=r['continentDistribution'], qualifiers={'presenceQualifier': 'reported'})
             g.project('REPORTED_IN', sid, rid, [st], presenceQualifier='reported')
     for tid, (label, props) in sorted(high.items()):
@@ -231,16 +256,20 @@ def public_graph():
         g.project('CHILD_OF', child, parent, evidence)
     for r in rows(ROOT / 'data/interim/mdd/v2.5/region_distribution.csv'):
         rid = ('cldr:' if r['regionCode'] == 'XK' else 'iso3166:') + r['regionCode']
-        g.node('Region', rid, unique=True, kind='country', name=r['countryName'],
-               iso2=r['regionCode'] if r['regionCode'] != 'XK' else '', codeSystem=r['regionCodeSystem'])
+        if r['regionCode'] not in region_cache:
+            region_cache[r['regionCode']] = zh.apply_name(g, rid, dict(kind='country', name=r['countryName'],
+                                  iso2=r['regionCode'] if r['regionCode'] != 'XK' else '',
+                                  codeSystem=r['regionCodeSystem']), vocab, 'regions', r['regionCode'], stats)
+            g.node('Region', rid, unique=True, **region_cache[r['regionCode']])
         st = g.statement('mdd:' + r['mddId'], records[r['mddId']], 'countryDistribution', 'REPORTED_IN',
                          obj=rid, raw=r['countryNameRaw'], qualifiers={'presenceQualifier': r['presenceQualifier']})
         g.project('REPORTED_IN', 'mdd:' + r['mddId'], rid, [st], presenceQualifier=r['presenceQualifier'])
+    g.extra['zhLocalization'] = zh.summary(vocab, dict(stats))
     g.finish()
     return species
 
 
-def local_graph(species):
+def local_graph(species, vocab, zh_stats):
     g = Graph('private', ['../public'])
     iucn = 'data/interim/iucn/2026-2/clean/'
     report = json.loads((ROOT / 'reports/iucn-collection.json').read_text())
@@ -252,6 +281,7 @@ def local_graph(species):
     g.input('reports/iucn-collection.json')
     g.input('reports/gbif-full-download.json')
     known = {}
+    trend_cache = {}  # one editorial source record per population-trend value
     for r in rows(ROOT / path):
         aid = 'iucn:assessment:' + r['assessmentId']; sid = 'mdd:' + r['mddId']
         raw_assessment = f"data/raw/iucn/2026-2/assessments/{r['assessmentId']}.json"
@@ -260,6 +290,8 @@ def local_graph(species):
         props = dict(assessmentId=r['assessmentId'], scheme='IUCN', scope='global', assessedName=r['iucnTaxonName'],
                      assessmentDate=r['assessmentDate'][:10], publicationYear=int(r['yearPublished']),
                      populationTrend=r['populationTrendEn'], isLatestInSource=True, sourceUrl=r['sourceUrl'], rightsStatus='restricted')
+        props = zh.apply_enum(g, aid, props, vocab, 'populationTrend', r['populationTrendEn'],
+                              'populationTrendZh', zh_stats, record_cache=trend_cache)
         g.node('Assessment', aid, **props)
         for key in ('scope', 'assessedName', 'assessmentDate', 'publicationYear', 'populationTrend', 'isLatestInSource'):
             g.statement(aid, rec, key, key, props[key], raw=props[key])
@@ -269,6 +301,7 @@ def local_graph(species):
         st = g.statement(aid, rec, 'statusCode', 'HAS_STATUS', obj=cid)
         g.project('HAS_STATUS', aid, cid, [st])
         known[r['assessmentId']] = (aid, rec, sid)
+    term_cache = {}  # one editorial declaration per unique classification code
     for filename, label, relation in [('latest_global_habitats.csv', 'Habitat', 'OCCUPIES'),
                                        ('latest_global_threats.csv', 'Threat', 'IDENTIFIES_THREAT')]:
         g.input(iucn + filename)
@@ -277,12 +310,22 @@ def local_graph(species):
                 continue  # assessments of unresolved concepts stay in quarantine
             aid, rec, sid = known[r['assessmentId']]
             obj = f'iucn:{label.lower()}:{r["code"]}'
-            g.node(label, obj, unique=True, scheme='IUCN', code=r['code'], nameEn=r['descriptionEn'], rightsStatus='restricted')
+            if obj not in term_cache:
+                term_cache[obj] = zh.apply_name(g, obj, dict(scheme='IUCN', code=r['code'], nameEn=r['descriptionEn'],
+                                            rightsStatus='restricted'), vocab, label.lower() + 's', r['code'], zh_stats)
+                g.node(label, obj, unique=True, **term_cache[obj])
             context = {k: r[k] for k in ('suitability', 'season', 'timing', 'scope') if r.get(k)}
+            display = {}
+            groups = {'suitability': 'suitability', 'season': 'season',
+                      'timing': 'threatTiming', 'scope': 'threatScope'}
+            for source_key, group in groups.items():
+                if source_key in context:
+                    display[source_key + 'Zh'] = zh.accepted_enum(vocab, group, context[source_key])
+            display = {k: v for k, v in display.items() if v}
             subject = sid if label == 'Habitat' else aid
             context['assessmentId'] = r['assessmentId']
             st = g.statement(subject, rec, filename + ':' + r['code'], relation, obj=obj, raw=r, qualifiers=context)
-            g.project(relation, subject, obj, [st], **context)
+            g.project(relation, subject, obj, [st], display=display, **context)
     # Only quality-accepted records with unambiguous MDD concepts become local observations.
     path = 'data/interim/gbif/0004592-261203113834103/occurrences.csv'
     rel = g.release('gbif', 'GBIF occurrence download 10.15468/dl.tgugve', 'https://doi.org/10.15468/dl.tgugve',
@@ -314,11 +357,14 @@ def local_graph(species):
             st = g.statement('mdd:' + r['mddId'], rec, 'gbifID', 'HAS_OCCURRENCE', obj=oid, raw=r)
             g.project('HAS_OCCURRENCE', 'mdd:' + r['mddId'], oid, [st])
     (g.path / 'occurrence-summary.json').write_text(json.dumps(dict(stats), indent=2) + '\n')
+    g.extra['zhLocalization'] = zh.summary(vocab, dict(zh_stats))
     g.finish()
 
 
 def normalize_and_quarantine():
-    out = BASE / 'private/review'; out.mkdir(parents=True, exist_ok=True)
+    out = BASE / 'private/review'
+    if not out.exists():
+        out.mkdir(parents=True, exist_ok=True)
     counts = {}
     copies = {'wikidata-names': 'data/interim/wikidata/mdd-v2.5/name_candidates.csv',
               'wikidata-claims': 'data/interim/wikidata/mdd-v2.5/claim_candidates.csv',
@@ -383,17 +429,25 @@ def merge_formal(base=BASE):
                   mergedFrom={name: sha(base / name / 'manifest.json') for name in manifests},
                   excludedCandidatesDirectory='../private/review')
     counts = Counter()
+    zh_counts = Counter()
     for name, manifest in manifests.items():
         for key in ('temporalTypes', 'pointTypes'):
             if manifest[key] != merged[key]:
                 raise ValueError('Incompatible property type contracts')
+        local = manifest.get('zhLocalization')
+        if local:
+            if local['vocabularyFingerprint'] != merged.get('zhFingerprint', local['vocabularyFingerprint']):
+                raise ValueError('Conflicting Chinese vocabulary versions')
+            merged['zhFingerprint'] = local['vocabularyFingerprint']
+            zh_counts.update(local['editorial'])
         counts.update(manifest['counts'])
         for relative, checksum in manifest['inputs'].items():
             if relative in merged['inputs'] and merged['inputs'][relative] != checksum:
                 raise ValueError('Conflicting source snapshots: ' + relative)
             merged['inputs'][relative] = checksum
         for kind in ('nodes', 'relationships'):
-            (formal / kind).mkdir(exist_ok=True)
+            if not (formal / kind).exists():
+                (formal / kind).mkdir(exist_ok=True)
             for source in sorted((base / name / kind).glob('*.csv')):
                 relative = str(source.relative_to(base / name))
                 if sha(source) != manifest['files'][relative]:
@@ -417,18 +471,37 @@ def merge_formal(base=BASE):
             raise ValueError('Occurrence accounting checksum failed')
         shutil.copyfile(source, formal / name)
     merged['counts'] = dict(sorted(counts.items()))
+    merged['validationBaseline'] = {
+        'path': 'config/zh/fact-baseline.json',
+        'sha256': sha(fact_baseline.BASELINE),
+    }
     merged['files'] = {str(p.relative_to(formal)): sha(p) for p in sorted(formal.rglob('*')) if p.is_file()}
+    if manifests['public'].get('zhLocalization'):
+        baseline = json.loads(json.dumps(manifests['public']['zhLocalization']))
+        baseline['editorial'] = dict(sorted(zh_counts.items()))
+        merged['zhLocalization'] = baseline
     (formal / 'manifest.json').write_text(json.dumps(merged, ensure_ascii=False, indent=2) + '\n')
     return merged
 
 
 def main():
+    vocab = zh.load()
+    iucn = 'data/interim/iucn/2026-2/clean/'
+    zh.validate_vocab(vocab,
+                      {r['mddId'] for r in rows(ROOT / 'data/interim/mdd/v2.5/species.csv')},
+                      {r['regionCode'] for r in rows(ROOT / 'data/interim/mdd/v2.5/region_distribution.csv')}
+                      | {'continent:' + name for name in ('Africa', 'Asia', 'Europe', 'North America', 'South America')},
+                      {r['code'] for r in rows(ROOT / (iucn + 'latest_global_habitats.csv'))},
+                      {r['code'] for r in rows(ROOT / (iucn + 'latest_global_threats.csv'))})
     if BASE.exists():
         shutil.rmtree(BASE)
-    species = public_graph()
-    local_graph(species)
+    stats = Counter()
+    private_stats = Counter()
+    species = public_graph(vocab, stats)
+    local_graph(species, vocab, private_stats)
     normalize_and_quarantine()
-    merge_formal()
+    merged = merge_formal()
+    zh.write_coverage_report(BASE)
     shutil.copyfile(Path(__file__).with_name('README-package.md'), BASE / 'README.md')
     print('Built:', BASE)
 

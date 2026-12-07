@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "2006188c29cd9a16d7ecc7ae7f95ce0eaffd0fc8",
+  "scope": "Original non-editorial node/relationship contents; excludes ImportRun and INGESTED_IN because the release ID changes",
+  "tables": {
+    "nodes/Assessment.csv": {
+      "rows": 38,
+      "sha256": "88e0424c3f0c4fe6e35f8234711a9f43f41a852455c6b722edf03157e8f7b002"
+    },
+    "nodes/ConservationStatus.csv": {
+      "rows": 5,
+      "sha256": "4c14dd1073d7aa21f086a63daee96b9baef4b1c7d6d37b624a793ceece3a0e47"
+    },
+    "nodes/DatasetRelease.csv": {
+      "rows": 3,
+      "sha256": "5a510935a2e8372c52d4c615bbc0f2fbde59241521e9afbd58f04b842bd87e6e"
+    },
+    "nodes/Family.csv": {
+      "rows": 1,
+      "sha256": "b626a030b742fd1e91956e8d424e760d1c38f99c893d9abe23fe88b33ee181c1"
+    },
+    "nodes/Genus.csv": {
+      "rows": 14,
+      "sha256": "8a03582127e61caf04690dfb31b825333d63e1a45a675f7462b5d21f8e0b115b"
+    },
+    "nodes/Habitat.csv": {
+      "rows": 53,
+      "sha256": "ad162a7575ab82e6a10e5ab399eac3ce68a82b6c3a61f8a14f1e26337b877b59"
+    },
+    "nodes/Occurrence.csv": {
+      "rows": 159843,
+      "sha256": "14547549fa6aed4d81121df4f66899240cb61c45067129ded519dcf736b52cc9"
+    },
+    "nodes/Region.csv": {
+      "rows": 157,
+      "sha256": "05ab241378614ff8574443fa47fa224d7461b8db9050b2c7609491380906b4ba"
+    },
+    "nodes/Source.csv": {
+      "rows": 3,
+      "sha256": "c252d0252259397a6bc13da30f0b4b30b1b22531b9b0b503e85922d3da6c048a"
+    },
+    "nodes/SourceRecord.csv": {
+      "rows": 159927,
+      "sha256": "17a5b18f75abcb7816f3b400a5f51da1584ada69940531e2c36b53902e973036"
+    },
+    "nodes/Species.csv": {
+      "rows": 46,
+      "sha256": "b87835e8d13e69187b908d97cd78568c35af982b3f3f40ed7d1af0171ed2c62d"
+    },
+    "nodes/Statement.csv": {
+      "rows": 162766,
+      "sha256": "c971a9e5a765d65373d7a757141724b1492300188669a2ef9f8967235b20073b"
+    },
+    "nodes/Subfamily.csv": {
+      "rows": 2,
+      "sha256": "931a76d937d26677a3297964133e68151fa84e07b1d48c40b4aa6e87b63a3b5d"
+    },
+    "nodes/Threat.csv": {
+      "rows": 79,
+      "sha256": "ffa7ca6095396f6991a6275b18472d3049d2a80c68e3d35bda06fa318ebc6bf1"
+    },
+    "relationships/CHILD_OF.csv": {
+      "rows": 62,
+      "sha256": "f5c816cb07c231122ad0fba28d6a30c7ad51da3ec9b23dbf24c42408dd16b3b6"
+    },
+    "relationships/FROM_SOURCE.csv": {
+      "rows": 3,
+      "sha256": "b8a72952a4ac759cee02cb6523754e77e4b2809df2a72630f9b652255453edd9"
+    },
+    "relationships/HAS_ASSESSMENT.csv": {
+      "rows": 38,
+      "sha256": "790df8cc3c409373c5bd22e9a4d7d09c6af3aa916549ba2129fdb365741e55a5"
+    },
+    "relationships/HAS_OCCURRENCE.csv": {
+      "rows": 159843,
+      "sha256": "2a68870df12fb3e10450257587804439834e498ac8cd95d3606554ca4fbd41e5"
+    },
+    "relationships/HAS_STATUS.csv": {
+      "rows": 38,
+      "sha256": "057b4376ae69ed881df363e76eba7d52c5e1754b87c7f7663f006c9cde918ec2"
+    },
+    "relationships/IDENTIFIES_THREAT.csv": {
+      "rows": 612,
+      "sha256": "c680de9f3639a385bf6357d2c4384ede979e8ee53038d1341e54ca04ee4fec37"
+    },
+    "relationships/IN_RELEASE.csv": {
+      "rows": 159927,
+      "sha256": "04838a4f673cb80e60b138a1341cec668fb958f2b42f5fc7db2b2d2dd84cccbe"
+    },
+    "relationships/OBJECT.csv": {
+      "rows": 161914,
+      "sha256": "c1be4282da915b99f4585971b2ff3f50e23c7f855ee1e286d539e892a8c31524"
+    },
+    "relationships/OCCUPIES.csv": {
+      "rows": 380,
+      "sha256": "fb60664825b658e011385253831b9e5c05e1f7201ae09bd544f6b16789e04a02"
+    },
+    "relationships/REPORTED_IN.csv": {
+      "rows": 819,
+      "sha256": "a3c51130e64b9a1daf263077dfae0a59403d477133b6399165212a839540a78e"
+    },
+    "relationships/SUBJECT.csv": {
+      "rows": 162766,
+      "sha256": "23e91fa9d9f7c2e121d8c422296b38a207d6de960b21d912aa6cef6910a7ac78"
+    },
+    "relationships/SUPPORTED_BY.csv": {
+      "rows": 162766,
+      "sha256": "cad3350cd4649283f16cd08f7952345c0e819808c0d0e0c82f6ba95af996eab7"
+    }
+  }
+}

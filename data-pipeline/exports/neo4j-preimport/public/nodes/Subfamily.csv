@@ -1,3 +1,3 @@
 id,labels,propertiesJson
-mdd:2.5:subfamily:Felinae,Entity;Taxon;Subfamily,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""rank"":""subfamily"",""scientificName"":""Felinae"",""taxonomyVersion"":""MDD-2.5"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
-mdd:2.5:subfamily:Pantherinae,Entity;Taxon;Subfamily,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""rank"":""subfamily"",""scientificName"":""Pantherinae"",""taxonomyVersion"":""MDD-2.5"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+mdd:2.5:subfamily:Felinae,Entity;Taxon;Subfamily,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""猫亚科"",""rank"":""subfamily"",""scientificName"":""Felinae"",""taxonomyVersion"":""MDD-2.5"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
+mdd:2.5:subfamily:Pantherinae,Entity;Taxon;Subfamily,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""nameZh"":""豹亚科"",""rank"":""subfamily"",""scientificName"":""Pantherinae"",""taxonomyVersion"":""MDD-2.5"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"

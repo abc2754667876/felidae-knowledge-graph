@@ -1,0 +1,798 @@
+{
+  "authority": "IUCN Red List 分类体系（数据快照 2026-2）",
+  "category": "Threat",
+  "entries": {
+    "10_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Avalanches/landslides",
+      "nameZh": "雪崩/山体滑坡",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "11_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Habitat shifting & alteration",
+      "nameZh": "栖息地转移与改变",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "11_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Droughts",
+      "nameZh": "干旱",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "11_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Temperature extremes",
+      "nameZh": "极端温度",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "11_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Storms & flooding",
+      "nameZh": "风暴与洪水",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "11_5": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Other impacts",
+      "nameZh": "其他影响",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "12_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Other threat",
+      "nameZh": "其他威胁",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Housing & urban areas",
+      "nameZh": "住房与城市区域",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Commercial & industrial areas",
+      "nameZh": "商业与工业区域",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "1_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Tourism & recreation areas",
+      "nameZh": "旅游与休闲区域",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Shifting agriculture",
+      "nameZh": "轮歇农业",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Small-holder farming",
+      "nameZh": "小农户农业",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_1_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Agro-industry farming",
+      "nameZh": "工业化农业",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_1_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Scale Unknown/Unrecorded",
+      "nameZh": "规模未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_2_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Small-holder plantations",
+      "nameZh": "小农户种植园",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_2_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Agro-industry plantations",
+      "nameZh": "工业化种植园",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_2_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Scale Unknown/Unrecorded",
+      "nameZh": "规模未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_3_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Nomadic grazing",
+      "nameZh": "游牧放牧",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_3_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Small-holder grazing, ranching or farming",
+      "nameZh": "小农户放牧、牧场或农业",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_3_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Agro-industry grazing, ranching or farming",
+      "nameZh": "工业化放牧、牧场或农业",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_3_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Scale Unknown/Unrecorded",
+      "nameZh": "规模未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_4_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Subsistence/artisinal aquaculture",
+      "nameZh": "自给/手工水产养殖",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_4_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Industrial aquaculture",
+      "nameZh": "工业化水产养殖",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "2_4_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Scale Unknown/Unrecorded",
+      "nameZh": "规模未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Oil & gas drilling",
+      "nameZh": "石油与天然气钻探",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Mining & quarrying",
+      "nameZh": "采矿与采石",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "3_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Renewable energy",
+      "nameZh": "可再生能源",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Roads & railroads",
+      "nameZh": "道路与铁路",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "4_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Utility & service lines",
+      "nameZh": "公用事业与服务线路",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Intentional use (species is the target)",
+      "nameZh": "有意利用（物种为目标）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects (species is not the target)",
+      "nameZh": "无意影响（物种非目标）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_1_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Persecution/control",
+      "nameZh": "迫害/控制",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_2_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects (species is not the target)",
+      "nameZh": "无意影响（物种非目标）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3_1": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Intentional use: (subsistence/small scale) [harvest]",
+      "nameZh": "有意利用：自给/小规模木材采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3_2": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Intentional use: (large scale) [harvest]",
+      "nameZh": "有意利用：大规模木材采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3_3": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects: (subsistence/small scale) [harvest]",
+      "nameZh": "无意影响：自给/小规模伐木与木材采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3_4": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects: (large scale) [harvest]",
+      "nameZh": "无意影响：大规模伐木与木材采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_3_5": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Motivation Unknown/Unrecorded",
+      "nameZh": "动机未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_4_2": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Intentional use: (large scale) [harvest]",
+      "nameZh": "有意利用：大规模水生资源捕捞/采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_4_3": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects: (subsistence/small scale) [harvest]",
+      "nameZh": "无意影响：自给/小规模水生资源捕捞/采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "5_4_4": {
+      "basis": "IUCN 威胁分类方案 v3.3：5.3 为伐木与木材采集，5.4 为捕捞与水生资源采集；结合父级语义翻译本级利用方式",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unintentional effects: (large scale) [harvest]",
+      "nameZh": "无意影响：大规模水生资源捕捞/采集",
+      "note": "项目译名；保留来源末级英文。中文补入父级类别以避免将伐木/捕捞误写成陆生动物猎捕。",
+      "scheme": "IUCN",
+      "sourceUrl": "https://nrl.iucnredlist.org/resources/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "6_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Recreational activities",
+      "nameZh": "休闲活动",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "6_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "War, civil unrest & military exercises",
+      "nameZh": "战争、内乱与军事演习",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "6_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Work & other activities",
+      "nameZh": "工作及其他活动",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Increase in fire frequency/intensity",
+      "nameZh": "火灾频率/强度增加",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Supression in fire frequency/intensity",
+      "nameZh": "火灾频率/强度降低",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；原英文来源写作 Supression，保留原术语，中译按抑制含义处理",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_1_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Trend Unknown/Unrecorded",
+      "nameZh": "趋势未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of surface water (domestic use)",
+      "nameZh": "地表水抽取（生活用途）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_10": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Large dams",
+      "nameZh": "大型水坝",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_11": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Dams (size unknown)",
+      "nameZh": "水坝（规模未知）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of surface water (commercial use)",
+      "nameZh": "地表水抽取（商业用途）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of surface water (agricultural use)",
+      "nameZh": "地表水抽取（农业用途）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of surface water (unknown use)",
+      "nameZh": "地表水抽取（用途未知）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_7": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of ground water (agricultural use)",
+      "nameZh": "地下水抽取（农业用途）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_8": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Abstraction of ground water (unknown use)",
+      "nameZh": "地下水抽取（用途未知）",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_2_9": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Small dams",
+      "nameZh": "小型水坝",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "7_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Other ecosystem modifications",
+      "nameZh": "其他生态系统改造",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unspecified species",
+      "nameZh": "未指定物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Named species",
+      "nameZh": "具名物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Problematic native species/diseases",
+      "nameZh": "本地问题物种/疾病",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_2_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unspecified species",
+      "nameZh": "未指定物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_2_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Named species",
+      "nameZh": "具名物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Introduced genetic material",
+      "nameZh": "引入的遗传物质",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_4_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unspecified species",
+      "nameZh": "未指定物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_5_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Unspecified species",
+      "nameZh": "未指定物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_5_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Named species",
+      "nameZh": "具名物种",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "8_6": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Diseases of unknown cause",
+      "nameZh": "病因不明的疾病",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_1_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Sewage",
+      "nameZh": "污水",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_1_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Run-off",
+      "nameZh": "径流",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_1_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Type Unknown/Unrecorded",
+      "nameZh": "类型未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_2_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Oil spills",
+      "nameZh": "石油泄漏",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_2_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Seepage from mining",
+      "nameZh": "采矿渗漏",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_2_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Type Unknown/Unrecorded",
+      "nameZh": "类型未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_3_1": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Nutrient loads",
+      "nameZh": "营养盐负荷",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_3_2": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Soil erosion, sedimentation",
+      "nameZh": "土壤侵蚀、沉积",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_3_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Herbicides and pesticides",
+      "nameZh": "除草剂与杀虫剂",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_3_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Type Unknown/Unrecorded",
+      "nameZh": "类型未知/未记录",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留；同一英文原术语在分类体系中有多个代码，按代码分别对应，不合并语义差异",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_4": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Garbage & solid waste",
+      "nameZh": "垃圾与固体废弃物",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    },
+    "9_6_3": {
+      "basis": "IUCN Threats Classification Scheme v3.3 的代码与英文原术语；本地 2026-2 评估清洗层按唯一代码去重",
+      "method": "项目翻译（按 IUCN 分类代码逐条翻译）",
+      "nameEn": "Noise pollution",
+      "nameZh": "噪声污染",
+      "note": "项目译名，不是 IUCN 官方中文名称；原英文与代码保留",
+      "scheme": "IUCN",
+      "sourceUrl": "https://www.iucnredlist.org/resources/guidelines/threat-classification-scheme",
+      "status": "accepted"
+    }
+  },
+  "note": "一类只翻译一次；nameEn、scheme、code 原样保留；中文不扩大或缩小原分类含义，不改动物种/评估/关系上下文。",
+  "version": "zh-v2"
+}

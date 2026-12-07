@@ -1,24 +1,35 @@
 # Neo4j 导入前数据包验收说明
 
-基线：MDD v2.5；目标：Neo4j 5.26 Community；不执行正式数据库导入。
+基线：MDD v2.5；目标：Neo4j 5.26 Community；不执行正式数据库导入。当前发布版本 `preimport-3-zh`（中文化展示层）。
 
 本交付完成**可接纳数据范围**的标准化、实体对齐与融合、属性图构建、离线质量验证。不能通过科学概念或权利审查的输入也有明确去向，保留在本机复核区，不声称全部候选已获准。原始快照保持不变。本包不以“无报错”代替完整覆盖：GBIF 全部 780,569 条输入均有逐条处置记录。
 
 ## 0. 当前正式入口：formal
 
-按课程技术展示需求，`data-pipeline/exports/neo4j-preimport/formal/` 为默认正式导入包。它物理合并 public 和 private 的全部已接纳节点、关系，合计 **482,939 个节点、969,095 条关系**，manifest.dependencies 为空；导入不再依赖另两包的 CSV。public/private 保留为来源分层和重建输入。
+按课程技术展示需求，`data-pipeline/exports/neo4j-preimport/formal/` 为默认正式导入包。它物理合并 public 和 private 的全部已接纳节点、关系；原始事实仍为 **482,939 个节点、969,095 条关系**，另有 **367 个编辑层 SourceRecord、394 条中文展示声明**及其结构边，包文件合计 **483,702 个节点、970,618 条关系**。manifest.dependencies 为空；导入不再依赖另两包的 CSV。public/private 保留为来源分层和重建输入。中文化属于新的不可变发布 `preimport-3-zh-formal`，不改变 MDD 物种 ID 或其他业务 ID。
 
 formal 包含 46 个物种、38 份正式全球保护评估、53 个栖息地类别、79 个威胁类别、159,843 条合格观测，以及完整证据链。private/review 中的候选不参与合并。原始来源、rightsStatus、license 和 isPublic 值保持不变；合并不改变事实内容或把坐标自动设置为公开。
 
 正式包附带全量 GBIF 处置表、逐表数量、SHA-256 清单和独立质量报告；生成产物保存在本机，构建代码与汇总验收报告可由 Git 跟踪。
 
+### 0.1 展示层中文化（zh-v2）
+
+中文词表统一维护在 `data-pipeline/config/zh/`，构建时由 `scripts/prepare/localization.py` 读取，不手工修补导出 CSV。46 个物种中 45 个有中文展示名；`Leopardus garleppi`（MDD 拆分种）缺可靠中文名，`nameZh` 保持缺失，展示先回退 `nameEn`，再回退 `scientificName`。152 个国家／地区（Kosovo 仍为 CLDR `XK`）、5 大洲、53 个栖息地类别、79 个威胁类别、17 个科／亚科／属、5 个保护等级、38 份评估的种群趋势全部覆盖。`zh-coverage.json` 记录逐类覆盖量、未解决项与回退策略。
+
+中文名来源与生物事实来源分开：独立 `source:localization` / `localization:zh-v2` 发布节点，逐条编辑层 SourceRecord 与 `layer=editorial` 的中文展示声明；IUCN 栖息地／威胁中文为项目翻译，不声称为 IUCN 官方中文名。中文名不作为实体唯一键；不同实体可共用中文名。`nameZh` 缺失时不把拉丁学名或英文写成已完成中文。底层关系类型、属性名、代码、原数值、坐标、factKey 和 rightsStatus 均不变。
+
 ```sh
+# 从清洗层重建 public/private/formal（含中文化）、逐一验收并运行测试
+python3 data-pipeline/scripts/prepare/run_preimport.py --from-interim
+
 # 默认预检统一正式包；不会连接 Neo4j
 python3 data-pipeline/scripts/prepare/import_package.py
 
 # 单独验收正式包
 python3 data-pipeline/scripts/prepare/validate_package.py
 ```
+
+输入词表校验和写入每个包的 `manifest.json.zhLocalization.vocabularyFiles`；整表指纹为 `vocabularyFingerprint`。复查覆盖与未解决项：`data-pipeline/reports/zh-coverage.json`。
 
 下文 public/private 的内容数量仍描述各来源层；实际课程入库直接使用 formal。
 
@@ -28,12 +39,12 @@ python3 data-pipeline/scripts/prepare/validate_package.py
 
 | 路径 | 内容 | 使用边界 |
 |---|---|---|
-| `public/nodes/*.csv` | 1,901 个节点，包括 63 个分类节点、157 个地区、1,627 条 Statement 及完整来源链 | MDD CC BY 4.0；保留署名及修改说明 |
-| `public/relationships/*.csv` | 5,231 条关系，包括 62 条 CHILD_OF、819 条 REPORTED_IN | 国家／地区 756 条，大洲 63 条；保留 uncertain |
+| `public/nodes/*.csv` | 2,358 个节点：原 1,901 个 + 224 条中文展示声明、231 个编辑层来源记录、1 个中文来源与 1 个中文发布；含 63 个分类节点、157 个地区 | MDD CC BY 4.0；中文名来源单独建模，保留署名及修改说明 |
+| `public/relationships/*.csv` | 6,142 条关系：原 5,231 条 + 编辑层结构边 911 条；原关系含 62 条 CHILD_OF、819 条 REPORTED_IN | 国家／地区 756 条，大洲 63 条；保留 uncertain |
 | `public/manifest.json` | 文件与输入 SHA-256、逐表数量、类型契约 | 可独立导入开放核心 |
 | `public/quality.json` | 开放核心离线验收结果 | 不表示数据库运行验证 |
-| `private/nodes/*.csv` | 481,038 个新增节点；38 份 Assessment、159,843 条 Occurrence、53 个 Habitat、79 个 Threat | 仅供本机受限用途；全部坐标 isPublic=false |
-| `private/relationships/*.csv` | 963,864 条新增关系；38 条 HAS_ASSESSMENT、38 条 HAS_STATUS、380 条 OCCUPIES、612 条 IDENTIFIES_THREAT | 栖息地保留评估 ID、适宜性与季节；威胁连接 Assessment |
+| `private/nodes/*.csv` | 481,344 个新增节点：原 481,038 个 + 170 条中文展示声明、136 个编辑层来源记录；含 38 份 Assessment、159,843 条 Occurrence、53 个 Habitat、79 个 Threat | 仅供本机受限用途；全部坐标 isPublic=false |
+| `private/relationships/*.csv` | 964,476 条新增关系：原 963,864 条 + 编辑层结构边 612 条；原关系含 38 条 HAS_ASSESSMENT、38 条 HAS_STATUS、380 条 OCCUPIES、612 条 IDENTIFIES_THREAT | 栖息地保留评估 ID、适宜性与季节；威胁连接 Assessment |
 | `private/occurrence-disposition.csv` | 780,569 条逐记录处置（local_only/coarse_only/review/excluded） | 不因记录未入图而丢失处置依据 |
 | `private/review/` | 分类映射、Wikidata、性状、捕食、亚种、保护冲突和行动候选 | 不是导入目录；不自动导入 |
 | `private/quality.json` | 含开放核心依赖的整体离线验收 | 私有扩展不是可公开再分发包 |
@@ -79,7 +90,9 @@ Wikidata 的 46 条学名／名称候选、216 条其他声明保留 QID、GUID�
 | 投影 | statementIds 指向 accepted 且 selected 的同一主语／谓词／宾语声明 |
 | 类型 | 严格布尔、有限数值、合法日期／带时区时间、合法二维坐标、同类型属性列表 |
 | 发布隔离 | 开放包不含 restricted/pending/unknown 权利记录；私有观测均不公开 |
-| 可复现性 | 导出文件与实际输入 SHA-256 校验；原档校验由完整重建命令先行执行 |
+| 可复现性 | 导出文件与实际输入 SHA-256 校验；原档校验由完整重建命令先行执行；词表指纹与逐文件校验和写入 manifest，重复构建声明 ID 稳定 |
+| 中文展示层 | 所有 `*Zh` 属性含中文字符且来自词表；物种中文名不含“属／亚科”等等级词；无失效 ID、错映射或把拉丁名当中文；缺失项不写 `nameZh` |
+| 事实基线 | 编辑层节点／关系单独统计；formal 中非编辑层仍为 482,939 节点、969,095 关系；中文展示属性不参与 factKey |
 
 回归测试另外主动破坏 checksum、端点、ID、选择状态、分类环和权利标志，确认均被拒绝。验收通过只说明本版输入和实现契约通过；不证明来源没有采样偏差、分类争议或未发现错误。
 
@@ -90,19 +103,22 @@ Wikidata 的 46 条学名／名称候选、216 条其他声明保留 QID、GUID�
 以下命令从项目根目录运行。完整重建需要本机被忽略的 GBIF、IUCN 原档；无 API 密钥也可离线重建，不会联网重新采集。
 
 ```sh
-# 校验原档 → 重建清洗 → 构建来源分层和正式包 → 分别验收 → 运行测试
+# 校验原档 → 重建清洗 → 读取 config/zh/*.json 构建来源分层和正式包 → 分别验收 → 运行测试
 python3 data-pipeline/scripts/prepare/run_preimport.py
 
-# 仅复用当前清洗层，重新构建和验收
+# 仅复用当前清洗层，重新构建和验收（中文化结果只改词表后重建即可）
 python3 data-pipeline/scripts/prepare/run_preimport.py --from-interim
 
-# 单独验收
+# 单独验收（三包均检查中文词表、错映射、事实基线与编辑层统计）
 python3 data-pipeline/scripts/prepare/validate_package.py data-pipeline/exports/neo4j-preimport/public
 python3 data-pipeline/scripts/prepare/validate_package.py data-pipeline/exports/neo4j-preimport/private
+python3 data-pipeline/scripts/prepare/validate_package.py data-pipeline/exports/neo4j-preimport/formal
 
 # 默认仅离线预检；不连接数据库
 python3 data-pipeline/scripts/prepare/import_package.py
 ```
+
+中文化覆盖率和未解决项报告：`data-pipeline/reports/zh-coverage.json`；词表说明与采用方式：`data-pipeline/config/zh/README.md`。
 
 CSV 不属于 neo4j-admin 的带类型表头格式：节点为 `id,labels,propertiesJson`，关系为 `sourceId,targetId,factKey,propertiesJson`；JSON 保存布尔、数值、列表等类型。请使用配套 Driver 适配器，不把 propertiesJson 当作一个字符串属性直接载入。实现不依赖 APOC。
 
@@ -115,3 +131,11 @@ CSV 不属于 neo4j-admin 的带类型表头格式：节点为 `id,labels,proper
 类型适配参考 [Neo4j Python Driver 类型映射](https://neo4j.com/docs/python-manual/current/data-types/)。本次未启动临时或正式 Neo4j，不能声称已经完成真实入库冒烟测试。
 
 时间约定：createdAt/updatedAt/ImportRun.startedAt 使用 manifest.logicalCreatedAt，表示固定逻辑批次，不冒充实际执行耗时。MDD/IUCN retrievedAt 来自采集报告 completedAt；GBIF 下载报告未存独立取回时刻，使用本地原始 ZIP 的 mtime 作为近似，并在发布节点明确 retrievedAtBasis=local_archive_mtime。传输原档改变 mtime 时，发布元数据会变化，应保留原 mtime 或使用新快照版本。
+
+## 中文化复核修正
+
+词表版本 `zh-v2` 修正了 IUCN 威胁代码 5.3（伐木与木材采集）和 5.4（捕捞与水生资源采集）的末级译义，并为两条拆分种的中文名称记录了直接支持该名称的中文页面链接。`Leopardus garleppi` 仍无已采用中文名，展示顺序为 `nameZh`、`nameEn`、`scientificName`。
+
+本次验收除数量外，还以 `config/zh/fact-baseline.json` 对中文化前的 26 张节点与关系表逐项计算 SHA-256。比较时仅剔除新加的中文展示字段及编辑层，排除随发布版本变化的 ImportRun/INGESTED_IN；其余原始属性、事实键、证据 ID、坐标、数值、权利标记都纳入指纹。该基线来自提交 `2006188` 的构建脚本及同一份原始快照。
+
+两次完整构建的 CSV/JSON 文件清单与数量汇总指纹记录在 `data-pipeline/reports/zh-reproducibility.json`；两次 SHA-256 相同。

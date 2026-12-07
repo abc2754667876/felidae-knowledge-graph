@@ -1,2 +1,3 @@
 id,labels,propertiesJson
+source:localization,Entity;Source,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""homepage"":""config/zh/"",""layer"":""editorial"",""name"":""项目中文展示词表（编辑／翻译层）"",""sourceKind"":""editorial"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"
 source:mdd,Entity;Source,"{""createdAt"":""2026-12-06T00:00:00+08:00"",""homepage"":""https://zenodo.org/records/21654811"",""name"":""Mammal Diversity Database v2.5 — American Society of Mammalogists"",""sourceKind"":""mdd"",""updatedAt"":""2026-12-06T00:00:00+08:00""}"

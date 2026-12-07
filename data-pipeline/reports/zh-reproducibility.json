@@ -1,0 +1,8 @@
+{
+  "release": "preimport-3-zh-formal",
+  "manifestFilesAndCountsSha256": "edf9a0d9fbad7ee96669acc478f9cbbb6b15c7e843d24c9ed011e47a9c71a0ff",
+  "firstBuildSha256": "edf9a0d9fbad7ee96669acc478f9cbbb6b15c7e843d24c9ed011e47a9c71a0ff",
+  "secondBuildSha256": "edf9a0d9fbad7ee96669acc478f9cbbb6b15c7e843d24c9ed011e47a9c71a0ff",
+  "identical": true,
+  "method": "Two independent full build_package.py runs; SHA-256 over canonical manifest files mapping and counts; each file SHA-256 is in the manifest"
+}
