@@ -45,7 +45,8 @@ backend/
 │           ├── evidence.go         # 证据查询 Cypher
 │           └── stats.go            # 统计查询 Cypher
 ├── docs/
-│   ├── 项目结构.md                   # 本文档
+│   ├── structure.md                # 本文档
+│   ├── api-design.md               # 拟新增 REST API 设计
 │   └── openapi.yaml                # REST API 契约；实现接口时创建
 ├── deploy/
 │   ├── deploy.sh                   # 本机交叉编译、上传并部署到服务器

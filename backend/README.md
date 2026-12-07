@@ -29,7 +29,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 {"error":{"code":"database_unavailable","message":"Database unavailable"}}
 ```
 
-API 不存在时也返回相同的 JSON 错误结构。后续业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/项目结构.md](docs/项目结构.md)。
+API 不存在时也返回相同的 JSON 错误结构。后续业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，拟新增接口见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
 
