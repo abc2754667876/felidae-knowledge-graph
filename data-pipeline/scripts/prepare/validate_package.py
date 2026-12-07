@@ -69,6 +69,16 @@ def validate(path, write_report=True):
     vocab = zh.load()
     vocabulary_files = zh.file_checksums()
     counts, checks = Counter(), []
+    seen_values = defaultdict(set)
+    def collect_enum_values(props, entity=None, relation=None):
+        for field, raw in props.items():
+            group = zh.enum_group_for(vocab, field, entity=entity, relation=relation)
+            if not group:
+                continue
+            for value in raw if isinstance(raw, list) else (raw,):
+                if value is not None and value != '':
+                    seen_values[group].add(str(value))
+
     with tempfile.TemporaryDirectory(prefix='felidae-validate-') as td:
         db = sqlite3.connect(str(Path(td) / 'graph.db'))
         db.executescript('''PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
@@ -78,6 +88,7 @@ def validate(path, write_report=True):
         ''')
         own_counts = Counter()
         own_editorial = Counter()
+        exported_vocabularies = []
         for package in packages:
             m = json.loads((package / 'manifest.json').read_text())
             localization = m.get('zhLocalization')
@@ -85,6 +96,16 @@ def validate(path, write_report=True):
                 raise ValueError('Chinese vocabulary version mismatch')
             if localization['vocabularyFiles'] != vocabulary_files:
                 raise ValueError('Chinese vocabulary checksum mismatch')
+            display = m.get('displayVocabulary')
+            if (not display or display.get('file') not in m['files']
+                    or display.get('version') != zh.VERSION
+                    or display.get('vocabularyFingerprint') != zh.fingerprint()
+                    or sha(package / display['file']) != display['sha256']):
+                raise ValueError('Display vocabulary registration mismatch')
+            display_text = (package / display['file']).read_text(encoding='utf-8').strip()
+            if display_text != zh.js(zh.export_display_vocabulary(vocab)):
+                raise ValueError('Display vocabulary content mismatch')
+            exported_vocabularies.append(json.loads(display_text))
             for relative, expected in m['files'].items():
                 p = (package / relative).resolve()
                 if not p.is_relative_to(package) or sha(p) != expected:
@@ -97,6 +118,7 @@ def validate(path, write_report=True):
                 for r in rows(p):
                     labels = r['labels'].split(';'); props = json.loads(r['propertiesJson'])
                     properties(props)
+                    collect_enum_values(props, entity=p.stem)
                     if not r['id'] or 'Entity' not in labels or labels[-1] != p.stem:
                         raise ValueError('Node ID/label invalid')
                     for label in labels:
@@ -154,14 +176,16 @@ def validate(path, write_report=True):
                     raise ValueError(f'Unknown relationship {p.stem}')
                 for r in rows(p):
                     prop = json.loads(r['propertiesJson']); properties(prop)
+                    collect_enum_values(prop, relation=p.stem)
                     for key, value in prop.items():
                         if key.endswith('Zh'):
                             if not zh.has_han(value):
                                 raise ValueError(f'{p.stem} {key} is not Chinese')
                             base = key[:-2]
-                            if base not in DISPLAY_GROUPS or prop.get(base) is None:
-                                raise ValueError(f'{p.stem} {key} has no source term')
-                            expected = zh.accepted_enum(vocab, DISPLAY_GROUPS[base], prop[base])
+                            group = zh.enum_group_for(vocab, base, relation=p.stem)
+                            if group != DISPLAY_GROUPS.get(base) or prop.get(base) is None:
+                                raise ValueError(f'{p.stem} {key} has no contextual source term')
+                            expected = zh.accepted_enum(vocab, group, prop[base])
                             if expected != value:
                                 raise ValueError(f'{p.stem} {key} does not match vocabulary')
                     if p.stem in PROJECTIONS:
@@ -181,6 +205,19 @@ def validate(path, write_report=True):
             counts.update(actual)
             if package == path:
                 own_counts.update(actual)
+        display_gaps = []
+        for group, values in sorted(seen_values.items()):
+            for value in sorted(values, key=str):
+                resolved = zh.resolve_enum(vocab, group, value, gaps=display_gaps, source=path.name)
+                for exported in exported_vocabularies:
+                    if zh.resolve_display_enum(exported, group, value) != resolved:
+                        raise ValueError(f'Display vocabulary cannot resolve {group}: {value}')
+        # Unknown codes fall back to the original value by design; they are
+        # reported as coverage gaps but never break validation or export.
+        if display_gaps:
+            checks.append(f'display_vocabulary_gaps_recorded_{len(display_gaps)}')
+        else:
+            checks.append(f'all_actual_enum_values_resolve_{len(seen_values)}_groups')
         db.executescript('CREATE INDEX edge_kind_s ON e(kind,s); CREATE INDEX edge_t ON e(t);')
         # Editorial translation layer is counted apart from original biological facts.
         def check_zero(sql, name):
@@ -199,8 +236,8 @@ def validate(path, write_report=True):
         AND (st.id NOT LIKE 'zh:%' OR NOT EXISTS(SELECT 1 FROM e WHERE e.s=st.id AND kind='SUPPORTED_BY'
         AND e.t IN (SELECT id FROM n WHERE label='SourceRecord' AND json_extract(p,'$.layer')='editorial')))""",
              'editorial_statements_have_editorial_evidence')
-        check_zero("""SELECT count(*) FROM n sr WHERE sr.label='SourceRecord' AND json_extract(sr.p,'$.layer')='editorial'
-        AND NOT EXISTS(SELECT 1 FROM e WHERE e.s=sr.id AND kind='IN_RELEASE' AND e.t='localization:zh-v2')""",
+        check_zero(f"""SELECT count(*) FROM n sr WHERE sr.label='SourceRecord' AND json_extract(sr.p,'$.layer')='editorial'
+        AND NOT EXISTS(SELECT 1 FROM e WHERE e.s=sr.id AND kind='IN_RELEASE' AND e.t='{zh.ZH_RELEASE}')""",
              'editorial_records_in_separate_release')
         check_zero("SELECT count(*) FROM n WHERE label='Statement' AND json_extract(p,'$.predicate') LIKE 'display%' AND COALESCE(json_extract(p,'$.layer'),'')!='editorial'",
              'no_undeclared_display_statements')
@@ -263,6 +300,7 @@ def validate(path, write_report=True):
             checks.append('all_780569_gbif_records_accounted')
         result = dict(passed=True, package=path.name, checks=checks, counts=dict(own_counts),
                       dependencyInclusiveCounts=dict(counts), databaseImportExecuted=False,
+                      displayVocabularyGaps=display_gaps,
                       limitations=['Offline validation; Neo4j runtime import has not been executed.',
                                    'Quarantined scientific/rights claims are not selected graph facts.'])
         db.close()

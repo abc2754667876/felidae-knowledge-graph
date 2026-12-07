@@ -9,16 +9,19 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 PREPARE = Path(__file__).resolve().parents[1] / 'scripts/prepare'
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PREPARE))
 import build_package
 import localization as zh
+import run_preimport
 from build_package import BASE, boolean, rows, sha, merge_formal
 from validate_package import validate, properties
 from import_package import chunks, converted
 from fact_baseline import canonical
+import fact_baseline
 
 
 def vocabulary_keys():
@@ -233,6 +236,122 @@ class PreimportTests(unittest.TestCase):
             data = list(rows(path))
             self.assertEqual(json.loads(data[0]['propertiesJson'])['nameZh'], value)
             self.assertTrue(zh.has_han(value))
+
+
+class DisplayVocabularyTests(unittest.TestCase):
+    """Regression checks for code/title display mappings measured on real data."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.vocab = zh.load()
+        cls.basis = set()
+        cls.issues = set()
+        cls.multi_issue_record = None
+        for label, props in zh.iter_properties(BASE / 'formal', 'nodes'):
+            if label != 'Occurrence':
+                continue
+            cls.basis.add(props.get('basisOfRecord'))
+            cls.issues.update(str(c) for c in (props.get('issues') or []))
+            codes = props.get('issues') or []
+            if len(codes) > 1 and cls.multi_issue_record is None:
+                cls.multi_issue_record = codes
+
+    def test_all_seven_basis_of_record_values_are_translated(self):
+        self.assertEqual(len(self.basis), 7)
+        for code in sorted(self.basis):
+            with self.subTest(code=code):
+                self.assertTrue(zh.has_han(zh.resolve_enum(self.vocab, 'basisOfRecord', code)))
+        citation = zh.resolve_enum(self.vocab, 'basisOfRecord', 'MATERIAL_CITATION')
+        self.assertIn('文献', citation)
+        self.assertNotIn('野外', zh.resolve_enum(self.vocab, 'basisOfRecord', 'OCCURRENCE'))
+        self.assertNotIn('野外', zh.resolve_enum(self.vocab, 'basisOfRecord', 'MATERIAL_SAMPLE'))
+
+    def test_all_actual_issue_codes_resolve_and_none_are_dropped(self):
+        self.assertEqual(len(self.issues), 36)
+        gaps = []
+        for code in sorted(self.issues):
+            resolved = zh.resolve_enum(self.vocab, 'issues', code, gaps=gaps)
+            self.assertTrue(zh.has_han(resolved), code)
+        self.assertEqual(gaps, [])
+        self.assertEqual(zh.resolve_enum(self.vocab, 'issues', 'COORDINATE_ROUNDED'), '坐标已取整（五位小数）')
+
+    def test_multi_value_issue_list_keeps_every_code(self):
+        self.assertIsNotNone(self.multi_issue_record)
+        resolved = zh.resolve_issues(self.vocab, self.multi_issue_record)
+        self.assertEqual(len(resolved), len(self.multi_issue_record))
+        self.assertEqual([i['code'] for i in resolved], self.multi_issue_record)
+        self.assertTrue(all(i['mapped'] for i in resolved))
+
+    def test_scope_and_other_homonyms_are_context_resolved(self):
+        terms = self.vocab['display-terms']
+        self.assertIsNone(zh.enum_group_for(self.vocab, 'scope'))
+        self.assertEqual(zh.enum_group_for(self.vocab, 'scope', entity='Assessment'), 'assessmentScope')
+        self.assertEqual(zh.enum_group_for(self.vocab, 'scope', relation='IDENTIFIES_THREAT'), 'threatScope')
+        self.assertEqual(zh.resolve_enum(self.vocab, 'assessmentScope', 'global'), '全球')
+        self.assertEqual(zh.resolve_enum(self.vocab, 'threatScope', 'Whole (>90%)'), '几乎全部（>90%）')
+        self.assertNotEqual(zh.resolve_field_title(self.vocab, 'scope', entity='Assessment'),
+                            zh.resolve_field_title(self.vocab, 'scope', relation='IDENTIFIES_THREAT'))
+        self.assertNotEqual(zh.resolve_field_title(self.vocab, 'name', entity='Region'),
+                            zh.resolve_field_title(self.vocab, 'name', entity='Source'))
+        self.assertIn('status', terms['ambiguousFields'])
+
+    def test_unknown_code_falls_back_and_missing_stays_missing(self):
+        gaps = []
+        self.assertEqual(zh.resolve_enum(self.vocab, 'basisOfRecord', 'NOT_A_GBIF_CODE', gaps=gaps), 'NOT_A_GBIF_CODE')
+        self.assertEqual(len(gaps), 1)
+        self.assertEqual(gaps[0]['reason'], 'unmapped_value')
+        self.assertIsNone(zh.resolve_enum(self.vocab, 'basisOfRecord', None, gaps=gaps))
+        self.assertEqual(len(gaps), 1)
+        self.assertEqual(zh.resolve_enum(self.vocab, 'populationTrend', 'Unknown'), '未知')
+        self.assertIsNone(zh.resolve_enum(self.vocab, 'populationTrend', ''))
+        self.assertEqual(zh.resolve_issues(self.vocab, ['UNSEEN_CODE', 'COORDINATE_ROUNDED'])[0]['code'], 'UNSEEN_CODE')
+        self.assertIsNone(zh.resolve_issues(self.vocab, None))
+
+    def test_presence_qualifier_is_not_promoted_to_native_distribution(self):
+        reported = zh.resolve_enum(self.vocab, 'presenceQualifier', 'reported')
+        uncertain = zh.resolve_enum(self.vocab, 'presenceQualifier', 'uncertain')
+        self.assertEqual(reported, '来源报告分布')
+        self.assertNotIn('原生', reported)
+        self.assertNotIn('确认', reported)
+        self.assertIn('不确定', uncertain)
+        relations = list(rows(BASE / 'formal/relationships/REPORTED_IN.csv'))
+        self.assertEqual(Counter(json.loads(r['propertiesJson'])['presenceQualifier'] for r in relations),
+                         Counter({'reported': 751, 'uncertain': 68}))
+
+    def test_fact_baseline_and_display_side_table_are_registered(self):
+        self.assertEqual(fact_baseline.validate(BASE / 'formal'), 26)
+        manifest = json.loads((BASE / 'formal/manifest.json').read_text())
+        display = manifest['displayVocabulary']
+        self.assertEqual(display['version'], zh.VERSION)
+        self.assertEqual(sha(BASE / 'formal' / display['file']), display['sha256'])
+        content = (BASE / 'formal' / display['file']).read_text(encoding='utf-8').strip()
+        self.assertEqual(content, zh.js(zh.export_display_vocabulary(self.vocab)))
+        self.assertEqual(manifest['dependencies'], [])
+
+    def test_standalone_export_resolves_every_observed_enum_value(self):
+        display = json.loads((BASE / 'formal/display-vocabulary.json').read_text(encoding='utf-8'))
+        observed = zh.observed_enum_values(self.vocab, BASE / 'formal')
+        self.assertEqual(len(observed), 23)
+        for group, info in observed.items():
+            for raw in info['values']:
+                with self.subTest(group=group, raw=raw):
+                    self.assertEqual(zh.resolve_display_enum(display, group, raw),
+                                     zh.resolve_enum(self.vocab, group, raw))
+        self.assertEqual(zh.resolve_display_enum(display, 'populationTrend', 'Decreasing'), '减少')
+        self.assertEqual(zh.resolve_display_enum(display, 'populationTrend', 'Unknown'), '未知')
+        self.assertIsNone(zh.resolve_display_enum(display, 'populationTrend', None))
+        self.assertEqual(zh.resolve_display_enum(display, 'issues', 'NEW_CODE'), 'NEW_CODE')
+
+    def test_reproducibility_mismatch_fails_before_acceptance(self):
+        with patch.object(run_preimport.sys, 'argv', ['run_preimport.py', '--from-interim', '--record-reproducibility']), \
+             patch.object(run_preimport.subprocess, 'run'), \
+             patch.object(run_preimport.zh, 'reproducibility_fingerprint', side_effect=['first', 'second']), \
+             patch.object(run_preimport.zh, 'write_reproducibility_report', return_value={
+                 'identical': False, 'firstBuildSha256': 'first'}), \
+             patch.object(run_preimport, 'write_acceptance') as accept:
+            with self.assertRaisesRegex(RuntimeError, 'different fingerprints'):
+                run_preimport.main()
+            accept.assert_not_called()
 
 
 if __name__ == '__main__':

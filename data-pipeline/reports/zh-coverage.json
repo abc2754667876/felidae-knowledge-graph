@@ -1,8 +1,8 @@
 {
-  "version": "zh-v2",
+  "version": "zh-v3",
   "package": "formal",
-  "release": "preimport-3-zh-formal",
-  "vocabularyFingerprint": "14db6e99c42f09b87708aa6c7b81c2aad367e8ec3c90f5500f59779a8453f729",
+  "release": "preimport-4-zh-formal",
+  "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e",
   "coverage": {
     "species": {
       "entityCount": 46,
@@ -71,6 +71,1213 @@
     ],
     "note": "nameZh 缺失或审核状态非 accepted 时按序回退；不得把拉丁学名或英文原值写成已完成的 nameZh。"
   },
+  "enumCoverage": {
+    "assessmentScope": {
+      "contexts": [
+        "Assessment.scope"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 38,
+      "values": [
+        {
+          "value": "global",
+          "count": 38,
+          "nameZh": "全球",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "basisOfRecord": {
+      "contexts": [
+        "Occurrence.basisOfRecord"
+      ],
+      "actualUnique": 7,
+      "coveredUnique": 7,
+      "valueOccurrences": 159843,
+      "values": [
+        {
+          "value": "HUMAN_OBSERVATION",
+          "count": 73861,
+          "nameZh": "人工观察记录",
+          "mapped": true,
+          "definitionEn": "An occurrence record describing an observation made by one or more people."
+        },
+        {
+          "value": "MACHINE_OBSERVATION",
+          "count": 77770,
+          "nameZh": "机器观察记录",
+          "mapped": true,
+          "definitionEn": "An occurrence record describing an observation made by a machine."
+        },
+        {
+          "value": "MATERIAL_CITATION",
+          "count": 436,
+          "nameZh": "文献标本引证记录",
+          "mapped": true,
+          "definitionEn": "A reference to or citation of one, a part of, or multiple specimens in scholarly publications."
+        },
+        {
+          "value": "MATERIAL_SAMPLE",
+          "count": 9,
+          "nameZh": "材料样本记录",
+          "mapped": true,
+          "definitionEn": "An occurrence record based on samples taken from other specimens or the environment."
+        },
+        {
+          "value": "OBSERVATION",
+          "count": 3,
+          "nameZh": "观察记录（未区分观察方式）",
+          "mapped": true,
+          "definitionEn": "An occurrence record describing an observation."
+        },
+        {
+          "value": "OCCURRENCE",
+          "count": 104,
+          "nameZh": "出现记录（记录方式未明）",
+          "mapped": true,
+          "definitionEn": "An existence of an Organism (sensu http://rs.tdwg.org/dwc/terms/Organism) at a particular place at a particular time."
+        },
+        {
+          "value": "PRESERVED_SPECIMEN",
+          "count": 7660,
+          "nameZh": "保存标本记录",
+          "mapped": true,
+          "definitionEn": "An occurrence record describing a preserved specimen."
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "codeSystem": {
+      "contexts": [
+        "Region.codeSystem"
+      ],
+      "actualUnique": 2,
+      "coveredUnique": 2,
+      "valueOccurrences": 152,
+      "values": [
+        {
+          "value": "CLDR_REGION",
+          "count": 1,
+          "nameZh": "CLDR 地区代码",
+          "mapped": true
+        },
+        {
+          "value": "ISO_3166_1_ALPHA2",
+          "count": 151,
+          "nameZh": "ISO 3166-1 二字母代码",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "conservationStatus": {
+      "contexts": [
+        "ConservationStatus.code"
+      ],
+      "actualUnique": 5,
+      "coveredUnique": 5,
+      "valueOccurrences": 5,
+      "values": [
+        {
+          "value": "EN",
+          "count": 1,
+          "nameZh": "濒危",
+          "mapped": true
+        },
+        {
+          "value": "LC",
+          "count": 1,
+          "nameZh": "无危",
+          "mapped": true
+        },
+        {
+          "value": "NE",
+          "count": 1,
+          "nameZh": "未评估",
+          "mapped": true
+        },
+        {
+          "value": "NT",
+          "count": 1,
+          "nameZh": "近危",
+          "mapped": true
+        },
+        {
+          "value": "VU",
+          "count": 1,
+          "nameZh": "易危",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": [
+        "CR",
+        "DD",
+        "EW",
+        "EX"
+      ]
+    },
+    "extractionMethod": {
+      "contexts": [
+        "Statement.extractionMethod"
+      ],
+      "actualUnique": 2,
+      "coveredUnique": 2,
+      "valueOccurrences": 163160,
+      "values": [
+        {
+          "value": "editorial_translation",
+          "count": 394,
+          "nameZh": "编辑翻译",
+          "mapped": true
+        },
+        {
+          "value": "structured",
+          "count": 162766,
+          "nameZh": "结构化抽取",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "importRunStatus": {
+      "contexts": [
+        "ImportRun.status"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 2,
+      "values": [
+        {
+          "value": "prepared",
+          "count": 2,
+          "nameZh": "已准备",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "issues": {
+      "contexts": [
+        "Occurrence.issues"
+      ],
+      "actualUnique": 36,
+      "coveredUnique": 36,
+      "valueOccurrences": 279650,
+      "values": [
+        {
+          "value": "AMBIGUOUS_COLLECTION",
+          "count": 26,
+          "nameZh": "馆藏集合匹配不唯一",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "The given collection matches with more than 1 GRSciColl collection."
+        },
+        {
+          "value": "AMBIGUOUS_INSTITUTION",
+          "count": 695,
+          "nameZh": "保藏机构匹配不唯一",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "The given institution matches with more than 1 GRSciColl institution."
+        },
+        {
+          "value": "BASIS_OF_RECORD_INVALID",
+          "count": 1,
+          "nameZh": "记录类型无法解释",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The given basis of record is impossible to interpret or significantly different from the recommended vocabulary."
+        },
+        {
+          "value": "COLLECTION_MATCH_FUZZY",
+          "count": 716,
+          "nameZh": "馆藏集合模糊匹配",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "The given collection was fuzzily matched to a GRSciColl collection."
+        },
+        {
+          "value": "COLLECTION_MATCH_NONE",
+          "count": 526,
+          "nameZh": "馆藏集合未匹配",
+          "mapped": true,
+          "category": "缺失",
+          "definitionEn": "The given collection couldn't be matched with any GRSciColl collection."
+        },
+        {
+          "value": "CONTINENT_COORDINATE_MISMATCH",
+          "count": 18,
+          "nameZh": "大洲与坐标不符",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The interpreted occurrence coordinates fall outside of the indicated continent."
+        },
+        {
+          "value": "CONTINENT_DERIVED_FROM_COORDINATES",
+          "count": 40748,
+          "nameZh": "大洲由坐标推断",
+          "mapped": true,
+          "category": "推断",
+          "definitionEn": "The interpreted continent is based on the coordinates, not the verbatim string information."
+        },
+        {
+          "value": "CONTINENT_INVALID",
+          "count": 50,
+          "nameZh": "大洲值无法解释",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "Uninterpretable continent values found."
+        },
+        {
+          "value": "COORDINATE_REPROJECTED",
+          "count": 1621,
+          "nameZh": "坐标已重投影",
+          "mapped": true,
+          "category": "修正",
+          "definitionEn": "The original coordinate was successfully reprojected from a different geodetic datum to WGS84."
+        },
+        {
+          "value": "COORDINATE_REPROJECTION_SUSPICIOUS",
+          "count": 8,
+          "nameZh": "坐标重投影可疑",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "Indicates successful coordinate reprojection according to provided datum, but which results in a datum shift larger than 0.1 decimal degrees."
+        },
+        {
+          "value": "COORDINATE_ROUNDED",
+          "count": 57227,
+          "nameZh": "坐标已取整（五位小数）",
+          "mapped": true,
+          "category": "修正",
+          "definitionEn": "Original coordinate modified by rounding to 5 decimals."
+        },
+        {
+          "value": "COUNTRY_DERIVED_FROM_COORDINATES",
+          "count": 773,
+          "nameZh": "国家由坐标推断",
+          "mapped": true,
+          "category": "推断",
+          "definitionEn": "The interpreted country is based on the coordinates, not the verbatim string information."
+        },
+        {
+          "value": "COUNTRY_INVALID",
+          "count": 6,
+          "nameZh": "国家值无法解释",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "Uninterpretable country values found."
+        },
+        {
+          "value": "ELEVATION_MIN_MAX_SWAPPED",
+          "count": 2,
+          "nameZh": "海拔最小最大值颠倒",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "Set if supplied minimum elevation > maximum elevation"
+        },
+        {
+          "value": "FOOTPRINT_SRS_INVALID",
+          "count": 12,
+          "nameZh": "足迹空间参考系无法解释",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The Footprint Spatial Reference System given could not be interpreted."
+        },
+        {
+          "value": "FOOTPRINT_WKT_MISMATCH",
+          "count": 5,
+          "nameZh": "足迹几何与坐标不符",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The Footprint Well-Known-Text conflicts with the interpreted coordinates (Decimal Latitude, Decimal Longitude etc)."
+        },
+        {
+          "value": "GEODETIC_DATUM_ASSUMED_WGS84",
+          "count": 21214,
+          "nameZh": "假定坐标为 WGS84 基准",
+          "mapped": true,
+          "category": "推断",
+          "definitionEn": "Indicating that the interpreted coordinates assume they are based on WGS84 datum as the datum was either not indicated or interpretable."
+        },
+        {
+          "value": "IDENTIFIED_DATE_INVALID",
+          "count": 40,
+          "nameZh": "鉴定日期无效",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The date given for dwc:dateIdentified is invalid and can't be interpreted at all."
+        },
+        {
+          "value": "INDIVIDUAL_COUNT_CONFLICTS_WITH_OCCURRENCE_STATUS",
+          "count": 1,
+          "nameZh": "个体数与出现状态矛盾",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "Example: individual count value > 0, but occurrence status is absent."
+        },
+        {
+          "value": "INDIVIDUAL_COUNT_INVALID",
+          "count": 6994,
+          "nameZh": "个体数无效",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The individual count value is not a positive integer"
+        },
+        {
+          "value": "INSTITUTION_COLLECTION_MISMATCH",
+          "count": 2459,
+          "nameZh": "机构与馆藏集合不匹配",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The collection matched doesn't belong to the institution matched."
+        },
+        {
+          "value": "INSTITUTION_MATCH_FUZZY",
+          "count": 3803,
+          "nameZh": "保藏机构模糊匹配",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "The given institution was fuzzily matched to a GRSciColl institution."
+        },
+        {
+          "value": "INSTITUTION_MATCH_NONE",
+          "count": 295,
+          "nameZh": "保藏机构未匹配",
+          "mapped": true,
+          "category": "缺失",
+          "definitionEn": "The given institution couldn't be matched with any GRSciColl institution."
+        },
+        {
+          "value": "MODIFIED_DATE_INVALID",
+          "count": 63,
+          "nameZh": "修改日期无效",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "A (partial) invalid date is given for dc:modified, such as a nonexistent date, zero month, etc."
+        },
+        {
+          "value": "MULTIMEDIA_DATE_INVALID",
+          "count": 5,
+          "nameZh": "多媒体日期无效",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "An invalid date is given for dc:created of a multimedia object."
+        },
+        {
+          "value": "MULTIMEDIA_URI_INVALID",
+          "count": 76,
+          "nameZh": "多媒体地址无效",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "An invalid URI is given for a multimedia object."
+        },
+        {
+          "value": "OCCURRENCE_STATUS_INFERRED_FROM_INDIVIDUAL_COUNT",
+          "count": 1379,
+          "nameZh": "出现状态由个体数推断",
+          "mapped": true,
+          "category": "推断",
+          "definitionEn": "Occurrence status was inferred from the individual count value"
+        },
+        {
+          "value": "PRESUMED_NEGATED_LATITUDE",
+          "count": 8,
+          "nameZh": "推测纬度符号颠倒",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "Latitude appears to be negated, e.g."
+        },
+        {
+          "value": "PRESUMED_NEGATED_LONGITUDE",
+          "count": 29,
+          "nameZh": "推测经度符号颠倒",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "Longitude appears to be negated, e.g."
+        },
+        {
+          "value": "PRESUMED_SWAPPED_COORDINATE",
+          "count": 3,
+          "nameZh": "推测经纬度互换",
+          "mapped": true,
+          "category": "可疑",
+          "definitionEn": "Latitude and longitude appear to be swapped."
+        },
+        {
+          "value": "RECORDED_DATE_MISMATCH",
+          "count": 243,
+          "nameZh": "记录日期字段相互矛盾",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The recorded date specified as the eventDate string and the individual year, month, day and/or startDayOfYear, endDayOfYear are contradictory."
+        },
+        {
+          "value": "SCIENTIFIC_NAME_ID_NOT_FOUND",
+          "count": 69754,
+          "nameZh": "学名标识未在名录中找到",
+          "mapped": true,
+          "category": "缺失",
+          "definitionEn": "The scientificNameID matched a known pattern, but it was not found in the associated checklist."
+        },
+        {
+          "value": "TAXON_CONCEPT_ID_NOT_FOUND",
+          "count": 1754,
+          "nameZh": "分类概念标识未在名录中找到",
+          "mapped": true,
+          "category": "缺失",
+          "definitionEn": "The taxonConceptID matched a known pattern, but it was not found in the associated checklist."
+        },
+        {
+          "value": "TAXON_ID_NOT_FOUND",
+          "count": 68020,
+          "nameZh": "分类标识未在名录中找到",
+          "mapped": true,
+          "category": "缺失",
+          "definitionEn": "The taxonID matched a known pattern, but it was not found in the associated checklist."
+        },
+        {
+          "value": "TAXON_MATCH_HIGHERRANK",
+          "count": 659,
+          "nameZh": "仅能匹配到较高分类等级",
+          "mapped": true,
+          "category": "推断",
+          "definitionEn": "Matching to the taxonomic backbone can only be done on a higher rank and not the scientific name."
+        },
+        {
+          "value": "TYPE_STATUS_INVALID",
+          "count": 417,
+          "nameZh": "模式标本状态无法解释",
+          "mapped": true,
+          "category": "错误",
+          "definitionEn": "The given type status is impossible to interpret or significantly different from the recommended vocabulary."
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": [],
+      "observationsWithIssues": 157539,
+      "observationsWithoutIssues": 2304,
+      "multiValueObservations": 66902,
+      "maxCodesPerObservation": 7,
+      "note": "多值列表逐项解析，原代码全部保留；无标记不等于已证明数据正确；本词表不重新判定观测是否合格，也不改变现有筛选结果。"
+    },
+    "layer": {
+      "contexts": [
+        "DatasetRelease.layer",
+        "Source.layer",
+        "SourceRecord.layer",
+        "Statement.layer"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 763,
+      "values": [
+        {
+          "value": "editorial",
+          "count": 763,
+          "nameZh": "编辑层",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "occurrenceStatus": {
+      "contexts": [
+        "Occurrence.occurrenceStatus"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 159843,
+      "values": [
+        {
+          "value": "DETECTED",
+          "count": 159843,
+          "nameZh": "已检出",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "populationTrend": {
+      "contexts": [
+        "Assessment.populationTrend"
+      ],
+      "actualUnique": 4,
+      "coveredUnique": 4,
+      "valueOccurrences": 38,
+      "values": [
+        {
+          "value": "Decreasing",
+          "count": 26,
+          "nameZh": "减少",
+          "mapped": true
+        },
+        {
+          "value": "Increasing",
+          "count": 1,
+          "nameZh": "增加",
+          "mapped": true
+        },
+        {
+          "value": "Stable",
+          "count": 4,
+          "nameZh": "稳定",
+          "mapped": true
+        },
+        {
+          "value": "Unknown",
+          "count": 7,
+          "nameZh": "未知",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "presenceQualifier": {
+      "contexts": [
+        "REPORTED_IN.presenceQualifier"
+      ],
+      "actualUnique": 2,
+      "coveredUnique": 2,
+      "valueOccurrences": 819,
+      "values": [
+        {
+          "value": "reported",
+          "count": 751,
+          "nameZh": "来源报告分布",
+          "mapped": true
+        },
+        {
+          "value": "uncertain",
+          "count": 68,
+          "nameZh": "来源报告不确定",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "recordSourceKind": {
+      "contexts": [
+        "SourceRecord.sourceKind"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 7,
+      "values": [
+        {
+          "value": "vocabulary",
+          "count": 7,
+          "nameZh": "词表",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "regionKind": {
+      "contexts": [
+        "Region.kind"
+      ],
+      "actualUnique": 2,
+      "coveredUnique": 2,
+      "valueOccurrences": 157,
+      "values": [
+        {
+          "value": "continent",
+          "count": 5,
+          "nameZh": "大洲",
+          "mapped": true
+        },
+        {
+          "value": "country",
+          "count": 152,
+          "nameZh": "国家/地区",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "retrievedAtBasis": {
+      "contexts": [
+        "DatasetRelease.retrievedAtBasis"
+      ],
+      "actualUnique": 2,
+      "coveredUnique": 2,
+      "valueOccurrences": 3,
+      "values": [
+        {
+          "value": "collection_report_completedAt",
+          "count": 2,
+          "nameZh": "采集报告完成时间",
+          "mapped": true
+        },
+        {
+          "value": "local_archive_mtime",
+          "count": 1,
+          "nameZh": "本地归档文件修改时间",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "reviewStatus": {
+      "contexts": [
+        "Statement.reviewStatus"
+      ],
+      "actualUnique": 1,
+      "coveredUnique": 1,
+      "valueOccurrences": 163160,
+      "values": [
+        {
+          "value": "accepted",
+          "count": 163160,
+          "nameZh": "已接受",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "rightsStatus": {
+      "contexts": [
+        "Assessment.rightsStatus",
+        "DatasetRelease.rightsStatus",
+        "Habitat.rightsStatus",
+        "Occurrence.rightsStatus",
+        "SourceRecord.rightsStatus",
+        "Threat.rightsStatus"
+      ],
+      "actualUnique": 3,
+      "coveredUnique": 3,
+      "valueOccurrences": 320311,
+      "values": [
+        {
+          "value": "approved",
+          "count": 415,
+          "nameZh": "已批准",
+          "mapped": true
+        },
+        {
+          "value": "pending",
+          "count": 319687,
+          "nameZh": "待审核",
+          "mapped": true
+        },
+        {
+          "value": "restricted",
+          "count": 209,
+          "nameZh": "受限",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": [
+        "unknown"
+      ]
+    },
+    "season": {
+      "contexts": [
+        "OCCUPIES.season"
+      ],
+      "actualUnique": 3,
+      "coveredUnique": 3,
+      "valueOccurrences": 230,
+      "values": [
+        {
+          "value": "Passage",
+          "count": 9,
+          "nameZh": "途经",
+          "mapped": true
+        },
+        {
+          "value": "Resident",
+          "count": 204,
+          "nameZh": "留居",
+          "mapped": true
+        },
+        {
+          "value": "Seasonal Occurrence Unknown",
+          "count": 17,
+          "nameZh": "季节性出现情况未知",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "sourceKind": {
+      "contexts": [
+        "Source.sourceKind"
+      ],
+      "actualUnique": 4,
+      "coveredUnique": 4,
+      "valueOccurrences": 4,
+      "values": [
+        {
+          "value": "editorial",
+          "count": 1,
+          "nameZh": "编辑层",
+          "mapped": true
+        },
+        {
+          "value": "gbif",
+          "count": 1,
+          "nameZh": "GBIF 来源",
+          "mapped": true
+        },
+        {
+          "value": "iucn",
+          "count": 1,
+          "nameZh": "IUCN 来源",
+          "mapped": true
+        },
+        {
+          "value": "mdd",
+          "count": 1,
+          "nameZh": "MDD 来源",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "suitability": {
+      "contexts": [
+        "OCCUPIES.suitability"
+      ],
+      "actualUnique": 3,
+      "coveredUnique": 3,
+      "valueOccurrences": 378,
+      "values": [
+        {
+          "value": "Marginal",
+          "count": 84,
+          "nameZh": "边缘",
+          "mapped": true
+        },
+        {
+          "value": "Suitable",
+          "count": 284,
+          "nameZh": "适宜",
+          "mapped": true
+        },
+        {
+          "value": "Unknown",
+          "count": 10,
+          "nameZh": "未知",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "taxonRank": {
+      "contexts": [
+        "Family.rank",
+        "Genus.rank",
+        "Species.rank",
+        "Subfamily.rank"
+      ],
+      "actualUnique": 4,
+      "coveredUnique": 4,
+      "valueOccurrences": 63,
+      "values": [
+        {
+          "value": "family",
+          "count": 1,
+          "nameZh": "科",
+          "mapped": true
+        },
+        {
+          "value": "genus",
+          "count": 14,
+          "nameZh": "属",
+          "mapped": true
+        },
+        {
+          "value": "species",
+          "count": 46,
+          "nameZh": "种",
+          "mapped": true
+        },
+        {
+          "value": "subfamily",
+          "count": 2,
+          "nameZh": "亚科",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "threatScope": {
+      "contexts": [
+        "IDENTIFIES_THREAT.scope"
+      ],
+      "actualUnique": 4,
+      "coveredUnique": 4,
+      "valueOccurrences": 405,
+      "values": [
+        {
+          "value": "Majority (50-90%)",
+          "count": 100,
+          "nameZh": "多数（50–90%）",
+          "mapped": true
+        },
+        {
+          "value": "Minority (<50%)",
+          "count": 205,
+          "nameZh": "少数（<50%）",
+          "mapped": true
+        },
+        {
+          "value": "Unknown",
+          "count": 72,
+          "nameZh": "未知",
+          "mapped": true
+        },
+        {
+          "value": "Whole (>90%)",
+          "count": 28,
+          "nameZh": "几乎全部（>90%）",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "threatTiming": {
+      "contexts": [
+        "IDENTIFIES_THREAT.timing"
+      ],
+      "actualUnique": 5,
+      "coveredUnique": 5,
+      "valueOccurrences": 612,
+      "values": [
+        {
+          "value": "Future",
+          "count": 21,
+          "nameZh": "未来",
+          "mapped": true
+        },
+        {
+          "value": "Ongoing",
+          "count": 572,
+          "nameZh": "持续",
+          "mapped": true
+        },
+        {
+          "value": "Past, Likely to Return",
+          "count": 6,
+          "nameZh": "过去、可能再现",
+          "mapped": true
+        },
+        {
+          "value": "Past, Unlikely to Return",
+          "count": 6,
+          "nameZh": "过去、不太可能再现",
+          "mapped": true
+        },
+        {
+          "value": "Unknown",
+          "count": 7,
+          "nameZh": "未知",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    },
+    "valueKind": {
+      "contexts": [
+        "Statement.valueKind"
+      ],
+      "actualUnique": 4,
+      "coveredUnique": 4,
+      "valueOccurrences": 163160,
+      "values": [
+        {
+          "value": "boolean",
+          "count": 176,
+          "nameZh": "布尔值",
+          "mapped": true
+        },
+        {
+          "value": "entity",
+          "count": 161914,
+          "nameZh": "实体",
+          "mapped": true
+        },
+        {
+          "value": "number",
+          "count": 38,
+          "nameZh": "数值",
+          "mapped": true
+        },
+        {
+          "value": "string",
+          "count": 1032,
+          "nameZh": "字符串",
+          "mapped": true
+        }
+      ],
+      "unmapped": [],
+      "unusedEntries": []
+    }
+  },
+  "fieldTitleCoverage": {
+    "actualPropertyNames": 91,
+    "titledPropertyNames": 91,
+    "untitledPropertyNames": [],
+    "propertyNameCounts": {
+      "aliases": 29,
+      "assessedName": 38,
+      "assessmentDate": 38,
+      "assessmentId": 1030,
+      "attribute": 394,
+      "authority": 46,
+      "authorityYear": 46,
+      "basisOfRecord": 159843,
+      "checksum": 160298,
+      "citation": 402,
+      "code": 137,
+      "codeSystem": 152,
+      "coordinateUncertaintyM": 159843,
+      "createdAt": 483702,
+      "datasetKey": 159843,
+      "downloadUrl": 4,
+      "eventDate": 123022,
+      "eventDateRaw": 159843,
+      "extractionMethod": 163160,
+      "factKey": 970618,
+      "gbifId": 159843,
+      "homepage": 4,
+      "isDomestic": 46,
+      "isEditorial": 394,
+      "isExtinct": 46,
+      "isGeospatiallyValid": 159843,
+      "isLatestInSource": 38,
+      "isPublic": 159843,
+      "isSelected": 163160,
+      "iso2": 151,
+      "issues": 157539,
+      "kind": 157,
+      "layer": 763,
+      "license": 319736,
+      "location": 159843,
+      "locator": 160294,
+      "mddId": 46,
+      "name": 161,
+      "nameEn": 178,
+      "nameZh": 356,
+      "occurrenceId": 157737,
+      "occurrenceStatus": 159843,
+      "originalField": 162766,
+      "pipelineVersion": 2,
+      "populationTrend": 38,
+      "populationTrendZh": 38,
+      "predicate": 163160,
+      "presenceQualifier": 819,
+      "publicationYear": 38,
+      "qualifiersJson": 162766,
+      "rank": 63,
+      "rawUri": 160294,
+      "rawValue": 162766,
+      "recordKey": 160294,
+      "reportUri": 2,
+      "retrievedAt": 160298,
+      "retrievedAtBasis": 3,
+      "reviewStatus": 163160,
+      "rightsStatus": 320311,
+      "scheme": 175,
+      "scientificName": 63,
+      "scope": 443,
+      "scopeZh": 405,
+      "season": 230,
+      "seasonZh": 230,
+      "sourceKind": 11,
+      "sourceUrl": 792,
+      "startedAt": 2,
+      "statementIds": 161792,
+      "status": 2,
+      "subspeciesRaw": 24,
+      "suitability": 378,
+      "suitabilityZh": 378,
+      "taxonNameAtSource": 46,
+      "taxonomyFlagged": 46,
+      "taxonomyNotes": 23,
+      "taxonomyVersion": 324621,
+      "timing": 612,
+      "timingZh": 612,
+      "translationBasis": 754,
+      "translationMethod": 754,
+      "typeLocality": 46,
+      "typeLocalityPoint": 5,
+      "updatedAt": 645494,
+      "valueBoolean": 176,
+      "valueKind": 163160,
+      "valueNumber": 38,
+      "valueString": 1032,
+      "version": 4,
+      "vocabulary": 394,
+      "vocabularyKey": 394
+    },
+    "contextualPairs": [
+      "Assessment.scope",
+      "Assessment.sourceUrl",
+      "ConservationStatus.code",
+      "DatasetRelease.citation",
+      "DatasetRelease.license",
+      "Habitat.code",
+      "IDENTIFIES_THREAT.scope",
+      "IDENTIFIES_THREAT.scopeZh",
+      "IDENTIFIES_THREAT.timing",
+      "ImportRun.status",
+      "OCCUPIES.season",
+      "OCCUPIES.suitability",
+      "Occurrence.basisOfRecord",
+      "Occurrence.issues",
+      "Occurrence.license",
+      "REPORTED_IN.presenceQualifier",
+      "Region.kind",
+      "Region.name",
+      "Source.name",
+      "Source.sourceKind",
+      "SourceRecord.citation",
+      "SourceRecord.license",
+      "SourceRecord.sourceKind",
+      "SourceRecord.sourceUrl",
+      "Threat.code"
+    ],
+    "genericFallbackFields": [
+      "aliases",
+      "assessedName",
+      "assessmentDate",
+      "assessmentId",
+      "attribute",
+      "authority",
+      "authorityYear",
+      "checksum",
+      "codeSystem",
+      "coordinateUncertaintyM",
+      "createdAt",
+      "datasetKey",
+      "downloadUrl",
+      "eventDate",
+      "eventDateRaw",
+      "extractionMethod",
+      "factKey",
+      "gbifId",
+      "homepage",
+      "isDomestic",
+      "isEditorial",
+      "isExtinct",
+      "isGeospatiallyValid",
+      "isLatestInSource",
+      "isPublic",
+      "isSelected",
+      "iso2",
+      "layer",
+      "location",
+      "locator",
+      "mddId",
+      "nameEn",
+      "nameZh",
+      "occurrenceId",
+      "occurrenceStatus",
+      "originalField",
+      "pipelineVersion",
+      "populationTrend",
+      "populationTrendZh",
+      "predicate",
+      "publicationYear",
+      "qualifiersJson",
+      "rank",
+      "rawUri",
+      "rawValue",
+      "recordKey",
+      "reportUri",
+      "retrievedAt",
+      "retrievedAtBasis",
+      "reviewStatus",
+      "rightsStatus",
+      "scheme",
+      "scientificName",
+      "seasonZh",
+      "sourceUrl",
+      "startedAt",
+      "statementIds",
+      "subspeciesRaw",
+      "suitabilityZh",
+      "taxonNameAtSource",
+      "taxonomyFlagged",
+      "taxonomyNotes",
+      "taxonomyVersion",
+      "timingZh",
+      "translationBasis",
+      "translationMethod",
+      "typeLocality",
+      "typeLocalityPoint",
+      "updatedAt",
+      "valueBoolean",
+      "valueKind",
+      "valueNumber",
+      "valueString",
+      "version",
+      "vocabulary",
+      "vocabularyKey"
+    ],
+    "unresolvedPairs": [],
+    "ambiguousFields": {
+      "scope": [
+        "Assessment.scope=评估范围",
+        "IDENTIFIES_THREAT.scope=威胁影响范围"
+      ],
+      "status": [
+        "ImportRun.status=导入批次状态",
+        "rightsStatus=权利状态",
+        "reviewStatus=审核状态"
+      ],
+      "name": [
+        "Region.name=地区原文名称",
+        "Source.name=来源名称"
+      ],
+      "kind": [
+        "Region.kind=地区类别",
+        "Source.sourceKind=来源类型"
+      ],
+      "code": [
+        "ConservationStatus.code=保护等级代码",
+        "Habitat.code=栖息地分类代码",
+        "Threat.code=威胁分类代码"
+      ]
+    },
+    "exceptions": [
+      "字段标题中文化不等于翻译字段内容：分类备注正文、模式产地正文、亚种原文、拉丁学名、文献作者与引用原文保持原样。",
+      "scope/status/name/kind/code 等同名字段先按节点或关系上下文选标题，再按通用标题回退；枚举值不做无上下文合并。",
+      "未知字段标题回退原始字段名，不生成新词条，也不影响导出。"
+    ]
+  },
+  "displayVocabulary": {
+    "file": "display-vocabulary.json",
+    "sha256": "a3c9c42f890d596e4079bdd2ae63fa58fa6016813f73cdbf14b9db3256101ac2",
+    "version": "zh-v3",
+    "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e"
+  },
   "unresolved": [
     {
       "category": "species",
@@ -79,5 +1286,5 @@
       "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
     }
   ],
-  "note": "Counts are post-localization. Editorial provenance nodes/relationships are reported separately; original biological fact counts are unchanged."
+  "note": "Counts are measured on the actual formal package, not on vocabulary entry totals. Unused vocabulary entries are listed separately in enumCoverage[*].unusedEntries. Editorial provenance is counted apart; original biological facts are unchanged."
 }

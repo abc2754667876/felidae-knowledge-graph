@@ -1574,5 +1574,5 @@
     }
   },
   "note": "按现有 ISO/CLDR 代码匹配中文展示名；Kosovo 保持 CLDR XK；不从中文反推地区身份。缺失时回退 name。",
-  "version": "zh-v2"
+  "version": "zh-v3"
 }

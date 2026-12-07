@@ -86,7 +86,10 @@
           "valueEn": "VU"
         }
       },
-      "keyField": "valueEn"
+      "keyField": "valueEn",
+      "contexts": [
+        "ConservationStatus.code"
+      ]
     },
     "populationTrend": {
       "displayProperty": "populationTrendZh",
@@ -129,7 +132,10 @@
         }
       },
       "keyField": "valueEn",
-      "sourceProperty": "populationTrend"
+      "sourceProperty": "populationTrend",
+      "contexts": [
+        "Assessment.populationTrend"
+      ]
     },
     "season": {
       "displayProperty": "seasonZh",
@@ -162,7 +168,10 @@
           "valueEn": "Seasonal Occurrence Unknown"
         }
       },
-      "keyField": "valueEn"
+      "keyField": "valueEn",
+      "contexts": [
+        "OCCUPIES.season"
+      ]
     },
     "suitability": {
       "displayProperty": "suitabilityZh",
@@ -195,7 +204,10 @@
           "valueEn": "Unknown"
         }
       },
-      "keyField": "valueEn"
+      "keyField": "valueEn",
+      "contexts": [
+        "OCCUPIES.suitability"
+      ]
     },
     "threatScope": {
       "displayProperty": "scopeZh",
@@ -237,7 +249,10 @@
           "valueEn": "Whole (>90%)"
         }
       },
-      "keyField": "valueEn"
+      "keyField": "valueEn",
+      "contexts": [
+        "IDENTIFIES_THREAT.scope"
+      ]
     },
     "threatTiming": {
       "displayProperty": "timingZh",
@@ -288,9 +303,920 @@
           "valueEn": "Unknown"
         }
       },
-      "keyField": "valueEn"
+      "keyField": "valueEn",
+      "contexts": [
+        "IDENTIFIES_THREAT.timing"
+      ]
+    },
+    "basisOfRecord": {
+      "keyField": "valueEn",
+      "sourceProperty": "basisOfRecord",
+      "contexts": [
+        "Occurrence.basisOfRecord"
+      ],
+      "note": "记录载体类型，不是观察方式或保护状态判定；字段标题与内容翻译分离，原代码不变。",
+      "entries": {
+        "HUMAN_OBSERVATION": {
+          "valueEn": "HUMAN_OBSERVATION",
+          "nameZh": "人工观察记录",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "由一人或多人完成的观察所形成的出现记录。不能据此推断是野外目击，也不能据此推断种群数量或保护状态。",
+          "definitionEn": "An occurrence record describing an observation made by one or more people."
+        },
+        "MACHINE_OBSERVATION": {
+          "valueEn": "MACHINE_OBSERVATION",
+          "nameZh": "机器观察记录",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "由机器（如相机陷阱、传感器）完成的观察记录；不等于人工目击。",
+          "definitionEn": "An occurrence record describing an observation made by a machine."
+        },
+        "PRESERVED_SPECIMEN": {
+          "valueEn": "PRESERVED_SPECIMEN",
+          "nameZh": "保存标本记录",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "基于已保存标本的记录，属于标本类证据，不是活体观察。",
+          "definitionEn": "An occurrence record describing a preserved specimen."
+        },
+        "MATERIAL_CITATION": {
+          "valueEn": "MATERIAL_CITATION",
+          "nameZh": "文献标本引证记录",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "学术文献中对一个或多个标本或其部分的引用；不是野外目击，也不是新采集的活体观察。GBIF/Darwin Core 中易与 OCCURRENCE 混淆，必须保留原代码。",
+          "definitionEn": "A reference to or citation of one, a part of, or multiple specimens in scholarly publications."
+        },
+        "OCCURRENCE": {
+          "valueEn": "OCCURRENCE",
+          "nameZh": "出现记录（记录方式未明）",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "仅说明某时某地存在该生物；GBIF 将其列为宽泛取值，记录方式不明时使用。不可解释为已确认的野外目击。",
+          "definitionEn": "An existence of an Organism (sensu http://rs.tdwg.org/dwc/terms/Organism) at a particular place at a particular time."
+        },
+        "MATERIAL_SAMPLE": {
+          "valueEn": "MATERIAL_SAMPLE",
+          "nameZh": "材料样本记录",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "基于从其他标本或环境采集的样本所形成的记录；不是活体野外观察。",
+          "definitionEn": "An occurrence record based on samples taken from other specimens or the environment."
+        },
+        "OBSERVATION": {
+          "valueEn": "OBSERVATION",
+          "nameZh": "观察记录（未区分观察方式）",
+          "method": "项目翻译（GBIF BasisOfRecord 官方定义）",
+          "basis": "GBIF BasisOfRecord 枚举定义（引用官方英文定义后自行翻译，为项目译名）；Darwin Core Type Vocabulary 同步核对。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/BasisOfRecord.html",
+          "status": "accepted",
+          "note": "泛义的观察记录；未指明是人或机器观察。不得自动升级为 HUMAN_OBSERVATION 或野外目击。",
+          "definitionEn": "An occurrence record describing an observation."
+        }
+      }
+    },
+    "presenceQualifier": {
+      "keyField": "valueEn",
+      "sourceProperty": "presenceQualifier",
+      "contexts": [
+        "REPORTED_IN.presenceQualifier"
+      ],
+      "note": "只描述来源报告的可信限定；不改变原始值、关系端点、factKey 或存在性判断。",
+      "entries": {
+        "reported": {
+          "valueEn": "reported",
+          "nameZh": "来源报告分布",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型中 REPORTED_IN 关系的 presenceQualifier 定义。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "来源在分布字段中报告的分布，不表示已确认原生分布，也不改变存在性判断。"
+        },
+        "uncertain": {
+          "valueEn": "uncertain",
+          "nameZh": "来源报告不确定",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型中 REPORTED_IN 关系的 presenceQualifier 定义。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "来源对该分布的标注带有不确定性；仅作展示限定，不升级为确定分布。"
+        }
+      }
+    },
+    "issues": {
+      "keyField": "valueEn",
+      "sourceProperty": "issues",
+      "contexts": [
+        "Occurrence.issues"
+      ],
+      "listValued": true,
+      "categoryNote": "错误=字段无效或互相矛盾；推断=由其他字段推导；修正=对原值做处理；缺失=标识未找到或无法匹配；可疑=匹配不唯一/模糊或疑似异常，均未重新判定观测是否合格。",
+      "note": "质量标记仅作展示解释；保留全部原代码，不据此重新清洗、重新审核或改变现有筛选结果。无标记不等于已证明完全正确。",
+      "entries": {
+        "AMBIGUOUS_COLLECTION": {
+          "valueEn": "AMBIGUOUS_COLLECTION",
+          "nameZh": "馆藏集合匹配不唯一",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given collection matches with more than 1 GRSciColl collection.",
+          "category": "可疑"
+        },
+        "AMBIGUOUS_INSTITUTION": {
+          "valueEn": "AMBIGUOUS_INSTITUTION",
+          "nameZh": "保藏机构匹配不唯一",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given institution matches with more than 1 GRSciColl institution.",
+          "category": "可疑"
+        },
+        "BASIS_OF_RECORD_INVALID": {
+          "valueEn": "BASIS_OF_RECORD_INVALID",
+          "nameZh": "记录类型无法解释",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given basis of record is impossible to interpret or significantly different from the recommended vocabulary.",
+          "category": "错误"
+        },
+        "COLLECTION_MATCH_FUZZY": {
+          "valueEn": "COLLECTION_MATCH_FUZZY",
+          "nameZh": "馆藏集合模糊匹配",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given collection was fuzzily matched to a GRSciColl collection.",
+          "category": "可疑"
+        },
+        "COLLECTION_MATCH_NONE": {
+          "valueEn": "COLLECTION_MATCH_NONE",
+          "nameZh": "馆藏集合未匹配",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given collection couldn't be matched with any GRSciColl collection.",
+          "category": "缺失"
+        },
+        "CONTINENT_COORDINATE_MISMATCH": {
+          "valueEn": "CONTINENT_COORDINATE_MISMATCH",
+          "nameZh": "大洲与坐标不符",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The interpreted occurrence coordinates fall outside of the indicated continent.",
+          "category": "错误"
+        },
+        "CONTINENT_DERIVED_FROM_COORDINATES": {
+          "valueEn": "CONTINENT_DERIVED_FROM_COORDINATES",
+          "nameZh": "大洲由坐标推断",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "大洲为 GBIF 按坐标推断，不是来源原文声明。",
+          "definitionEn": "The interpreted continent is based on the coordinates, not the verbatim string information.",
+          "category": "推断"
+        },
+        "CONTINENT_INVALID": {
+          "valueEn": "CONTINENT_INVALID",
+          "nameZh": "大洲值无法解释",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "Uninterpretable continent values found.",
+          "category": "错误"
+        },
+        "COORDINATE_REPROJECTED": {
+          "valueEn": "COORDINATE_REPROJECTED",
+          "nameZh": "坐标已重投影",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The original coordinate was successfully reprojected from a different geodetic datum to WGS84.",
+          "category": "修正"
+        },
+        "COORDINATE_REPROJECTION_SUSPICIOUS": {
+          "valueEn": "COORDINATE_REPROJECTION_SUSPICIOUS",
+          "nameZh": "坐标重投影可疑",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "Indicates successful coordinate reprojection according to provided datum, but which results in a datum shift larger than 0.1 decimal degrees.",
+          "category": "可疑"
+        },
+        "COORDINATE_ROUNDED": {
+          "valueEn": "COORDINATE_ROUNDED",
+          "nameZh": "坐标已取整（五位小数）",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "坐标取整是 GBIF 对原始坐标的处理，不是坐标错误；不得改写为坐标有误。",
+          "definitionEn": "Original coordinate modified by rounding to 5 decimals.",
+          "category": "修正"
+        },
+        "COUNTRY_DERIVED_FROM_COORDINATES": {
+          "valueEn": "COUNTRY_DERIVED_FROM_COORDINATES",
+          "nameZh": "国家由坐标推断",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "国家为 GBIF 按坐标推断，不是来源原文声明。",
+          "definitionEn": "The interpreted country is based on the coordinates, not the verbatim string information.",
+          "category": "推断"
+        },
+        "COUNTRY_INVALID": {
+          "valueEn": "COUNTRY_INVALID",
+          "nameZh": "国家值无法解释",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "Uninterpretable country values found.",
+          "category": "错误"
+        },
+        "ELEVATION_MIN_MAX_SWAPPED": {
+          "valueEn": "ELEVATION_MIN_MAX_SWAPPED",
+          "nameZh": "海拔最小最大值颠倒",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "Set if supplied minimum elevation > maximum elevation",
+          "category": "错误"
+        },
+        "FOOTPRINT_SRS_INVALID": {
+          "valueEn": "FOOTPRINT_SRS_INVALID",
+          "nameZh": "足迹空间参考系无法解释",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The Footprint Spatial Reference System given could not be interpreted.",
+          "category": "错误"
+        },
+        "FOOTPRINT_WKT_MISMATCH": {
+          "valueEn": "FOOTPRINT_WKT_MISMATCH",
+          "nameZh": "足迹几何与坐标不符",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The Footprint Well-Known-Text conflicts with the interpreted coordinates (Decimal Latitude, Decimal Longitude etc).",
+          "category": "错误"
+        },
+        "GEODETIC_DATUM_ASSUMED_WGS84": {
+          "valueEn": "GEODETIC_DATUM_ASSUMED_WGS84",
+          "nameZh": "假定坐标为 WGS84 基准",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "基准是假定值，不证明坐标准确。",
+          "definitionEn": "Indicating that the interpreted coordinates assume they are based on WGS84 datum as the datum was either not indicated or interpretable.",
+          "category": "推断"
+        },
+        "IDENTIFIED_DATE_INVALID": {
+          "valueEn": "IDENTIFIED_DATE_INVALID",
+          "nameZh": "鉴定日期无效",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The date given for dwc:dateIdentified is invalid and can't be interpreted at all.",
+          "category": "错误"
+        },
+        "INDIVIDUAL_COUNT_CONFLICTS_WITH_OCCURRENCE_STATUS": {
+          "valueEn": "INDIVIDUAL_COUNT_CONFLICTS_WITH_OCCURRENCE_STATUS",
+          "nameZh": "个体数与出现状态矛盾",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "Example: individual count value > 0, but occurrence status is absent.",
+          "category": "错误"
+        },
+        "INDIVIDUAL_COUNT_INVALID": {
+          "valueEn": "INDIVIDUAL_COUNT_INVALID",
+          "nameZh": "个体数无效",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The individual count value is not a positive integer",
+          "category": "错误"
+        },
+        "INSTITUTION_COLLECTION_MISMATCH": {
+          "valueEn": "INSTITUTION_COLLECTION_MISMATCH",
+          "nameZh": "机构与馆藏集合不匹配",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The collection matched doesn't belong to the institution matched.",
+          "category": "错误"
+        },
+        "INSTITUTION_MATCH_FUZZY": {
+          "valueEn": "INSTITUTION_MATCH_FUZZY",
+          "nameZh": "保藏机构模糊匹配",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given institution was fuzzily matched to a GRSciColl institution.",
+          "category": "可疑"
+        },
+        "INSTITUTION_MATCH_NONE": {
+          "valueEn": "INSTITUTION_MATCH_NONE",
+          "nameZh": "保藏机构未匹配",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given institution couldn't be matched with any GRSciColl institution.",
+          "category": "缺失"
+        },
+        "MODIFIED_DATE_INVALID": {
+          "valueEn": "MODIFIED_DATE_INVALID",
+          "nameZh": "修改日期无效",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "A (partial) invalid date is given for dc:modified, such as a nonexistent date, zero month, etc.",
+          "category": "错误"
+        },
+        "MULTIMEDIA_DATE_INVALID": {
+          "valueEn": "MULTIMEDIA_DATE_INVALID",
+          "nameZh": "多媒体日期无效",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "An invalid date is given for dc:created of a multimedia object.",
+          "category": "错误"
+        },
+        "MULTIMEDIA_URI_INVALID": {
+          "valueEn": "MULTIMEDIA_URI_INVALID",
+          "nameZh": "多媒体地址无效",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "An invalid URI is given for a multimedia object.",
+          "category": "错误"
+        },
+        "OCCURRENCE_STATUS_INFERRED_FROM_INDIVIDUAL_COUNT": {
+          "valueEn": "OCCURRENCE_STATUS_INFERRED_FROM_INDIVIDUAL_COUNT",
+          "nameZh": "出现状态由个体数推断",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "出现状态为推断值，不是来源直接给出的出现状态。",
+          "definitionEn": "Occurrence status was inferred from the individual count value",
+          "category": "推断"
+        },
+        "PRESUMED_NEGATED_LATITUDE": {
+          "valueEn": "PRESUMED_NEGATED_LATITUDE",
+          "nameZh": "推测纬度符号颠倒",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "“推测”表示 GBIF 怀疑，并非已证实的符号错误。",
+          "definitionEn": "Latitude appears to be negated, e.g.",
+          "category": "可疑"
+        },
+        "PRESUMED_NEGATED_LONGITUDE": {
+          "valueEn": "PRESUMED_NEGATED_LONGITUDE",
+          "nameZh": "推测经度符号颠倒",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "“推测”表示 GBIF 怀疑，并非已证实的符号错误。",
+          "definitionEn": "Longitude appears to be negated, e.g.",
+          "category": "可疑"
+        },
+        "PRESUMED_SWAPPED_COORDINATE": {
+          "valueEn": "PRESUMED_SWAPPED_COORDINATE",
+          "nameZh": "推测经纬度互换",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "“推测”表示 GBIF 怀疑，并非已证实的坐标交换。",
+          "definitionEn": "Latitude and longitude appear to be swapped.",
+          "category": "可疑"
+        },
+        "RECORDED_DATE_MISMATCH": {
+          "valueEn": "RECORDED_DATE_MISMATCH",
+          "nameZh": "记录日期字段相互矛盾",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The recorded date specified as the eventDate string and the individual year, month, day and/or startDayOfYear, endDayOfYear are contradictory.",
+          "category": "错误"
+        },
+        "SCIENTIFIC_NAME_ID_NOT_FOUND": {
+          "valueEn": "SCIENTIFIC_NAME_ID_NOT_FOUND",
+          "nameZh": "学名标识未在名录中找到",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The scientificNameID matched a known pattern, but it was not found in the associated checklist.",
+          "category": "缺失"
+        },
+        "TAXON_CONCEPT_ID_NOT_FOUND": {
+          "valueEn": "TAXON_CONCEPT_ID_NOT_FOUND",
+          "nameZh": "分类概念标识未在名录中找到",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The taxonConceptID matched a known pattern, but it was not found in the associated checklist.",
+          "category": "缺失"
+        },
+        "TAXON_ID_NOT_FOUND": {
+          "valueEn": "TAXON_ID_NOT_FOUND",
+          "nameZh": "分类标识未在名录中找到",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The taxonID matched a known pattern, but it was not found in the associated checklist.",
+          "category": "缺失"
+        },
+        "TAXON_MATCH_HIGHERRANK": {
+          "valueEn": "TAXON_MATCH_HIGHERRANK",
+          "nameZh": "仅能匹配到较高分类等级",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "只匹配到较高等级，不能据此确定种级身份。",
+          "definitionEn": "Matching to the taxonomic backbone can only be done on a higher rank and not the scientific name.",
+          "category": "推断"
+        },
+        "TYPE_STATUS_INVALID": {
+          "valueEn": "TYPE_STATUS_INVALID",
+          "nameZh": "模式标本状态无法解释",
+          "method": "项目翻译（GBIF OccurrenceIssue 官方定义）",
+          "basis": "GBIF OccurrenceIssue 枚举定义：引用官方英文定义后自行翻译，为项目译名；category 为本项目展示分类，不是 GBIF 官方字段。",
+          "sourceUrl": "https://gbif.github.io/gbif-api/apidocs/org/gbif/api/vocabulary/OccurrenceIssue.html",
+          "status": "accepted",
+          "note": "",
+          "definitionEn": "The given type status is impossible to interpret or significantly different from the recommended vocabulary.",
+          "category": "错误"
+        }
+      }
+    },
+    "taxonRank": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Species.rank",
+        "Family.rank",
+        "Subfamily.rank",
+        "Genus.rank"
+      ],
+      "entries": {
+        "family": {
+          "valueEn": "family",
+          "nameZh": "科",
+          "method": "项目译名（分类等级）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Taxon.rank 的受控值；不翻译学名。"
+        },
+        "subfamily": {
+          "valueEn": "subfamily",
+          "nameZh": "亚科",
+          "method": "项目译名（分类等级）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Taxon.rank 的受控值。"
+        },
+        "genus": {
+          "valueEn": "genus",
+          "nameZh": "属",
+          "method": "项目译名（分类等级）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Taxon.rank 的受控值。"
+        },
+        "species": {
+          "valueEn": "species",
+          "nameZh": "种",
+          "method": "项目译名（分类等级）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Taxon.rank 的受控值。"
+        }
+      }
+    },
+    "regionKind": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Region.kind"
+      ],
+      "entries": {
+        "country": {
+          "valueEn": "country",
+          "nameZh": "国家/地区",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "地区代码表示地理分区，不代表主权判断。"
+        },
+        "continent": {
+          "valueEn": "continent",
+          "nameZh": "大洲",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "与 ADMIN_WITHIN/IN_CONTINENT 的层级语义分开。"
+        }
+      }
+    },
+    "assessmentScope": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Assessment.scope"
+      ],
+      "entries": {
+        "global": {
+          "valueEn": "global",
+          "nameZh": "全球",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "仅表示评估范围；不得与 IDENTIFIES_THREAT.scope（威胁影响范围）混用。"
+        }
+      }
+    },
+    "reviewStatus": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Statement.reviewStatus"
+      ],
+      "entries": {
+        "accepted": {
+          "valueEn": "accepted",
+          "nameZh": "已接受",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "仅表示声明被审核接纳，不代表来源绝对正确。"
+        }
+      }
+    },
+    "importRunStatus": {
+      "keyField": "valueEn",
+      "contexts": [
+        "ImportRun.status"
+      ],
+      "entries": {
+        "prepared": {
+          "valueEn": "prepared",
+          "nameZh": "已准备",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "导入批次状态；不表示已真正执行 Neo4j 入库。"
+        }
+      }
+    },
+    "rightsStatus": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Occurrence.rightsStatus",
+        "Assessment.rightsStatus",
+        "DatasetRelease.rightsStatus",
+        "SourceRecord.rightsStatus",
+        "Habitat.rightsStatus",
+        "Threat.rightsStatus"
+      ],
+      "entries": {
+        "approved": {
+          "valueEn": "approved",
+          "nameZh": "已批准",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "许可状态展示；不改变原值。"
+        },
+        "pending": {
+          "valueEn": "pending",
+          "nameZh": "待审核",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "非正式发布许可。"
+        },
+        "restricted": {
+          "valueEn": "restricted",
+          "nameZh": "受限",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "受限材料不进入开放包。"
+        },
+        "unknown": {
+          "valueEn": "unknown",
+          "nameZh": "未知",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "来源明确写为 unknown 时才使用；缺失值保持缺失，不得自动写成未知。本包未出现该值。"
+        }
+      }
+    },
+    "occurrenceStatus": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Occurrence.occurrenceStatus"
+      ],
+      "entries": {
+        "DETECTED": {
+          "valueEn": "DETECTED",
+          "nameZh": "已检出",
+          "method": "项目翻译（GBIF occurrenceStatus 枚举）",
+          "basis": "GBIF occurrenceStatus 枚举与本包实际取值。",
+          "sourceUrl": "https://api.gbif.org/v1/enumeration/basic/OccurrenceStatus",
+          "status": "accepted",
+          "note": "GBIF occurrenceStatus 枚举中的 DETECTED；表示记录检出该生物，不表示丰度或未检出证明。"
+        }
+      }
+    },
+    "valueKind": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Statement.valueKind"
+      ],
+      "entries": {
+        "boolean": {
+          "valueEn": "boolean",
+          "nameZh": "布尔值",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Statement 标量值类型。"
+        },
+        "entity": {
+          "valueEn": "entity",
+          "nameZh": "实体",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Statement 实体值类型。"
+        },
+        "number": {
+          "valueEn": "number",
+          "nameZh": "数值",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Statement 数值类型。"
+        },
+        "string": {
+          "valueEn": "string",
+          "nameZh": "字符串",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Statement 字符串类型。"
+        }
+      }
+    },
+    "extractionMethod": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Statement.extractionMethod"
+      ],
+      "entries": {
+        "structured": {
+          "valueEn": "structured",
+          "nameZh": "结构化抽取",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "来自结构化来源字段。"
+        },
+        "editorial_translation": {
+          "valueEn": "editorial_translation",
+          "nameZh": "编辑翻译",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "来自中文展示词表的编辑层。"
+        }
+      }
+    },
+    "sourceKind": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Source.sourceKind"
+      ],
+      "entries": {
+        "mdd": {
+          "valueEn": "mdd",
+          "nameZh": "MDD 来源",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "分类来源。"
+        },
+        "iucn": {
+          "valueEn": "iucn",
+          "nameZh": "IUCN 来源",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "保护评估来源。"
+        },
+        "gbif": {
+          "valueEn": "gbif",
+          "nameZh": "GBIF 来源",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "观测来源。"
+        },
+        "editorial": {
+          "valueEn": "editorial",
+          "nameZh": "编辑层",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "中文展示层来源。"
+        }
+      }
+    },
+    "recordSourceKind": {
+      "keyField": "valueEn",
+      "contexts": [
+        "SourceRecord.sourceKind"
+      ],
+      "entries": {
+        "vocabulary": {
+          "valueEn": "vocabulary",
+          "nameZh": "词表",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "仅用于中文展示词表的编辑层 SourceRecord。"
+        }
+      }
+    },
+    "codeSystem": {
+      "keyField": "valueEn",
+      "contexts": [
+        "Region.codeSystem"
+      ],
+      "entries": {
+        "ISO_3166_1_ALPHA2": {
+          "valueEn": "ISO_3166_1_ALPHA2",
+          "nameZh": "ISO 3166-1 二字母代码",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "国家/地区代码体系；原代码不变。"
+        },
+        "CLDR_REGION": {
+          "valueEn": "CLDR_REGION",
+          "nameZh": "CLDR 地区代码",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "Kosovo 使用 CLDR XK；不代表主权判断。"
+        }
+      }
+    },
+    "retrievedAtBasis": {
+      "keyField": "valueEn",
+      "contexts": [
+        "DatasetRelease.retrievedAtBasis"
+      ],
+      "entries": {
+        "collection_report_completedAt": {
+          "valueEn": "collection_report_completedAt",
+          "nameZh": "采集报告完成时间",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "检索时间依据采集报告。"
+        },
+        "local_archive_mtime": {
+          "valueEn": "local_archive_mtime",
+          "nameZh": "本地归档文件修改时间",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "GBIF 下载报告未存独立取回时刻，使用本地原档修改时间作近似。"
+        }
+      }
+    },
+    "layer": {
+      "keyField": "valueEn",
+      "contexts": [
+        "DatasetRelease.layer",
+        "SourceRecord.layer",
+        "Statement.layer"
+      ],
+      "entries": {
+        "editorial": {
+          "valueEn": "editorial",
+          "nameZh": "编辑层",
+          "method": "项目译名（展示枚举）",
+          "basis": "项目内部有限枚举；见数据模型与正式包实际取值。",
+          "sourceUrl": "documents/猫科动物图数据模型.md",
+          "status": "accepted",
+          "note": "中文展示层专属标记；不混入生物事实来源。"
+        }
+      }
     }
   },
-  "note": "固定中文枚举映射；未知来源值映射为“未知”，缺失值不补成稳定/无危等默认项；属性名、代码、方案与数值不变。",
-  "version": "zh-v2"
+  "note": "固定中文展示映射；已知代码返回词表中文，未知代码回退原代码并记录覆盖缺口；缺失值保持缺失，只有来源本身为 Unknown 时才展示“未知”；所有原代码、ID、数值与关系语义不变。",
+  "version": "zh-v3"
 }

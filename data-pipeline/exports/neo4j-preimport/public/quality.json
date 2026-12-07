@@ -2,6 +2,7 @@
   "passed": true,
   "package": "public",
   "checks": [
+    "all_actual_enum_values_resolve_14_groups",
     "editorial_layer_independent_counts",
     "editorial_statements_have_editorial_evidence",
     "editorial_records_in_separate_release",
@@ -68,6 +69,7 @@
     "relationships/SUPPORTED_BY": 1851
   },
   "databaseImportExecuted": false,
+  "displayVocabularyGaps": [],
   "limitations": [
     "Offline validation; Neo4j runtime import has not been executed.",
     "Quarantined scientific/rights claims are not selected graph facts."

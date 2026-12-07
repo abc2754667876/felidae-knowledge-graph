@@ -76,3 +76,6 @@ data-pipeline/exports/neo4j-preimport/formal/
 # Python runtime caches
 __pycache__/
 *.py[cod]
+
+# Local agent work memory, never part of the project source tree.
+/.workbuddy/

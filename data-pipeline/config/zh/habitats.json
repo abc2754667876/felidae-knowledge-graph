@@ -534,5 +534,5 @@
     }
   },
   "note": "一类只翻译一次；nameEn、scheme、code 原样保留；中文不扩大或缩小原分类含义，不改动物种/评估/关系上下文。",
-  "version": "zh-v2"
+  "version": "zh-v3"
 }

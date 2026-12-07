@@ -18,7 +18,7 @@ import fact_baseline
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'exports/neo4j-preimport'
 STAMP = '2026-12-06T00:00:00+08:00'  # logical release time; not a fabricated retrieval time
-VERSION = 'preimport-3-zh'  # new immutable release: display-layer localization added
+VERSION = 'preimport-4-zh'  # immutable release: shared display vocabulary for codes and field titles
 MDD = 'data/raw/mdd/v2.5/MDD_v2.5_6904species.csv'
 
 
@@ -154,9 +154,18 @@ class Graph:
     def finish(self):
         for f, _ in self.handles.values():
             f.close()
+        # Self-contained display lookup side table: no graph rows are added.
+        display = json.dumps(zh.export_display_vocabulary(), ensure_ascii=False,
+                             sort_keys=True, separators=(',', ':')) + '\n'
+        display_path = self.path / 'display-vocabulary.json'
+        display_path.write_text(display, encoding='utf-8')
+        files = {str(p.relative_to(self.path)): sha(p) for p in sorted(self.path.rglob('*.csv'))}
+        files['display-vocabulary.json'] = sha(display_path)
         manifest = dict(formatVersion=1, release=VERSION, package=self.path.name,
                         logicalCreatedAt=STAMP, dependencies=self.dependencies, counts=dict(sorted(self.counts.items())),
-                        inputs=self.inputs, files={str(p.relative_to(self.path)): sha(p) for p in sorted(self.path.rglob('*.csv'))},
+                        inputs=self.inputs, files=files,
+                        displayVocabulary=dict(file='display-vocabulary.json', sha256=files['display-vocabulary.json'],
+                                               version=zh.VERSION, vocabularyFingerprint=zh.fingerprint()),
                         importFormat='CSV with typed propertiesJson; use supplied Python driver importer',
                         temporalTypes={'createdAt': 'datetime', 'updatedAt': 'datetime', 'retrievedAt': 'datetime',
                                        'startedAt': 'datetime', 'assessmentDate': 'date', 'eventDate': 'date'},
@@ -470,6 +479,16 @@ def merge_formal(base=BASE):
         if sha(source) != manifests['private']['files'][name]:
             raise ValueError('Occurrence accounting checksum failed')
         shutil.copyfile(source, formal / name)
+    display = manifests['public'].get('displayVocabulary')
+    if display:
+        for name, manifest in manifests.items():
+            if manifest.get('displayVocabulary') != display:
+                raise ValueError('Conflicting display vocabulary versions')
+            source = base / name / display['file']
+            if sha(source) != display['sha256'] or sha(source) != manifest['files'][display['file']]:
+                raise ValueError('Display vocabulary checksum failed: ' + name)
+        shutil.copyfile(base / 'public' / display['file'], formal / display['file'])
+        merged['displayVocabulary'] = display
     merged['counts'] = dict(sorted(counts.items()))
     merged['validationBaseline'] = {
         'path': 'config/zh/fact-baseline.json',

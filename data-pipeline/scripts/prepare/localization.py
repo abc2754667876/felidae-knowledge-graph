@@ -7,13 +7,14 @@ its own SourceRecord and Statement under a separate editorial release.
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 VOCAB_DIR = ROOT / 'config/zh'
 ZH_SOURCE = 'source:localization'
-ZH_RELEASE = 'localization:zh-v2'
-VERSION = 'zh-v2'
+ZH_RELEASE = 'localization:zh-v3'
+VERSION = 'zh-v3'
 FILES = ('species.json', 'higher-taxa.json', 'regions.json', 'habitats.json',
          'threats.json', 'enums.json', 'display-terms.json')
 CATEGORIES = {'species': 'species.json', 'higherTaxa': 'higher-taxa.json',
@@ -27,7 +28,10 @@ METHODS = {'来源名称（人工校订）', '人工校订（Wikidata 别名）'
            '项目译名（大洲通行中文名）', '项目译名（展示词表）', '项目翻译（按 IUCN 分类代码逐条翻译）',
            '项目翻译（IUCN 种群趋势代码）', '既有项目映射（复用）',
            '项目翻译（IUCN 栖息地重要性选项）', '项目翻译（IUCN 栖息地季节性选项）',
-           '项目翻译（IUCN 威胁时间选项）', '项目翻译（IUCN 威胁范围选项）', '未采用'}
+           '项目翻译（IUCN 威胁时间选项）', '项目翻译（IUCN 威胁范围选项）',
+           '项目翻译（GBIF BasisOfRecord 官方定义）', '项目翻译（GBIF OccurrenceIssue 官方定义）',
+           '项目翻译（GBIF occurrenceStatus 枚举）', '项目译名（展示枚举）',
+           '项目译名（分类等级）', '项目译名（上下文展示标题）', '未采用'}
 
 
 def js(value):
@@ -118,14 +122,32 @@ def validate_vocab(vocab, species_ids, region_codes, habitat_codes, threat_codes
                 problems.append(f'species:{key}: rank word on species {entry["nameZh"]}')
             if entry['nameZh'] == entry.get('scientificName') or entry['nameZh'] == entry.get('nameEn'):
                 problems.append(f'species:{key}: Latin/English name used as Chinese')
-    for name, group in vocab['enums']['groups'].items():
+    for name, data in vocab.items():
+        if data.get('version') != VERSION:
+            problems.append(f'{name}: stale vocabulary version {data.get("version")!r}')
+    groups = vocab['enums']['groups']
+    for name, group in groups.items():
+        key_field = group.get('keyField', 'valueEn')
         for key, entry in group['entries'].items():
             if not has_han(entry.get('nameZh')):
                 problems.append(f'enums:{name}:{key}: not Chinese')
-    for section in ('relations', 'fields'):
-        for key, entry in vocab['display-terms'][section].items():
+            if not entry.get(key_field):
+                problems.append(f'enums:{name}:{key}: missing {key_field}')
+            if name in ('basisOfRecord', 'issues') and not entry.get('definitionEn'):
+                problems.append(f'enums:{name}:{key}: missing official definition text')
+        for context in group.get('contexts', []):
+            if groups.get(vocab['display-terms'].get('enumContexts', {}).get(context)) is not group:
+                problems.append(f'enums:{name}: context {context} not declared in display-terms.enumContexts')
+    terms = vocab['display-terms']
+    for section in ('relations', 'fields', 'contextualFields'):
+        for key, entry in terms[section].items():
             if not has_han(entry.get('nameZh')):
                 problems.append(f'display-terms:{section}:{key}: not Chinese')
+    for field, group in {**terms.get('enumFields', {}), **terms.get('enumContexts', {})}.items():
+        if group not in groups:
+            problems.append(f'display-terms:enum mapping {field} -> unknown group {group}')
+    if terms.get('resolutionOrder') != ['关系类型.字段', '节点类型.字段', '字段通用标题', '原始字段名']:
+        problems.append('display-terms: resolution order changed')
     if problems:
         raise ValueError('Vocabulary validation failed: ' + '; '.join(problems[:20]))
 
@@ -176,6 +198,238 @@ def accepted_enum(vocab, group, value):
         if str(entry.get(key_field)) == str(value) and entry.get('status') == 'accepted':
             return entry['nameZh'] if has_han(entry['nameZh']) else None
     return None
+
+
+def enum_group_for(vocab, field, entity=None, relation=None):
+    """Resolve an ambiguous field name to one enum group using graph context.
+
+    Context takes priority over the generic field mapping. Fields such as
+    ``scope`` deliberately have no generic group: Assessment.scope and
+    IDENTIFIES_THREAT.scope must not share a context-free translation.
+    """
+    terms = vocab['display-terms']
+    contexts = terms.get('enumContexts', {})
+    for key in ((f'{relation}.{field}' if relation else None),
+                (f'{entity}.{field}' if entity else None)):
+        if key and key in contexts:
+            return contexts[key]
+    return terms.get('enumFields', {}).get(field)
+
+
+def resolve_enum(vocab, group, raw, gaps=None, source=None):
+    """Return the reviewed Chinese value, or the original code on a gap.
+
+    ``None`` means a genuinely missing value stays missing; it is never
+    converted into “未知”. A source value explicitly written as ``Unknown``
+    is translated only when that exact code has an accepted entry.
+    """
+    # Empty string is a missing value, not an unknown code; only an explicit
+    # source value such as "Unknown" may be rendered as “未知”.
+    if raw is None or raw == '':
+        return None
+    key = str(raw)
+    definition = vocab['enums']['groups'].get(group)
+    if not definition:
+        if gaps is not None:
+            gaps.append(dict(group=group, value=key, reason='unknown_group', source=source))
+        return key
+    key_field = definition.get('keyField', 'valueEn')
+    entry = definition['entries'].get(key)
+    if not entry or str(entry.get(key_field, key)) != key:
+        entry = next((e for e in definition['entries'].values()
+                      if str(e.get(key_field)) == key), None)
+    if (entry and entry.get('status') == 'accepted'
+            and has_han(entry.get('nameZh'))):
+        return entry['nameZh']
+    if gaps is not None:
+        gaps.append(dict(group=group, value=key, reason='unmapped_value', source=source))
+    return key
+
+
+def resolve_issues(vocab, values, gaps=None, source=None):
+    """Resolve every issue code without dropping any, including unknown codes."""
+    if values is None:
+        return None
+    entries = vocab['enums']['groups']['issues']['entries']
+    out = []
+    for raw in values:
+        key = str(raw)
+        name = resolve_enum(vocab, 'issues', raw, gaps=gaps, source=source)
+        mapped = name != key
+        entry = entries.get(key, {}) if mapped else {}
+        out.append(dict(code=key, nameZh=name, mapped=mapped,
+                        category=entry.get('category') if mapped else None))
+    return out
+
+
+def resolve_field_title(vocab, field, entity=None, relation=None):
+    """Contextual title first, then generic title, then the raw field name."""
+    terms = vocab['display-terms']
+    for key in ((f'{relation}.{field}' if relation else None),
+                (f'{entity}.{field}' if entity else None)):
+        entry = terms['contextualFields'].get(key) if key else None
+        if entry and has_han(entry.get('nameZh')):
+            return entry['nameZh']
+    entry = terms['fields'].get(field)
+    if entry and has_han(entry.get('nameZh')):
+        return entry['nameZh']
+    return field
+
+
+def resolve_relation_title(vocab, relation):
+    entry = vocab['display-terms']['relations'].get(relation)
+    return entry['nameZh'] if entry and has_han(entry.get('nameZh')) else relation
+
+
+def export_display_vocabulary(vocab=None):
+    """Self-contained display vocabulary for the exported package.
+
+    Values and business identifiers are untouched; this file is an additional
+    read-only lookup side table, registered in the manifest checksums.
+    """
+    vocab = vocab or load()
+    groups = {}
+    for name, definition in sorted(vocab['enums']['groups'].items()):
+        groups[name] = dict(
+            keyField=definition.get('keyField', 'valueEn'),
+            sourceProperty=definition.get('sourceProperty'),
+            contexts=sorted(definition.get('contexts', [])),
+            listValued=bool(definition.get('listValued')),
+            note=definition.get('note', ''),
+            entries={key: {field: e[field] for field in
+                           (definition.get('keyField', 'valueEn'), 'nameZh', 'definitionEn',
+                            'category', 'method', 'basis', 'sourceUrl', 'note')
+                           if field in e}
+                     for key, e in sorted(definition['entries'].items())
+                     if e.get('status') == 'accepted'})
+    terms = vocab['display-terms']
+    return dict(
+        schemaVersion=1, version=VERSION, vocabularyFingerprint=fingerprint(),
+        sourceFiles=file_checksums(),
+        resolutionOrder=terms['resolutionOrder'], valueResolution=terms['valueResolution'],
+        fallbackPolicy=terms['fallbackPolicy'],
+        enumGroups=groups,
+        fieldTitles=dict(
+            generic={k: e['nameZh'] for k, e in sorted(terms['fields'].items())},
+            contextual={k: e['nameZh'] for k, e in sorted(terms['contextualFields'].items())},
+            relations={k: e['nameZh'] for k, e in sorted(terms['relations'].items())}),
+        enumFields=terms['enumFields'], enumContexts=terms['enumContexts'],
+        ambiguousFields=terms['ambiguousFields'])
+
+
+def resolve_display_enum(display, group, raw):
+    """Resolve a raw value using only the standalone exported JSON document."""
+    if raw is None or raw == '':
+        return None
+    key = str(raw)
+    definition = display['enumGroups'].get(group)
+    if not definition:
+        return key
+    key_field = definition['keyField']
+    entry = definition['entries'].get(key)
+    if not entry or str(entry.get(key_field)) != key:
+        entry = next((item for item in definition['entries'].values()
+                      if str(item.get(key_field)) == key), None)
+    return entry['nameZh'] if entry and has_han(entry.get('nameZh')) else key
+
+
+def iter_properties(base, kind):
+    import csv
+    base = Path(base)
+    for path in sorted((base / kind).glob('*.csv')):
+        with path.open(encoding='utf-8', newline='') as f:
+            for row in csv.DictReader(f):
+                yield path.stem, json.loads(row['propertiesJson'])
+
+
+def observed_enum_values(vocab, base):
+    """Collect enum values actually present in the materialized package."""
+    observed = {}
+
+    def add(group, context, value, count=1):
+        if value is None:
+            return
+        bucket = observed.setdefault(group, dict(values=Counter(), contexts=set(), records=0))
+        bucket['values'][str(value)] += count
+        bucket['records'] += count
+        bucket['contexts'].add(context)
+
+    for label, props in iter_properties(base, 'nodes'):
+        for field, raw in props.items():
+            group = enum_group_for(vocab, field, entity=label)
+            if not group:
+                continue
+            if isinstance(raw, list):
+                for item in raw:
+                    add(group, f'{label}.{field}', item)
+            else:
+                add(group, f'{label}.{field}', raw)
+    for relation, props in iter_properties(base, 'relationships'):
+        for field, raw in props.items():
+            group = enum_group_for(vocab, field, relation=relation)
+            if group and not isinstance(raw, list):
+                add(group, f'{relation}.{field}', raw)
+    return observed
+
+
+def field_title_coverage(vocab, base):
+    """Report field-title coverage from real node/relationship properties."""
+    names = Counter()
+    pairs = set()
+    for kind in ('nodes', 'relationships'):
+        for context, props in iter_properties(base, kind):
+            names.update(props.keys())
+            pairs.update((context, field) for field in props)
+    contextual = vocab['display-terms']['contextualFields']
+    generic = vocab['display-terms']['fields']
+    by_context, fallback = [], []
+    by_generic = set()
+    for context, field in sorted(pairs):
+        if f'{context}.{field}' in contextual:
+            by_context.append(f'{context}.{field}')
+        elif field in generic:
+            by_generic.add(field)
+        else:
+            fallback.append(f'{context}.{field}')
+    titled_names = {k for k in names if k in generic or any(
+        key.endswith('.' + k) for key in contextual)}
+    return dict(actualPropertyNames=len(names), titledPropertyNames=len(titled_names),
+                untitledPropertyNames=sorted(set(names) - titled_names),
+                propertyNameCounts=dict(sorted(names.items())),
+                contextualPairs=by_context, genericFallbackFields=sorted(by_generic),
+                unresolvedPairs=fallback,
+                ambiguousFields=vocab['display-terms']['ambiguousFields'],
+                exceptions=[
+                    '字段标题中文化不等于翻译字段内容：分类备注正文、模式产地正文、亚种原文、拉丁学名、文献作者与引用原文保持原样。',
+                    'scope/status/name/kind/code 等同名字段先按节点或关系上下文选标题，再按通用标题回退；枚举值不做无上下文合并。',
+                    '未知字段标题回退原始字段名，不生成新词条，也不影响导出。'])
+
+
+def enum_coverage(vocab, base):
+    """Coverage measured on actual package values, with unused entries listed apart."""
+    observed = observed_enum_values(vocab, base)
+    result = {}
+    for name, definition in sorted(vocab['enums']['groups'].items()):
+        seen = observed.get(name)
+        values = seen['values'] if seen else Counter()
+        coverage = []
+        for value, count in sorted(values.items()):
+            zh = resolve_enum(vocab, name, value)
+            item = dict(value=value, count=count, nameZh=zh, mapped=zh != value)
+            entry = definition['entries'].get(value, {})
+            for key in ('category', 'definitionEn'):
+                if key in entry:
+                    item[key] = entry[key]
+            coverage.append(item)
+        entry_keys = {str(e.get(definition.get('keyField', 'valueEn')))
+                      for e in definition['entries'].values()}
+        result[name] = dict(
+            contexts=sorted(seen['contexts']) if seen else [],
+            actualUnique=len(values), coveredUnique=sum(1 for i in coverage if i['mapped']),
+            valueOccurrences=sum(values.values()), values=coverage,
+            unmapped=[i['value'] for i in coverage if not i['mapped']],
+            unusedEntries=sorted(entry_keys - set(values)))
+    return result
 
 
 def register_release(g, vocab):
@@ -303,13 +557,36 @@ def write_coverage_report(base=None):
                  reason=vocab['species']['entries'][mid].get('missingReason', ''))
             for mid in missing_ids], key=lambda item: item['id'])
     base_summary = summary(vocab)
+    enums = enum_coverage(vocab, formal)
+    issue_observations = issue_multi = issue_max = occurrence_total = 0
+    for label, props in iter_properties(formal, 'nodes'):
+        if label != 'Occurrence':
+            continue
+        occurrence_total += 1
+        codes = props.get('issues')
+        if codes is None:
+            continue
+        issue_observations += 1
+        issue_multi += len(codes) > 1
+        issue_max = max(issue_max, len(codes))
+    enums['issues']['observationsWithIssues'] = issue_observations
+    enums['issues']['observationsWithoutIssues'] = occurrence_total - issue_observations
+    enums['issues']['multiValueObservations'] = issue_multi
+    enums['issues']['maxCodesPerObservation'] = issue_max
+    enums['issues']['note'] = ('多值列表逐项解析，原代码全部保留；无标记不等于已证明数据正确；'
+                               '本词表不重新判定观测是否合格，也不改变现有筛选结果。')
     report = dict(version=VERSION, package='formal', release=manifest['release'],
                   vocabularyFingerprint=fingerprint(),
                   coverage=coverage, editorialLayer=manifest['zhLocalization']['editorial'],
                   fallbackPolicy=vocab['display-terms']['fallbackPolicy'],
+                  enumCoverage=enums,
+                  fieldTitleCoverage=field_title_coverage(vocab, formal),
+                  displayVocabulary=manifest.get('displayVocabulary', {}),
                   unresolved=[dict(category=c, **item) for c in ('species', 'regions', 'habitats', 'threats')
                               for item in base_summary['categories'][c]['unresolved']],
-                  note='Counts are post-localization. Editorial provenance nodes/relationships are reported separately; original biological fact counts are unchanged.')
+                  note='Counts are measured on the actual formal package, not on vocabulary entry totals. '
+                       'Unused vocabulary entries are listed separately in enumCoverage[*].unusedEntries. '
+                       'Editorial provenance is counted apart; original biological facts are unchanged.')
     (ROOT / 'reports/zh-coverage.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     return report
 
@@ -324,10 +601,31 @@ def summary(vocab, counts=None):
                    for key, entry in sorted(entries.items()) if entry.get('status') != 'accepted']
         categories[category] = dict(total=len(entries), covered=len(entries) - len(missing),
                                      missing=len(missing), unresolved=missing)
-    enums = {name: dict(total=len(group['entries']), covered=len(group['entries']), missing=0)
+    # Declared entries are not coverage: actual usage is measured on the
+    # materialized package in reports/zh-coverage.json (enumCoverage).
+    enums = {name: dict(declaredEntries=len(group['entries']),
+                        actualCoverageReport='reports/zh-coverage.json#enumCoverage')
              for name, group in vocab['enums']['groups'].items()}
     return dict(version=VERSION, vocabularyFingerprint=fingerprint(), vocabularyFiles=files,
                 categories=categories, enums=enums,
                 displayTerms=dict(relations=len(vocab['display-terms']['relations']),
                                   fields=len(vocab['display-terms']['fields'])),
                 editorial=counts or {})
+
+
+def reproducibility_fingerprint(base):
+    """Fingerprint over a fully built package's file checksums and counts."""
+    manifest = json.loads((Path(base) / 'manifest.json').read_text(encoding='utf-8'))
+    return hashlib.sha256(js(dict(files=manifest['files'], counts=manifest['counts'])).encode()).hexdigest()
+
+
+def write_reproducibility_report(first, second, release, path=None):
+    """Record two real full-build fingerprints and their comparison result."""
+    report = dict(
+        release=release, manifestFilesAndCountsSha256=first,
+        firstBuildSha256=first, secondBuildSha256=second,
+        identical=first == second,
+        method='两次独立完整 build_package.py 构建；每次构建后对正式包 manifest.files 映射与 counts 的规范化 JSON 取 SHA-256')
+    target = Path(path) if path else ROOT / 'reports/zh-reproducibility.json'
+    target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report

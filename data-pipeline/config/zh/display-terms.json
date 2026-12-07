@@ -169,9 +169,393 @@
       "nameZh": "更新时间",
       "note": "底层属性名不变",
       "status": "accepted"
+    },
+    "assessmentId": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "评估标识",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "assessedName": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "评估所用学名",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "publicationYear": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "发表年份",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "isLatestInSource": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源中最新",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "sourceUrl": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源链接",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "checksum": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "校验和",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "citation": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "引用",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "downloadUrl": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "下载链接",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "version": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "版本",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "homepage": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "主页",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "rawUri": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "原始定位",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "locator": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "记录定位",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "recordKey": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "记录键",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "retrievedAt": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "取回时间",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "retrievedAtBasis": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "取回时间依据",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "translationMethod": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "翻译方式",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "translationBasis": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "翻译依据",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "attribute": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "展示属性名",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "isEditorial": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "编辑层标记",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "originalField": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "原始字段",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "predicate": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "谓词",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "qualifiersJson": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "限定词 JSON",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "rawValue": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "原始值",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "taxonNameAtSource": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源学名",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "valueBoolean": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "布尔值",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "valueKind": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "值类型",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "valueNumber": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "数值",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "valueString": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "字符串",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "vocabulary": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "词表文件",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "vocabularyKey": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "词表键",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "isSelected": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "是否选用",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "extractionMethod": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "抽取方式",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "reviewStatus": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "审核状态",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "occurrenceId": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测原始标识",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "basisOfRecord": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "记录类型",
+      "note": "原代码按 GBIF 官方定义的项目译名解析；不把“记录”一律解释为野外目击。",
+      "status": "accepted"
+    },
+    "occurrenceStatus": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "出现状态",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "issues": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "质量标记",
+      "note": "仅标题映射；列表内容逐项按 issues 词表解析，原代码保留。无质量标记不等于数据已证明完全正确。",
+      "status": "accepted"
+    },
+    "eventDate": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测日期",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "eventDateRaw": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测日期原文",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "coordinateUncertaintyM": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "坐标不确定度（米）",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "authority": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "命名人",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "authorityYear": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "命名年份",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "taxonomyNotes": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "分类备注",
+      "note": "仅把标题映射为“分类备注”；不翻译正文原文。",
+      "status": "accepted"
+    },
+    "taxonomyFlagged": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "分类标记",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "typeLocality": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "模式产地原文",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "typeLocalityPoint": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "模式产地坐标",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "subspeciesRaw": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "亚种原文",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "codeSystem": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "代码体系",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "iso2": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "ISO 二字母代码",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "startedAt": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "开始时间",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "status": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "状态",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "pipelineVersion": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "管线版本",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "reportUri": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "报告定位",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "kind": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "类别",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "name": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "名称",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "presenceQualifier": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "分布限定词",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "suitability": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "栖息地适宜性",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "season": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "季节性",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "timing": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁时间",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "assessmentIdZh": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "评估标识（中文）",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "suitabilityZh": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "栖息地适宜性（中文）",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "seasonZh": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "季节性（中文）",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "timingZh": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁时间（中文）",
+      "note": "底层属性名不变；仅用于展示标题。",
+      "status": "accepted"
+    },
+    "layer": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "编辑层标记",
+      "note": "仅表示中文展示编辑层；原值不变。",
+      "status": "accepted"
     }
   },
-  "note": "仅用于展示层；不改变底层关系类型、属性名、代码或事实语义。来源报告分布、观测记录与正式评估保持不同措辞。",
+  "note": "仅用于展示层；字段标题中文化不等于翻译字段内容。不翻译拉丁学名、文献作者、引用原文、分类备注正文、模式产地正文或亚种原文。",
   "relations": {
     "ADMIN_WITHIN": {
       "method": "项目译名（展示词表）",
@@ -294,5 +678,251 @@
       "status": "accepted"
     }
   },
-  "version": "zh-v2"
+  "version": "zh-v3",
+  "contextualFields": {
+    "Region.name": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "地区原文名称",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Source.name": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源名称",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Assessment.scope": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "评估范围",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "IDENTIFIES_THREAT.scope": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁影响范围",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "IDENTIFIES_THREAT.scopeZh": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁影响范围（中文）",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "ImportRun.status": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "导入批次状态",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Source.sourceKind": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源类型",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "SourceRecord.sourceKind": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源记录类型",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Region.kind": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "地区类别",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "ConservationStatus.code": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "保护等级代码",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Habitat.code": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "栖息地分类代码",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Threat.code": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁分类代码",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "DatasetRelease.citation": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "发布引用",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "SourceRecord.citation": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源记录引用",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "DatasetRelease.license": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "发布许可",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "SourceRecord.license": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "来源记录许可",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Occurrence.license": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测记录许可",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Assessment.sourceUrl": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "评估来源链接",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "SourceRecord.sourceUrl": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "词表依据链接",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "REPORTED_IN.presenceQualifier": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "分布报告限定词",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "OCCUPIES.suitability": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "栖息地适宜性",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "OCCUPIES.season": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "季节性",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "IDENTIFIES_THREAT.timing": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "威胁时间",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Occurrence.issues": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测质量标记",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    },
+    "Occurrence.basisOfRecord": {
+      "method": "项目译名（上下文展示标题）",
+      "nameZh": "观测记录类型",
+      "note": "同名或同形字段按节点／关系上下文选择标题；原始字段名与值不变。",
+      "status": "accepted"
+    }
+  },
+  "resolutionOrder": [
+    "关系类型.字段",
+    "节点类型.字段",
+    "字段通用标题",
+    "原始字段名"
+  ],
+  "ambiguousFields": {
+    "scope": [
+      "Assessment.scope=评估范围",
+      "IDENTIFIES_THREAT.scope=威胁影响范围"
+    ],
+    "status": [
+      "ImportRun.status=导入批次状态",
+      "rightsStatus=权利状态",
+      "reviewStatus=审核状态"
+    ],
+    "name": [
+      "Region.name=地区原文名称",
+      "Source.name=来源名称"
+    ],
+    "kind": [
+      "Region.kind=地区类别",
+      "Source.sourceKind=来源类型"
+    ],
+    "code": [
+      "ConservationStatus.code=保护等级代码",
+      "Habitat.code=栖息地分类代码",
+      "Threat.code=威胁分类代码"
+    ]
+  },
+  "enumFields": {
+    "basisOfRecord": "basisOfRecord",
+    "issues": "issues",
+    "presenceQualifier": "presenceQualifier",
+    "rank": "taxonRank",
+    "occurrenceStatus": "occurrenceStatus",
+    "rightsStatus": "rightsStatus",
+    "reviewStatus": "reviewStatus",
+    "valueKind": "valueKind",
+    "extractionMethod": "extractionMethod",
+    "codeSystem": "codeSystem",
+    "retrievedAtBasis": "retrievedAtBasis",
+    "layer": "layer"
+  },
+  "enumContexts": {
+    "Occurrence.basisOfRecord": "basisOfRecord",
+    "Occurrence.issues": "issues",
+    "Occurrence.occurrenceStatus": "occurrenceStatus",
+    "Occurrence.rightsStatus": "rightsStatus",
+    "REPORTED_IN.presenceQualifier": "presenceQualifier",
+    "Species.rank": "taxonRank",
+    "Family.rank": "taxonRank",
+    "Subfamily.rank": "taxonRank",
+    "Genus.rank": "taxonRank",
+    "Region.kind": "regionKind",
+    "Region.codeSystem": "codeSystem",
+    "Assessment.scope": "assessmentScope",
+    "Assessment.rightsStatus": "rightsStatus",
+    "IDENTIFIES_THREAT.scope": "threatScope",
+    "IDENTIFIES_THREAT.timing": "threatTiming",
+    "OCCUPIES.suitability": "suitability",
+    "OCCUPIES.season": "season",
+    "Statement.reviewStatus": "reviewStatus",
+    "Statement.valueKind": "valueKind",
+    "Statement.extractionMethod": "extractionMethod",
+    "Statement.layer": "layer",
+    "ImportRun.status": "importRunStatus",
+    "Source.sourceKind": "sourceKind",
+    "SourceRecord.sourceKind": "recordSourceKind",
+    "SourceRecord.layer": "layer",
+    "DatasetRelease.layer": "layer",
+    "DatasetRelease.retrievedAtBasis": "retrievedAtBasis",
+    "rightsStatus": "rightsStatus",
+    "conservationStatus": "conservationStatus",
+    "populationTrend": "populationTrend",
+    "suitability": "suitability",
+    "season": "season",
+    "threatScope": "threatScope",
+    "threatTiming": "threatTiming",
+    "DatasetRelease.rightsStatus": "rightsStatus",
+    "SourceRecord.rightsStatus": "rightsStatus",
+    "Habitat.rightsStatus": "rightsStatus",
+    "Threat.rightsStatus": "rightsStatus",
+    "ConservationStatus.code": "conservationStatus",
+    "Assessment.populationTrend": "populationTrend"
+  },
+  "valueResolution": {
+    "known": "返回词表中文名；保留原始代码供检索与回溯。",
+    "issueList": "issues 列表逐项解析，保留全部原代码；未知代码回退原代码并记录覆盖缺口。",
+    "unknown": "未知代码回退原代码并记录覆盖缺口；不得生成新词条或导致导出失败。",
+    "missing": "缺失值保持缺失（None），不自动写成“未知”。",
+    "sourceUnknown": "仅来源明确为 Unknown 且词表有对应条目时展示“未知”。",
+    "fieldTitle": "先按“关系类型.字段”或“节点类型.字段”选择上下文标题，再使用通用标题，最后回退原始字段名。"
+  }
 }
