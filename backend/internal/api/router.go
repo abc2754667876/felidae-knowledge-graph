@@ -1,0 +1,32 @@
+package api
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"time"
+)
+
+func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duration) http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
+		WriteJSON(w, http.StatusOK, map[string]string{
+			"status":  "ok",
+			"service": "felidae-knowledge-graph",
+		})
+	})
+	mux.HandleFunc("GET /api/ready", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), readyTimeout)
+		defer cancel()
+		if err := checkReady(ctx); err != nil {
+			log.Printf("neo4j readiness check failed: %v", err)
+			WriteError(w, http.StatusServiceUnavailable, "database_unavailable", "Database unavailable")
+			return
+		}
+		WriteJSON(w, http.StatusOK, map[string]string{"status": "ready"})
+	})
+	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
+		WriteError(w, http.StatusNotFound, "not_found", "Endpoint not found")
+	})
+	return mux
+}

@@ -13,7 +13,7 @@
 
 ```sh
 cd backend
-go run ./cmd/server
+NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 ```
 
 终端二，启动前端：
@@ -25,7 +25,7 @@ npm run dev
 ```
 
 打开 `http://localhost:5173`，点击“检查后端连接”验证连通性。
-后端默认端口为 `8080`，健康检查接口为 `GET /api/health`。
+后端默认连接本机 `bolt://localhost:7687`，使用 `neo4j` 数据库；其他连接配置见 [后端说明](backend/README.md)。后端默认端口为 `8080`，健康检查接口为 `GET /api/health`，数据库就绪检查为 `GET /api/ready`。
 
 ## 验证与构建
 

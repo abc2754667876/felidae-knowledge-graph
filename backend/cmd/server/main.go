@@ -1,39 +1,71 @@
 package main
 
 import (
-	"encoding/json"
+	"context"
+	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
+
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/api"
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/config"
+	neo4jrepo "github.com/abc2754667876/felidae-knowledge-graph/backend/internal/repository/neo4j"
 )
 
 func main() {
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() error {
+	cfg, err := config.Load()
+	if err != nil {
+		return fmt.Errorf("configuration: %w", err)
 	}
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		if err := json.NewEncoder(w).Encode(map[string]string{
-			"status":  "ok",
-			"service": "felidae-knowledge-graph",
-		}); err != nil {
-			log.Printf("write health response: %v", err)
+	ctx, cancel := context.WithTimeout(context.Background(), cfg.ConnectTimeout)
+	client, err := neo4jrepo.Connect(ctx, cfg)
+	cancel()
+	if err != nil {
+		return fmt.Errorf("neo4j connection: %w", err)
+	}
+	defer func() {
+		closeCtx, closeCancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer closeCancel()
+		if err := client.Close(closeCtx); err != nil {
+			log.Printf("close neo4j driver: %v", err)
 		}
-	})
+	}()
 
 	server := &http.Server{
-		Addr:              ":" + port,
-		Handler:           mux,
+		Addr:              ":" + cfg.Port,
+		Handler:           api.NewRouter(client.Ready, cfg.ReadyTimeout),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
 
-	log.Printf("API listening on http://localhost:%s", port)
-	log.Fatal(server.ListenAndServe())
+	stopCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	serveErr := make(chan error, 1)
+	go func() { serveErr <- server.ListenAndServe() }()
+	log.Printf("API listening on http://localhost:%s", cfg.Port)
+
+	select {
+	case err := <-serveErr:
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
+		}
+		return err
+	case <-stopCtx.Done():
+		shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer shutdownCancel()
+		return server.Shutdown(shutdownCtx)
+	}
 }
