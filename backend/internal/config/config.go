@@ -9,6 +9,7 @@ import (
 
 type Config struct {
 	Port           string
+	ListenHost     string
 	Neo4jURI       string
 	Neo4jUsername  string
 	Neo4jPassword  string
@@ -20,6 +21,7 @@ type Config struct {
 func Load() (Config, error) {
 	cfg := Config{
 		Port:           envOrDefault("PORT", "8080"),
+		ListenHost:     os.Getenv("LISTEN_HOST"),
 		Neo4jURI:       envOrDefault("NEO4J_URI", "bolt://localhost:7687"),
 		Neo4jUsername:  envOrDefault("NEO4J_USERNAME", "neo4j"),
 		Neo4jPassword:  os.Getenv("NEO4J_PASSWORD"),

@@ -9,6 +9,7 @@ User=felidae-backend
 Group=felidae-backend
 WorkingDirectory=/opt/felidae-backend/current
 Environment=PORT=8080
+Environment=LISTEN_HOST=127.0.0.1
 Environment=NEO4J_URI=bolt://127.0.0.1:7687
 Environment=NEO4J_DATABASE=neo4j
 LoadCredential=neo4j_auth:/opt/neo4j/neo4j_auth.txt

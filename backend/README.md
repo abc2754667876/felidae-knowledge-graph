@@ -9,6 +9,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `PORT` | `8080` | HTTP 监听端口 |
+| `LISTEN_HOST` | 空（所有网卡） | HTTP 绑定地址；服务器的 systemd 服务固定为 `127.0.0.1`，仅供 Nginx 反代 |
 | `NEO4J_URI` | `bolt://localhost:7687` | Neo4j Bolt 地址；远程部署按实际 TLS 配置使用 `bolt+s://` 等安全地址 |
 | `NEO4J_USERNAME` | `neo4j` | 用户名 |
 | `NEO4J_PASSWORD` | 无，必填 | 密码 |
@@ -47,7 +48,9 @@ ssh root@39.102.208.5 'systemctl status felidae-backend --no-pager'
 ssh root@39.102.208.5 'curl -fsS http://127.0.0.1:8080/api/ready'
 ```
 
-可用 `DEPLOY_TARGET` 指定其他 SSH 目标。脚本需要本机 Go、SSH、SCP，以及目标服务器上的 systemd、curl 和现有 Neo4j 凭据文件。它只验证服务器本机访问；是否从公网访问 8080 端口取决于服务器防火墙和安全组配置。
+可用 `DEPLOY_TARGET` 指定其他 SSH 目标。脚本需要本机 Go、SSH、SCP，以及目标服务器上的 systemd、curl 和现有 Neo4j 凭据文件。部署脚本在服务器本机验证就绪状态。
+
+公网 API 入口为 `https://felidae-api.zhuanzhugk.com`。Nginx 在服务器上将 HTTP 跳转到 HTTPS，再代理至 `127.0.0.1:8080`；证书由 Certbot 自动续期并在续期后重载 Nginx。
 
 检查与构建：
 
