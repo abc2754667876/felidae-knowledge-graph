@@ -29,7 +29,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 {"error":{"code":"database_unavailable","message":"Database unavailable"}}
 ```
 
-API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情、地区和分布双向查询、保护状态快照、公开证据与来源发布目录，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
+API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情、地区和分布双向查询、保护状态快照、公开证据与来源发布目录、物种子图及首页统计，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
 
@@ -106,4 +106,17 @@ GET /api/v1/releases
 
 ```sh
 python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
+```
+
+## 图谱与统计接口
+
+```text
+GET /api/v1/species/{id}/graph?include=taxonomy,regions
+GET /api/v1/stats
+```
+
+子图最多 200 个节点、256 条边，保留分布限定并显式标记截断；统计从当前公开数据计算，包含家猫并区分家养、野生及未知标记。两个接口共用 5 秒查询超时，完整契约见 [API 文档](docs/api.md)。
+
+```sh
+python3 backend/deploy/test-graph-stats.py https://felidae-api.zhuanzhugk.com
 ```

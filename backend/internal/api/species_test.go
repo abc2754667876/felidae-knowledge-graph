@@ -150,3 +150,12 @@ func (s *catalogStub) ReportedStatus(context.Context, string) (model.SpeciesRepo
 	s.calls++
 	return model.SpeciesReportedStatus{}, s.err
 }
+
+func (s *catalogStub) SpeciesGraph(context.Context, string, model.GraphInclude) (model.SpeciesGraph, error) {
+	s.calls++
+	return model.SpeciesGraph{}, s.err
+}
+func (s *catalogStub) Stats(context.Context) (model.Statistics, error) {
+	s.calls++
+	return model.Statistics{}, s.err
+}

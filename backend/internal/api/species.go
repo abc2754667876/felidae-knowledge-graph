@@ -18,6 +18,8 @@ import (
 const queryTimeout = 5 * time.Second
 
 type Catalog interface {
+	SpeciesGraph(context.Context, string, model.GraphInclude) (model.SpeciesGraph, error)
+	Stats(context.Context) (model.Statistics, error)
 	SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
 	ReportedStatus(context.Context, string) (model.SpeciesReportedStatus, error)
 	ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error)
@@ -33,6 +35,7 @@ type Catalog interface {
 }
 
 func registerCatalog(mux *http.ServeMux, c Catalog) {
+	registerGraph(mux, c)
 	registerRegions(mux, c)
 	registerEvidence(mux, c)
 	for _, path := range []string{"/api/v1/species", "/api/v1/species/{id}", "/api/v1/taxonomy", "/api/v1/taxa/{id}"} {
