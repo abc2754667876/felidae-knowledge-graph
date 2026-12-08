@@ -130,3 +130,23 @@ func (s *catalogStub) SpeciesRegions(context.Context, string, model.RegionFilter
 	s.calls++
 	return model.DistributionList{}, s.err
 }
+
+func (s *catalogStub) SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error) {
+	s.calls++
+	return model.EvidenceList{}, s.err
+}
+
+func (s *catalogStub) ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error) {
+	s.calls++
+	return model.SourceList{}, s.err
+}
+
+func (s *catalogStub) ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error) {
+	s.calls++
+	return model.ReleaseList{}, s.err
+}
+
+func (s *catalogStub) ReportedStatus(context.Context, string) (model.SpeciesReportedStatus, error) {
+	s.calls++
+	return model.SpeciesReportedStatus{}, s.err
+}

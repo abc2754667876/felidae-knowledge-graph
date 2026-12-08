@@ -29,7 +29,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 {"error":{"code":"database_unavailable","message":"Database unavailable"}}
 ```
 
-API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情与地区和分布双向查询，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
+API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情、地区和分布双向查询、保护状态快照、公开证据与来源发布目录，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
 
@@ -90,3 +90,20 @@ python3 backend/deploy/test-regions.py https://felidae-api.zhuanzhugk.com
 ```
 
 脚本从项目根目录执行，验证四个地区/分布接口、全部公开物种的分布与证据字段、双向查询一致性、搜索与分页，以及 400/404/405 响应。
+
+## 保护状态、证据和来源接口
+
+```text
+GET /api/v1/species/{id}/reported-status
+GET /api/v1/species/{id}/evidence
+GET /api/v1/sources
+GET /api/v1/releases
+```
+
+状态明确为 MDD 转引快照，保留原值与旧学名限定。证据支持公开 predicate 筛选与分页，关联目标也检查展示权限；来源和发布目录只包含当前有公开事实的获准来源链，不公开受限评估与观测。详细字段和参数见 [API 文档](docs/api.md)。
+
+部署后的全部物种与来源链只读测试：
+
+```sh
+python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
+```

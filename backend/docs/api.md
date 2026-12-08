@@ -1,6 +1,6 @@
-# 物种、分类、地区与分布 API
+# 猫科动物知识图谱 API
 
-本文对应 `api-design.md` 的 3.1 和 3.2，八个接口均已实现。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
+本文对应 `api-design.md` 的 3.1、3.2 和 3.3，十二个接口均已实现。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
 
 所有查询使用当前发布的 `MDD-2.5` 猫科分类投影及获准公开的声明。ID 是字符串业务 ID，不是 Neo4j 内部 ID；路径参数应 URL 编码（例如 `mdd%3A1005979`）。响应字段采用白名单，不返回原始记录、受限评估、观测点或数据库内部属性。
 
@@ -566,10 +566,143 @@ GET /api/v1/species/mdd%3A1005979/regions?page=1&pageSize=100 HTTP/1.1
 
 REPORTED_IN 表示来源报告的分布，不等同于观测点、精确范围或原生分布。uncertain 不能按确定分布展示。本接口不返回范围面或观测坐标；只返回经过选定、接受审核且记录与发布许可均 approved 的分布声明及证据引用。同一地区如有两个不同限定，将分别返回。
 
+## 9. API 名称：MDD 转引的保护状态快照
+
+- 模式：REST / HTTP GET；Path：`/api/v1/species/{id}/reported-status`
+- 无请求体，不接受查询参数。`id` 是物种业务 ID，最长 200 字符，不能空白或包含斜杠，需 URL 编码。
+
+```http
+GET /api/v1/species/mdd%3A1005979/reported-status HTTP/1.1
+```
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `data.speciesId` | string | 物种业务 ID |
+| `data.reportedStatus` | object 或 null | 当前 MDD-2.5 公开投影中的转引快照；缺失或不允许公开时为 null |
+| `reportedStatus.code` | string | EX / EW / CR / EN / VU / NT / LC / DD / NE；来自公开状态字典目标 |
+| `reportedStatus.rawValue` | string 或 null | 原始值，完整保留旧学名限定，如 NT (as Leopardus colocolo) |
+| `reportedStatus.asName` | string 或 null | 来源明确的 as 学名限定；未限定时为 null |
+| `reportedStatus.taxonNameAtSource` | string 或 null | 来源中的适用学名 |
+| `reportedStatus.sourceSnapshot` | string 或 null | 来源快照描述，当前为 IUCN 2025-2 via MDD |
+| `reportedStatus.sourceVersion` | string 或 null | 支持该声明的发布版本，当前为 2.5 |
+| `reportedStatus.evidence` | array<object> | 与第 8 节 evidence 相同的公开来源链字段 |
+
+响应示例（证据 ID 为占位符）：
+
+```json
+{"data":{"speciesId":"mdd:1005979","reportedStatus":{"code":"VU","rawValue":"VU","asName":null,"taxonNameAtSource":"Acinonyx jubatus","sourceSnapshot":"IUCN 2025-2 via MDD","sourceVersion":"2.5","evidence":[{"statementId":"statement:…","sourceRecordId":"record:…","releaseId":"mdd:2.5","sourceId":"source:mdd","sourceName":"Mammal Diversity Database v2.5 — American Society of Mammalogists","sourceUrl":"https://zenodo.org/records/21654811","citation":"Mammal Diversity Database v2.5 — American Society of Mammalogists","license":"CC-BY-4.0"}]}}}
+```
+
+这是 MDD 转引的二手快照，不能命名为“最新 IUCN 评估”或据此生成正式 Assessment。NE 是来源明确声明，不代表接口缺失数据。当前每个物种有一个选定声明；若出现多个，按声明 ID、记录 ID、发布 ID、来源 ID 升序选取第一条声明的首个快照，返回该声明的全部支持证据，不推断哪个评估更新。
+
+状态码：200、400 invalid_parameter、404 not_found（物种不存在、未公开或传入高阶分类 ID）、503 database_unavailable、500 internal_error。已公开物种缺少公开快照仍为 200，`reportedStatus=null`。
+
+## 10. API 名称：物种的公开事实证据
+
+- 模式：REST / HTTP GET；Path：`/api/v1/species/{id}/evidence`
+- 无请求体；检查完整公开物种分类路径，即使 predicate 无匹配也先校验物种存在与展示权限。
+
+| 参数 | 位置 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | path | string | 是 | — | 限制同第 9 节 |
+| `predicate` | query | string | 否 | 不限 | 精确匹配下面的公开谓词白名单 |
+| `page` | query | integer | 否 | 1 | 十进制正整数，最大 2147483647 |
+| `pageSize` | query | integer | 否 | 20 | 十进制正整数，最大 100 |
+
+允许的 predicate：`scientificName`、`nameEn`、`displayNameZh`、`alias`、`isDomestic`、`isExtinct`、`authority`、`authorityYear`、`typeLocality`、`taxonomyFlagged`、`reportedConservationStatus`、`CHILD_OF`、`REPORTED_IN`。未列出的谓词、显式空值、未知参数或重复参数返回 400。
+
+```http
+GET /api/v1/species/mdd%3A1005979/evidence?predicate=reportedConservationStatus&page=1&pageSize=20 HTTP/1.1
+```
+
+响应为 `{"data":{"items":[...],"page":{"number":1,"size":20,"total":...}}}`。每项代表一条 Statement → SourceRecord → DatasetRelease → Source 链，按四者 ID 顺序稳定排序并去重，在数据库端计数和分页。一个声明可有多条来源链，total 统计来源链条数。
+
+| 单项字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `statementId / sourceRecordId / releaseId / sourceId` | string | 声明、记录、发布、来源的业务 ID |
+| `sourceName / sourceUrl / citation / license` | string 或 null | 同第 8 节；citation 按记录→发布→来源回退，license 按记录→发布回退 |
+| `predicate` | string | 公开谓词 |
+| `valueKind` | string | 来源值类型，如 string、boolean、entity |
+| `valueString` | string 或 null | 标量文本事实 |
+| `valueBoolean` | boolean 或 null | 布尔事实；缺失不推定为 false |
+| `objectId` | string 或 null | 实体事实的公开目标 ID；标量事实为 null |
+| `rawValue` | string 或 null | 仅状态声明返回原始值，其余为 null，避免泄露原始记录 |
+| `taxonNameAtSource` | string 或 null | 来源学名 |
+| `asName / sourceSnapshot / presenceQualifier` | string 或 null | 仅展开明确的三项来源限定；空限定为 null |
+| `sourceVersion` | string 或 null | 发布版本 |
+| `reportedCode` | string 或 null | 仅状态声明返回公开类别字典代码 |
+
+不会返回完整 qualifiersJson、propertiesJson、原始记录快照、存储路径、评估内容或观测坐标。CHILD_OF 必须与当前公开分类边及其 statementIds 相符；REPORTED_IN 必须连接公开地区且属于当前 reported/uncertain 分布边；状态目标必须是有效类别字典节点。所有声明均要求 selected、accepted，记录和发布均 approved，并限定 MDD-2.5 或获准编辑翻译层。
+
+状态码：200（无匹配时 items=[]，total=0）、400 invalid_parameter、404 not_found、503 database_unavailable、500 internal_error。错误结构与第 1 节相同。
+
+## 11. API 名称：可公开的数据来源
+
+- 模式：REST / HTTP GET；Path：`/api/v1/sources`
+- 无请求体。仅接受 `page`、`pageSize`，默认 1、20，上限分别为 2147483647、100；验证规则同第 10 节。
+- 只列出至少支持一条当前公开事实的来源；按名称、ID 升序，缺失名称排最后。
+
+```http
+GET /api/v1/sources?page=1&pageSize=20 HTTP/1.1
+```
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `data.items` | array<object> | 来源列表 |
+| `data.page.number / size / total` | integer | 页码、每页大小、公开来源总数 |
+| `items[].id` | string | 来源 ID |
+| `items[].name` | string 或 null | 来源名称 |
+| `items[].homepage` | string 或 null | 来源主页，保留来源值；编辑来源可能为项目内相对位置 |
+| `items[].citation` | string 或 null | 来源本身的引用文字，不从某一发布或记录补造 |
+
+```json
+{"data":{"items":[{"id":"source:mdd","name":"Mammal Diversity Database v2.5 — American Society of Mammalogists","homepage":"https://zenodo.org/records/21654811","citation":null}],"page":{"number":1,"size":1,"total":2}}}
+```
+
+状态码：200（空列表仍成功）、400 invalid_parameter、503 database_unavailable、500 internal_error。
+
+## 12. API 名称：可公开的数据发布版本
+
+- 模式：REST / HTTP GET；Path：`/api/v1/releases`
+- 无请求体。仅接受 `page`、`pageSize`，规则同第 11 节。
+- 只列出 approved 且至少有一条当前公开事实及 approved 支持记录的发布；按发布 ID 升序。不返回受限发布与原始记录。
+
+```http
+GET /api/v1/releases?page=1&pageSize=20 HTTP/1.1
+```
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `data.items` | array<object> | 发布列表 |
+| `data.page.number / size / total` | integer | 页码、每页大小、公开发布总数 |
+| `items[].id / sourceId` | string | 发布和来源 ID |
+| `items[].version` | string 或 null | 来源版本 |
+| `items[].license / licenseUrl` | string 或 null | 发布许可及许可链接 |
+| `items[].citation` | string 或 null | 发布引用文字，缺失时回退来源引用 |
+| `items[].retrievedAt` | string 或 null | 该发布的获取时间文本，保留数据库值，不等同于评估日期或发布年份 |
+
+响应示例（请求 page=2&pageSize=1）：
+
+```json
+{"data":{"items":[{"id":"mdd:2.5","sourceId":"source:mdd","version":"2.5","license":"CC-BY-4.0","licenseUrl":null,"citation":"Mammal Diversity Database v2.5 — American Society of Mammalogists","retrievedAt":"2026-12-06T07:15:02.31026Z"}],"page":{"number":2,"size":1,"total":2}}}
+```
+
+状态码：200（空列表仍成功）、400 invalid_parameter、503 database_unavailable、500 internal_error。
+
 ## 查询边界
 
 业务查询最长 5 秒。列表在数据库端计数、排序及分页；分类树深度限定为当前科到物种最多三条 CHILD_OF 边。各路径节点及关系均限定为 MDD-2.5，并通过获准发布与记录、已选定且已接受的声明检查公开权限。地区筛选同样检查分布声明及目标地区的公开名称。请求不接受自定义 Cypher 或任意排序字段。
 
-状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上八个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
+状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上十二个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
 
 地区和分布列表在数据库端计数、排序和分页。地区名称按公开声明筛选；英文名与代码要求存在获准公开的 MDD 分布声明。双向查询均检查分布声明与目标地区权限，物种分布还检查完整公开分类路径。
+
+保护状态、证据与来源/发布同样使用字段白名单。来源/发布目录以当前完整公开分类投影与公开地区上的获准事实为依据，不因 Source 或 DatasetRelease 节点存在就公开。正式 IUCN 评估与 GBIF 观测不会通过证据或来源目录绕过权限。
+
+部署后的只读验证：
+
+```sh
+python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
+```
+
+脚本覆盖全部公开物种的状态与证据、旧学名限定、NE、分布目标一致性、来源链、受限来源排除、分页、参数错误、404、405 与 HEAD。

@@ -13,6 +13,9 @@ var ErrNotFound = errors.New("resource not found")
 var ErrDatabaseUnavailable = errors.New("database unavailable")
 
 type Repository interface {
+	SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
+	ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error)
+	ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error)
 	ListSpecies(context.Context, model.SpeciesFilter) (model.SpeciesList, error)
 	Taxa(context.Context) ([]model.TaxonRecord, error)
 	ListRegions(context.Context, model.RegionFilter) (model.RegionList, error)

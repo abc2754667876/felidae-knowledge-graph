@@ -18,6 +18,10 @@ import (
 const queryTimeout = 5 * time.Second
 
 type Catalog interface {
+	SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
+	ReportedStatus(context.Context, string) (model.SpeciesReportedStatus, error)
+	ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error)
+	ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error)
 	ListSpecies(context.Context, model.SpeciesFilter) (model.SpeciesList, error)
 	Species(context.Context, string) (model.SpeciesDetail, error)
 	Taxonomy(context.Context) (model.Taxonomy, error)
@@ -30,6 +34,7 @@ type Catalog interface {
 
 func registerCatalog(mux *http.ServeMux, c Catalog) {
 	registerRegions(mux, c)
+	registerEvidence(mux, c)
 	for _, path := range []string{"/api/v1/species", "/api/v1/species/{id}", "/api/v1/taxonomy", "/api/v1/taxa/{id}"} {
 		mux.HandleFunc(path, func(w http.ResponseWriter, _ *http.Request) {
 			w.Header().Set("Allow", "GET, HEAD")

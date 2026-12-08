@@ -70,3 +70,15 @@ func (r fixtureRepo) ListRegions(context.Context, model.RegionFilter) (model.Reg
 func (r fixtureRepo) SpeciesRegions(context.Context, string, model.RegionFilter) (model.DistributionList, error) {
 	return model.DistributionList{}, nil
 }
+
+func (s fixtureRepo) SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error) {
+	return model.EvidenceList{}, nil
+}
+
+func (s fixtureRepo) ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error) {
+	return model.SourceList{}, nil
+}
+
+func (s fixtureRepo) ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error) {
+	return model.ReleaseList{}, nil
+}
