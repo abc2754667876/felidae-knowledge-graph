@@ -2,7 +2,7 @@
 
 ## 1. 范围与状态
 
-本文记录基于 `data-pipeline/exports/neo4j-preimport/formal/` 的拟新增 RESTful 查询接口，暂不涉及智能体功能、数据编辑或导入管理。**3.1 物种与分类的四个接口已实现**，完整契约见 [api.md](api.md)；其余业务接口仍为设计草案。运维接口 `GET /api/health` 和 `GET /api/ready` 继续保留。
+本文记录基于 `data-pipeline/exports/neo4j-preimport/formal/` 的拟新增 RESTful 查询接口，暂不涉及智能体功能、数据编辑或导入管理。**3.1 物种与分类、3.2 地区与分布的八个接口已实现**，完整契约见 [api.md](api.md)；其余业务接口仍为设计草案。运维接口 `GET /api/health` 和 `GET /api/ready` 继续保留。
 
 正式图数据包含 46 个物种（45 个野生、1 个家养）、14 个属、2 个亚科、152 个国家、5 个大洲，以及分类、分布和证据链。数据库中另有 38 份 IUCN 评估、53 类栖息地、79 类威胁与 159,843 条 GBIF 观测，但这些数据当前具有公开展示限制。数量以导入包的 `database-import-verification.json` 为准，不写死在业务代码中。
 

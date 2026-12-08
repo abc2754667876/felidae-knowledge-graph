@@ -2,6 +2,7 @@ package neo4jrepo
 
 import (
 	"context"
+	"errors"
 	"os"
 	"testing"
 	"time"
@@ -21,7 +22,7 @@ func TestCatalogIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
 	defer cancel()
 	client, err := Connect(ctx, cfg)
 	if err != nil {
@@ -116,5 +117,71 @@ func TestCatalogIntegration(t *testing.T) {
 	if int64(count) != all.Page.Total {
 		t.Fatalf("tree species %d != list %d", count, all.Page.Total)
 	}
+	regions, err := s.ListRegions(ctx, model.RegionFilter{Page: 1, PageSize: 100})
+	if err != nil || regions.Page.Total < 100 || len(regions.Items) != 100 {
+		t.Fatalf("regions %+v %v", regions.Page, err)
+	}
+	countries, err := s.ListRegions(ctx, model.RegionFilter{Kind: "country", Page: 1, PageSize: 1})
+	if err != nil || countries.Page.Total == 0 || countries.Items[0].Kind != "country" {
+		t.Fatalf("countries %+v %v", countries, err)
+	}
+	continents, err := s.ListRegions(ctx, model.RegionFilter{Kind: "continent", Page: 1, PageSize: 100})
+	if err != nil || continents.Page.Total == 0 || countries.Page.Total+continents.Page.Total != regions.Page.Total {
+		t.Fatalf("continents %+v %v", continents, err)
+	}
+	china, err := s.Region(ctx, "iso3166:CN")
+	if err != nil || china.DisplayName != "中国" || china.ISO2 == nil || *china.ISO2 != "CN" {
+		t.Fatalf("china %+v %v", china, err)
+	}
+	for _, q := range []string{"中国", "CHINA", "cn"} {
+		r, err := s.ListRegions(ctx, model.RegionFilter{Q: q, Page: 1, PageSize: 100})
+		if err != nil || r.Page.Total == 0 {
+			t.Fatalf("region search %q: %+v %v", q, r, err)
+		}
+	}
+	regionSpecies, err := s.RegionSpecies(ctx, "iso3166:TG", model.SpeciesFilter{Presence: "uncertain", Page: 1, PageSize: 100, Sort: "scientificName"})
+	if err != nil || regionSpecies.Page.Total == 0 {
+		t.Fatalf("uncertain species %+v %v", regionSpecies, err)
+	}
+	for _, sp := range regionSpecies.Items {
+		distributions, err := s.SpeciesRegions(ctx, sp.ID, model.RegionFilter{Page: 1, PageSize: 100})
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, d := range distributions.Items {
+			if len(d.Evidence) == 0 {
+				t.Fatal("missing public evidence")
+			}
+			for _, e := range d.Evidence {
+				if e.StatementID == "" || e.SourceRecordID == "" || e.ReleaseID == "" || e.SourceID == "" {
+					t.Fatalf("incomplete evidence %+v", e)
+				}
+			}
+			if d.ID == "iso3166:TG" && d.PresenceQualifier == "uncertain" {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatal("reverse distribution missing uncertain Togo")
+		}
+		empty, err := s.SpeciesRegions(ctx, sp.ID, model.RegionFilter{Page: 1000, PageSize: 1})
+		if err != nil || len(empty.Items) != 0 || empty.Page.Total != distributions.Page.Total {
+			t.Fatalf("empty page %+v %v", empty, err)
+		}
+	}
+	if _, err := s.Region(ctx, "missing"); !errors.Is(err, service.ErrNotFound) {
+		t.Fatalf("region not found: %v", err)
+	}
+	if _, err := s.RegionSpecies(ctx, "missing", base); !errors.Is(err, service.ErrNotFound) {
+		t.Fatalf("region species not found: %v", err)
+	}
+	for _, id := range []string{"missing", "mdd:2.5:genus:Acinonyx"} {
+		if _, err := s.SpeciesRegions(ctx, id, model.RegionFilter{Page: 1, PageSize: 20}); !errors.Is(err, service.ErrNotFound) {
+			t.Fatalf("species regions not found: %v", err)
+		}
+	}
+	t.Logf("verified regions=%d countries=%d continents=%d uncertain Togo species=%d", regions.Page.Total, countries.Page.Total, continents.Page.Total, regionSpecies.Page.Total)
+
 	t.Logf("verified wild=%d all=%d taxonomy species=%d", wild.Page.Total, all.Page.Total, count)
 }

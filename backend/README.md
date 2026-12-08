@@ -29,7 +29,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 {"error":{"code":"database_unavailable","message":"Database unavailable"}}
 ```
 
-API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树与高阶分类详情，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
+API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情与地区和分布双向查询，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
 
@@ -60,13 +60,17 @@ go vet ./...
 go build -o bin/server ./cmd/server
 ```
 
-## 物种与分类接口
+## 物种、分类、地区与分布接口
 
 ```text
 GET /api/v1/species
 GET /api/v1/species/{id}
 GET /api/v1/taxonomy
 GET /api/v1/taxa/{id}
+GET /api/v1/regions
+GET /api/v1/regions/{id}
+GET /api/v1/regions/{id}/species
+GET /api/v1/species/{id}/regions
 ```
 
 业务查询超时为 5 秒。物种列表支持搜索、分类/分布/转引状态筛选和数据库端分页，默认排除家养物种；分类树与高阶分类详情包含家养物种。完整参数、返回字段及示例见 [API 文档](docs/api.md)。
@@ -76,3 +80,13 @@ GET /api/v1/taxa/{id}
 ```sh
 NEO4J_INTEGRATION=1 NEO4J_PASSWORD='你的数据库密码' go test ./internal/repository/neo4j -run TestCatalogIntegration -v
 ```
+
+地区接口支持国家/大洲检索、地区详情及分布双向查询。地区反查物种默认只包含 reported 分布，物种分布列表同时返回 reported 和 uncertain，并携带公开证据引用。
+
+部署后运行公网只读测试（Python 3 标准库，可传入其他基础 URL）：
+
+```sh
+python3 backend/deploy/test-regions.py https://felidae-api.zhuanzhugk.com
+```
+
+脚本从项目根目录执行，验证四个地区/分布接口、全部公开物种的分布与证据字段、双向查询一致性、搜索与分页，以及 400/404/405 响应。

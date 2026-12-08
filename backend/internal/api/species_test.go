@@ -112,3 +112,21 @@ func TestCatalogMethodNotAllowed(t *testing.T) {
 		}
 	}
 }
+
+func (s *catalogStub) ListRegions(context.Context, model.RegionFilter) (model.RegionList, error) {
+	s.calls++
+	return model.RegionList{}, s.err
+}
+func (s *catalogStub) Region(context.Context, string) (model.Region, error) {
+	s.calls++
+	return model.Region{}, s.err
+}
+func (s *catalogStub) RegionSpecies(_ context.Context, _ string, f model.SpeciesFilter) (model.SpeciesList, error) {
+	s.calls++
+	s.filter = f
+	return model.SpeciesList{}, s.err
+}
+func (s *catalogStub) SpeciesRegions(context.Context, string, model.RegionFilter) (model.DistributionList, error) {
+	s.calls++
+	return model.DistributionList{}, s.err
+}

@@ -22,9 +22,14 @@ type Catalog interface {
 	Species(context.Context, string) (model.SpeciesDetail, error)
 	Taxonomy(context.Context) (model.Taxonomy, error)
 	Taxon(context.Context, string) (model.TaxonDetail, error)
+	ListRegions(context.Context, model.RegionFilter) (model.RegionList, error)
+	Region(context.Context, string) (model.Region, error)
+	RegionSpecies(context.Context, string, model.SpeciesFilter) (model.SpeciesList, error)
+	SpeciesRegions(context.Context, string, model.RegionFilter) (model.DistributionList, error)
 }
 
 func registerCatalog(mux *http.ServeMux, c Catalog) {
+	registerRegions(mux, c)
 	for _, path := range []string{"/api/v1/species", "/api/v1/species/{id}", "/api/v1/taxonomy", "/api/v1/taxa/{id}"} {
 		mux.HandleFunc(path, func(w http.ResponseWriter, _ *http.Request) {
 			w.Header().Set("Allow", "GET, HEAD")

@@ -1,10 +1,10 @@
-# 物种与分类 API
+# 物种、分类、地区与分布 API
 
-本文对应 `api-design.md` 的 3.1，四个接口均已实现。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
+本文对应 `api-design.md` 的 3.1 和 3.2，八个接口均已实现。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
 
 所有查询使用当前发布的 `MDD-2.5` 猫科分类投影及获准公开的声明。ID 是字符串业务 ID，不是 Neo4j 内部 ID；路径参数应 URL 编码（例如 `mdd%3A1005979`）。响应字段采用白名单，不返回原始记录、受限评估、观测点或数据库内部属性。
 
-名称回退规则：`displayName` 依次使用非空 `nameZh`、`nameEn`、`scientificName`；不把回退值写入 `nameZh`。可选事实缺失或未获准公开时返回 `null`，集合为空时返回 `[]`。分类树和高阶分类详情包含家猫；只有物种列表默认排除家养物种。所有列表/下级按学名、业务 ID 升序稳定排序，列表可改按英文名排序（缺失英文名排在最后）。
+名称回退规则：`displayName` 依次使用非空 `nameZh`、`nameEn`、`scientificName`；不把回退值写入 `nameZh`。可选事实缺失或未获准公开时返回 `null`，集合为空时返回 `[]`。分类树和高阶分类详情包含家猫；只有物种列表默认排除家养物种。物种列表/分类下级按学名、业务 ID 升序稳定排序，物种列表可改按英文名排序（缺失英文名排在最后）。地区按英文名、业务 ID 升序排序，缺失英文名排在最后；同一地区的分布再按 presenceQualifier 排序。地区 displayName 依次使用 nameZh、nameEn、id。
 
 ## 1. API 名称：物种列表及检索
 
@@ -442,8 +442,134 @@ GET /api/v1/taxa/mdd%3A2.5%3Agenus%3AAcinonyx HTTP/1.1
 | `error.code` | string | 稳定的机器可读错误码 |
 | `error.message` | string | 错误描述，不含数据库凭据或 Cypher |
 
+## 5. API 名称：地区列表
+
+简要说明：检索公开国家与大洲。模式：REST / HTTP GET；Path：`/api/v1/regions`。无请求体。
+
+### 请求参数
+
+| 参数 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| `kind` | string | 否 | 不限 | 仅 country / continent |
+| `q` | string | 否 | 空 | 中文名、英文名、ISO 二位代码的大小写不敏感子串搜索，去除首尾空白，最长 200 字符 |
+| `page` | integer | 否 | 1 | 十进制正整数，最大 2147483647 |
+| `pageSize` | integer | 否 | 20 | 十进制正整数，最大 100 |
+
+未知或重复参数、显式空值（q 除外）返回 400；其他三个新增接口同样遵守此规则。
+
+### 请求示例
+
+```http
+GET /api/v1/regions?kind=country&q=China&page=1&pageSize=20 HTTP/1.1
+```
+
+### 响应字段与示例
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `data.items` | array<object> | 本页地区，空列表为 [] |
+| `data.page.number / size / total` | integer | 页码、每页大小、筛选后的总数 |
+| `data.items[].id` | string | 稳定业务 ID，如 iso3166:CN、continent:Asia、cldr:XK |
+| `data.items[].kind` | string | country / continent |
+| `data.items[].nameZh` | string 或 null | 获准公开的中文名称 |
+| `data.items[].nameEn` | string 或 null | 获准公开的英文名称 |
+| `data.items[].displayName` | string | 按 nameZh → nameEn → id 回退 |
+| `data.items[].iso2` | string 或 null | 可用的 ISO 3166-1 二位代码；非 ISO 地区和大洲不补造代码 |
+| `data.items[].codeSystem` | string 或 null | 来源使用的代码体系；未提供时为 null |
+
+```json
+{"data":{"items":[{"id":"iso3166:CN","kind":"country","nameZh":"中国","nameEn":"China","displayName":"中国","iso2":"CN","codeSystem":"ISO_3166_1_ALPHA2"}],"page":{"number":1,"size":20,"total":1}}}
+```
+
+codeSystem 保留来源值；以上仅为响应结构示例。
+
+状态码：200（无匹配仍成功）、400 invalid_parameter、503 database_unavailable、500 internal_error。错误体沿用前述统一结构。
+
+## 6. API 名称：地区详情
+
+简要说明：按稳定业务 ID 查询地区。模式：REST / HTTP GET；Path：`/api/v1/regions/{id}`。无请求体，不接受查询参数。
+
+| 参数 | 位置 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | 是 | 国家或大洲业务 ID，最长 200 字符，不能空白或包含斜杠；路径参数应 URL 编码 |
+
+```http
+GET /api/v1/regions/iso3166%3ACN HTTP/1.1
+```
+
+`data` 直接为地区对象，字段同地区列表中的单项：
+
+```json
+{"data":{"id":"iso3166:CN","kind":"country","nameZh":"中国","nameEn":"China","displayName":"中国","iso2":"CN","codeSystem":"ISO_3166_1_ALPHA2"}}
+```
+
+状态码：200、400 invalid_parameter、404 not_found（不存在或无公开地区事实）、503 database_unavailable、500 internal_error。
+
+## 7. API 名称：地区的报告分布物种
+
+简要说明：从地区反查当前公开猫科物种，只匹配直接 REPORTED_IN，不根据国家推导大洲。模式：REST / HTTP GET；Path：`/api/v1/regions/{id}/species`。无请求体。
+
+| 参数 | 位置 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | path | string | 是 | — | 地区 ID，限制同地区详情 |
+| `presence` | query | string | 否 | reported | reported / uncertain / all |
+| `includeDomestic` | query | boolean | 否 | false | 仅 true / false；默认要求公开 isDomestic=false 声明 |
+| `page` | query | integer | 否 | 1 | 十进制正整数，最大 2147483647 |
+| `pageSize` | query | integer | 否 | 20 | 十进制正整数，最大 100 |
+
+```http
+GET /api/v1/regions/iso3166%3ATG/species?presence=uncertain&page=1&pageSize=20 HTTP/1.1
+```
+
+响应为 `{"data":{"items":[...],"page":{"number":1,"size":20,"total":...}}}`，items 字段与第 1 节物种列表完全相同，按学名、ID 升序排序。不支持额外的物种检索参数；查看逐项分布限定及证据使用下一接口。
+
+状态码：200（公开地区无匹配物种时 items=[]，total=0）、400 invalid_parameter、404 not_found（地区不存在或未公开）、503 database_unavailable、500 internal_error。
+
+## 8. API 名称：物种的报告分布
+
+简要说明：返回当前公开猫科物种的国家和大洲报告分布，包含 reported 与 uncertain，不按默认 reported 隐藏不确定分布。模式：REST / HTTP GET；Path：`/api/v1/species/{id}/regions`。无请求体。
+
+| 参数 | 位置 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `id` | path | string | 是 | — | 物种 ID，限制同物种详情；高阶分类 ID 返回 404 |
+| `page` | query | integer | 否 | 1 | 十进制正整数，最大 2147483647 |
+| `pageSize` | query | integer | 否 | 20 | 十进制正整数，最大 100 |
+
+```http
+GET /api/v1/species/mdd%3A1005979/regions?page=1&pageSize=100 HTTP/1.1
+```
+
+### 响应字段
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `data.items` | array<object> | 分布列表；每项包含第 5 节的全部地区字段 |
+| `data.page.number / size / total` | integer | 页码、每页大小、地区与分布限定组合的总数 |
+| `data.items[].presenceQualifier` | string | reported / uncertain，保留来源限定 |
+| `data.items[].evidence` | array<object> | 该地区及该限定的公开证据引用，按声明、记录、发布和来源 ID 稳定排序并去重 |
+| `evidence[].statementId` | string | 分布声明业务 ID |
+| `evidence[].sourceRecordId` | string | 来源记录 ID，不返回原始记录 |
+| `evidence[].releaseId` | string | 数据发布 ID |
+| `evidence[].sourceId` | string | 来源 ID；来源链缺失时为空字符串 |
+| `evidence[].sourceName` | string 或 null | 来源名称 |
+| `evidence[].sourceUrl` | string 或 null | 来源主页 |
+| `evidence[].citation` | string 或 null | 按记录、发布、来源顺序回退的引用文字 |
+| `evidence[].license` | string 或 null | 按记录、发布顺序回退的许可 |
+
+响应结构示例（证据 ID 为占位符）：
+
+```json
+{"data":{"items":[{"id":"continent:Africa","kind":"continent","nameZh":"非洲","nameEn":"Africa","displayName":"非洲","iso2":null,"codeSystem":null,"presenceQualifier":"reported","evidence":[{"statementId":"statement:…","sourceRecordId":"record:…","releaseId":"mdd:2.5","sourceId":"source:mdd","sourceName":"Mammal Diversity Database","sourceUrl":null,"citation":null,"license":null}]}],"page":{"number":1,"size":20,"total":1}}}
+```
+
+状态码：200（已公开物种没有可展示分布时为空列表，包括家猫）、400 invalid_parameter、404 not_found（物种不存在或不属于当前公开分类投影）、503 database_unavailable、500 internal_error。
+
+REPORTED_IN 表示来源报告的分布，不等同于观测点、精确范围或原生分布。uncertain 不能按确定分布展示。本接口不返回范围面或观测坐标；只返回经过选定、接受审核且记录与发布许可均 approved 的分布声明及证据引用。同一地区如有两个不同限定，将分别返回。
+
 ## 查询边界
 
 业务查询最长 5 秒。列表在数据库端计数、排序及分页；分类树深度限定为当前科到物种最多三条 CHILD_OF 边。各路径节点及关系均限定为 MDD-2.5，并通过获准发布与记录、已选定且已接受的声明检查公开权限。地区筛选同样检查分布声明及目标地区的公开名称。请求不接受自定义 Cypher 或任意排序字段。
 
-状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上四个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
+状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上八个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
+
+地区和分布列表在数据库端计数、排序和分页。地区名称按公开声明筛选；英文名与代码要求存在获准公开的 MDD 分布声明。双向查询均检查分布声明与目标地区权限，物种分布还检查完整公开分类路径。

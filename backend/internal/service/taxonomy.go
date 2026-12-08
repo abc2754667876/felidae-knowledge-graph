@@ -15,6 +15,8 @@ var ErrDatabaseUnavailable = errors.New("database unavailable")
 type Repository interface {
 	ListSpecies(context.Context, model.SpeciesFilter) (model.SpeciesList, error)
 	Taxa(context.Context) ([]model.TaxonRecord, error)
+	ListRegions(context.Context, model.RegionFilter) (model.RegionList, error)
+	SpeciesRegions(context.Context, string, model.RegionFilter) (model.DistributionList, error)
 }
 type Catalog struct{ repo Repository }
 

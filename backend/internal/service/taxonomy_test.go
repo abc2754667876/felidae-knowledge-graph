@@ -63,3 +63,10 @@ func TestCatalogHierarchy(t *testing.T) {
 		t.Fatal("null items")
 	}
 }
+
+func (r fixtureRepo) ListRegions(context.Context, model.RegionFilter) (model.RegionList, error) {
+	return model.RegionList{}, nil
+}
+func (r fixtureRepo) SpeciesRegions(context.Context, string, model.RegionFilter) (model.DistributionList, error) {
+	return model.DistributionList{}, nil
+}
