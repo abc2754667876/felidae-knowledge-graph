@@ -7,8 +7,11 @@ import (
 	"time"
 )
 
-func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duration) http.Handler {
+func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duration, catalogs ...Catalog) http.Handler {
 	mux := http.NewServeMux()
+	if len(catalogs) > 0 {
+		registerCatalog(mux, catalogs[0])
+	}
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		WriteJSON(w, http.StatusOK, map[string]string{
 			"status":  "ok",

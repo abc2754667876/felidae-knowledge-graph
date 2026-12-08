@@ -15,6 +15,7 @@ import (
 	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/api"
 	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/config"
 	neo4jrepo "github.com/abc2754667876/felidae-knowledge-graph/backend/internal/repository/neo4j"
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/service"
 )
 
 func main() {
@@ -45,7 +46,7 @@ func run() error {
 
 	server := &http.Server{
 		Addr:              net.JoinHostPort(cfg.ListenHost, cfg.Port),
-		Handler:           api.NewRouter(client.Ready, cfg.ReadyTimeout),
+		Handler:           api.NewRouter(client.Ready, cfg.ReadyTimeout, service.NewCatalog(client)),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

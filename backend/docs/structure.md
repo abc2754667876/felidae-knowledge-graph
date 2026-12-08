@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-后端已实现环境变量配置、Neo4j 连接、`GET /api/health` 与 `GET /api/ready` 路由，以及统一 JSON 响应；尚无物种、地区或图谱查询接口。下方是逐步实现 RESTful API 后的**目标结构**，并非全部现有文件清单。
+后端已实现环境变量配置、Neo4j 连接、`GET /api/health` 与 `GET /api/ready` 路由，以及统一 JSON 响应；已实现物种列表/详情、猫科分类树和高阶分类详情，接口契约见 [api.md](api.md)；地区与图谱查询尚未实现。下方是逐步实现 RESTful API 后的**目标结构**，并非全部现有文件清单。
 
 ## 目标目录
 
@@ -47,7 +47,8 @@ backend/
 ├── docs/
 │   ├── structure.md                # 本文档
 │   ├── api-design.md               # 拟新增 REST API 设计
-│   └── openapi.yaml                # REST API 契约；实现接口时创建
+│   ├── api.md                      # 已实现的物种与分类接口契约
+│   └── openapi.yaml                # 未来补充的 OpenAPI 契约
 ├── deploy/
 │   ├── deploy.sh                   # 本机交叉编译、上传并部署到服务器
 │   ├── felidae-backend.service     # 服务器 systemd 单元

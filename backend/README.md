@@ -29,7 +29,7 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 {"error":{"code":"database_unavailable","message":"Database unavailable"}}
 ```
 
-API 不存在时也返回相同的 JSON 错误结构。后续业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，拟新增接口见 [docs/api-design.md](docs/api-design.md)。
+API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树与高阶分类详情，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
 
@@ -58,4 +58,21 @@ ssh root@39.102.208.5 'curl -fsS http://127.0.0.1:8080/api/ready'
 go test ./...
 go vet ./...
 go build -o bin/server ./cmd/server
+```
+
+## 物种与分类接口
+
+```text
+GET /api/v1/species
+GET /api/v1/species/{id}
+GET /api/v1/taxonomy
+GET /api/v1/taxa/{id}
+```
+
+业务查询超时为 5 秒。物种列表支持搜索、分类/分布/转引状态筛选和数据库端分页，默认排除家养物种；分类树与高阶分类详情包含家养物种。完整参数、返回字段及示例见 [API 文档](docs/api.md)。
+
+可选的真实数据库只读集成测试（需要已导入正式 MDD-2.5 数据包）：
+
+```sh
+NEO4J_INTEGRATION=1 NEO4J_PASSWORD='你的数据库密码' go test ./internal/repository/neo4j -run TestCatalogIntegration -v
 ```
