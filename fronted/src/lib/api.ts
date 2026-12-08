@@ -1,0 +1,136 @@
+export type Rank = 'family' | 'subfamily' | 'genus' | 'species'
+export type NodeType =
+  'Family' | 'Subfamily' | 'Genus' | 'Species' | 'Country' | 'Continent'
+export interface Taxon {
+  id: string
+  rank: Rank
+  displayName: string
+  scientificName: string
+  nameEn: string | null
+  nameZh: string | null
+}
+export interface TaxonomyNode extends Taxon {
+  children: TaxonomyNode[]
+}
+export interface Page<T> {
+  items: T[]
+  page: { number: number; size: number; total: number }
+}
+export interface Species extends Taxon {
+  isDomestic: boolean | null
+  isExtinct: boolean | null
+}
+export interface SpeciesDetail extends Species {
+  authority: string | null
+  authorityYear: string | null
+  typeLocality: string | null
+  taxonomyPath: Taxon[]
+  taxonomyVersion: string
+}
+export interface TaxonDetail extends Taxon {
+  parent: Taxon | null
+  children: Taxon[]
+}
+export interface Region {
+  id: string
+  kind: 'country' | 'continent'
+  displayName: string
+  nameEn: string | null
+  iso2: string | null
+}
+export interface GraphNode {
+  id: string
+  type: NodeType
+  label: string
+}
+export interface GraphEdge {
+  source: string
+  target: string
+  type: 'CHILD_OF' | 'REPORTED_IN'
+  presenceQualifier?: 'reported' | 'uncertain'
+}
+export interface Graph {
+  nodes: GraphNode[]
+  edges: GraphEdge[]
+  centerId?: string
+  truncated?: boolean
+}
+export interface Evidence {
+  statementId: string
+  sourceRecordId: string
+  releaseId: string
+  sourceId: string
+  predicate: string
+  sourceName: string | null
+  sourceUrl: string | null
+  citation: string | null
+  license: string | null
+}
+export interface ReportedStatus {
+  code: string
+  rawValue: string
+  asName: string | null
+  sourceSnapshot: string | null
+}
+
+export const typeLabels: Record<NodeType, string> = {
+  Family: '科',
+  Subfamily: '亚科',
+  Genus: '属',
+  Species: '物种',
+  Country: '国家',
+  Continent: '大洲',
+}
+export const rankTypes: Record<Rank, NodeType> = {
+  family: 'Family',
+  subfamily: 'Subfamily',
+  genus: 'Genus',
+  species: 'Species',
+}
+export const asGraphNode = (t: Taxon): GraphNode => ({
+  id: t.id,
+  type: rankTypes[t.rank],
+  label: t.displayName,
+})
+export const idPath = (id: string) => encodeURIComponent(id)
+
+export async function api<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(`/api/v1${path}`, {
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
+      : AbortSignal.timeout(12000),
+  })
+  if (!response.ok) {
+    const messages: Record<number, string> = {
+      400: '查询参数有误，请调整后重试。',
+      404: '该节点不存在或暂未公开。',
+      503: '数据服务暂时不可用，请稍后重试。',
+    }
+    throw new Error(messages[response.status] ?? '数据加载失败，请稍后重试。')
+  }
+  const body = (await response.json()) as { data: T }
+  return body.data
+}
+
+export function taxonomyGraph(roots: TaxonomyNode[]): Graph {
+  const nodes: GraphNode[] = [],
+    edges: GraphEdge[] = []
+  function visit(node: TaxonomyNode, parent?: string) {
+    nodes.push(asGraphNode(node))
+    if (parent)
+      edges.push({ source: node.id, target: parent, type: 'CHILD_OF' })
+    node.children.forEach((child) => visit(child, node.id))
+  }
+  roots.forEach((root) => visit(root))
+  return { nodes, edges }
+}
+
+export function safeSourceUrl(value: string | null): string | undefined {
+  if (!value) return undefined
+  try {
+    const url = new URL(value)
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : undefined
+  } catch {
+    return undefined
+  }
+}

@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-打开 `http://localhost:5173`，点击“检查后端连接”验证连通性。
+打开 `http://localhost:5173` 进入知识图谱探索页。开发代理默认连接线上后端；如需本地联调，在 `fronted/.env.local` 设置 `API_PROXY_TARGET=http://localhost:8080` 并重启前端。详见[前端说明](fronted/README.md)。
 后端默认连接本机 `bolt://localhost:7687`，使用 `neo4j` 数据库；其他连接配置见 [后端说明](backend/README.md)。后端默认端口为 `8080`，健康检查接口为 `GET /api/health`，数据库就绪检查为 `GET /api/ready`。
 
 日常后端部署在服务器上运行；从本机执行 `./backend/deploy/deploy.sh` 交叉编译并发布，详见[后端部署说明](backend/README.md#服务器部署)。
