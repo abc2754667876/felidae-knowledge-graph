@@ -169,16 +169,16 @@
       "status": "accepted"
     },
     "1005995": {
-      "basis": "Wikidata Q96575311 无中文标签；MDD v2.5 主俗名 Northern Colocolo，仅有中文直译线索，未找到可靠中文资料确认该拆分种名称",
-      "candidate": null,
-      "method": "未采用",
-      "missingReason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。",
+      "basis": "Panthera《Guía de identificación de partes de félidos, Perú》(2022) 印刷第30页明确将 Leopardus garleppi 的中文列为“潘帕斯猫”；MDD 的英文别名为 Northern Pampas Cat。项目据此译为“北方潘帕斯猫”，以区别 Leopardus pajeros。",
+      "candidate": "潘帕斯猫",
+      "method": "项目译名",
       "nameEn": "Northern Colocolo",
-      "nameZh": null,
-      "note": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。",
+      "nameZh": "北方潘帕斯猫",
+      "note": "项目中文展示译名，非统一规范中文名。“北方”为依据英文别名添加的区分性翻译，来源原文仅写“潘帕斯猫”。MDD分类、学名及英文主名保持原值。",
       "scientificName": "Leopardus garleppi",
-      "sourceUrl": "https://www.mdd.hhandika.com/taxon/1005995",
-      "status": "unresolved"
+      "sourceUrl": "https://panthera.org/sites/default/files/cwc/FieldGuides_GuiadeIdentificacion_Peru.pdf#page=33",
+      "referenceUrls": ["https://www.mammaldiversity.org/taxon/1005995/"],
+      "status": "accepted"
     },
     "1005996": {
       "basis": "Wikidata Q42682 中文标签及别名；候选文件 nameZhCandidate；MDD v2.5 学名与 P225 精确匹配",
@@ -512,5 +512,5 @@
     }
   },
   "note": "本词表只增加展示用中文字段；不新增分类、保护或生态事实。status=unresolved 的条目不写 nameZh，展示先回退 nameEn，再回退 scientificName。",
-  "version": "zh-v3"
+  "version": "zh-v4"
 }

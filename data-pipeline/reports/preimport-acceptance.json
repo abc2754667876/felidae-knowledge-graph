@@ -6,7 +6,7 @@
     "alignmentAndFusion": "accepted_scope_complete",
     "graphConstruction": "complete",
     "qualityValidation": "passed",
-    "displayLocalization": "zh-v3 accepted with documented unresolved items"
+    "displayLocalization": "zh-v4 accepted with documented unresolved items"
   },
   "defaultPackage": "formal",
   "formalCounts": {
@@ -20,9 +20,9 @@
     "nodes/Occurrence": 159843,
     "nodes/Region": 157,
     "nodes/Source": 4,
-    "nodes/SourceRecord": 160294,
+    "nodes/SourceRecord": 160295,
     "nodes/Species": 46,
-    "nodes/Statement": 163160,
+    "nodes/Statement": 163161,
     "nodes/Subfamily": 2,
     "nodes/Threat": 79,
     "relationships/CHILD_OF": 62,
@@ -31,30 +31,23 @@
     "relationships/HAS_OCCURRENCE": 159843,
     "relationships/HAS_STATUS": 38,
     "relationships/IDENTIFIES_THREAT": 612,
-    "relationships/INGESTED_IN": 160294,
-    "relationships/IN_RELEASE": 160294,
+    "relationships/INGESTED_IN": 160295,
+    "relationships/IN_RELEASE": 160295,
     "relationships/OBJECT": 161914,
     "relationships/OCCUPIES": 380,
     "relationships/REPORTED_IN": 819,
-    "relationships/SUBJECT": 163160,
-    "relationships/SUPPORTED_BY": 163160
+    "relationships/SUBJECT": 163161,
+    "relationships/SUPPORTED_BY": 163161
   },
   "zhLocalization": {
-    "release": "preimport-4-zh-formal",
-    "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e",
+    "release": "preimport-5-zh-formal",
+    "vocabularyFingerprint": "dd3105387d3043773c8813c10d5f064915b33e33035cf36d087da7eead5d56bd",
     "coverage": {
       "species": {
         "entityCount": 46,
-        "chineseCount": 45,
-        "missingCount": 1,
-        "displayProperty": "nameZh",
-        "missingEntities": [
-          {
-            "id": "1005995",
-            "scientificName": "Leopardus garleppi",
-            "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
-          }
-        ]
+        "chineseCount": 46,
+        "missingCount": 0,
+        "displayProperty": "nameZh"
       },
       "regions": {
         "entityCount": 157,
@@ -94,23 +87,16 @@
       }
     },
     "editorialLayer": {
-      "editorialSourceRecords": 367,
-      "editorialStatements": 394
+      "editorialSourceRecords": 368,
+      "editorialStatements": 395
     },
-    "unresolved": [
-      {
-        "category": "species",
-        "key": "1005995",
-        "name": "Leopardus garleppi",
-        "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
-      }
-    ],
+    "unresolved": [],
     "report": "reports/zh-coverage.json",
     "displayVocabulary": {
       "file": "display-vocabulary.json",
-      "sha256": "a3c9c42f890d596e4079bdd2ae63fa58fa6016813f73cdbf14b9db3256101ac2",
-      "version": "zh-v3",
-      "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e"
+      "sha256": "8738331f9fc8f6c1bbbc36c96058f9d188be1c03acc4fe7cd61ef8eee510cc28",
+      "version": "zh-v4",
+      "vocabularyFingerprint": "dd3105387d3043773c8813c10d5f064915b33e33035cf36d087da7eead5d56bd"
     },
     "enumCoverage": {
       "assessmentScope": {
@@ -269,11 +255,11 @@
         ],
         "actualUnique": 2,
         "coveredUnique": 2,
-        "valueOccurrences": 163160,
+        "valueOccurrences": 163161,
         "values": [
           {
             "value": "editorial_translation",
-            "count": 394,
+            "count": 395,
             "nameZh": "编辑翻译",
             "mapped": true
           },
@@ -619,11 +605,11 @@
         ],
         "actualUnique": 1,
         "coveredUnique": 1,
-        "valueOccurrences": 763,
+        "valueOccurrences": 765,
         "values": [
           {
             "value": "editorial",
-            "count": 763,
+            "count": 765,
             "nameZh": "编辑层",
             "mapped": true
           }
@@ -781,11 +767,11 @@
         ],
         "actualUnique": 1,
         "coveredUnique": 1,
-        "valueOccurrences": 163160,
+        "valueOccurrences": 163161,
         "values": [
           {
             "value": "accepted",
-            "count": 163160,
+            "count": 163161,
             "nameZh": "已接受",
             "mapped": true
           }
@@ -804,11 +790,11 @@
         ],
         "actualUnique": 3,
         "coveredUnique": 3,
-        "valueOccurrences": 320311,
+        "valueOccurrences": 320312,
         "values": [
           {
             "value": "approved",
-            "count": 415,
+            "count": 416,
             "nameZh": "已批准",
             "mapped": true
           },
@@ -1049,7 +1035,7 @@
         ],
         "actualUnique": 4,
         "coveredUnique": 4,
-        "valueOccurrences": 163160,
+        "valueOccurrences": 163161,
         "values": [
           {
             "value": "boolean",
@@ -1071,7 +1057,7 @@
           },
           {
             "value": "string",
-            "count": 1032,
+            "count": 1033,
             "nameZh": "字符串",
             "mapped": true
           }
@@ -1089,61 +1075,61 @@
         "assessedName": 38,
         "assessmentDate": 38,
         "assessmentId": 1030,
-        "attribute": 394,
+        "attribute": 395,
         "authority": 46,
         "authorityYear": 46,
         "basisOfRecord": 159843,
-        "checksum": 160298,
-        "citation": 402,
+        "checksum": 160299,
+        "citation": 403,
         "code": 137,
         "codeSystem": 152,
         "coordinateUncertaintyM": 159843,
-        "createdAt": 483702,
+        "createdAt": 483704,
         "datasetKey": 159843,
         "downloadUrl": 4,
         "eventDate": 123022,
         "eventDateRaw": 159843,
-        "extractionMethod": 163160,
-        "factKey": 970618,
+        "extractionMethod": 163161,
+        "factKey": 970622,
         "gbifId": 159843,
         "homepage": 4,
         "isDomestic": 46,
-        "isEditorial": 394,
+        "isEditorial": 395,
         "isExtinct": 46,
         "isGeospatiallyValid": 159843,
         "isLatestInSource": 38,
         "isPublic": 159843,
-        "isSelected": 163160,
+        "isSelected": 163161,
         "iso2": 151,
         "issues": 157539,
         "kind": 157,
-        "layer": 763,
+        "layer": 765,
         "license": 319736,
         "location": 159843,
-        "locator": 160294,
+        "locator": 160295,
         "mddId": 46,
         "name": 161,
         "nameEn": 178,
-        "nameZh": 356,
+        "nameZh": 357,
         "occurrenceId": 157737,
         "occurrenceStatus": 159843,
         "originalField": 162766,
         "pipelineVersion": 2,
         "populationTrend": 38,
         "populationTrendZh": 38,
-        "predicate": 163160,
+        "predicate": 163161,
         "presenceQualifier": 819,
         "publicationYear": 38,
         "qualifiersJson": 162766,
         "rank": 63,
-        "rawUri": 160294,
+        "rawUri": 160295,
         "rawValue": 162766,
-        "recordKey": 160294,
+        "recordKey": 160295,
         "reportUri": 2,
-        "retrievedAt": 160298,
+        "retrievedAt": 160299,
         "retrievedAtBasis": 3,
-        "reviewStatus": 163160,
-        "rightsStatus": 320311,
+        "reviewStatus": 163161,
+        "rightsStatus": 320312,
         "scheme": 175,
         "scientificName": 63,
         "scope": 443,
@@ -1151,7 +1137,7 @@
         "season": 230,
         "seasonZh": 230,
         "sourceKind": 11,
-        "sourceUrl": 792,
+        "sourceUrl": 794,
         "startedAt": 2,
         "statementIds": 161792,
         "status": 2,
@@ -1164,18 +1150,18 @@
         "taxonomyVersion": 324621,
         "timing": 612,
         "timingZh": 612,
-        "translationBasis": 754,
-        "translationMethod": 754,
+        "translationBasis": 756,
+        "translationMethod": 756,
         "typeLocality": 46,
         "typeLocalityPoint": 5,
-        "updatedAt": 645494,
+        "updatedAt": 645496,
         "valueBoolean": 176,
-        "valueKind": 163160,
+        "valueKind": 163161,
         "valueNumber": 38,
-        "valueString": 1032,
+        "valueString": 1033,
         "version": 4,
-        "vocabulary": 394,
-        "vocabularyKey": 394
+        "vocabulary": 395,
+        "vocabularyKey": 395
       },
       "contextualPairs": [
         "Assessment.scope",
@@ -1322,18 +1308,18 @@
     "nodes/ImportRun": 1,
     "nodes/Region": 157,
     "nodes/Source": 2,
-    "nodes/SourceRecord": 277,
+    "nodes/SourceRecord": 278,
     "nodes/Species": 46,
-    "nodes/Statement": 1851,
+    "nodes/Statement": 1852,
     "nodes/Subfamily": 2,
     "relationships/CHILD_OF": 62,
     "relationships/FROM_SOURCE": 2,
-    "relationships/INGESTED_IN": 277,
-    "relationships/IN_RELEASE": 277,
+    "relationships/INGESTED_IN": 278,
+    "relationships/IN_RELEASE": 278,
     "relationships/OBJECT": 1003,
     "relationships/REPORTED_IN": 819,
-    "relationships/SUBJECT": 1851,
-    "relationships/SUPPORTED_BY": 1851
+    "relationships/SUBJECT": 1852,
+    "relationships/SUPPORTED_BY": 1852
   },
   "privateCounts": {
     "nodes/Assessment": 38,

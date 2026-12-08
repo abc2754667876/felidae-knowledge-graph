@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "release": "preimport-4-zh",
+  "release": "preimport-5-zh",
   "package": "public",
   "logicalCreatedAt": "2026-12-06T00:00:00+08:00",
   "dependencies": [],
@@ -12,28 +12,28 @@
     "nodes/ImportRun": 1,
     "nodes/Region": 157,
     "nodes/Source": 2,
-    "nodes/SourceRecord": 277,
+    "nodes/SourceRecord": 278,
     "nodes/Species": 46,
-    "nodes/Statement": 1851,
+    "nodes/Statement": 1852,
     "nodes/Subfamily": 2,
     "relationships/CHILD_OF": 62,
     "relationships/FROM_SOURCE": 2,
-    "relationships/INGESTED_IN": 277,
-    "relationships/IN_RELEASE": 277,
+    "relationships/INGESTED_IN": 278,
+    "relationships/IN_RELEASE": 278,
     "relationships/OBJECT": 1003,
     "relationships/REPORTED_IN": 819,
-    "relationships/SUBJECT": 1851,
-    "relationships/SUPPORTED_BY": 1851
+    "relationships/SUBJECT": 1852,
+    "relationships/SUPPORTED_BY": 1852
   },
   "inputs": {
-    "config/zh/species.json": "36ae6c7bf77b3c4118b8f0149fb2553ad47433c22b640860eff0e18cc2770c17",
-    "config/zh/higher-taxa.json": "8b3bd087449853dd4b82dc0dcca71fd63bf77296cd629cacf8379fd2a276a687",
-    "config/zh/regions.json": "98d97bb4ae35a22f2bf166984fc56aeee6e244a70621a41f56a7796ca098b327",
-    "config/zh/habitats.json": "23450a11c21d2b525aa778c0f85074ca11676a1e3087debfde3fd76552196585",
-    "config/zh/threats.json": "2e0f76469582ed30ecb6fa14ffddca0368a885928487f57e64c700920010c965",
-    "config/zh/enums.json": "3698eae006897d203a0cc44882dd290ef332b93fe6f7e89b3530d378e3815efc",
-    "config/zh/display-terms.json": "3215325ce370a7d039d853ff3a6a9cb0e7152435e1dad46764dbf2a0cb95d4b7",
-    "config/zh/README.md": "67ba03994d1db2f29ca7fe2b43b2bcb897ba3618d10d89590a73282e0d3d27c9",
+    "config/zh/species.json": "0309fcf50ef91d38f25d55f4d3bb13a8475377d65a524b2242cda14a6eee33d0",
+    "config/zh/higher-taxa.json": "d979912504c4148b2054533e92fef9411dc1ee5f703d89e1e62d2db1046398dc",
+    "config/zh/regions.json": "cac39211facca54a85cdf88db6971f3967db2827f433ed81d2dd7394ed98bdec",
+    "config/zh/habitats.json": "378650ebba43b57b258e0a4568d2f185fa7439bb9a0b1b39fdf9a79667daafc9",
+    "config/zh/threats.json": "15069b2daa30cc7d771a7b091f82be35057b5335a5d2dbbca34aa3c6aa60a960",
+    "config/zh/enums.json": "bbe19d483e0167b3a3c31ec28728d694c8ac99289d4fb213a64262d1245ffe7a",
+    "config/zh/display-terms.json": "ad961caf8ed3e86f8501c7684d6f708d8f580b86048bc2cd3c29d33af088760f",
+    "config/zh/README.md": "a5daf6fe585308fa3279be390a60441553d677c42ea5126d35cf1f3cb3395292",
     "data/raw/mdd/v2.5/MDD_v2.5_6904species.csv": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493",
     "data/interim/mdd/v2.5/region_distribution.csv": "90c09d178265411c7bdeea656f368136cf43dfbc25154e573b6ec699890ba066",
     "config/mdd-region-codes.json": "f8b6af682614793ec871676f537c7ea6fe6407b63e0a8a134848338b88aded17",
@@ -43,31 +43,31 @@
   },
   "files": {
     "nodes/ConservationStatus.csv": "7b2beff9c8f8fa3873dd2862dfdcbd85bf6b7556507c4f9bdc41bd2f5d6d0074",
-    "nodes/DatasetRelease.csv": "ad900b28a5485409bcab0214c5ba723906ceee944270ea8ef73f68f157f46d55",
+    "nodes/DatasetRelease.csv": "72cd3215a555c83e991075b4dd854bc103726f22c374cfdf9cfdf14bca60ea5c",
     "nodes/Family.csv": "d24428693966080bcb2153f3b525c34a4553879aed84c8f0624f189b6f0d7a03",
     "nodes/Genus.csv": "4ee6314de56056215ffa06e176d310b40cc9574e95d2f7e5fb7f597f0e04c136",
-    "nodes/ImportRun.csv": "fce9000a54a01663d583ebd66f4a2c2f4d45ee0667f07f5f7626e6d713ef8e57",
+    "nodes/ImportRun.csv": "7eb6a7729d4f5c21c371c57cb3bdd4ff3331ef9fd3ad3cbf4e68fc9c3e99a495",
     "nodes/Region.csv": "afad26acfc8e873f3ad130df99b263f94dad806e204d20bb88c9653c5f9a9133",
     "nodes/Source.csv": "ba599321c55bed81a5b6bc94d3e49a39c685a44f63fda2532ef3377f8d2af621",
-    "nodes/SourceRecord.csv": "19c3a47034465bf5485e7a375d810a0d5119b41071d5ad1a27fb8bacfffce049",
-    "nodes/Species.csv": "73227c19bdc28469096e5677c0f6e3d9c1ad059e57146dd6fa5ce82e6b70b6cd",
-    "nodes/Statement.csv": "3d4e3eee85cf929fe53447130c25ac7871ee37c50cc16aa2f8319a8a237dafed",
+    "nodes/SourceRecord.csv": "26f34c125f233360dba247adf8e1fb40122f721946782e0c0223d24851ebb7a3",
+    "nodes/Species.csv": "49a5ada5d8fc6a9f542c8d9fedd1ab4f6743c669bc4f7dd7ab6ac65163b7b1c4",
+    "nodes/Statement.csv": "17f1d655429e6f1ec6a6172b6a461d8db4c0d555164e906e9010ab0e3ce60927",
     "nodes/Subfamily.csv": "b894f2ce66102047d7c4d4afd3c476be1f21cb3c52021177e1e0f0d006303384",
     "relationships/CHILD_OF.csv": "9bf12730d49b9f3197de11b82c08481a196453d60d70a86df560d8aa47243548",
-    "relationships/FROM_SOURCE.csv": "0af95ad750800fee475b5ab1d62c0a91c72370772b06f89d12fc4de916dbdef4",
-    "relationships/INGESTED_IN.csv": "123158077c96d73b05b795ad4ec45d2d2b5e733bf5eb06683dc742ced1c4cfe8",
-    "relationships/IN_RELEASE.csv": "972e9feafef20007c47c192712c3ccfc2518e03454e4dfb6eec4d09dea196c6e",
+    "relationships/FROM_SOURCE.csv": "460ea3970f174f60fa8687a78b78868d4dc08c183f49265ec8d9a9e010d8c0de",
+    "relationships/INGESTED_IN.csv": "114e1da3ece2d32ea7f1cfa6d8c3f3936ed3135bf45c53f99a8c9c10c43b5a5b",
+    "relationships/IN_RELEASE.csv": "6c972b03ee3ca4d38069f37f080bde9c86e055b5a831a7824c22cc5b4ac51317",
     "relationships/OBJECT.csv": "ff86e3cd673c975d45862d0cb658c6d4de66f25a1463dc8738f98d635c7e239f",
     "relationships/REPORTED_IN.csv": "8086035fa562e702995a0cf226a60baf5098446db10823e7473df4a2ec526145",
-    "relationships/SUBJECT.csv": "e4821d6d36a69c36e57d13dfffb0c9e3c8af10cd9c14ee289114cd32be37317a",
-    "relationships/SUPPORTED_BY.csv": "ab8bca50a0a2818a1626992caf3d959c5dc9e382196f23bd46eef9077ee6a3ed",
-    "display-vocabulary.json": "a3c9c42f890d596e4079bdd2ae63fa58fa6016813f73cdbf14b9db3256101ac2"
+    "relationships/SUBJECT.csv": "cdc89151de5afb31b59910fe9f30b7d56b25ad909ce42ebbbc8ed9c72114c312",
+    "relationships/SUPPORTED_BY.csv": "9e491337934a82fb1e6b1a22ad405117f3c8a89928e0676f6d69adec932338aa",
+    "display-vocabulary.json": "8738331f9fc8f6c1bbbc36c96058f9d188be1c03acc4fe7cd61ef8eee510cc28"
   },
   "displayVocabulary": {
     "file": "display-vocabulary.json",
-    "sha256": "a3c9c42f890d596e4079bdd2ae63fa58fa6016813f73cdbf14b9db3256101ac2",
-    "version": "zh-v3",
-    "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e"
+    "sha256": "8738331f9fc8f6c1bbbc36c96058f9d188be1c03acc4fe7cd61ef8eee510cc28",
+    "version": "zh-v4",
+    "vocabularyFingerprint": "dd3105387d3043773c8813c10d5f064915b33e33035cf36d087da7eead5d56bd"
   },
   "importFormat": "CSV with typed propertiesJson; use supplied Python driver importer",
   "temporalTypes": {
@@ -83,29 +83,23 @@
     "typeLocalityPoint"
   ],
   "zhLocalization": {
-    "version": "zh-v3",
-    "vocabularyFingerprint": "731cc520edc0f1aac18faa6d458893bf20782ee285bcafef46fb6de7a8b9a64e",
+    "version": "zh-v4",
+    "vocabularyFingerprint": "dd3105387d3043773c8813c10d5f064915b33e33035cf36d087da7eead5d56bd",
     "vocabularyFiles": {
-      "species.json": "36ae6c7bf77b3c4118b8f0149fb2553ad47433c22b640860eff0e18cc2770c17",
-      "higher-taxa.json": "8b3bd087449853dd4b82dc0dcca71fd63bf77296cd629cacf8379fd2a276a687",
-      "regions.json": "98d97bb4ae35a22f2bf166984fc56aeee6e244a70621a41f56a7796ca098b327",
-      "habitats.json": "23450a11c21d2b525aa778c0f85074ca11676a1e3087debfde3fd76552196585",
-      "threats.json": "2e0f76469582ed30ecb6fa14ffddca0368a885928487f57e64c700920010c965",
-      "enums.json": "3698eae006897d203a0cc44882dd290ef332b93fe6f7e89b3530d378e3815efc",
-      "display-terms.json": "3215325ce370a7d039d853ff3a6a9cb0e7152435e1dad46764dbf2a0cb95d4b7"
+      "species.json": "0309fcf50ef91d38f25d55f4d3bb13a8475377d65a524b2242cda14a6eee33d0",
+      "higher-taxa.json": "d979912504c4148b2054533e92fef9411dc1ee5f703d89e1e62d2db1046398dc",
+      "regions.json": "cac39211facca54a85cdf88db6971f3967db2827f433ed81d2dd7394ed98bdec",
+      "habitats.json": "378650ebba43b57b258e0a4568d2f185fa7439bb9a0b1b39fdf9a79667daafc9",
+      "threats.json": "15069b2daa30cc7d771a7b091f82be35057b5335a5d2dbbca34aa3c6aa60a960",
+      "enums.json": "bbe19d483e0167b3a3c31ec28728d694c8ac99289d4fb213a64262d1245ffe7a",
+      "display-terms.json": "ad961caf8ed3e86f8501c7684d6f708d8f580b86048bc2cd3c29d33af088760f"
     },
     "categories": {
       "species": {
         "total": 46,
-        "covered": 45,
-        "missing": 1,
-        "unresolved": [
-          {
-            "key": "1005995",
-            "name": "Leopardus garleppi",
-            "reason": "缺少可靠且不与旧宽概念混淆的中文名；展示先回退 nameEn（Northern Colocolo），再回退 scientificName。"
-          }
-        ]
+        "covered": 46,
+        "missing": 0,
+        "unresolved": []
       },
       "higherTaxa": {
         "total": 17,
@@ -231,8 +225,8 @@
       "fields": 90
     },
     "editorial": {
-      "editorialSourceRecords": 231,
-      "editorialStatements": 224
+      "editorialSourceRecords": 232,
+      "editorialStatements": 225
     }
   }
 }

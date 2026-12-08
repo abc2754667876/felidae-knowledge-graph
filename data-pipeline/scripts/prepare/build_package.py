@@ -18,7 +18,7 @@ import fact_baseline
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'exports/neo4j-preimport'
 STAMP = '2026-12-06T00:00:00+08:00'  # logical release time; not a fabricated retrieval time
-VERSION = 'preimport-4-zh'  # immutable release: shared display vocabulary for codes and field titles
+VERSION = 'preimport-5-zh'  # immutable release: accepted Northern Pampas Cat project translation
 MDD = 'data/raw/mdd/v2.5/MDD_v2.5_6904species.csv'
 
 

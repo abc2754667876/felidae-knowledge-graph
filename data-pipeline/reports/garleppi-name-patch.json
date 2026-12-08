@@ -1,0 +1,154 @@
+{
+  "speciesId": "mdd:1005995",
+  "nameZh": "北方潘帕斯猫",
+  "release": "preimport-5-zh-formal",
+  "patchId": "patch:preimport-5-zh-formal:garleppi-name",
+  "baseImportId": "package:formal:preimport-4-zh-formal",
+  "baseChecksum": "5a5a8bae69a35c3c0181077f83e7f7ce1a4143541dd9642be7ef4f64e2235fb5",
+  "packageChecksum": "c128cb4f4e90af3afe3b36334fd67682af2e2561cbe0e050358a7316805c14e2",
+  "nodes": [
+    {
+      "id": "localization:zh-v4",
+      "labels": [
+        "Entity",
+        "DatasetRelease"
+      ],
+      "properties": {
+        "checksum": "dd3105387d3043773c8813c10d5f064915b33e33035cf36d087da7eead5d56bd",
+        "citation": "课程展示层中文词表（非来源机构数据）",
+        "createdAt": "2026-12-06T00:00:00+08:00",
+        "downloadUrl": "config/zh/",
+        "layer": "editorial",
+        "license": "project-authored",
+        "retrievedAt": "2026-12-06T00:00:00+08:00",
+        "rightsStatus": "approved",
+        "updatedAt": "2026-12-06T00:00:00+08:00",
+        "version": "zh-v4"
+      }
+    },
+    {
+      "id": "zh:record:file:be7f6ce3123925c58abbf880b43cebe377e5afc8f706d1d56e970031db6adbb5",
+      "labels": [
+        "Entity",
+        "SourceRecord"
+      ],
+      "properties": {
+        "checksum": "0309fcf50ef91d38f25d55f4d3bb13a8475377d65a524b2242cda14a6eee33d0",
+        "createdAt": "2026-12-06T00:00:00+08:00",
+        "layer": "editorial",
+        "locator": "config/zh/species.json",
+        "rawUri": "config/zh/species.json",
+        "recordKey": "zh:file:species.json",
+        "retrievedAt": "2026-12-06T00:00:00+08:00",
+        "rightsStatus": "approved",
+        "sourceKind": "vocabulary",
+        "updatedAt": "2026-12-06T00:00:00+08:00"
+      }
+    },
+    {
+      "id": "zh:record:entry:351566dd946b19699ff9730290087a2a671a232a2e49b95a26d7aaad58f0d0b1",
+      "labels": [
+        "Entity",
+        "SourceRecord"
+      ],
+      "properties": {
+        "checksum": "0309fcf50ef91d38f25d55f4d3bb13a8475377d65a524b2242cda14a6eee33d0",
+        "citation": "Panthera《Guía de identificación de partes de félidos, Perú》(2022) 印刷第30页明确将 Leopardus garleppi 的中文列为“潘帕斯猫”；MDD 的英文别名为 Northern Pampas Cat。项目据此译为“北方潘帕斯猫”，以区别 Leopardus pajeros。",
+        "createdAt": "2026-12-06T00:00:00+08:00",
+        "layer": "editorial",
+        "locator": "config/zh/species.json#1005995",
+        "rawUri": "config/zh/species.json",
+        "recordKey": "zh:species:1005995",
+        "retrievedAt": "2026-12-06T00:00:00+08:00",
+        "rightsStatus": "approved",
+        "sourceUrl": "https://panthera.org/sites/default/files/cwc/FieldGuides_GuiadeIdentificacion_Peru.pdf#page=33",
+        "translationBasis": "Panthera《Guía de identificación de partes de félidos, Perú》(2022) 印刷第30页明确将 Leopardus garleppi 的中文列为“潘帕斯猫”；MDD 的英文别名为 Northern Pampas Cat。项目据此译为“北方潘帕斯猫”，以区别 Leopardus pajeros。",
+        "translationMethod": "项目译名",
+        "updatedAt": "2026-12-06T00:00:00+08:00"
+      }
+    },
+    {
+      "id": "zh:statement:58c9d2949eb2fb110dcf9560f841edf76f120c182c4f285c25479698db27e74d",
+      "labels": [
+        "Entity",
+        "Statement"
+      ],
+      "properties": {
+        "attribute": "nameZh",
+        "createdAt": "2026-12-06T00:00:00+08:00",
+        "extractionMethod": "editorial_translation",
+        "isEditorial": true,
+        "isSelected": true,
+        "layer": "editorial",
+        "predicate": "displayNameZh",
+        "reviewStatus": "accepted",
+        "sourceUrl": "https://panthera.org/sites/default/files/cwc/FieldGuides_GuiadeIdentificacion_Peru.pdf#page=33",
+        "translationBasis": "Panthera《Guía de identificación de partes de félidos, Perú》(2022) 印刷第30页明确将 Leopardus garleppi 的中文列为“潘帕斯猫”；MDD 的英文别名为 Northern Pampas Cat。项目据此译为“北方潘帕斯猫”，以区别 Leopardus pajeros。",
+        "translationMethod": "项目译名",
+        "updatedAt": "2026-12-06T00:00:00+08:00",
+        "valueKind": "string",
+        "valueString": "北方潘帕斯猫",
+        "vocabulary": "config/zh/species.json",
+        "vocabularyKey": "1005995"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "INGESTED_IN",
+      "sourceId": "zh:record:file:be7f6ce3123925c58abbf880b43cebe377e5afc8f706d1d56e970031db6adbb5",
+      "targetId": "patch:preimport-5-zh-formal:garleppi-name",
+      "properties": {
+        "factKey": "390f96797950c8f3f06996fbe7437a03223cdc3d24e1687b99a22edee678165c"
+      }
+    },
+    {
+      "type": "INGESTED_IN",
+      "sourceId": "zh:record:entry:351566dd946b19699ff9730290087a2a671a232a2e49b95a26d7aaad58f0d0b1",
+      "targetId": "patch:preimport-5-zh-formal:garleppi-name",
+      "properties": {
+        "factKey": "6df4d3434e868dd6224c896d666f580d07bab736ea06672a472176c607b5d777"
+      }
+    },
+    {
+      "type": "SUPPORTED_BY",
+      "sourceId": "zh:statement:58c9d2949eb2fb110dcf9560f841edf76f120c182c4f285c25479698db27e74d",
+      "targetId": "zh:record:entry:351566dd946b19699ff9730290087a2a671a232a2e49b95a26d7aaad58f0d0b1",
+      "properties": {
+        "factKey": "1384566e02c422d7a43f68e4d8da91e60e504e17dd6248c9893c0af6f781b8e1"
+      }
+    },
+    {
+      "type": "FROM_SOURCE",
+      "sourceId": "localization:zh-v4",
+      "targetId": "source:localization",
+      "properties": {
+        "factKey": "76687a92f53003eff5a350b1eee98eee19aa1128bed7f63dadbb34d4533f5309"
+      }
+    },
+    {
+      "type": "SUBJECT",
+      "sourceId": "zh:statement:58c9d2949eb2fb110dcf9560f841edf76f120c182c4f285c25479698db27e74d",
+      "targetId": "mdd:1005995",
+      "properties": {
+        "factKey": "6c90790cf6a0efed1ad9a44f7f77451ca7d5ae1f71bf165a176e3f4e7018c707"
+      }
+    },
+    {
+      "type": "IN_RELEASE",
+      "sourceId": "zh:record:file:be7f6ce3123925c58abbf880b43cebe377e5afc8f706d1d56e970031db6adbb5",
+      "targetId": "localization:zh-v4",
+      "properties": {
+        "factKey": "1ac29764881960e9433c907507efa7b0d4215d7711e208414a7ba3394862e53c"
+      }
+    },
+    {
+      "type": "IN_RELEASE",
+      "sourceId": "zh:record:entry:351566dd946b19699ff9730290087a2a671a232a2e49b95a26d7aaad58f0d0b1",
+      "targetId": "localization:zh-v4",
+      "properties": {
+        "factKey": "cef71ca439cee76caa510f18c670f4b7a056a47bd220c914e729f86e6b689eb4"
+      }
+    }
+  ]
+}

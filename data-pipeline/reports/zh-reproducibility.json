@@ -1,8 +1,8 @@
 {
-  "release": "preimport-4-zh-formal",
-  "manifestFilesAndCountsSha256": "33a68844329805e03dccc307705dc6f81a25760dd3ed017a737c04f555b80f69",
-  "firstBuildSha256": "33a68844329805e03dccc307705dc6f81a25760dd3ed017a737c04f555b80f69",
-  "secondBuildSha256": "33a68844329805e03dccc307705dc6f81a25760dd3ed017a737c04f555b80f69",
+  "release": "preimport-5-zh-formal",
+  "manifestFilesAndCountsSha256": "1b919c2566d5a359443ad187f35c6a86820242686f879bada7b8afeb4700f4b3",
+  "firstBuildSha256": "1b919c2566d5a359443ad187f35c6a86820242686f879bada7b8afeb4700f4b3",
+  "secondBuildSha256": "1b919c2566d5a359443ad187f35c6a86820242686f879bada7b8afeb4700f4b3",
   "identical": true,
   "method": "两次独立完整 build_package.py 构建；每次构建后对正式包 manifest.files 映射与 counts 的规范化 JSON 取 SHA-256"
 }

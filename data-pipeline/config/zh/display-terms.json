@@ -678,7 +678,7 @@
       "status": "accepted"
     }
   },
-  "version": "zh-v3",
+  "version": "zh-v4",
   "contextualFields": {
     "Region.name": {
       "method": "项目译名（上下文展示标题）",

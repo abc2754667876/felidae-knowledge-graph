@@ -143,7 +143,7 @@ class PreimportTests(unittest.TestCase):
             ('stale_id', lambda v: v['species']['entries'].__setitem__('9999999', dict(
                 scientificName='Fake felidae', nameZh='假猫', status='accepted', method='项目翻译',
                 basis='test', sourceUrl='https://example.org', note='test'))),
-            ('unresolved_with_name', lambda v: v['species']['entries']['1005995'].update(nameZh='虚构名')),
+            ('unresolved_with_name', lambda v: v['species']['entries']['1005995'].update(status='unresolved', nameZh='虚构名')),
         ]
         for label, mutate in cases:
             with self.subTest(case=label):
@@ -152,14 +152,17 @@ class PreimportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     zh.validate_vocab(vocab, *keys)
 
-    def test_missing_chinese_name_falls_back_without_fabrication(self):
+    def test_garleppi_project_translation_and_provenance(self):
         vocab = zh.load()
         entry = vocab['species']['entries']['1005995']
-        self.assertEqual(entry['status'], 'unresolved')
-        self.assertIsNone(zh.accepted(vocab, 'species', '1005995'))
+        self.assertEqual(entry['status'], 'accepted')
+        self.assertEqual(zh.accepted(vocab, 'species', '1005995'), '北方潘帕斯猫')
+        self.assertEqual(entry['method'], '项目译名')
+        self.assertIn('非统一规范中文名', entry['note'])
+        self.assertIn('panthera.org/', entry['sourceUrl'])
         species = {r['id']: json.loads(r['propertiesJson'])
                    for r in rows(BASE / 'formal/nodes/Species.csv')}
-        self.assertNotIn('nameZh', species['mdd:1005995'])
+        self.assertEqual(species['mdd:1005995']['nameZh'], '北方潘帕斯猫')
         self.assertEqual(species['mdd:1005995']['scientificName'], 'Leopardus garleppi')
         self.assertEqual(species['mdd:1006023']['nameZh'], '虎')
 

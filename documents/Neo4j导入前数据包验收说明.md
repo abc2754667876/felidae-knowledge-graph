@@ -1,22 +1,22 @@
 # Neo4j 导入前数据包验收说明
 
-基线：MDD v2.5；目标：Neo4j 5.26 Community；不执行正式数据库导入。当前发布版本 `preimport-4-zh`（中文化展示层 + 共享代码展示词表）。
+基线：MDD v2.5；目标：Neo4j 5.26 Community；不执行正式数据库导入。当前发布版本 `preimport-5-zh`（zh-v4 增补北方潘帕斯猫项目译名）。
 
 本交付完成**可接纳数据范围**的标准化、实体对齐与融合、属性图构建、离线质量验证。不能通过科学概念或权利审查的输入也有明确去向，保留在本机复核区，不声称全部候选已获准。原始快照保持不变。本包不以“无报错”代替完整覆盖：GBIF 全部 780,569 条输入均有逐条处置记录。
 
 ## 0. 当前正式入口：formal
 
-按课程技术展示需求，`data-pipeline/exports/neo4j-preimport/formal/` 为默认正式导入包。它物理合并 public 和 private 的全部已接纳节点、关系；原始事实仍为 **482,939 个节点、969,095 条关系**，另有 **367 个编辑层 SourceRecord、394 条中文展示声明**及其结构边，包文件合计 **483,702 个节点、970,618 条关系**。manifest.dependencies 为空；导入不再依赖另两包的 CSV。public/private 保留为来源分层和重建输入。中文化属于新的不可变发布 `preimport-4-zh-formal`，不改变 MDD 物种 ID 或其他业务 ID。
+按课程技术展示需求，`data-pipeline/exports/neo4j-preimport/formal/` 为默认正式导入包。它物理合并 public 和 private 的全部已接纳节点、关系；原始事实仍为 **482,939 个节点、969,095 条关系**，另有 **368 个编辑层 SourceRecord、395 条中文展示声明**及其结构边，包文件合计 **483,704 个节点、970,622 条关系**。manifest.dependencies 为空；导入不再依赖另两包的 CSV。public/private 保留为来源分层和重建输入。中文化属于新的不可变发布 `preimport-5-zh-formal`，不改变 MDD 物种 ID 或其他业务 ID。
 
 formal 包含 46 个物种、38 份正式全球保护评估、53 个栖息地类别、79 个威胁类别、159,843 条合格观测，以及完整证据链。private/review 中的候选不参与合并。原始来源、rightsStatus、license 和 isPublic 值保持不变；合并不改变事实内容或把坐标自动设置为公开。
 
 正式包附带全量 GBIF 处置表、逐表数量、SHA-256 清单和独立质量报告；生成产物保存在本机，构建代码与汇总验收报告可由 Git 跟踪。
 
-### 0.1 展示层中文化（zh-v3）
+### 0.1 展示层中文化（zh-v4）
 
-中文词表统一维护在 `data-pipeline/config/zh/`，构建时由 `scripts/prepare/localization.py` 读取，不手工修补导出 CSV。46 个物种中 45 个有中文展示名；`Leopardus garleppi`（MDD 拆分种）缺可靠中文名，`nameZh` 保持缺失，展示先回退 `nameEn`，再回退 `scientificName`。152 个国家／地区（Kosovo 仍为 CLDR `XK`）、5 大洲、53 个栖息地类别、79 个威胁类别、17 个科／亚科／属、5 个保护等级、38 份评估的种群趋势全部覆盖。`zh-coverage.json` 记录逐类覆盖量、未解决项与回退策略。
+中文词表统一维护在 `data-pipeline/config/zh/`，构建时由 `scripts/prepare/localization.py` 读取，不手工修补导出 CSV。46 个物种均有中文展示名；`Leopardus garleppi`（MDD 拆分种）在 zh-v4 采用“北方潘帕斯猫”（项目译名，非统一规范中文名），保留学名与英文主名。152 个国家／地区（Kosovo 仍为 CLDR `XK`）、5 大洲、53 个栖息地类别、79 个威胁类别、17 个科／亚科／属、5 个保护等级、38 份评估的种群趋势全部覆盖。`zh-coverage.json` 记录逐类覆盖量、未解决项与回退策略。
 
-中文名来源与生物事实来源分开：独立 `source:localization` / `localization:zh-v3` 发布节点，逐条编辑层 SourceRecord 与 `layer=editorial` 的中文展示声明；IUCN 栖息地／威胁中文为项目翻译，不声称为 IUCN 官方中文名。中文名不作为实体唯一键；不同实体可共用中文名。`nameZh` 缺失时不把拉丁学名或英文写成已完成中文。底层关系类型、属性名、代码、原数值、坐标、factKey 和 rightsStatus 均不变。
+中文名来源与生物事实来源分开：独立 `source:localization` / `localization:zh-v4` 发布节点，逐条编辑层 SourceRecord 与 `layer=editorial` 的中文展示声明；IUCN 栖息地／威胁中文为项目翻译，不声称为 IUCN 官方中文名。中文名不作为实体唯一键；不同实体可共用中文名。`nameZh` 缺失时不把拉丁学名或英文写成已完成中文。底层关系类型、属性名、代码、原数值、坐标、factKey 和 rightsStatus 均不变。
 
 ### 0.2 代码与枚举展示（zh-v3）
 
@@ -50,8 +50,8 @@ python3 data-pipeline/scripts/prepare/run_preimport.py --from-interim --record-r
 
 | 路径 | 内容 | 使用边界 |
 |---|---|---|
-| `public/nodes/*.csv` | 2,358 个节点：原 1,901 个 + 224 条中文展示声明、231 个编辑层来源记录、1 个中文来源与 1 个中文发布；含 63 个分类节点、157 个地区 | MDD CC BY 4.0；中文名来源单独建模，保留署名及修改说明 |
-| `public/relationships/*.csv` | 6,142 条关系：原 5,231 条 + 编辑层结构边 911 条；原关系含 62 条 CHILD_OF、819 条 REPORTED_IN | 国家／地区 756 条，大洲 63 条；保留 uncertain |
+| `public/nodes/*.csv` | 2,360 个节点：原 1,901 个 + 225 条中文展示声明、232 个编辑层来源记录、1 个中文来源与 1 个中文发布；含 63 个分类节点、157 个地区 | MDD CC BY 4.0；中文名来源单独建模，保留署名及修改说明 |
+| `public/relationships/*.csv` | 6,146 条关系：原 5,231 条 + 编辑层结构边 915 条；原关系含 62 条 CHILD_OF、819 条 REPORTED_IN | 国家／地区 756 条，大洲 63 条；保留 uncertain |
 | `public/manifest.json` | 文件与输入 SHA-256、逐表数量、类型契约 | 可独立导入开放核心 |
 | `public/quality.json` | 开放核心离线验收结果 | 不表示数据库运行验证 |
 | `private/nodes/*.csv` | 481,344 个新增节点：原 481,038 个 + 170 条中文展示声明、136 个编辑层来源记录；含 38 份 Assessment、159,843 条 Occurrence、53 个 Habitat、79 个 Threat | 仅供本机受限用途；全部坐标 isPublic=false |
@@ -145,7 +145,7 @@ CSV 不属于 neo4j-admin 的带类型表头格式：节点为 `id,labels,proper
 
 ## 中文化复核修正
 
-词表版本 `zh-v2` 修正了 IUCN 威胁代码 5.3（伐木与木材采集）和 5.4（捕捞与水生资源采集）的末级译义，并为两条拆分种的中文名称记录了直接支持该名称的中文页面链接。`zh-v3` 在此基础上增加代码／枚举展示映射与随包导出的 `display-vocabulary.json`。`Leopardus garleppi` 仍无已采用中文名，展示顺序为 `nameZh`、`nameEn`、`scientificName`。
+词表版本 `zh-v2` 修正了 IUCN 威胁代码 5.3（伐木与木材采集）和 5.4（捕捞与水生资源采集）的末级译义，并为两条拆分种的中文名称记录了直接支持该名称的中文页面链接。`zh-v3` 在此基础上增加代码／枚举展示映射与随包导出的 `display-vocabulary.json`。zh-v4 为 `Leopardus garleppi` 增补“北方潘帕斯猫”（项目译名，非统一规范中文名）；通用展示顺序仍为 `nameZh`、`nameEn`、`scientificName`。
 
 本次验收除数量外，还以 `config/zh/fact-baseline.json` 对中文化前的 26 张节点与关系表逐项计算 SHA-256。比较时仅剔除新加的中文展示字段及编辑层，排除随发布版本变化的 ImportRun/INGESTED_IN；其余原始属性、事实键、证据 ID、坐标、数值、权利标记都纳入指纹。该基线来自提交 `2006188` 的构建脚本及同一份原始快照。
 

@@ -1,4 +1,4 @@
-# 中文展示词表（zh-v3）
+# 中文展示词表（zh-v4）
 
 本目录是课程展示层的独立词表，供 `scripts/prepare/localization.py` 在构建导入包时读取。**它不是新的数据源，也不产生新的生物事实**：物种分类固定为 MDD v2.5，IUCN 栖息地／威胁沿用 2026-2 本地评估清洗层的代码与英文原术语，地区沿用 `config/mdd-region-codes.json` 的 ISO/CLDR 代码。zh-v3 在 v2 基础上补充代码与枚举值的展示映射及上下文字段标题；**不向 159,843 条观测逐条添加 `*Zh` 属性**。
 
@@ -20,9 +20,9 @@
 - `basis`、`sourceUrl`：依据说明与来源链接；`status`：`accepted` 或 `unresolved`；`note`：审核备注与未采用原因。
 - 新枚举词条另有 `definitionEn`（引用官方英文定义）、`category`（issue 的错误／推断／修正／缺失／可疑展示分类，非 GBIF 官方字段）。
 
-审核规则：中文候选逐条核对 MDD v2.5 学名与 P225 精确匹配，检查属种等级、旧名、拆分种、繁简体与同名。拒绝的候选包括 `Caracal caracal` 的“狞猫属”（属级误用）、`Felis catus` 的拉丁学名、`Puma concolor` 的“美洲金猫属”（属级误用）以及把拉丁名当中文名的条目。繁体候选统一转为简体。`Leopardus garleppi` 因缺少可靠中文名保持 `unresolved`，不写 `nameZh`，展示先回退英文名，再回退学名。
+审核规则：中文候选逐条核对 MDD v2.5 学名与 P225 精确匹配，检查属种等级、旧名、拆分种、繁简体与同名。拒绝的候选包括 `Caracal caracal` 的“狞猫属”（属级误用）、`Felis catus` 的拉丁学名、`Puma concolor` 的“美洲金猫属”（属级误用）以及把拉丁名当中文名的条目。繁体候选统一转为简体。`Leopardus garleppi` 在 zh-v4 采用“北方潘帕斯猫”（项目译名，非统一规范中文名），依据 Panthera 秘鲁指南的中文“潘帕斯猫”和 MDD 英文别名 Northern Pampas Cat 添加区分性译词“北方”。
 
-翻译层溯源与原始生物事实来源分开：构建时写入独立的 `source:localization` / `localization:zh-v3` 发布节点，逐条生成带 `layer=editorial` 的 SourceRecord 和 Statement；它们与 MDD／IUCN／GBIF 的来源节点、声明和关系分开统计。词表文件校验和写入各包 `manifest.json`，重复构建使用稳定 ID，不重复增加声明。
+翻译层溯源与原始生物事实来源分开：构建时写入独立的 `source:localization` / `localization:zh-v4` 发布节点，逐条生成带 `layer=editorial` 的 SourceRecord 和 Statement；它们与 MDD／IUCN／GBIF 的来源节点、声明和关系分开统计。词表文件校验和写入各包 `manifest.json`，重复构建使用稳定 ID，不重复增加声明。
 
 ## 代码与枚举展示的引用方式
 
@@ -65,3 +65,7 @@
 `fact-baseline.json` 固定上次提交（`2006188`）的原始图事实逐表 SHA-256；校验器去除新增的中文展示字段与编辑层，再比对全部 26 张原有表的内容。`ImportRun` 与 `INGESTED_IN` 随发布版本变化，因此不纳入内容指纹。换用新的原始数据快照时，需要重新建立基线。
 
 重建确定性证据保存在 `reports/zh-reproducibility.json`，记录两次完整构建的文件指纹；两次不一致时验收命令失败，不写入成功验收报告。
+
+## zh-v4 物种名称增补
+
+`Leopardus garleppi` 的“北方潘帕斯猫”为项目译名，非统一规范中文名。Panthera《Guía de identificación de partes de félidos, Perú》(2022)，印刷第30页（PDF第33页）将该物种中文列为“潘帕斯猫”；MDD 别名 Northern Pampas Cat 为“北方”的翻译依据，以区别 `Leopardus pajeros`。来源：https://panthera.org/sites/default/files/cwc/FieldGuides_GuiadeIdentificacion_Peru.pdf#page=33 和 https://www.mammaldiversity.org/taxon/1005995/ 。词表 SourceRecord ID 纳入发布版本，避免新版本覆盖旧发布的来源记录和校验和。

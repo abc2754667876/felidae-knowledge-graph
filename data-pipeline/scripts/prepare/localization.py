@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VOCAB_DIR = ROOT / 'config/zh'
 ZH_SOURCE = 'source:localization'
-ZH_RELEASE = 'localization:zh-v3'
-VERSION = 'zh-v3'
+ZH_RELEASE = 'localization:zh-v4'
+VERSION = 'zh-v4'
 FILES = ('species.json', 'higher-taxa.json', 'regions.json', 'habitats.json',
          'threats.json', 'enums.json', 'display-terms.json')
 CATEGORIES = {'species': 'species.json', 'higherTaxa': 'higher-taxa.json',
@@ -442,7 +442,7 @@ def register_release(g, vocab):
            layer='editorial')
     g.edge('FROM_SOURCE', ZH_RELEASE, ZH_SOURCE)
     for name, checksum in sorted(file_checksums().items()):
-        rid = 'zh:record:file:' + digest('vocabulary-file', name)
+        rid = 'zh:record:file:' + digest(ZH_RELEASE, 'vocabulary-file', name)
         g.node('SourceRecord', rid, recordKey='zh:file:' + name, locator='config/zh/' + name,
                rawUri='config/zh/' + name, checksum=checksum, retrievedAt=g.retrievals.get('editorial', g.stamp),
                rightsStatus='approved', layer='editorial', sourceKind='vocabulary')
@@ -455,7 +455,7 @@ def vocab_file(category):
 
 
 def editorial_record(g, category, key, info):
-    rid = 'zh:record:entry:' + digest(category, str(key))
+    rid = 'zh:record:entry:' + digest(ZH_RELEASE, category, str(key))
     file = vocab_file(category)
     g.node('SourceRecord', rid, recordKey=f'zh:{category}:{key}',
            locator=f'config/zh/{file}#{key}', rawUri='config/zh/' + file,
