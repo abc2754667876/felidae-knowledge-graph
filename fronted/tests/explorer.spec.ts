@@ -79,13 +79,13 @@ async function ready(page: Page) {
 }
 const camera = (page: Page) => page.locator('.graph-camera')
 
-test('仅展示黑色全屏图谱，所有点和线都有标签', async ({ page }) => {
+test('仅展示黑色全屏图谱，默认隐藏关系标签', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('felidae-theme', 'light'))
   await ready(page)
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await expect(page.locator('.graph-page')).toHaveCSS('background-color', 'rgb(8, 8, 8)')
   await expect(page.locator('.node-label')).toHaveCount(5)
-  await expect(page.locator('.edge-label')).toHaveCount(4)
+  await expect(page.locator('.edge-label')).toHaveCount(0)
   await expect(page.locator('button, input, header, aside, img')).toHaveCount(0)
   const box = await page.locator('.graph-surface').boundingBox()
   expect(box?.width).toBe(1280)
@@ -180,4 +180,42 @@ test('双指捏合缩放后可继续单指平移', async ({ page }) => {
   await pointer('pointermove', 1, 430, 330)
   await pointer('pointerup', 1, 430, 330)
   await expect(camera(page)).not.toHaveAttribute('transform', pinched!)
+})
+
+
+test('关系文字仅在悬停、选择或放大时显示，选择不改变布局', async ({ page }) => {
+  await ready(page)
+  const node = page.locator('.node-genus')
+  const transforms = await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))
+  await node.locator('.node-dot').hover()
+  await expect(page.locator('.edge-label')).toHaveCount(3)
+  await node.locator('.node-dot').click()
+  await page.mouse.move(10, 10)
+  await expect(page.locator('.edge-label')).toHaveCount(3)
+  await page.mouse.click(10, 10)
+  await expect(page.locator('.edge-label')).toHaveCount(0)
+  expect(await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))).toEqual(transforms)
+  await page.locator('.graph-surface').focus()
+  await page.keyboard.press('+')
+  await page.keyboard.press('+')
+  await page.keyboard.press('+')
+  await expect(page.locator('.edge-label')).toHaveCount(4)
+  await page.keyboard.press('0')
+  await expect(page.locator('.edge-label')).toHaveCount(0)
+})
+
+test('刷新布局坐标保持一致，初始画面有四周安全留白', async ({ page }) => {
+  await ready(page)
+  const coords = () => page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))
+  const original = await coords()
+  for (const node of await page.locator('.node-dot, .node-label').all()) {
+    const box = await node.boundingBox()
+    expect(box!.x).toBeGreaterThan(1280 * .08)
+    expect(box!.y).toBeGreaterThan(720 * .08)
+    expect(box!.x + box!.width).toBeLessThan(1280 * .92)
+    expect(box!.y + box!.height).toBeLessThan(720 * .92)
+  }
+  await page.reload()
+  await expect(page.locator('.graph-node')).toHaveCount(5)
+  expect(await coords()).toEqual(original)
 })

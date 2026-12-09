@@ -1,30 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import {
-  forceCollide,
-  forceLink,
-  forceManyBody,
-  forceSimulation,
-  forceX,
-  forceY,
-  type SimulationLinkDatum,
-  type SimulationNodeDatum,
-} from 'd3-force'
-import type { Graph, GraphNode, NodeType } from '../lib/api'
+import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
+import { createLayout, type PositionedNode, type PositionedLink as Link } from '../lib/graphLayout'
 
-const props = defineProps<{
-  graph: Graph
-}>()
-interface PositionedNode extends GraphNode, SimulationNodeDatum {
-  x: number
-  y: number
-  radius: number
-}
-interface Link extends SimulationLinkDatum<PositionedNode> {
-  kind: string
-  uncertain: boolean
-}
+const props = defineProps<{ graph: Graph }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -33,20 +13,19 @@ const nodes = ref<PositionedNode[]>([]),
 const camera = ref({ x: 400, y: 350, scale: 1 })
 const hovered = ref<string>()
 const dragging = ref(false)
-const radii: Record<NodeType, number> = {
-  Family: 29,
-  Subfamily: 23,
-  Genus: 16,
-  Species: 10,
-  Country: 8,
-  Continent: 13,
+const selected = ref<string>()
+const active = computed(() => hovered.value ?? selected.value)
+const fitScale = ref(1)
+const showRelations = computed(() => camera.value.scale >= fitScale.value * 1.65)
+function isActiveEdge(link: Link) {
+  return endpoint(link.source).id === active.value || endpoint(link.target).id === active.value
 }
 const connected = computed(() => {
   const set = new Set<string>()
-  if (!hovered.value) return set
-  set.add(hovered.value)
+  if (!active.value) return set
+  set.add(active.value)
   props.graph.edges.forEach((e) => {
-    if (e.source === hovered.value || e.target === hovered.value) {
+    if (e.source === active.value || e.target === active.value) {
       set.add(e.source)
       set.add(e.target)
     }
@@ -81,7 +60,7 @@ function keyboard(event: KeyboardEvent) {
     case 'ArrowRight': camera.value.x -= step; break
     case 'ArrowUp': camera.value.y += step; break
     case 'ArrowDown': camera.value.y -= step; break
-    case 'Escape': hovered.value = undefined; break
+    case 'Escape': hovered.value = undefined; selected.value = undefined; break
     default: return
   }
   event.preventDefault()
@@ -93,110 +72,26 @@ function fit() {
   const top = Math.min(...nodes.value.map((n) => n.y - 40)),
     bottom = Math.max(...nodes.value.map((n) => n.y + 50))
   const scale = Math.min(
-    Math.max(1, width.value - 64) / (right - left),
-    Math.max(1, height.value - 64) / (bottom - top),
+    Math.max(1, width.value * .8) / (right - left),
+    Math.max(1, height.value * .8) / (bottom - top),
     1.5,
   )
+  fitScale.value = scale
   camera.value = {
     x: width.value / 2 - ((left + right) / 2) * scale,
     y: height.value / 2 - ((top + bottom) / 2) * scale,
     scale,
   }
 }
+let previousGraph: Graph | undefined
 function layout() {
-  hovered.value = undefined
-  const children = new Map<string, string[]>(),
-    byId = new Map(props.graph.nodes.map((n) => [n.id, n]))
-  props.graph.edges
-    .filter((e) => e.type === 'CHILD_OF')
-    .forEach((e) =>
-      children.set(e.target, [...(children.get(e.target) ?? []), e.source]),
-    )
-  const anchors = new Map<string, { x: number; y: number }>()
-  if (!props.graph.centerId) {
-    const leafCount = (id: string): number =>
-      (children.get(id) ?? []).reduce(
-        (sum, child) => sum + leafCount(child),
-        0,
-      ) || 1
-    function place(id: string, start: number, span: number, depth: number) {
-      const angle = start + span / 2 - Math.PI / 2,
-        radius = [0, 170, 340, 530][depth] ?? 650
-      anchors.set(id, {
-        x: Math.cos(angle) * radius * 1.35,
-        y: Math.sin(angle) * radius,
-      })
-      let cursor = start
-      ;(children.get(id) ?? []).forEach((child) => {
-        const part = (span * leafCount(child)) / leafCount(id)
-        place(child, cursor, part, depth + 1)
-        cursor += part
-      })
-    }
-    props.graph.nodes
-      .filter((n) => !props.graph.edges.some((e) => e.type === 'CHILD_OF' && e.source === n.id))
-      .forEach((n) => place(n.id, 0, Math.PI * 2, 0))
-  } else {
-    anchors.set(props.graph.centerId, { x: 0, y: 0 })
-    const regions = props.graph.nodes.filter(
-      (n) => n.type === 'Country' || n.type === 'Continent',
-    )
-    regions.forEach((n, i) => {
-      const a = (i / regions.length) * Math.PI * 2
-      anchors.set(n.id, { x: Math.cos(a) * 300, y: Math.sin(a) * 300 })
-    })
-    props.graph.nodes
-      .filter(
-        (n) =>
-          n.id !== props.graph.centerId &&
-          n.type !== 'Country' &&
-          n.type !== 'Continent',
-      )
-      .forEach((n, i) => anchors.set(n.id, { x: -100 - i * 100, y: -80 }))
-  }
-  const positioned = props.graph.nodes.map((n) => ({
-    ...n,
-    ...(anchors.get(n.id) ?? { x: 0, y: 0 }),
-    radius: radii[n.type],
-  }))
-  const graphLinks: Link[] = props.graph.edges
-    .filter((e) => byId.has(e.source) && byId.has(e.target))
-    .map((e) => ({
-      source: e.source,
-      target: e.target,
-      kind: e.type,
-      uncertain: e.presenceQualifier === 'uncertain',
-    }))
-  const simulation = forceSimulation(positioned)
-    .stop()
-    .force(
-      'links',
-      forceLink<PositionedNode, Link>(graphLinks)
-        .id((n) => n.id)
-        .distance(props.graph.centerId ? 155 : 140)
-        .strength(0.12),
-    )
-    .force('charge', forceManyBody().strength(-110))
-    .force(
-      'collision',
-      forceCollide<PositionedNode>()
-        .radius((n) =>
-          Math.max(n.radius + 24, Math.min(n.label.length * 7 + 10, 90)),
-        )
-        .iterations(3),
-    )
-    .force(
-      'x',
-      forceX<PositionedNode>((n) => anchors.get(n.id)?.x ?? 0).strength(0.3),
-    )
-    .force(
-      'y',
-      forceY<PositionedNode>((n) => anchors.get(n.id)?.y ?? 0).strength(0.3),
-    )
-  simulation.tick(160)
-  nodes.value = positioned
-  links.value = graphLinks
-  fit()
+  const initial = !nodes.value.length
+  const next = createLayout(props.graph, nodes.value, previousGraph)
+  previousGraph = { nodes: props.graph.nodes.map((n) => ({ ...n })), edges: props.graph.edges.map((e) => ({ ...e })) }
+  nodes.value = next.nodes
+  links.value = next.links
+  if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined
+  if (initial) fit()
 }
 function zoomBy(factor: number, x = width.value / 2, y = height.value / 2) {
   const old = camera.value,
@@ -268,6 +163,9 @@ function pointerMove(event: PointerEvent) {
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
+  if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.moved) {
+    selected.value = gesture.node?.id === selected.value ? undefined : gesture.node?.id
+  }
   pointers.delete(event.pointerId)
   if (surface.value?.hasPointerCapture(event.pointerId)) surface.value.releasePointerCapture(event.pointerId)
   if (pointers.size === 1 && gesture) {
@@ -330,16 +228,9 @@ defineExpose({ fit, zoomBy })
             :key="index"
             class="graph-edge"
             :class="{
-              'edge-active':
-                hovered &&
-                (endpoint(link.source).id === hovered ||
-                  endpoint(link.target).id === hovered),
-              'edge-muted':
-                hovered &&
-                !(
-                  endpoint(link.source).id === hovered ||
-                  endpoint(link.target).id === hovered
-                ),
+              'edge-backbone': link.kind === 'CHILD_OF' && endpoint(link.source).type !== 'Species',
+              'edge-active': active && isActiveEdge(link),
+              'edge-muted': active && !isActiveEdge(link),
             }"
           >
             <path
@@ -347,6 +238,7 @@ defineExpose({ fit, zoomBy })
               :class="{ 'edge-uncertain': link.uncertain }"
             />
             <text
+              v-if="showRelations || (active && isActiveEdge(link))"
               class="edge-label"
               :transform="edgeLabel(link)"
               y="-7"
@@ -361,10 +253,10 @@ defineExpose({ fit, zoomBy })
           :class="[
             `node-${node.type.toLowerCase()}`,
             {
-              'node-active': hovered === node.id,
-              'node-connected': hovered && connected.has(node.id),
+              'node-active': active === node.id,
+              'node-connected': active && connected.has(node.id),
               'is-center': graph.centerId === node.id,
-              'node-muted': hovered && !connected.has(node.id),
+              'node-muted': active && !connected.has(node.id),
             },
           ]"
           :transform="`translate(${node.x},${node.y})`"
@@ -376,11 +268,13 @@ defineExpose({ fit, zoomBy })
           @mouseleave="hovered = undefined"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
+          @keydown.enter.prevent="selected = selected === node.id ? undefined : node.id"
+          @keydown.space.prevent="selected = selected === node.id ? undefined : node.id"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
           <circle class="node-hit" :r="Math.max(node.radius + 10, 18)" />
           <circle
-            v-if="node.type !== 'Species' || hovered === node.id"
+            v-if="node.type !== 'Species' || active === node.id"
             class="node-halo"
             :r="node.radius + 7"
           />
@@ -391,7 +285,7 @@ defineExpose({ fit, zoomBy })
               'major-label':
                 node.type === 'Family' || node.type === 'Subfamily',
             }"
-            :y="node.radius + 21"
+            :y="node.type === 'Family' ? 5 : node.radius + 21"
             text-anchor="middle"
           >
             {{ node.label }}
