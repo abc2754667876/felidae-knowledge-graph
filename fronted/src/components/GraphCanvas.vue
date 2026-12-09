@@ -32,8 +32,12 @@ let cameraTime = 0
 type InteractionSound = 'zoom' | 'move'
 // 音效音量：0 为静音，1 为原始音量。
 const soundVolume: Record<InteractionSound, number> = { zoom: 0.24, move: 0.24 }
+// 每次重复的周期，单位为秒；短音效会补静音到该长度。
+const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.1 }
 const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
+let decodingContext: OfflineAudioContext | undefined
 let audioContext: AudioContext | undefined
+let audioUnlocked = false
 let soundSource: AudioBufferSourceNode | undefined
 let soundGain: GainNode | undefined
 let soundGeneration = 0
@@ -53,10 +57,58 @@ function stopInteractionSound() {
   activeSound = undefined
 }
 function loadSound(kind: InteractionSound) {
-  const context = audioContext ??= new AudioContext()
+  // Preloading must not open Safari's speaker session before a user gesture.
+  const context = decodingContext ??= new OfflineAudioContext(1, 1, 48000)
   return sounds[kind] ??= fetch(kind === 'zoom' ? zoomSoundUrl : moveSoundUrl)
-    .then((response) => response.arrayBuffer())
+    .then((response) => {
+      if (!response.ok) throw new Error(`音效加载失败：${response.status}`)
+      return response.arrayBuffer()
+    })
     .then((data) => context.decodeAudioData(data))
+    .then((buffer) => {
+      // loopEnd cannot extend an audio file: pad the buffer for longer periods.
+      const loop = context.createBuffer(buffer.numberOfChannels,
+        Math.max(1, Math.round(soundRepeatInterval[kind] * buffer.sampleRate)), buffer.sampleRate)
+      const end = Math.min(loop.length, Math.ceil(soundLoopEnd(buffer) * buffer.sampleRate))
+      for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+        loop.copyToChannel(buffer.getChannelData(channel).subarray(0, end), channel)
+      }
+      return loop
+    }).catch((error: unknown) => {
+      delete sounds[kind]
+      throw error
+    })
+}
+function getAudioContext() {
+  return audioContext ??= new AudioContext({ latencyHint: 'interactive' })
+}
+function closeAudioOutput() {
+  const context = audioContext
+  audioContext = undefined
+  audioUnlocked = false
+  void context?.close().catch(() => {})
+}
+function unlockInteractionAudio(event?: Event) {
+  if (event && !event.isTrusted) return
+  try {
+    const context = getAudioContext()
+    // Safari needs a source started synchronously inside the trusted gesture;
+    // a running context or a resolved resume() alone does not prove output works.
+    if (!audioUnlocked) {
+      const source = context.createBufferSource()
+      source.buffer = context.createBuffer(1, 1, context.sampleRate)
+      source.connect(context.destination)
+      source.onended = () => source.disconnect()
+      source.start()
+      audioUnlocked = true
+    }
+    // Retry even when Safari reports running, and never reuse a pending resume.
+    void context.resume().catch(() => {
+      if (context === audioContext) audioUnlocked = false
+    })
+  } catch {
+    audioUnlocked = false
+  }
 }
 function soundLoopEnd(buffer: AudioBuffer) {
   // Keep the audible tail but skip the near-silent padding between repetitions.
@@ -77,13 +129,13 @@ function playInteractionSound(kind: InteractionSound) {
     // Audio restrictions or an unavailable device must not interrupt the graph.
     try {
       const buffer = loadSound(kind)
-      const context = audioContext!
+      const context = getAudioContext()
       void Promise.all([buffer, context.resume()]).then(([buffer]) => {
-        if (generation !== soundGeneration || document.hidden) return
+        if (generation !== soundGeneration || context !== audioContext || document.hidden) return
         const source = context.createBufferSource()
         source.buffer = buffer
         source.loop = true
-        source.loopEnd = kind === 'zoom' ? 0.35 : 0.55
+        source.loopEnd = buffer.duration
         const gain = context.createGain()
         gain.gain.value = soundVolume[kind]
         source.connect(gain)
@@ -91,7 +143,9 @@ function playInteractionSound(kind: InteractionSound) {
         source.start()
         soundSource = source
         soundGain = gain
-      }).catch(() => {})
+      }).catch(() => {
+        if (generation === soundGeneration) stopInteractionSound()
+      })
     } catch {
       // Web Audio may be unavailable in the current browser.
     }
@@ -431,6 +485,9 @@ let observer: ResizeObserver | undefined
 function cancelInteraction() {
   stopCameraAnimation()
   stopInteractionSound()
+  // Safari can keep reporting running after losing its audio output in the
+  // background. A fresh session on the next gesture avoids reusing that output.
+  closeAudioOutput()
   pointers.clear()
   gesture = undefined
   pinchDistance = 0
@@ -445,6 +502,9 @@ onMounted(() => {
     try { void loadSound(kind).catch(() => {}) } catch { /* Audio is optional. */ }
   }
   window.addEventListener('blur', cancelInteraction)
+  for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+    document.addEventListener(type, unlockInteractionAudio, true)
+  }
   document.addEventListener('visibilitychange', visibilityChanged)
   observer = new ResizeObserver(([entry]) => {
     if (!entry) return
@@ -459,9 +519,11 @@ watch(() => props.graph, layout)
 onBeforeUnmount(() => {
   observer?.disconnect()
   window.removeEventListener('blur', cancelInteraction)
+  for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+    document.removeEventListener(type, unlockInteractionAudio, true)
+  }
   document.removeEventListener('visibilitychange', visibilityChanged)
   cancelInteraction()
-  void audioContext?.close().catch(() => {})
 })
 defineExpose({ fit, zoomBy })
 </script>

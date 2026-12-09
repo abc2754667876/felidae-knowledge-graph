@@ -81,7 +81,7 @@ async function ready(page: Page) {
 const camera = (page: Page) => page.locator('.graph-camera')
 type SoundEvent = { action: 'play' | 'pause'; duration: number; loop: boolean; loopEnd: number }
 declare global {
-  interface Window { graphSoundEvents: SoundEvent[] }
+  interface Window { graphSoundEvents: SoundEvent[]; restoreGraphAudio?: () => void }
 }
 
 test.describe('图谱交互音效', () => {
@@ -93,6 +93,7 @@ test.describe('图谱交互音效', () => {
       AudioContext.prototype.createBufferSource = function () {
         const source = createSource.call(this)
         const record = (action: SoundEvent['action']) => {
+          if (source.buffer!.length === 1) return // Safari output priming is silent.
           window.graphSoundEvents.push({ action, duration: source.buffer!.duration,
             loop: source.loop, loopEnd: source.loopEnd })
         }
@@ -121,14 +122,14 @@ test.describe('图谱交互音效', () => {
       await expect.poll(async () => (await events(page)).length).toBe(1)
       await page.clock.runFor(200)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
       ])
-      // A decoded source loops without media-element seek gaps and omits padding.
-      expect((await events(page))[0]!.loopEnd).toBeLessThan(0.075)
+      // The padded buffer makes the configured repeat period a valid loop.
+      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.35, 4)
       await page.clock.runFor(1800)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
-        { action: 'pause', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'pause', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
       ])
     }
   })
@@ -145,9 +146,9 @@ test.describe('图谱交互音效', () => {
       await page.mouse.move(start.x + 20, start.y + 20, { steps: 5 })
       await expect.poll(async () => (await events(page)).length).toBe(1)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.102, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.55, 4), loop: true, loopEnd: expect.any(Number) },
       ])
-      expect((await events(page))[0]!.loopEnd).toBeLessThan(0.085)
+      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.55, 4)
       await page.clock.runFor(200)
       expect((await events(page)).at(-1)?.action).toBe('pause')
       await page.mouse.move(start.x + 40, start.y + 40)
@@ -172,12 +173,17 @@ test.describe('图谱交互音效', () => {
     expect(await camera(page).getAttribute('transform')).toBe(stopped)
     await page.evaluate(() => {
       window.graphSoundEvents = []
+      const original = AudioContext.prototype.resume
+      window.restoreGraphAudio = () => { AudioContext.prototype.resume = original }
       AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
     })
     await surface.dispatchEvent('wheel', { deltaY: -100, clientX: 300, clientY: 200 })
     await page.clock.runFor(64)
     expect(await camera(page).getAttribute('transform')).not.toBe(stopped)
     expect(await events(page)).toEqual([])
+    await page.evaluate(() => window.restoreGraphAudio?.())
+    await surface.dispatchEvent('wheel', { deltaY: -100, clientX: 300, clientY: 200 })
+    await expect.poll(async () => (await events(page)).at(-1)?.action).toBe('play')
   })
 })
 

@@ -1,0 +1,82 @@
+import { expect, test as base, type CDPSession } from '@playwright/test'
+import { prepareAudioGraph } from './helpers/graphAudio'
+
+// Enforce autoplay restrictions instead of mocking resume() as successful.
+const test = base.extend({
+  browser: async ({ playwright, browserName }, use) => {
+    const browser = await playwright[browserName].launch({
+      ...(browserName === 'chromium' ? { args: ['--autoplay-policy=document-user-activation-required'] } : {}),
+    })
+    await use(browser)
+    await browser.close()
+  },
+})
+// Trace snapshot scripts also grant activation while inspecting the document.
+test.use({ trace: 'off' })
+
+// Playwright's normal evaluate/locator helpers can grant user activation. CDP
+// with userGesture:false lets us inspect a genuinely untouched document.
+async function snapshot(cdp: CDPSession) {
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `JSON.stringify({
+      ready: !document.querySelector('[role="status"]') && !!document.querySelector('.graph-node'),
+      activated: navigator.userActivation.hasBeenActive,
+      state: window.graphAudioDiagnostics?.context.state,
+      peak: window.graphAudioDiagnostics?.peak,
+      starts: window.graphAudioDiagnostics?.starts,
+      volume: window.graphAudioDiagnostics?.volume,
+      prompt: !!document.querySelector('.sound-unlock'),
+    })`,
+    returnByValue: true,
+    userGesture: false,
+  })
+  return JSON.parse(result.result.value) as {
+    ready: boolean; activated: boolean; state: string; peak: number
+    starts: number; volume: number; prompt: boolean
+  }
+}
+
+test.beforeEach(async ({ page }) => { await prepareAudioGraph(page) })
+
+test('首次滚轮被拦截时不显示提示，点击后无需拖动即可播放缩放音效', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page)
+  await page.goto('/')
+  await expect.poll(async () => (await snapshot(cdp)).ready).toBe(true)
+  expect((await snapshot(cdp)).activated).toBe(false)
+  await page.mouse.move(640, 360)
+  await page.mouse.wheel(0, -100)
+  await expect.poll(async () => (await snapshot(cdp)).state).toBe('suspended')
+  expect((await snapshot(cdp)).prompt).toBe(false)
+  // A click anywhere unlocks audio; no drag and no zoom action is necessary.
+  await page.mouse.click(300, 500)
+  await expect.poll(async () => (await snapshot(cdp)).state).toBe('running')
+  await expect.poll(async () => (await snapshot(cdp)).prompt).toBe(false)
+  await page.mouse.wheel(0, -100)
+  await expect.poll(async () => (await snapshot(cdp)).peak).toBeGreaterThan(0.005)
+  expect((await snapshot(cdp)).volume).toBeCloseTo(0.24)
+})
+
+for (const input of ['button', 'keyboard'] as const) {
+  test(`首次通过${input}缩放即可发声，随后移动音效也可播放`, async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page)
+    await page.goto('/')
+    await expect.poll(async () => (await snapshot(cdp)).ready).toBe(true)
+    expect((await snapshot(cdp)).activated).toBe(false)
+    if (input === 'button') await page.mouse.click(49, 545)
+    else {
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('+')
+    }
+    await expect.poll(async () => (await snapshot(cdp)).peak).toBeGreaterThan(0.005)
+    const starts = (await snapshot(cdp)).starts
+    await page.mouse.move(300, 500)
+    await page.mouse.down()
+    await cdp.send('Runtime.evaluate', {
+      expression: 'window.graphAudioDiagnostics.peak = 0', userGesture: false,
+    })
+    await page.mouse.move(350, 530, { steps: 5 })
+    await expect.poll(async () => (await snapshot(cdp)).starts).toBeGreaterThan(starts)
+    await expect.poll(async () => (await snapshot(cdp)).peak).toBeGreaterThan(0.005)
+    await page.mouse.up()
+  })
+}

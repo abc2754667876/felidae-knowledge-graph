@@ -165,5 +165,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .graph-control:hover .control-tooltip,
 .graph-control:focus-visible .control-tooltip { visibility: visible; opacity: 1; }
-@media (max-width: 600px) { .graph-controls { left: 16px; bottom: 16px; } }
+@media (max-width: 600px) {
+  .graph-controls { left: 16px; bottom: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { .graph-control, .control-tooltip { transition: none; } }
