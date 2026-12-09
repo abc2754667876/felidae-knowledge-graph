@@ -1,14 +1,83 @@
 :root {
+  --background: #080808;
+  --text: #e7e5e0;
+  --foreground: #fff;
+  --header-background: rgb(32 32 35 / .55);
+  --header-border: rgb(255 255 255 / .08);
+  --edge: #555550;
+  --edge-text: #94948d;
+  --edge-active: #e5e4db;
+  --edge-text-active: #f4f3ed;
+  --node: #a6a59d;
+  --node-border: #383936;
+  --halo: #b7b6aa;
+  --halo-border: #777970;
+  --family: #eeede6;
+  --family-border: #bfbfb5;
+  --subfamily: #51534e;
+  --subfamily-border: #d7d8ce;
+  --genus: #74766e;
+  --genus-border: #b3b5a9;
+  --label: #d6d6cd;
+  --major-label: #f1f0e9;
+  --inside-label: #171814;
+  --connected-border: #d9dace;
+  --active-node: #efeee3;
+  --active-border: #fffff4;
+  --active-label: #fffef5;
+  --leader: #5d5e56;
+  --controls-background: rgb(40 40 43 / .7);
+  --control-hover: rgb(255 255 255 / .1);
+  --control-active: rgb(255 255 255 / .18);
+  --tooltip-border: rgb(255 255 255 / .12);
+  --tooltip-background: rgb(35 35 38 / .94);
+  --tooltip-text: #f5f5f5;
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: #080808;
-  color: #e7e5e0;
+  background: var(--background);
+  color: var(--text);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
+.graph-page[data-theme='light'] {
+  color-scheme: light;
+  --background: #ffffff;
+  --text: #252622;
+  --foreground: #20211e;
+  --header-background: rgb(255 255 255 / .75);
+  --header-border: rgb(0 0 0 / .08);
+  --edge: #91938a;
+  --edge-text: #64675d;
+  --edge-active: #393c33;
+  --edge-text-active: #262920;
+  --node: #92978b;
+  --node-border: #62685b;
+  --halo: #656e58;
+  --halo-border: #6b755e;
+  --family: #343b2e;
+  --family-border: #58624e;
+  --subfamily: #c3caba;
+  --subfamily-border: #67765b;
+  --genus: #a1ac94;
+  --genus-border: #6a795e;
+  --label: #34392e;
+  --major-label: #23291d;
+  --inside-label: #ffffff;
+  --connected-border: #455737;
+  --active-node: #4d633e;
+  --active-border: #293e1c;
+  --active-label: #1c2c12;
+  --leader: #7c8971;
+  --controls-background: rgb(245 246 243 / .85);
+  --control-hover: rgb(0 0 0 / .07);
+  --control-active: rgb(0 0 0 / .12);
+  --tooltip-border: rgb(0 0 0 / .12);
+  --tooltip-background: rgb(255 255 255 / .96);
+  --tooltip-text: #292c25;
+}
 * { box-sizing: border-box; }
 html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-.graph-page { width: 100%; height: 100%; height: 100dvh; background: #080808; }
+.graph-page { width: 100%; height: 100%; height: 100dvh; background: var(--background); color: var(--text); }
 .titlebar-reveal {
   position: fixed;
   inset: 0 0 auto;
@@ -17,6 +86,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .titlebar-reveal.is-visible { height: 80px; }
 .titlebar {
+  position: relative;
   height: 80px;
   display: flex;
   align-items: center;
@@ -29,17 +99,18 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .titlebar.has-content-behind {
-  background: rgb(32 32 35 / .55);
+  background: var(--header-background);
   -webkit-backdrop-filter: blur(24px) saturate(135%);
   backdrop-filter: blur(24px) saturate(135%);
-  border-bottom-color: rgb(255 255 255 / .08);
+  border-bottom-color: var(--header-border);
   box-shadow: 0 4px 24px rgb(0 0 0 / .12);
 }
-.titlebar-brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+.titlebar .theme-toggle { position: absolute; right: 24px; top: 21px; }
+.titlebar-brand { display: flex; align-items: center; gap: 12px; color: var(--foreground); }
 .titlebar-logo {
   width: 36px;
   height: 40px;
-  background: #fff;
+  background: var(--foreground);
   -webkit-mask: var(--brand-logo) center / contain no-repeat;
   mask: var(--brand-logo) center / contain no-repeat;
 }
@@ -68,36 +139,36 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-surface.dragging, .graph-surface.dragging .graph-node { cursor: grabbing; }
 .graph-svg { display: block; width: 100%; height: 100%; }
 .graph-edge { transition: opacity 180ms ease; }
-.graph-edge path { fill: none; stroke: #555550; stroke-width: 1; opacity: .48; }
+.graph-edge path { fill: none; stroke: var(--edge); stroke-width: 1; opacity: .48; }
 .graph-edge.edge-backbone path { stroke-width: 1.4; opacity: .65; }
 .graph-edge .edge-uncertain { stroke-dasharray: 4 5; }
-.edge-label { fill: #94948d; font-size: 10px; paint-order: stroke; stroke: #080808; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
-.graph-edge.edge-active path { stroke: #e5e4db; stroke-width: 1.8; opacity: .95; }
-.graph-edge.edge-active .edge-label { fill: #f4f3ed; }
+.edge-label { fill: var(--edge-text); font-size: 10px; paint-order: stroke; stroke: var(--background); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.graph-edge.edge-active path { stroke: var(--edge-active); stroke-width: 1.8; opacity: .95; }
+.graph-edge.edge-active .edge-label { fill: var(--edge-text-active); }
 .graph-edge.edge-muted { opacity: .13; }
 .graph-node { cursor: grab; outline: none; transition: opacity 180ms ease; }
 .node-hit { fill: transparent; }
-.node-dot { fill: #a6a59d; stroke: #383936; stroke-width: 2; }
-.node-halo { fill: #b7b6aa; fill-opacity: .045; stroke: #777970; stroke-opacity: .22; stroke-width: 1; }
-.node-family .node-dot { fill: #eeede6; stroke: #bfbfb5; stroke-width: 3; }
-.node-subfamily .node-dot { fill: #51534e; stroke: #d7d8ce; stroke-width: 4; }
-.node-genus .node-dot { fill: #74766e; stroke: #b3b5a9; stroke-width: 2; }
-.node-label { fill: #d6d6cd; font-size: 12px; font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: #080808; stroke-width: 9px; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-.major-label { fill: #f1f0e9; font-size: 15px; font-weight: 600; letter-spacing: 1px; }
+.node-dot { fill: var(--node); stroke: var(--node-border); stroke-width: 2; }
+.node-halo { fill: var(--halo); fill-opacity: .045; stroke: var(--halo-border); stroke-opacity: .22; stroke-width: 1; }
+.node-family .node-dot { fill: var(--family); stroke: var(--family-border); stroke-width: 3; }
+.node-subfamily .node-dot { fill: var(--subfamily); stroke: var(--subfamily-border); stroke-width: 4; }
+.node-genus .node-dot { fill: var(--genus); stroke: var(--genus-border); stroke-width: 2; }
+.node-label { fill: var(--label); font-size: 12px; font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: var(--background); stroke-width: 9px; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.major-label { fill: var(--major-label); font-size: 15px; font-weight: 600; letter-spacing: 1px; }
 .node-family .node-label { font-size: 16px; font-weight: 600; }
-.node-family .node-label.label-inside { fill: #171814; stroke: none; }
+.node-family .node-label.label-inside { fill: var(--inside-label); stroke: none; }
 .graph-node.node-muted { opacity: .16; }
-.graph-node.node-connected .node-dot { stroke: #d9dace; }
-.graph-node.node-active .node-dot, .graph-node:focus-visible .node-dot { fill: #efeee3; stroke: #fffff4; stroke-width: 3; }
+.graph-node.node-connected .node-dot { stroke: var(--connected-border); }
+.graph-node.node-active .node-dot, .graph-node:focus-visible .node-dot { fill: var(--active-node); stroke: var(--active-border); stroke-width: 3; }
 .graph-node.node-active .node-halo { fill-opacity: .1; stroke-opacity: .6; }
-.graph-node.node-active:not(.node-family) .node-label, .graph-node:focus-visible:not(.node-family) .node-label { fill: #fffef5; }
+.graph-node.node-active:not(.node-family) .node-label, .graph-node:focus-visible:not(.node-family) .node-label { fill: var(--active-label); }
 @media (prefers-reduced-motion: reduce) { .graph-node, .graph-edge { transition: none; } }
 
 .graph-labels { pointer-events: none; }
 .graph-labels > g { transition: opacity 180ms ease; }
 .graph-labels .node-muted, .graph-labels .label-muted { opacity: .16; }
-.graph-labels .node-active .node-label:not(.label-inside), .graph-labels .label-active { fill: #fffef5; }
-.label-leader { stroke: #5d5e56; stroke-width: .7; opacity: .5; }
+.graph-labels .node-active .node-label:not(.label-inside), .graph-labels .label-active { fill: var(--active-label); }
+.label-leader { stroke: var(--leader); stroke-width: .7; opacity: .5; }
 
 .graph-controls {
   position: absolute;
@@ -110,7 +181,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   padding: 6px;
   border: 0;
   border-radius: 999px;
-  background: rgb(40 40 43 / .7);
+  background: var(--controls-background);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   backdrop-filter: blur(22px) saturate(135%);
   box-shadow: 0 6px 24px rgb(0 0 0 / .2);
@@ -128,14 +199,14 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #fff;
+  color: var(--foreground);
   cursor: pointer;
   font: inherit;
   transition: background 150ms ease;
 }
-.graph-control:hover { background: rgb(255 255 255 / .1); }
-.graph-control:active { background: rgb(255 255 255 / .18); }
-.graph-control:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.graph-control:hover { background: var(--control-hover); }
+.graph-control:active { background: var(--control-active); }
+.graph-control:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 .graph-control-icon {
   width: 18px;
   height: 18px;
@@ -150,10 +221,10 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   left: calc(100% + 16px);
   transform: translateY(-50%);
   padding: 8px 11px;
-  border: 1px solid rgb(255 255 255 / .12);
+  border: 1px solid var(--tooltip-border);
   border-radius: 9px;
-  background: rgb(35 35 38 / .94);
-  color: #f5f5f5;
+  background: var(--tooltip-background);
+  color: var(--tooltip-text);
   font-size: 12px;
   line-height: 1.4;
   white-space: nowrap;
@@ -166,5 +237,9 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-control:focus-visible .control-tooltip { visibility: visible; opacity: 1; }
 @media (max-width: 600px) {
   .graph-controls { left: 16px; bottom: 16px; }
+  .titlebar .theme-toggle { right: 16px; }
+  .titlebar-brand { gap: 10px; }
+  .titlebar-logo { width: 28px; height: 32px; }
+  .titlebar-name { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .graph-control, .control-tooltip { transition: none; } }

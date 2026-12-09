@@ -219,8 +219,11 @@ const dragging = ref(false)
 const selected = ref<string>()
 const active = computed(() => hovered.value ?? selected.value)
 const labelMode = ref<'progressive' | 'all'>('all')
-async function toggleLabelMode() {
+function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
+  void playModeToggleSound()
+}
+async function playModeToggleSound() {
   try {
     const context = getAudioContext()
     const [buffer] = await Promise.all([loadSound('modeToggle'), context.resume()])
@@ -237,7 +240,7 @@ async function toggleLabelMode() {
     }
     source.start()
   } catch {
-    // 音效加载或播放失败不影响标签模式切换。
+    // 音效加载或播放失败不影响模式切换。
   }
 }
 const fitScale = ref(1)
@@ -550,7 +553,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', visibilityChanged)
   cancelInteraction()
 })
-defineExpose({ fit, zoomBy })
+defineExpose({ fit, zoomBy, playModeToggleSound })
 </script>
 
 <template>

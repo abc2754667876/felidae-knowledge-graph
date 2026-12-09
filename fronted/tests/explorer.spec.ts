@@ -163,24 +163,41 @@ test.describe('图谱交互音效', () => {
     }
   })
 
-  test('标签模式通过点击、回车和空格切换时各播放一次完整音效', async ({ page }) => {
-    const toggle = page.locator('.label-mode-toggle')
+  for (const mode of [
+    { name: '标签', selector: '.label-mode-toggle', initiallyPressed: true },
+    { name: '日间夜间', selector: '.theme-toggle', initiallyPressed: false },
+  ]) {
+    test(`${mode.name}模式通过点击、回车和空格切换时各播放一次完整音效`, async ({ page }) => {
+      const toggle = page.locator(mode.selector)
+      expect(await events(page)).toEqual([])
+      for (const [index, trigger] of [
+        () => toggle.click(),
+        () => toggle.press('Enter'),
+        () => toggle.press('Space'),
+      ].entries()) {
+        await trigger()
+        await expect(toggle).toHaveAttribute('aria-pressed', String(index % 2 ? mode.initiallyPressed : !mode.initiallyPressed))
+        await expect.poll(async () => (await events(page)).length).toBe(index + 1)
+        const sound = (await events(page)).at(-1)!
+        expect(sound.action).toBe('play')
+        expect(sound.loop).toBe(false)
+        expect(sound.duration).toBeGreaterThan(0.1)
+        await page.clock.runFor(1000)
+        expect((await events(page)).length).toBe(index + 1)
+      }
+    })
+  }
+
+  test('日夜切换音效播放失败时仍能切换主题', async ({ page }) => {
+    await page.evaluate(() => {
+      AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
+    })
+    const toggle = page.locator('.theme-toggle')
+    await toggle.click()
+    await expect(page.locator('.graph-page')).toHaveAttribute('data-theme', 'light')
+    await toggle.click()
+    await expect(page.locator('.graph-page')).toHaveAttribute('data-theme', 'dark')
     expect(await events(page)).toEqual([])
-    for (const [index, trigger] of [
-      () => toggle.click(),
-      () => toggle.press('Enter'),
-      () => toggle.press('Space'),
-    ].entries()) {
-      await trigger()
-      await expect(toggle).toHaveAttribute('aria-pressed', index % 2 ? 'true' : 'false')
-      await expect.poll(async () => (await events(page)).length).toBe(index + 1)
-      const sound = (await events(page)).at(-1)!
-      expect(sound.action).toBe('play')
-      expect(sound.loop).toBe(false)
-      expect(sound.duration).toBeGreaterThan(0.1)
-      await page.clock.runFor(1000)
-      expect((await events(page)).length).toBe(index + 1)
-    }
   })
 
   test('标签切换音效播放失败时仍能切换模式', async ({ page }) => {
@@ -304,6 +321,49 @@ test('展示标题栏和黑色全屏图谱，默认隐藏关系标签', async ({
   await expect(header).toHaveCSS('backdrop-filter', 'none')
   await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })
+
+for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 320, height: 720 }]) {
+  test(`标题栏右侧切换日夜主题，保留图谱状态，屏幕 ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await ready(page)
+    const graphPage = page.locator('.graph-page')
+    const toggle = page.locator('.theme-toggle')
+    const icon = toggle.locator('.graph-control-icon')
+    const brand = await page.locator('.titlebar-brand').boundingBox()
+    const button = await toggle.boundingBox()
+    expect(button!.x).toBeGreaterThan(brand!.x + brand!.width)
+    expect(viewport.width - button!.x - button!.width).toBe(viewport.width <= 600 ? 16 : 24)
+    await expect(graphPage).toHaveAttribute('data-theme', 'dark')
+    await expect(toggle).toHaveAccessibleName('切换为日间模式')
+    await expect(graphPage).toHaveCSS('background-color', 'rgb(8, 8, 8)')
+    const moon = await icon.getAttribute('style')
+    const initialCamera = await camera(page).getAttribute('transform')
+    const positions = await page.locator('.graph-node').evaluateAll(nodes => nodes.map(node => node.getAttribute('transform')))
+    await toggle.click()
+    await expect(graphPage).toHaveAttribute('data-theme', 'light')
+    await expect(toggle).toHaveAccessibleName('切换为夜间模式')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(icon).not.toHaveAttribute('style', moon!)
+    await expect(graphPage).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(graphPage).toHaveCSS('color-scheme', 'light')
+    await expect(page.locator('.titlebar-logo')).toHaveCSS('background-color', 'rgb(32, 33, 30)')
+    await expect(page.locator('.graph-control').first()).toHaveCSS('color', 'rgb(32, 33, 30)')
+    await expect(page.locator('.node-label:not(.label-inside)').first()).toHaveCSS('stroke', 'rgb(255, 255, 255)')
+    await expect(camera(page)).toHaveAttribute('transform', initialCamera!)
+    expect(await page.locator('.graph-node').evaluateAll(nodes => nodes.map(node => node.getAttribute('transform')))).toEqual(positions)
+    await page.mouse.move(5, 110)
+    await page.screenshot({ path: test.info().outputPath('day-theme.png') })
+    await toggle.press('Enter')
+    await expect(graphPage).toHaveAttribute('data-theme', 'dark')
+    await expect(icon).toHaveAttribute('style', moon!)
+    await expect(graphPage).toHaveCSS('background-color', 'rgb(8, 8, 8)')
+    await toggle.press('Space')
+    await expect(graphPage).toHaveAttribute('data-theme', 'light')
+    await page.reload()
+    await expect(page.getByRole('status')).toHaveCount(0)
+    await expect(graphPage).toHaveAttribute('data-theme', 'dark')
+  })
+}
 
 test('滚轮缩放以鼠标位置为中心，键盘可以复位', async ({ page }) => {
   await ready(page)

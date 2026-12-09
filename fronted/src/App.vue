@@ -4,13 +4,22 @@ import { createBackgroundMusic } from './lib/backgroundMusic'
 
 import StartupLoader from './components/StartupLoader.vue'
 import logo from './assets/icons/logo.svg'
+import sunIcon from './assets/icons/sun.max.fill.svg'
+import moonIcon from './assets/icons/moon.fill.svg'
 import { api, taxonomyGraph, type Graph, type TaxonomyNode } from './lib/api'
 import './style.css'
 
 const GraphCanvas = defineAsyncComponent(() => import('./components/GraphCanvas.vue'))
+const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
 const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
+const theme = ref<'dark' | 'light'>('dark')
+const themeAction = computed(() => theme.value === 'dark' ? '切换为日间模式' : '切换为夜间模式')
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  void graphCanvas.value?.playModeToggleSound()
+}
 const hoveringHeader = ref(false)
 const headerOverlapsGraph = ref(false)
 const showHeader = computed(() => !headerOverlapsGraph.value || hoveringHeader.value)
@@ -72,8 +81,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="graph-page" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
-    <GraphCanvas v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :top-inset="104" :occlusion-height="80"
+  <main class="graph-page" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" />
     <div
       class="titlebar-reveal"
@@ -87,6 +96,17 @@ onBeforeUnmount(() => {
             <span class="titlebar-logo" aria-hidden="true" :style="{ '--brand-logo': `url(${JSON.stringify(logo)})` }" />
             <span class="titlebar-name">FELIDAE</span>
           </div>
+          <button
+            type="button"
+            class="graph-control theme-toggle"
+            :aria-label="themeAction"
+            :title="themeAction"
+            :aria-pressed="theme === 'light'"
+            @click="toggleTheme"
+          >
+            <span class="graph-control-icon" aria-hidden="true"
+              :style="{ '--control-icon': `url(${JSON.stringify(theme === 'dark' ? moonIcon : sunIcon)})` }" />
+          </button>
         </header>
       </Transition>
     </div>
