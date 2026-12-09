@@ -42,25 +42,6 @@ const leopard = {
   nameEn: 'Snow Leopard',
   nameZh: '雪豹',
 }
-const china = {
-  id: 'iso3166:CN',
-  kind: 'country',
-  displayName: '中国',
-  nameEn: 'China',
-  iso2: 'CN',
-}
-const list = <T>(items: T[]) => ({
-  items,
-  page: { number: 1, size: 20, total: items.length },
-})
-const detail = (species = tiger) => ({
-  ...species,
-  authority: 'Linnaeus',
-  authorityYear: '1758',
-  typeLocality: null,
-  taxonomyVersion: 'MDD-2.5',
-  taxonomyPath: [family, subfamily, genus],
-})
 const taxonomy = {
   taxonomyVersion: 'MDD-2.5',
   items: [
@@ -85,252 +66,118 @@ const taxonomy = {
 }
 
 async function mockApi(page: Page) {
-  await page.route('**/api/v1/**', async (route) => {
-    const url = new URL(route.request().url()),
-      path = decodeURIComponent(url.pathname).replace('/api/v1', '')
-    let data: unknown
-    const species = path.includes('mdd:leopard') ? leopard : tiger
-    if (path === '/taxonomy') data = taxonomy
-    else if (path === '/species')
-      data = list(
-        url.searchParams.get('q')?.includes('不存在') ? [] : [tiger, leopard],
-      )
-    else if (path.endsWith('/graph')) {
-      const include = url.searchParams.get('include') || 'taxonomy,regions'
-      data = {
-        centerId: species.id,
-        truncated: false,
-        nodes: [
-          { id: species.id, type: 'Species', label: species.displayName },
-          ...(include.includes('taxonomy')
-            ? [{ id: genus.id, type: 'Genus', label: '豹属' }]
-            : []),
-          ...(include.includes('regions')
-            ? [{ id: china.id, type: 'Country', label: '中国' }]
-            : []),
-        ],
-        edges: [
-          ...(include.includes('taxonomy')
-            ? [{ source: species.id, target: genus.id, type: 'CHILD_OF' }]
-            : []),
-          ...(include.includes('regions')
-            ? [
-                {
-                  source: species.id,
-                  target: china.id,
-                  type: 'REPORTED_IN',
-                  presenceQualifier: 'uncertain',
-                },
-              ]
-            : []),
-        ],
-      }
-    } else if (path.endsWith('/reported-status'))
-      data = {
-        reportedStatus: {
-          code: 'EN',
-          rawValue: 'EN',
-          asName: null,
-          sourceSnapshot: 'IUCN via MDD',
-        },
-      }
-    else if (path.endsWith('/evidence'))
-      data = list([
-        {
-          statementId: 'st:1',
-          sourceRecordId: 'r:1',
-          releaseId: 'mdd:2.5',
-          sourceId: 'source:mdd',
-          predicate: 'REPORTED_IN',
-          sourceName: 'Mammal Diversity Database',
-          sourceUrl: 'https://example.org/source',
-          citation: 'MDD',
-          license: 'CC-BY-4.0',
-        },
-      ])
-    else if (path.startsWith('/species/')) data = detail(species)
-    else if (path === '/taxa/genus:panthera')
-      data = { ...genus, parent: subfamily, children: [tiger, leopard] }
-    else if (path === '/taxa/subfamily:pantherinae')
-      data = { ...subfamily, parent: family, children: [genus] }
-    else if (path === '/taxa/family:felidae')
-      data = { ...family, parent: null, children: [subfamily] }
-    else if (path.endsWith('/species')) data = list([tiger])
-    else if (path.startsWith('/regions/')) data = china
-    else
-      return route.fulfill({
-        status: 404,
-        json: { error: { code: 'not_found' } },
-      })
-    await route.fulfill({ json: { data } })
-  })
+  await page.route('**/api/v1/taxonomy', (route) =>
+    route.fulfill({ json: { data: taxonomy } }),
+  )
 }
 
-test.beforeEach(async ({ page }) => {
-  await mockApi(page)
-})
+test.beforeEach(async ({ page }) => { await mockApi(page) })
 
-test('分类全景、节点键盘访问、分类分支和返回', async ({ page }) => {
+async function ready(page: Page) {
   await page.goto('/')
   await expect(page.locator('.graph-node')).toHaveCount(5)
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  const genusNode = page.getByRole('button', {
-    name: '豹属，属，查看详情',
-    exact: true,
-  })
-  await genusNode.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('.node-title')).toHaveText('豹属')
-  await page.getByRole('button', { name: '仅查看此分类分支' }).click()
-  await expect(page.locator('.graph-node')).toHaveCount(3)
-  await page.getByRole('button', { name: '返回分类全景' }).click()
-  await expect(page.locator('.graph-node')).toHaveCount(5)
+}
+const camera = (page: Page) => page.locator('.graph-camera')
+
+test('仅展示黑色全屏图谱，所有点和线都有标签', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('felidae-theme', 'light'))
+  await ready(page)
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.graph-page')).toHaveCSS('background-color', 'rgb(8, 8, 8)')
+  await expect(page.locator('.node-label')).toHaveCount(5)
+  await expect(page.locator('.edge-label')).toHaveCount(4)
+  await expect(page.locator('button, input, header, aside, img')).toHaveCount(0)
+  const box = await page.locator('.graph-surface').boundingBox()
+  expect(box?.width).toBe(1280)
+  expect(box?.height).toBe(720)
 })
 
-test('物种搜索、子图筛选、不确定分布、证据与地区反查', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('textbox', { name: '搜索物种名称或学名' }).fill('虎')
-  await page.locator('.search-result').first().click()
-  await expect(page.locator('.node-title')).toHaveText('虎')
-  await expect(page.locator('.node-country')).toHaveCount(1)
-  await expect(page.locator('.edge-uncertain')).toHaveCount(1)
-  await expect(page.locator('.status-code')).toHaveText('EN')
-  await page.getByRole('button', { name: '事实与证据' }).click()
-  await expect(
-    page.getByRole('link', { name: 'Mammal Diversity Database' }),
-  ).toHaveAttribute('href', 'https://example.org/source')
-  await page.getByRole('button', { name: '报告分布', exact: true }).click()
-  await expect(page.locator('.node-country')).toHaveCount(0)
-  await expect(
-    page.getByRole('button', { name: '分类关系', exact: true }),
-  ).toBeDisabled()
-  await page.getByRole('button', { name: '报告分布', exact: true }).click()
-  await expect(page.locator('.node-country')).toHaveCount(1)
-  await page
-    .getByRole('button', { name: '中国，国家，查看详情', exact: true })
-    .focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('.node-title')).toHaveText('中国')
-  await page.getByRole('button', { name: '查看该地区物种' }).click()
-  await expect(page.locator('.child-link')).toContainText('虎')
+test('滚轮缩放以鼠标位置为中心，键盘可以复位', async ({ page }) => {
+  await ready(page)
+  const original = await camera(page).getAttribute('transform')
+  await page.mouse.move(640, 360)
+  await page.mouse.wheel(0, -400)
+  await expect(camera(page)).not.toHaveAttribute('transform', original!)
+  await page.locator('.graph-surface').focus()
+  await page.keyboard.press('0')
+  await expect(camera(page)).toHaveAttribute('transform', original!)
+  await page.keyboard.press('-')
+  await expect(camera(page)).not.toHaveAttribute('transform', original!)
 })
 
-test('主题切换后刷新仍保留，沉浸模式可用 Escape 退出', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('button', { name: '切换白色主题' }).click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
-  await page.getByRole('button', { name: '沉浸模式', exact: true }).click()
-  await expect(page.locator('.explorer-panel')).toBeHidden()
-  await expect(page.locator('.inspector-panel')).toBeHidden()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.explorer-panel')).toBeVisible()
-  const shadows = await page
-    .locator('body *')
-    .evaluateAll(
-      (elements) =>
-        elements.filter(
-          (el) =>
-            getComputedStyle(el).boxShadow !== 'none' ||
-            getComputedStyle(el).textShadow !== 'none',
-        ).length,
-    )
-  expect(shadows).toBe(0)
-})
-
-test('网络失败显示重试，空搜索不显示旧结果', async ({ page }) => {
-  let failures = 1
-  await page.route('**/api/v1/taxonomy', (route) =>
-    failures-- > 0
-      ? route.fulfill({
-          status: 503,
-          json: { error: { code: 'database_unavailable' } },
-        })
-      : route.fallback(),
-  )
-  await page.goto('/')
-  await expect(
-    page.getByRole('heading', { name: '暂时无法加载图谱' }),
-  ).toBeVisible()
-  await page.getByRole('button', { name: '重新加载' }).click()
-  await expect(page.locator('.graph-node')).toHaveCount(5)
-  await page.getByRole('textbox', { name: '搜索物种名称或学名' }).fill('不存在')
-  await expect(
-    page.getByText('没有找到匹配物种，试试其他名称或学名。'),
-  ).toBeVisible()
-  await expect(page.locator('.search-result')).toHaveCount(0)
-})
-
-test('物种子图失败可重试，快速切换不会展示过期详情', async ({ page }) => {
-  let failures = 1
-  await page.route('**/api/v1/species/mdd%3Atiger/graph?*', (route) =>
-    failures-- > 0
-      ? route.fulfill({
-          status: 503,
-          json: { error: { code: 'database_unavailable' } },
-        })
-      : route.fallback(),
-  )
-  await page.route('**/api/v1/species/mdd%3Atiger', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 700))
-    await route.fulfill({ json: { data: detail(tiger) } })
-  })
-  await page.goto('/')
-  await page.locator('.quick-explore button').first().click()
-  await expect(page.getByRole('alert')).toBeVisible()
-  await page.getByRole('alert').getByRole('button', { name: '重试' }).click()
-  await expect(page.locator('.node-country')).toHaveCount(1)
-  await page.getByRole('textbox', { name: '搜索物种名称或学名' }).fill('豹')
-  await page.locator('.search-result').nth(1).click()
-  await expect(page.locator('.node-title')).toHaveText('雪豹')
-  await expect(page.locator('.scientific-name')).toHaveText('Panthera uncia')
-  await page.waitForTimeout(800)
-  await expect(page.locator('.node-title')).toHaveText('雪豹')
-  await expect(page.locator('.view-breadcrumb')).toContainText('雪豹')
-})
-
-test('移动端搜索与详情抽屉，不发生水平溢出', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
-  await expect(page.locator('.graph-node')).toHaveCount(5)
-  await page.getByRole('button', { name: '搜索与分类', exact: true }).click()
-  await expect(page.locator('.explorer-panel')).toBeVisible()
-  await page.getByRole('textbox', { name: '搜索物种名称或学名' }).fill('虎')
-  await page.locator('.search-result').first().click()
-  await expect(page.locator('.inspector-panel')).toBeVisible()
-  await expect(page.locator('.explorer-panel')).toBeHidden()
-  await expect(page.locator('.node-title')).toHaveText('虎')
-  await page.getByRole('button', { name: '关闭节点详情' }).click()
-  await expect(page.locator('.inspector-panel')).toBeHidden()
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true)
-})
-
-test('图谱缩放、节点拖拽和画布复位', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.locator('.graph-node')).toHaveCount(5)
-  const initialZoom = await page.locator('.zoom-value').textContent()
-  await page.getByRole('button', { name: '放大图谱' }).click()
-  await expect(page.locator('.zoom-value')).not.toHaveText(initialZoom!)
-  await page.getByRole('button', { name: '适应画布' }).click()
-  await expect(page.locator('.zoom-value')).toHaveText(initialZoom!)
-  const node = page.getByRole('button', {
-    name: '豹属，属，查看详情',
-    exact: true,
-  })
-  const original = await node.getAttribute('transform'),
-    box = await node.boundingBox()
-  expect(box).not.toBeNull()
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + 15)
+test('空白处拖动画布，节点拖动不改变相机或打开面板', async ({ page }) => {
+  await ready(page)
+  const initial = await camera(page).getAttribute('transform')
+  await page.mouse.move(30, 30)
   await page.mouse.down()
-  await page.mouse.move(box!.x + box!.width / 2 + 45, box!.y + 55, {
-    steps: 6,
-  })
+  await page.mouse.move(100, 80, { steps: 5 })
+  await page.mouse.up()
+  await expect(camera(page)).not.toHaveAttribute('transform', initial!)
+  const node = page.locator('.node-genus')
+  const original = await node.getAttribute('transform')
+  const dot = await node.locator('.node-dot').boundingBox()
+  const beforeDrag = await camera(page).getAttribute('transform')
+  await page.mouse.move(dot!.x + dot!.width / 2, dot!.y + dot!.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(dot!.x + dot!.width / 2 + 40, dot!.y + dot!.height / 2 + 30, { steps: 5 })
   await page.mouse.up()
   await expect(node).not.toHaveAttribute('transform', original!)
-  await expect(page.locator('.node-title')).toHaveCount(0)
+  await expect(camera(page)).toHaveAttribute('transform', beforeDrag!)
+  await expect(page.locator('aside, button')).toHaveCount(0)
+  await expect(page.locator('.dragging')).toHaveCount(0)
+})
+
+test('悬停与键盘聚焦高亮节点及直接关联，移出恢复', async ({ page }) => {
+  await ready(page)
+  const node = page.locator('.node-genus')
+  await node.locator('.node-dot').hover()
+  await expect(node).toHaveClass(/node-active/)
+  await expect(page.locator('.edge-active')).toHaveCount(3)
+  await expect(page.locator('.node-muted')).toHaveCount(1)
+  await page.mouse.move(10, 10)
+  await expect(page.locator('.node-muted, .edge-active')).toHaveCount(0)
+  await node.focus()
+  await expect(node).toHaveClass(/node-active/)
+})
+
+test('移动端和窗口变化保持图谱可见且无页面溢出', async ({ page }) => {
+  await ready(page)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('.graph-svg')).toHaveAttribute('viewBox', '0 0 390 844')
+  for (const node of await page.locator('.node-dot').all()) {
+    const box = await node.boundingBox()
+    expect(box!.x).toBeGreaterThanOrEqual(0)
+    expect(box!.y).toBeGreaterThanOrEqual(0)
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth)).toBe(true)
+})
+
+test('服务暂时失败后自动重试，保持空白画布且不显示多余文本', async ({ page }) => {
+  let failures = 1
+  await page.route('**/api/v1/taxonomy', (route) => failures-- > 0
+    ? route.fulfill({ status: 503, json: {} }) : route.fallback())
+  await page.goto('/')
+  await expect(page.locator('button, p, h1, aside')).toHaveCount(0)
+  await expect(page.locator('.graph-node')).toHaveCount(5, { timeout: 10000 })
+})
+
+test('双指捏合缩放后可继续单指平移', async ({ page }) => {
+  await ready(page)
+  const surface = page.locator('.graph-surface')
+  const original = await camera(page).getAttribute('transform')
+  const pointer = (type: string, pointerId: number, clientX: number, clientY: number) =>
+    surface.dispatchEvent(type, { pointerId, pointerType: 'touch', button: 0, clientX, clientY })
+  // Synthetic pointers do not have a browser capture target.
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {} })
+  await pointer('pointerdown', 1, 400, 300)
+  await pointer('pointerdown', 2, 600, 300)
+  await pointer('pointermove', 2, 700, 300)
+  await expect(camera(page)).not.toHaveAttribute('transform', original!)
+  await pointer('pointerup', 2, 700, 300)
+  const pinched = await camera(page).getAttribute('transform')
+  await pointer('pointermove', 1, 430, 330)
+  await pointer('pointerup', 1, 430, 330)
+  await expect(camera(page)).not.toHaveAttribute('transform', pinched!)
 })

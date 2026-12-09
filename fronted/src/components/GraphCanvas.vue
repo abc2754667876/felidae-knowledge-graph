@@ -12,17 +12,9 @@ import {
 } from 'd3-force'
 import type { Graph, GraphNode, NodeType } from '../lib/api'
 import { typeLabels } from '../lib/api'
-import AppIcon from './AppIcon.vue'
 
 const props = defineProps<{
   graph: Graph
-  selectedId?: string
-  showLabels: boolean
-  showRelations: boolean
-}>()
-const emit = defineEmits<{
-  select: [node: GraphNode]
-  zoom: [value: number]
 }>()
 interface PositionedNode extends GraphNode, SimulationNodeDatum {
   x: number
@@ -42,10 +34,10 @@ const camera = ref({ x: 400, y: 350, scale: 1 })
 const hovered = ref<string>()
 const dragging = ref(false)
 const radii: Record<NodeType, number> = {
-  Family: 25,
-  Subfamily: 19,
-  Genus: 13,
-  Species: 7,
+  Family: 29,
+  Subfamily: 23,
+  Genus: 16,
+  Species: 10,
   Country: 8,
   Continent: 13,
 }
@@ -72,15 +64,37 @@ function edgePath(link: Link) {
     distance = Math.hypot(dx, dy) || 1
   return `M${s.x + (dx / distance) * (s.radius + 3)},${s.y + (dy / distance) * (s.radius + 3)}L${t.x - (dx / distance) * (t.radius + 5)},${t.y - (dy / distance) * (t.radius + 5)}`
 }
+function edgeLabel(link: Link) {
+  const s = endpoint(link.source), t = endpoint(link.target)
+  let angle = Math.atan2(t.y - s.y, t.x - s.x) * 180 / Math.PI
+  if (angle > 90) angle -= 180
+  if (angle < -90) angle += 180
+  return `translate(${(s.x + t.x) / 2},${(s.y + t.y) / 2}) rotate(${angle})`
+}
+function keyboard(event: KeyboardEvent) {
+  const step = 40
+  switch (event.key) {
+    case '+': case '=': zoomBy(1.2); break
+    case '-': case '_': zoomBy(1 / 1.2); break
+    case '0': case 'Home': fit(); break
+    case 'ArrowLeft': camera.value.x += step; break
+    case 'ArrowRight': camera.value.x -= step; break
+    case 'ArrowUp': camera.value.y += step; break
+    case 'ArrowDown': camera.value.y -= step; break
+    case 'Escape': hovered.value = undefined; break
+    default: return
+  }
+  event.preventDefault()
+}
 function fit() {
   if (!nodes.value.length) return
-  const left = Math.min(...nodes.value.map((n) => n.x - 65)),
-    right = Math.max(...nodes.value.map((n) => n.x + 65))
+  const left = Math.min(...nodes.value.map((n) => n.x - Math.max(50, n.label.length * 7))),
+    right = Math.max(...nodes.value.map((n) => n.x + Math.max(50, n.label.length * 7)))
   const top = Math.min(...nodes.value.map((n) => n.y - 40)),
     bottom = Math.max(...nodes.value.map((n) => n.y + 50))
   const scale = Math.min(
-    (width.value - 70) / (right - left),
-    (height.value - 100) / (bottom - top),
+    Math.max(1, width.value - 64) / (right - left),
+    Math.max(1, height.value - 64) / (bottom - top),
     1.5,
   )
   camera.value = {
@@ -88,7 +102,6 @@ function fit() {
     y: height.value / 2 - ((top + bottom) / 2) * scale,
     scale,
   }
-  emit('zoom', Math.round(scale * 100))
 }
 function layout() {
   hovered.value = undefined
@@ -108,9 +121,9 @@ function layout() {
       ) || 1
     function place(id: string, start: number, span: number, depth: number) {
       const angle = start + span / 2 - Math.PI / 2,
-        radius = [0, 125, 295, 455][depth] ?? 455
+        radius = [0, 170, 340, 530][depth] ?? 650
       anchors.set(id, {
-        x: Math.cos(angle) * radius,
+        x: Math.cos(angle) * radius * 1.35,
         y: Math.sin(angle) * radius,
       })
       let cursor = start
@@ -121,7 +134,7 @@ function layout() {
       })
     }
     props.graph.nodes
-      .filter((n) => !props.graph.edges.some((e) => e.source === n.id))
+      .filter((n) => !props.graph.edges.some((e) => e.type === 'CHILD_OF' && e.source === n.id))
       .forEach((n) => place(n.id, 0, Math.PI * 2, 0))
   } else {
     anchors.set(props.graph.centerId, { x: 0, y: 0 })
@@ -160,7 +173,7 @@ function layout() {
       'links',
       forceLink<PositionedNode, Link>(graphLinks)
         .id((n) => n.id)
-        .distance(props.graph.centerId ? 155 : 110)
+        .distance(props.graph.centerId ? 155 : 140)
         .strength(0.12),
     )
     .force('charge', forceManyBody().strength(-110))
@@ -168,7 +181,7 @@ function layout() {
       'collision',
       forceCollide<PositionedNode>()
         .radius((n) =>
-          Math.max(n.radius + 12, Math.min(n.label.length * 5, 55)),
+          Math.max(n.radius + 24, Math.min(n.label.length * 7 + 10, 90)),
         )
         .iterations(3),
     )
@@ -194,7 +207,6 @@ function zoomBy(factor: number, x = width.value / 2, y = height.value / 2) {
     y: y - (y - old.y) * ratio,
     scale,
   }
-  emit('zoom', Math.round(scale * 100))
 }
 function wheel(event: WheelEvent) {
   const box = surface.value!.getBoundingClientRect()
@@ -215,7 +227,10 @@ function pointerDown(event: PointerEvent, node?: PositionedNode) {
   if (pointers.size === 2) {
     const [a, b] = [...pointers.values()]
     pinchDistance = Math.hypot(a!.x - b!.x, a!.y - b!.y)
-    if (gesture) gesture.moved = true
+    if (gesture) {
+      gesture.moved = true
+      gesture.node = undefined
+    }
     return
   }
   gesture = { x: event.clientX, y: event.clientY, node, moved: false }
@@ -252,14 +267,9 @@ function pointerMove(event: PointerEvent) {
   gesture.y = event.clientY
 }
 function pointerUp(event: PointerEvent) {
-  if (
-    event.type !== 'pointercancel' &&
-    pointers.size === 1 &&
-    gesture?.node &&
-    !gesture.moved
-  )
-    emit('select', gesture.node)
+  if (!pointers.has(event.pointerId)) return
   pointers.delete(event.pointerId)
+  if (surface.value?.hasPointerCapture(event.pointerId)) surface.value.releasePointerCapture(event.pointerId)
   if (pointers.size === 1 && gesture) {
     const remaining = [...pointers.values()][0]!
     gesture.x = remaining.x
@@ -293,42 +303,32 @@ defineExpose({ fit, zoomBy })
     ref="surface"
     class="graph-surface"
     :class="{ dragging }"
+    tabindex="0"
+    role="region"
+    aria-label="交互图谱，滚轮或双指缩放，拖动平移；加减键缩放，方向键平移，0 键复位"
+    @keydown="keyboard"
     @wheel.prevent="wheel"
     @pointerdown="pointerDown($event)"
     @pointermove="pointerMove"
     @pointerup="pointerUp"
     @pointercancel="pointerUp"
+    @lostpointercapture="pointerUp"
   >
     <svg
       class="graph-svg"
+      @dblclick.self="fit"
       :viewBox="`0 0 ${width} ${height}`"
       aria-label="猫科动物交互式知识图谱"
     >
-      <defs>
-        <marker
-          id="edge-arrow"
-          viewBox="0 0 10 10"
-          refX="8"
-          refY="5"
-          markerWidth="5"
-          markerHeight="5"
-          orient="auto-start-reverse"
-        >
-          <path
-            d="M0 1 9 5 0 9"
-            fill="none"
-            stroke="context-stroke"
-            stroke-width="1.4"
-          />
-        </marker>
-      </defs>
       <g
+        class="graph-camera"
         :transform="`translate(${camera.x},${camera.y}) scale(${camera.scale})`"
       >
         <g class="graph-edges">
           <g
             v-for="(link, index) in links"
             :key="index"
+            class="graph-edge"
             :class="{
               'edge-active':
                 hovered &&
@@ -345,22 +345,13 @@ defineExpose({ fit, zoomBy })
             <path
               :d="edgePath(link)"
               :class="{ 'edge-uncertain': link.uncertain }"
-              marker-end="url(#edge-arrow)"
             />
             <text
-              v-if="showRelations"
-              :x="(endpoint(link.source).x + endpoint(link.target).x) / 2"
-              :y="(endpoint(link.source).y + endpoint(link.target).y) / 2 - 5"
+              class="edge-label"
+              :transform="edgeLabel(link)"
+              y="-7"
               text-anchor="middle"
-            >
-              {{
-                link.kind === 'CHILD_OF'
-                  ? '属于'
-                  : link.uncertain
-                    ? '分布待确认'
-                    : '报告分布于'
-              }}
-            </text>
+            >{{ link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于' }}</text>
           </g>
         </g>
         <g
@@ -370,38 +361,37 @@ defineExpose({ fit, zoomBy })
           :class="[
             `node-${node.type.toLowerCase()}`,
             {
-              selected: selectedId === node.id,
+              'node-active': hovered === node.id,
+              'node-connected': hovered && connected.has(node.id),
               'is-center': graph.centerId === node.id,
               'node-muted': hovered && !connected.has(node.id),
             },
           ]"
           :transform="`translate(${node.x},${node.y})`"
-          role="button"
+          role="graphics-symbol"
           tabindex="0"
-          :aria-label="`${node.label}，${typeLabels[node.type]}，查看详情`"
-          :aria-pressed="selectedId === node.id"
+          :aria-label="`${node.label}，${typeLabels[node.type]}`"
           @pointerdown.stop="pointerDown($event, node)"
           @mouseenter="hovered = node.id"
           @mouseleave="hovered = undefined"
-          @keydown.enter.prevent="emit('select', node)"
-          @keydown.space.prevent="emit('select', node)"
+          @focus="hovered = node.id"
+          @blur="hovered = undefined"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
           <circle class="node-hit" :r="Math.max(node.radius + 10, 18)" />
           <circle
-            v-if="selectedId === node.id || graph.centerId === node.id"
+            v-if="node.type !== 'Species' || hovered === node.id"
             class="node-halo"
             :r="node.radius + 7"
           />
           <circle class="node-dot" :r="node.radius" />
           <text
-            v-if="showLabels || selectedId === node.id || hovered === node.id"
             class="node-label"
             :class="{
               'major-label':
                 node.type === 'Family' || node.type === 'Subfamily',
             }"
-            :y="node.radius + 19"
+            :y="node.radius + 21"
             text-anchor="middle"
           >
             {{ node.label }}
@@ -409,32 +399,5 @@ defineExpose({ fit, zoomBy })
         </g>
       </g>
     </svg>
-    <div class="canvas-controls" @pointerdown.stop @wheel.stop>
-      <button
-        class="icon-button"
-        aria-label="放大图谱"
-        title="放大"
-        @click="zoomBy(1.25)"
-      >
-        <AppIcon name="plus" />
-      </button>
-      <button
-        class="icon-button"
-        aria-label="缩小图谱"
-        title="缩小"
-        @click="zoomBy(0.8)"
-      >
-        <AppIcon name="minus" />
-      </button>
-      <span class="control-divider" />
-      <button
-        class="icon-button"
-        aria-label="适应画布"
-        title="适应画布"
-        @click="fit"
-      >
-        <AppIcon name="fit" />
-      </button>
-    </div>
   </div>
 </template>
