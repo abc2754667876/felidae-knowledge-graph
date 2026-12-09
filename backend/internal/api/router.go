@@ -9,6 +9,7 @@ import (
 
 func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duration, catalogs ...Catalog) http.Handler {
 	mux := http.NewServeMux()
+	registerAudio(mux)
 	if len(catalogs) > 0 {
 		registerCatalog(mux, catalogs[0])
 	}

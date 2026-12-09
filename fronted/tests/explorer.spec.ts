@@ -71,7 +71,11 @@ async function mockApi(page: Page) {
   )
 }
 
-test.beforeEach(async ({ page }) => { await mockApi(page) })
+test.beforeEach(async ({ page }) => {
+  await mockApi(page)
+  await page.route('**/sounds/bgm1.mp3', route => route.abort())
+  await page.route('**/api/v1/audio/bgm', route => route.abort())
+})
 
 async function ready(page: Page) {
   await page.goto('/')
@@ -122,14 +126,14 @@ test.describe('图谱交互音效', () => {
       await expect.poll(async () => (await events(page)).length).toBe(1)
       await page.clock.runFor(200)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.1, 4), loop: true, loopEnd: expect.any(Number) },
       ])
       // The padded buffer makes the configured repeat period a valid loop.
-      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.35, 4)
+      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.1, 4)
       await page.clock.runFor(1800)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
-        { action: 'pause', duration: expect.closeTo(0.35, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.1, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'pause', duration: expect.closeTo(0.1, 4), loop: true, loopEnd: expect.any(Number) },
       ])
     }
   })
@@ -146,9 +150,9 @@ test.describe('图谱交互音效', () => {
       await page.mouse.move(start.x + 20, start.y + 20, { steps: 5 })
       await expect.poll(async () => (await events(page)).length).toBe(1)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.55, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.1, 4), loop: true, loopEnd: expect.any(Number) },
       ])
-      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.55, 4)
+      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.1, 4)
       await page.clock.runFor(200)
       expect((await events(page)).at(-1)?.action).toBe('pause')
       await page.mouse.move(start.x + 40, start.y + 40)

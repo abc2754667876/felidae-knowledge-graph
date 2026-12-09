@@ -94,11 +94,11 @@ export const asGraphNode = (t: Taxon): GraphNode => ({
 })
 export const idPath = (id: string) => encodeURIComponent(id)
 
-export async function api<T>(path: string, signal?: AbortSignal): Promise<T> {
+export async function api<T>(path: string, signal?: AbortSignal, timeoutMs = 12000): Promise<T> {
   const response = await fetch(`/api/v1${path}`, {
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
-      : AbortSignal.timeout(12000),
+    signal: timeoutMs > 0
+      ? signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs)
+      : signal,
   })
   if (!response.ok) {
     const messages: Record<number, string> = {

@@ -96,15 +96,10 @@ import logoUrl from '../assets/icons/logo.svg'
   42% { opacity: .16; }
 }
 
-/* 加载结束后的淡出时长，越大退出越慢；这段时间在最短停留时间之后。 */
-.startup-loader-leave-active { transition: opacity 300ms ease; }
-.startup-loader-leave-to { opacity: 0; }
-
 @media (prefers-reduced-motion: reduce) {
-  /* 系统开启“减少动态效果”时，隐藏扫光、关闭动画与淡出，只保留静态 Logo。 */
+  /* 系统开启“减少动态效果”时，隐藏扫光、关闭动画，只保留静态 Logo。 */
   .startup-logo-face, .startup-logo-glow { animation: none; }
   .startup-logo-face::after { display: none; }
   .startup-logo-glow { opacity: .08; } /* 减少动态效果时的固定柔光亮度。 */
-  .startup-loader-leave-active { transition: none; }
 }
 </style>

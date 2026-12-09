@@ -11,6 +11,11 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
+        '/api/v1/audio/bgm': {
+          target: 'https://felidae.oss-cn-beijing.aliyuncs.com',
+          changeOrigin: true,
+          rewrite: () => '/sounds/bgm1.mp3',
+        },
         '/api': {
           target: env.API_PROXY_TARGET || 'https://felidae-api.zhuanzhugk.com',
           changeOrigin: true,

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
+  await page.route('**/sounds/bgm1.mp3', route => route.abort())
+  await page.route('**/api/v1/audio/bgm', route => route.abort())
   await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
   await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'))
 })
@@ -45,5 +47,36 @@ test('慢请求超过 1.5 秒后继续展示，失败后退出且后台重试不
   await expect(page.getByRole('status')).toHaveCount(0)
   await page.clock.runFor(2000)
   await expect.poll(() => requests).toBe(2)
+  await expect(page.getByRole('status')).toHaveCount(0)
+})
+
+
+test('其他资源超时则在 5 秒显示图谱，音乐继续后台加载', async ({ page }) => {
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/sounds/bgm1.mp3', async route => { await pending; await route.abort() })
+  await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [] } } }))
+  await page.goto('/')
+  await page.clock.runFor(4999)
+  await expect(page.locator('main')).toHaveAttribute('inert', '')
+  await page.clock.runFor(1)
+  await expect(page.locator('main')).not.toHaveAttribute('inert')
+  await expect(page.getByRole('status')).toHaveCount(0)
+  release()
+})
+
+test('API 超过 5 秒时持续等待，返回后立即显示且不再等待音乐', async ({ page }) => {
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/taxonomy', async route => {
+    await pending
+    await route.fulfill({ json: { data: { items: [] } } })
+  })
+  await page.goto('/')
+  await page.clock.runFor(13000)
+  await expect(page.locator('main')).toHaveAttribute('inert', '')
+  release()
+  await expect(page.locator('main')).not.toHaveAttribute('inert')
+  await page.clock.runFor(400)
   await expect(page.getByRole('status')).toHaveCount(0)
 })

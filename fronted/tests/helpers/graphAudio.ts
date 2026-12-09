@@ -7,6 +7,8 @@ declare global {
 }
 
 export async function prepareAudioGraph(page: Page) {
+  await page.route('**/sounds/bgm1.mp3', route => route.abort())
+  await page.route('**/api/v1/audio/bgm', route => route.abort())
   await page.route('**/api/v1/taxonomy', (route) => route.fulfill({ json: { data: { items: [{
     id: 'family:felidae', rank: 'family', displayName: '猫科',
     scientificName: 'Felidae', nameEn: null, nameZh: '猫科', children: [],

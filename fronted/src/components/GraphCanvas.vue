@@ -18,7 +18,7 @@ function iconMask(url: string) {
 const props = withDefaults(defineProps<{ graph: Graph; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'header-overlap': [overlaps: boolean] }>()
+const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -33,7 +33,7 @@ type InteractionSound = 'zoom' | 'move'
 // 音效音量：0 为静音，1 为原始音量。
 const soundVolume: Record<InteractionSound, number> = { zoom: 0.24, move: 0.24 }
 // 每次重复的周期，单位为秒；短音效会补静音到该长度。
-const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.1 }
+const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
 const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
 let decodingContext: OfflineAudioContext | undefined
 let audioContext: AudioContext | undefined
@@ -498,9 +498,8 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  for (const kind of ['zoom', 'move'] as const) {
-    try { void loadSound(kind).catch(() => {}) } catch { /* Audio is optional. */ }
-  }
+  void Promise.allSettled((['zoom', 'move'] as const).map(async (kind) => loadSound(kind)))
+    .then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
     document.addEventListener(type, unlockInteractionAudio, true)
