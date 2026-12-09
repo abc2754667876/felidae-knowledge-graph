@@ -3,7 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import plusIcon from '../assets/icons/plus.svg'
 import minusIcon from '../assets/icons/minus.svg'
 import fitIcon from '../assets/icons/viewfinder.svg'
-import labelModeIcon from '../assets/icons/arrow.left.arrow.right.svg'
+import tagIcon from '../assets/icons/tag.svg'
+import tagSlashIcon from '../assets/icons/tag.slash.svg'
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
 import { placeLabels } from '../lib/graphLabels'
@@ -31,7 +32,7 @@ let cameraFrame: number | undefined
 let cameraTime = 0
 type InteractionSound = 'zoom' | 'move'
 // 音效音量：0 为静音，1 为原始音量。
-const soundVolume: Record<InteractionSound, number> = { zoom: 0.06, move: 0.04 }
+const soundVolume: Record<InteractionSound, number> = { zoom: 0.16, move: 0.12 }
 // 每次重复的周期，单位为秒；短音效会补静音到该长度。
 const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
 const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
@@ -213,7 +214,7 @@ const hovered = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
 const active = computed(() => hovered.value ?? selected.value)
-const labelMode = ref<'progressive' | 'all'>('progressive')
+const labelMode = ref<'progressive' | 'all'>('all')
 const fitScale = ref(1)
 const showRelations = computed(() => camera.value.scale >= fitScale.value * 1.65)
 function isActiveEdge(link: Link) {
@@ -657,14 +658,14 @@ defineExpose({ fit, zoomBy })
       <button
         type="button"
         class="graph-control label-mode-toggle"
-        :aria-label="labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式'"
+        :aria-label="labelMode === 'all' ? '隐藏标签' : '显示标签'"
         :aria-pressed="labelMode === 'all'"
         aria-describedby="label-mode-tip"
-        @click.stop="labelMode = labelMode === 'progressive' ? 'all' : 'progressive'"
+        @click.stop="labelMode = labelMode === 'all' ? 'progressive' : 'all'"
       >
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelModeIcon)" />
+        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelMode === 'all' ? tagIcon : tagSlashIcon)" />
         <span id="label-mode-tip" class="control-tooltip" role="tooltip">
-          {{ labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式' }}
+          {{ labelMode === 'all' ? '隐藏标签' : '显示标签' }}
         </span>
       </button>
     </div>
