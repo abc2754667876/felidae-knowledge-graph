@@ -78,6 +78,20 @@ async function ready(page: Page) {
   await expect(page.locator('.graph-node')).toHaveCount(5)
 }
 const camera = (page: Page) => page.locator('.graph-camera')
+async function waitForCameraIdle(page: Page) {
+  await camera(page).evaluate((element) => new Promise<void>((resolve) => {
+    let previous = element.getAttribute('transform')
+    let stableFrames = 0
+    function check() {
+      const current = element.getAttribute('transform')
+      stableFrames = current === previous ? stableFrames + 1 : 0
+      previous = current
+      if (stableFrames >= 3) resolve()
+      else requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+  }))
+}
 
 test('仅展示黑色全屏图谱，默认隐藏关系标签', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('felidae-theme', 'light'))
@@ -272,6 +286,7 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     await page.keyboard.press('+')
     await page.keyboard.press('+')
     await page.keyboard.press('+')
+    await waitForCameraIdle(page)
     await assertNoOverlap()
     expect(await page.locator('.node-label[data-node-id^="dense:"]').count()).toBeGreaterThan(0)
     await page.keyboard.press('0')
@@ -339,6 +354,7 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     await expect(page.getByLabel('虎，物种', { exact: true })).toHaveClass(/node-active/)
     await page.locator('.graph-surface').focus()
     await page.keyboard.press('-')
+    await waitForCameraIdle(page)
     const zoomed = await camera(page).getAttribute('transform')
     await toggle.click()
     await expect(camera(page)).toHaveAttribute('transform', zoomed!)
@@ -382,4 +398,62 @@ test('胶囊工具栏按顺序控制缩放、适应屏幕，并提供白色图�
   await expect(page.locator('.dragging')).toHaveCount(0)
   const glass = await toolbar.evaluate((el) => getComputedStyle(el).backdropFilter)
   expect(glass).toContain('blur(22px)')
+})
+
+
+test('缩放逐帧减速拖尾，连续输入累积且鼠标锚点保持不动', async ({ page }) => {
+  await ready(page)
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'))
+  const readCamera = () => camera(page).evaluate((el) => {
+    const matrix = (el as SVGGElement).transform.baseVal.consolidate()!.matrix
+    return { x: matrix.e, y: matrix.f, scale: matrix.a }
+  })
+  const original = await readCamera()
+  const anchor = { x: 320, y: 240 }
+  const world = { x: (anchor.x - original.x) / original.scale, y: (anchor.y - original.y) / original.scale }
+  const wheel = () => page.locator('.graph-surface').dispatchEvent('wheel', {
+    deltaY: -100, clientX: anchor.x, clientY: anchor.y,
+  })
+  await wheel()
+  expect(await readCamera()).toEqual(original)
+  await page.clock.runFor(64)
+  const first = await readCamera()
+  await page.clock.runFor(64)
+  const second = await readCamera()
+  await page.clock.runFor(64)
+  const third = await readCamera()
+  expect(first.scale).toBeGreaterThan(original.scale)
+  expect(second.scale).toBeGreaterThan(first.scale)
+  expect(third.scale).toBeGreaterThan(second.scale)
+  expect(third.scale - second.scale).toBeLessThan(second.scale - first.scale)
+  for (const state of [first, second, third]) {
+    expect(state.x + world.x * state.scale).toBeCloseTo(anchor.x, 3)
+    expect(state.y + world.y * state.scale).toBeCloseTo(anchor.y, 3)
+  }
+  await wheel()
+  await wheel()
+  await page.clock.runFor(1200)
+  const settled = await readCamera()
+  expect(settled.scale).toBeCloseTo(original.scale * Math.exp(0.45), 5)
+  await page.clock.runFor(200)
+  expect(await readCamera()).toEqual(settled)
+})
+
+test('拖动画布接管缩放拖尾，松手后相机不再漂移', async ({ page }) => {
+  await ready(page)
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'))
+  const surface = page.locator('.graph-surface')
+  await surface.dispatchEvent('wheel', { deltaY: -400, clientX: 300, clientY: 200 })
+  await page.clock.runFor(64)
+  const before = await camera(page).getAttribute('transform')
+  await page.mouse.move(20, 20)
+  await page.mouse.down()
+  await page.mouse.move(70, 50)
+  await page.mouse.up()
+  const dragged = await camera(page).getAttribute('transform')
+  expect(dragged).not.toBe(before)
+  await page.clock.runFor(1200)
+  expect(await camera(page).getAttribute('transform')).toBe(dragged)
 })

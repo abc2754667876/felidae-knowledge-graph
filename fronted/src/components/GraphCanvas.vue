@@ -19,7 +19,51 @@ const width = ref(800),
   height = ref(700)
 const nodes = ref<PositionedNode[]>([]),
   links = ref<Link[]>([])
-const camera = ref({ x: 400, y: 350, scale: 1 })
+type Camera = { x: number; y: number; scale: number }
+const camera = ref<Camera>({ x: 400, y: 350, scale: 1 })
+let cameraTarget: Camera | undefined
+let cameraFrame: number | undefined
+let cameraTime = 0
+
+function stopCameraAnimation() {
+  if (cameraFrame !== undefined) cancelAnimationFrame(cameraFrame)
+  cameraFrame = undefined
+  cameraTarget = undefined
+}
+function animateCamera(time: number) {
+  const target = cameraTarget!
+  // Time-based damping keeps the same feel at different refresh rates.
+  // Input updates the destination while the rendered camera catches up.
+  const blend = 1 - Math.exp(-(time - cameraTime) / 85)
+  cameraTime = time
+  const current = camera.value
+  const next = {
+    x: current.x + (target.x - current.x) * blend,
+    y: current.y + (target.y - current.y) * blend,
+    scale: current.scale + (target.scale - current.scale) * blend,
+  }
+  if (Math.hypot(target.x - next.x, target.y - next.y) < 0.05 &&
+      Math.abs(target.scale - next.scale) < 0.0001) {
+    camera.value = target
+    cameraFrame = undefined
+    cameraTarget = undefined
+    return
+  }
+  camera.value = next
+  cameraFrame = requestAnimationFrame(animateCamera)
+}
+function moveCamera(target: Camera, animate = true) {
+  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopCameraAnimation()
+    camera.value = target
+    return
+  }
+  cameraTarget = target
+  if (cameraFrame === undefined) {
+    cameraTime = performance.now()
+    cameraFrame = requestAnimationFrame(animateCamera)
+  }
+}
 const hovered = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
@@ -104,6 +148,7 @@ const labels = computed(() => {
 })
 function keyboard(event: KeyboardEvent) {
   const step = 40
+  if (event.key.startsWith('Arrow')) stopCameraAnimation()
   switch (event.key) {
     case '+': case '=': zoomBy(1.2); break
     case '-': case '_': zoomBy(1 / 1.2); break
@@ -118,6 +163,9 @@ function keyboard(event: KeyboardEvent) {
   event.preventDefault()
 }
 function fit() {
+  fitCamera()
+}
+function fitCamera(animate = true) {
   if (!nodes.value.length) return
   const left = Math.min(...nodes.value.map((n) => n.x - Math.max(50, n.label.length * 7))),
     right = Math.max(...nodes.value.map((n) => n.x + Math.max(50, n.label.length * 7)))
@@ -129,11 +177,11 @@ function fit() {
     1.5,
   )
   fitScale.value = scale
-  camera.value = {
+  moveCamera({
     x: width.value / 2 - ((left + right) / 2) * scale,
     y: height.value / 2 - ((top + bottom) / 2) * scale,
     scale,
-  }
+  }, animate)
 }
 let previousGraph: Graph | undefined
 function layout() {
@@ -143,22 +191,23 @@ function layout() {
   nodes.value = next.nodes
   links.value = next.links
   if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined
-  if (initial) fit()
+  if (initial) fitCamera(false)
 }
 function zoomBy(factor: number, x = width.value / 2, y = height.value / 2) {
-  const old = camera.value,
+  const old = cameraTarget ?? camera.value,
     scale = Math.min(3.5, Math.max(0.15, old.scale * factor)),
     ratio = scale / old.scale
-  camera.value = {
+  moveCamera({
     x: x - (x - old.x) * ratio,
     y: y - (y - old.y) * ratio,
     scale,
-  }
+  })
 }
 function wheel(event: WheelEvent) {
   const box = surface.value!.getBoundingClientRect()
+  const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height.value : 1)
   zoomBy(
-    Math.exp(-event.deltaY * 0.0015),
+    Math.exp(-delta * 0.0015),
     event.clientX - box.left,
     event.clientY - box.top,
   )
@@ -169,6 +218,7 @@ let gesture:
 let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
   if (event.button !== 0) return
+  stopCameraAnimation()
   surface.value?.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
   if (pointers.size === 2) {
@@ -198,6 +248,7 @@ function pointerMove(event: PointerEvent) {
     pinchDistance = distance
     return
   }
+  stopCameraAnimation()
   const dx = event.clientX - gesture.x,
     dy = event.clientY - gesture.y
   if (!gesture.moved && Math.hypot(dx, dy) < 4) return
@@ -238,13 +289,16 @@ onMounted(() => {
     if (!entry) return
     width.value = entry.contentRect.width
     height.value = entry.contentRect.height
-    fit()
+    fitCamera(false)
   })
   observer.observe(surface.value!)
   layout()
 })
 watch(() => props.graph, layout)
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  stopCameraAnimation()
+})
 defineExpose({ fit, zoomBy })
 </script>
 
