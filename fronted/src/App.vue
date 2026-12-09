@@ -2,11 +2,15 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import GraphCanvas from './components/GraphCanvas.vue'
 import StartupLoader from './components/StartupLoader.vue'
+import logo from './assets/icons/logo.svg'
 import { api, taxonomyGraph, type Graph, type TaxonomyNode } from './lib/api'
 import './style.css'
 
 const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
+const hoveringHeader = ref(false)
+const headerOverlapsGraph = ref(false)
+const showHeader = computed(() => !headerOverlapsGraph.value || hoveringHeader.value)
 const initialLoadSettled = ref(false)
 const minimumDurationElapsed = ref(false)
 const showStartupLoader = computed(() => !initialLoadSettled.value || !minimumDurationElapsed.value)
@@ -51,7 +55,23 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="graph-page" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
-    <GraphCanvas :graph="graph" />
+    <GraphCanvas :graph="graph" :top-inset="104" :occlusion-height="80"
+      @header-overlap="headerOverlapsGraph = $event" />
+    <div
+      class="titlebar-reveal"
+      :class="{ 'is-visible': showHeader }"
+      @pointerenter="hoveringHeader = $event.pointerType === 'mouse'"
+      @pointerleave="hoveringHeader = false"
+    >
+      <Transition name="titlebar">
+        <header v-show="showHeader" class="titlebar" :class="{ 'has-content-behind': headerOverlapsGraph }">
+          <div class="titlebar-brand">
+            <span class="titlebar-logo" aria-hidden="true" :style="{ '--brand-logo': `url(${JSON.stringify(logo)})` }" />
+            <span class="titlebar-name">FELIDAE</span>
+          </div>
+        </header>
+      </Transition>
+    </div>
   </main>
   <Transition name="startup-loader">
     <StartupLoader v-if="showStartupLoader" />

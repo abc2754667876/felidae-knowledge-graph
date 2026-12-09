@@ -13,7 +13,10 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = defineProps<{ graph: Graph }>()
+const props = withDefaults(defineProps<{ graph: Graph; topInset?: number; occlusionHeight?: number }>(), {
+  topInset: 0, occlusionHeight: 0,
+})
+const emit = defineEmits<{ interact: []; 'header-overlap': [overlaps: boolean] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -146,6 +149,48 @@ const labels = computed(() => {
     x: controlMargin - 6, y: height.value - controlMargin - 66, width: 216, height: 72,
   }])
 })
+// Screen-space geometry follows camera animation and node dragging without DOM reads.
+const headerOverlap = computed(() => {
+  const barHeight = Math.min(props.occlusionHeight, height.value)
+  if (barHeight <= 0) return false
+  const { x, y, scale } = camera.value
+  const point = (node: PositionedNode) => ({ x: x + node.x * scale, y: y + node.y * scale })
+  const intersectsLine = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+    let start = 0, end = 1
+    for (const [origin, delta, limit] of [[a.x, b.x - a.x, width.value], [a.y, b.y - a.y, barHeight]] as const) {
+      if (delta === 0) {
+        if (origin < 0 || origin > limit) return false
+      } else {
+        const first = -origin / delta, last = (limit - origin) / delta
+        start = Math.max(start, Math.min(first, last))
+        end = Math.min(end, Math.max(first, last))
+        if (start > end) return false
+      }
+    }
+    return true
+  }
+  if (nodes.value.some((node) => {
+    const p = point(node)
+    const radius = (node.radius + (node.type !== 'Species' || active.value === node.id ? 7 : 1)) * scale
+    return Math.hypot(p.x - Math.max(0, Math.min(width.value, p.x)),
+      p.y - Math.max(0, Math.min(barHeight, p.y))) < radius
+  })) return true
+  if (links.value.some((link) => {
+    const source = endpoint(link.source), target = endpoint(link.target)
+    const a = point(source), b = point(target)
+    const dx = b.x - a.x, dy = b.y - a.y, distance = Math.hypot(dx, dy) || 1
+    return intersectsLine(
+      { x: a.x + dx / distance * (source.radius + 3) * scale, y: a.y + dy / distance * (source.radius + 3) * scale },
+      { x: b.x - dx / distance * (target.radius + 5) * scale, y: b.y - dy / distance * (target.radius + 5) * scale },
+    )
+  })) return true
+  return [...labels.value.nodes, ...labels.value.edges].some((label) =>
+    label.x < width.value && label.x + label.width > 0 && label.y < barHeight && label.y + label.height > 0 ||
+    label.node && Math.hypot(label.centerX - label.node.x, label.centerY - label.node.y) > label.node.radius + label.height + 12 &&
+      intersectsLine(label.node, { x: label.centerX, y: label.centerY }))
+})
+watch(headerOverlap, (overlaps) => emit('header-overlap', overlaps), { immediate: true })
+
 function keyboard(event: KeyboardEvent) {
   const step = 40
   if (event.key.startsWith('Arrow')) stopCameraAnimation()
@@ -161,6 +206,7 @@ function keyboard(event: KeyboardEvent) {
     default: return
   }
   event.preventDefault()
+  emit('interact')
 }
 function fit() {
   fitCamera()
@@ -173,13 +219,13 @@ function fitCamera(animate = true) {
     bottom = Math.max(...nodes.value.map((n) => n.y + 50))
   const scale = Math.min(
     Math.max(1, width.value * .8) / (right - left),
-    Math.max(1, height.value * .8) / (bottom - top),
+    Math.max(1, (height.value - props.topInset) * .8) / (bottom - top),
     1.5,
   )
   fitScale.value = scale
   moveCamera({
     x: width.value / 2 - ((left + right) / 2) * scale,
-    y: height.value / 2 - ((top + bottom) / 2) * scale,
+    y: props.topInset + (height.value - props.topInset) / 2 - ((top + bottom) / 2) * scale,
     scale,
   }, animate)
 }
@@ -204,6 +250,7 @@ function zoomBy(factor: number, x = width.value / 2, y = height.value / 2) {
   })
 }
 function wheel(event: WheelEvent) {
+  emit('interact')
   const box = surface.value!.getBoundingClientRect()
   const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height.value : 1)
   zoomBy(
@@ -218,6 +265,7 @@ let gesture:
 let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
   if (event.button !== 0) return
+  emit('interact')
   stopCameraAnimation()
   surface.value?.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
@@ -364,12 +412,12 @@ defineExpose({ fit, zoomBy })
           tabindex="0"
           :aria-label="`${node.label}，${typeLabels[node.type]}`"
           @pointerdown.stop="pointerDown($event, node)"
-          @mouseenter="hovered = node.id"
+          @mouseenter="hovered = node.id; emit('interact')"
           @mouseleave="hovered = undefined"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          @keydown.enter.prevent="selected = selected === node.id ? undefined : node.id"
-          @keydown.space.prevent="selected = selected === node.id ? undefined : node.id"
+          @keydown.enter.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
+          @keydown.space.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
           <circle class="node-hit" :r="Math.max(node.radius + 10, 18)" />
@@ -407,6 +455,7 @@ defineExpose({ fit, zoomBy })
       class="graph-controls"
       role="group"
       aria-label="知识图谱视图控制"
+      @click.capture="emit('interact')"
       @pointerdown.stop
       @pointerup.stop
       @pointermove.stop
