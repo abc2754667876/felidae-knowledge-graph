@@ -7,6 +7,7 @@ import tagIcon from '../assets/icons/tag.svg'
 import tagSlashIcon from '../assets/icons/tag.slash.svg'
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
+import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
 import { placeLabels } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
@@ -31,11 +32,13 @@ let cameraTarget: Camera | undefined
 let cameraFrame: number | undefined
 let cameraTime = 0
 type InteractionSound = 'zoom' | 'move'
+type SoundKind = InteractionSound | 'modeToggle'
+const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl }
 // 音效音量：0 为静音，1 为原始音量。
-const soundVolume: Record<InteractionSound, number> = { zoom: 0.16, move: 0.12 }
+const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16 }
 // 每次重复的周期，单位为秒；短音效会补静音到该长度。
 const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
-const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
+const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
 let decodingContext: OfflineAudioContext | undefined
 let audioContext: AudioContext | undefined
 let audioUnlocked = false
@@ -57,16 +60,17 @@ function stopInteractionSound() {
   soundGain = undefined
   activeSound = undefined
 }
-function loadSound(kind: InteractionSound) {
+function loadSound(kind: SoundKind) {
   // Preloading must not open Safari's speaker session before a user gesture.
   const context = decodingContext ??= new OfflineAudioContext(1, 1, 48000)
-  return sounds[kind] ??= fetch(kind === 'zoom' ? zoomSoundUrl : moveSoundUrl)
+  return sounds[kind] ??= fetch(soundUrls[kind])
     .then((response) => {
       if (!response.ok) throw new Error(`音效加载失败：${response.status}`)
       return response.arrayBuffer()
     })
     .then((data) => context.decodeAudioData(data))
     .then((buffer) => {
+      if (kind === 'modeToggle') return buffer
       // loopEnd cannot extend an audio file: pad the buffer for longer periods.
       const loop = context.createBuffer(buffer.numberOfChannels,
         Math.max(1, Math.round(soundRepeatInterval[kind] * buffer.sampleRate)), buffer.sampleRate)
@@ -215,6 +219,27 @@ const dragging = ref(false)
 const selected = ref<string>()
 const active = computed(() => hovered.value ?? selected.value)
 const labelMode = ref<'progressive' | 'all'>('all')
+async function toggleLabelMode() {
+  labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
+  try {
+    const context = getAudioContext()
+    const [buffer] = await Promise.all([loadSound('modeToggle'), context.resume()])
+    if (context !== audioContext || document.hidden) return
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    const gain = context.createGain()
+    gain.gain.value = soundVolume.modeToggle
+    source.connect(gain)
+    gain.connect(context.destination)
+    source.onended = () => {
+      source.disconnect()
+      gain.disconnect()
+    }
+    source.start()
+  } catch {
+    // 音效加载或播放失败不影响标签模式切换。
+  }
+}
 const fitScale = ref(1)
 const showRelations = computed(() => camera.value.scale >= fitScale.value * 1.65)
 function isActiveEdge(link: Link) {
@@ -499,7 +524,7 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  void Promise.allSettled((['zoom', 'move'] as const).map(async (kind) => loadSound(kind)))
+  void Promise.allSettled((['zoom', 'move', 'modeToggle'] as const).map(async (kind) => loadSound(kind)))
     .then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
@@ -661,7 +686,7 @@ defineExpose({ fit, zoomBy })
         :aria-label="labelMode === 'all' ? '隐藏标签' : '显示标签'"
         :aria-pressed="labelMode === 'all'"
         aria-describedby="label-mode-tip"
-        @click.stop="labelMode = labelMode === 'all' ? 'progressive' : 'all'"
+        @click.stop="toggleLabelMode"
       >
         <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelMode === 'all' ? tagIcon : tagSlashIcon)" />
         <span id="label-mode-tip" class="control-tooltip" role="tooltip">

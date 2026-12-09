@@ -163,6 +163,40 @@ test.describe('图谱交互音效', () => {
     }
   })
 
+  test('标签模式通过点击、回车和空格切换时各播放一次完整音效', async ({ page }) => {
+    const toggle = page.locator('.label-mode-toggle')
+    expect(await events(page)).toEqual([])
+    for (const [index, trigger] of [
+      () => toggle.click(),
+      () => toggle.press('Enter'),
+      () => toggle.press('Space'),
+    ].entries()) {
+      await trigger()
+      await expect(toggle).toHaveAttribute('aria-pressed', index % 2 ? 'true' : 'false')
+      await expect.poll(async () => (await events(page)).length).toBe(index + 1)
+      const sound = (await events(page)).at(-1)!
+      expect(sound.action).toBe('play')
+      expect(sound.loop).toBe(false)
+      expect(sound.duration).toBeGreaterThan(0.1)
+      await page.clock.runFor(1000)
+      expect((await events(page)).length).toBe(index + 1)
+    }
+  })
+
+  test('标签切换音效播放失败时仍能切换模式', async ({ page }) => {
+    await page.evaluate(() => {
+      AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
+    })
+    const toggle = page.locator('.label-mode-toggle')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.node-label')).toHaveCount(2)
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.node-label')).toHaveCount(5)
+    expect(await events(page)).toEqual([])
+  })
+
   test('失焦停止音效和缩放动画，播放失败不影响交互', async ({ page }) => {
     const surface = page.locator('.graph-surface')
     const before = await camera(page).getAttribute('transform')
