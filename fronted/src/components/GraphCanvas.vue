@@ -30,9 +30,12 @@ let cameraTarget: Camera | undefined
 let cameraFrame: number | undefined
 let cameraTime = 0
 type InteractionSound = 'zoom' | 'move'
+// 音效音量：0 为静音，1 为原始音量。
+const soundVolume: Record<InteractionSound, number> = { zoom: 0.16, move: 0.16 }
 const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
 let audioContext: AudioContext | undefined
 let soundSource: AudioBufferSourceNode | undefined
+let soundGain: GainNode | undefined
 let soundGeneration = 0
 let activeSound: InteractionSound | undefined
 let soundTimer: ReturnType<typeof setTimeout> | undefined
@@ -45,6 +48,8 @@ function stopInteractionSound() {
   soundSource?.stop()
   soundSource?.disconnect()
   soundSource = undefined
+  soundGain?.disconnect()
+  soundGain = undefined
   activeSound = undefined
 }
 function loadSound(kind: InteractionSound) {
@@ -79,9 +84,13 @@ function playInteractionSound(kind: InteractionSound) {
         source.buffer = buffer
         source.loop = true
         source.loopEnd = kind === 'zoom' ? 0.35 : 0.55
-        source.connect(context.destination)
+        const gain = context.createGain()
+        gain.gain.value = soundVolume[kind]
+        source.connect(gain)
+        gain.connect(context.destination)
         source.start()
         soundSource = source
+        soundGain = gain
       }).catch(() => {})
     } catch {
       // Web Audio may be unavailable in the current browser.
