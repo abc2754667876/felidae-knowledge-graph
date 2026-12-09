@@ -233,8 +233,10 @@ const labels = computed(() => {
       text, width: textWidth(text, 10, 400), active: Boolean(active.value && isActiveEdge(link)) }]
   })
   const controlMargin = width.value <= 600 ? 16 : 24
+  const controlWidth = 50, controlHeight = 176
   return placeLabels(screenNodes, screenEdges, width.value, height.value, [{
-    x: controlMargin - 6, y: height.value - controlMargin - 66, width: 216, height: 72,
+    x: controlMargin - 6, y: height.value - controlMargin - controlHeight - 6,
+    width: controlWidth + 12, height: controlHeight + 12,
   }])
 })
 // Screen-space geometry follows camera animation and node dragging without DOM reads.
