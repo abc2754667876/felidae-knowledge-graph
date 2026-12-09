@@ -1,12 +1,17 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import GraphCanvas from './components/GraphCanvas.vue'
+import StartupLoader from './components/StartupLoader.vue'
 import { api, taxonomyGraph, type Graph, type TaxonomyNode } from './lib/api'
 import './style.css'
 
 const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
+const initialLoadSettled = ref(false)
+const minimumDurationElapsed = ref(false)
+const showStartupLoader = computed(() => !initialLoadSettled.value || !minimumDurationElapsed.value)
 const controller = new AbortController()
+let minimumDurationTimer: ReturnType<typeof setTimeout> | undefined
 let retry: ReturnType<typeof setTimeout> | undefined
 let attempts = 0
 
@@ -26,21 +31,29 @@ async function loadGraph() {
     }
   } finally {
     loading.value = false
+    initialLoadSettled.value = true
   }
 }
 onMounted(() => {
+  minimumDurationTimer = setTimeout(() => {
+    minimumDurationElapsed.value = true
+  }, 1500)
   void loadGraph()
   window.addEventListener('online', loadGraph)
 })
 onBeforeUnmount(() => {
   controller.abort()
   clearTimeout(retry)
+  clearTimeout(minimumDurationTimer)
   window.removeEventListener('online', loadGraph)
 })
 </script>
 
 <template>
-  <main class="graph-page" aria-label="猫科动物知识图谱" :aria-busy="loading">
+  <main class="graph-page" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
     <GraphCanvas :graph="graph" />
   </main>
+  <Transition name="startup-loader">
+    <StartupLoader v-if="showStartupLoader" />
+  </Transition>
 </template>

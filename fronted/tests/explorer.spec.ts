@@ -75,6 +75,7 @@ test.beforeEach(async ({ page }) => { await mockApi(page) })
 
 async function ready(page: Page) {
   await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0)
   await expect(page.locator('.graph-node')).toHaveCount(5)
 }
 const camera = (page: Page) => page.locator('.graph-camera')
@@ -268,6 +269,7 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     }))
     await page.route('**/api/v1/taxonomy', (route) => route.fulfill({ json: { data: dense } }))
     await page.goto('/')
+    await expect(page.getByRole('status')).toHaveCount(0)
     await expect(page.locator('.graph-node')).toHaveCount(27)
     const assertNoOverlap = async () => {
       const boxes = await page.locator('.node-label, .edge-label').evaluateAll((els) => els.map((el) => {
