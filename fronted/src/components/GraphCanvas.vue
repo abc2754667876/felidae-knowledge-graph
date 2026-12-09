@@ -56,20 +56,34 @@ function textWidth(text: string, size: number, weight: number) {
   return textWidths.get(key)!
 }
 const labels = computed(() => {
+  const detailZoom = camera.value.scale / fitScale.value
   const screenNodes = nodes.value.map((node) => {
+    const focused = node.id === hovered.value || node.id === selected.value
+    const screenRadius = node.radius * camera.value.scale
+    // Unlock finer ranks progressively, then let screen-space collision checks
+    // decide which labels fit near their nodes. Hidden labels still block text
+    // from covering their circles.
+    const labelVisible = focused || node.type === 'Family' || node.type === 'Subfamily' ||
+      ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
+      ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
     const size = node.type === 'Family' ? 16 : node.type === 'Subfamily' ? 15 : 12
     return {
       id: node.id, text: node.label, type: node.type,
       x: camera.value.x + node.x * camera.value.scale,
       y: camera.value.y + node.y * camera.value.scale,
-      radius: node.radius * camera.value.scale,
+      radius: screenRadius,
+      labelVisible,
+      maxOffset: focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
+        node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
       priority: node.id === active.value ? 100 : connected.value.has(node.id) ? 50 :
         node.type === 'Family' ? 40 : node.type === 'Subfamily' ? 30 : node.type === 'Genus' ? 20 : 10,
     }
   })
+  const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
   const screenEdges = links.value.flatMap((link, index) => {
-    if (!showRelations.value && !(active.value && isActiveEdge(link))) return []
+    const focused = Boolean(active.value && isActiveEdge(link))
+    if (!focused && (!showRelations.value || !labelCandidates.has(endpoint(link.source).id) || !labelCandidates.has(endpoint(link.target).id))) return []
     const text = link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于'
     return [{ id: String(index), source: endpoint(link.source).id, target: endpoint(link.target).id,
       text, width: textWidth(text, 10, 400), active: Boolean(active.value && isActiveEdge(link)) }]

@@ -9,6 +9,8 @@ export interface ScreenNode {
   width: number
   fontSize: number
   priority: number
+  labelVisible: boolean
+  maxOffset: number
 }
 export interface ScreenEdge {
   id: string
@@ -44,7 +46,7 @@ export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: num
   const nodeLabels: PlacedLabel[] = [], edgeLabels: PlacedLabel[] = []
   const inView = (b: LabelBox) => b.x >= 8 && b.y >= 8 && b.x + b.width <= width - 8 && b.y + b.height <= height - 8
   const visible = nodes.filter((n) => n.x + n.radius >= 0 && n.y + n.radius >= 0 && n.x - n.radius <= width && n.y - n.radius <= height)
-  const sorted = [...visible].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id, 'en'))
+  const sorted = visible.filter((n) => n.labelVisible).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id, 'en'))
   const boxAt = (x: number, y: number, w: number, h: number): LabelBox => ({ x: x - w / 2, y: y - h / 2, width: w, height: h })
   for (const node of sorted) {
     const w = node.width + 8, h = node.fontSize + 8
@@ -52,7 +54,7 @@ export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: num
     if (node.type === 'Family' && node.radius >= Math.hypot(w, h) / 2) candidates.push({ x: node.x, y: node.y })
     // Prefer below the node, then the sides and above. Additional candidates
     // resolve crowded clusters without moving the graph's established positions.
-    for (const extra of [0, 14, 30, 50, 76]) {
+    for (const extra of [0, 14, 30, 50, 76].filter((offset) => offset <= node.maxOffset)) {
       const dx = node.radius + w / 2 + 9 + extra
       const dy = node.radius + h / 2 + 9 + extra
       candidates.push(
