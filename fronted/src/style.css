@@ -43,3 +43,27 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-labels .node-muted, .graph-labels .label-muted { opacity: .16; }
 .graph-labels .node-active .node-label:not(.label-inside), .graph-labels .label-active { fill: #fffef5; }
 .label-leader { stroke: #5d5e56; stroke-width: .7; opacity: .5; }
+
+.label-mode-toggle {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 128px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border: 1px solid #34352f;
+  border-radius: 8px;
+  background: #141512;
+  color: #d6d6cd;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.label-mode-toggle:hover { background: #20211b; border-color: #66685c; }
+.label-mode-toggle:focus-visible { outline: 2px solid #d6d6cd; outline-offset: 4px; }
+.label-mode-arrow { font-size: 18px; color: #96998a; }
+@media (max-width: 600px) { .label-mode-toggle { left: 16px; bottom: 16px; } }

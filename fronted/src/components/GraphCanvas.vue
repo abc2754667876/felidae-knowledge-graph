@@ -16,6 +16,7 @@ const hovered = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
 const active = computed(() => hovered.value ?? selected.value)
+const labelMode = ref<'progressive' | 'all'>('progressive')
 const fitScale = ref(1)
 const showRelations = computed(() => camera.value.scale >= fitScale.value * 1.65)
 function isActiveEdge(link: Link) {
@@ -63,7 +64,7 @@ const labels = computed(() => {
     // Unlock finer ranks progressively, then let screen-space collision checks
     // decide which labels fit near their nodes. Hidden labels still block text
     // from covering their circles.
-    const labelVisible = focused || node.type === 'Family' || node.type === 'Subfamily' ||
+    const labelVisible = labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ||
       ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
       ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
     const size = node.type === 'Family' ? 16 : node.type === 'Subfamily' ? 15 : 12
@@ -73,7 +74,7 @@ const labels = computed(() => {
       y: camera.value.y + node.y * camera.value.scale,
       radius: screenRadius,
       labelVisible,
-      maxOffset: focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
+      maxOffset: labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
       priority: node.id === active.value ? 100 : connected.value.has(node.id) ? 50 :
@@ -88,7 +89,10 @@ const labels = computed(() => {
     return [{ id: String(index), source: endpoint(link.source).id, target: endpoint(link.target).id,
       text, width: textWidth(text, 10, 400), active: Boolean(active.value && isActiveEdge(link)) }]
   })
-  return placeLabels(screenNodes, screenEdges, width.value, height.value)
+  const controlMargin = width.value <= 600 ? 16 : 24
+  return placeLabels(screenNodes, screenEdges, width.value, height.value, [{
+    x: controlMargin - 6, y: height.value - controlMargin - 46, width: 140, height: 52,
+  }])
 })
 function keyboard(event: KeyboardEvent) {
   const step = 40
@@ -337,5 +341,21 @@ defineExpose({ fit, zoomBy })
         >{{ label.text }}</text>
       </g>
     </svg>
+    <button
+      type="button"
+      class="label-mode-toggle"
+      :aria-label="labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式'"
+      :aria-pressed="labelMode === 'all'"
+      :title="labelMode === 'progressive' ? '显示各层级节点标签' : '按缩放层级逐步显示标签'"
+      @pointerdown.stop
+      @pointerup.stop
+      @pointermove.stop
+      @wheel.stop
+      @keydown.stop
+      @click.stop="labelMode = labelMode === 'progressive' ? 'all' : 'progressive'"
+    >
+      <span>{{ labelMode === 'progressive' ? '分级标签' : '全部标签' }}</span>
+      <span aria-hidden="true" class="label-mode-arrow">⇄</span>
+    </button>
   </div>
 </template>

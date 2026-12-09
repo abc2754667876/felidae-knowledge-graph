@@ -41,8 +41,8 @@ function hitsNode(box: LabelBox, node: ScreenNode) {
 
 // All measurements are in screen pixels. Zooming never changes label size or
 // padding. Nodes take precedence over relationships; active nodes are placed first.
-export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: number, height: number) {
-  const occupied: LabelBox[] = []
+export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: number, height: number, reserved: LabelBox[] = []) {
+  const occupied: LabelBox[] = [...reserved]
   const nodeLabels: PlacedLabel[] = [], edgeLabels: PlacedLabel[] = []
   const inView = (b: LabelBox) => b.x >= 8 && b.y >= 8 && b.x + b.width <= width - 8 && b.y + b.height <= height - 8
   const visible = nodes.filter((n) => n.x + n.radius >= 0 && n.y + n.radius >= 0 && n.x - n.radius <= width && n.y - n.radius <= height)
