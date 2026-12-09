@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import plusIcon from '../assets/icons/plus.svg'
+import minusIcon from '../assets/icons/minus.svg'
+import fitIcon from '../assets/icons/viewfinder.svg'
+import labelModeIcon from '../assets/icons/arrow.left.arrow.right.svg'
 import { placeLabels } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
 import { createLayout, type PositionedNode, type PositionedLink as Link } from '../lib/graphLayout'
+
+function iconMask(url: string) {
+  return { '--control-icon': `url(${JSON.stringify(url)})` }
+}
 
 const props = defineProps<{ graph: Graph }>()
 const surface = ref<HTMLElement>()
@@ -91,7 +99,7 @@ const labels = computed(() => {
   })
   const controlMargin = width.value <= 600 ? 16 : 24
   return placeLabels(screenNodes, screenEdges, width.value, height.value, [{
-    x: controlMargin - 6, y: height.value - controlMargin - 46, width: 140, height: 52,
+    x: controlMargin - 6, y: height.value - controlMargin - 66, width: 216, height: 72,
   }])
 })
 function keyboard(event: KeyboardEvent) {
@@ -341,21 +349,44 @@ defineExpose({ fit, zoomBy })
         >{{ label.text }}</text>
       </g>
     </svg>
-    <button
-      type="button"
-      class="label-mode-toggle"
-      :aria-label="labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式'"
-      :aria-pressed="labelMode === 'all'"
-      :title="labelMode === 'progressive' ? '显示各层级节点标签' : '按缩放层级逐步显示标签'"
+    <div
+      class="graph-controls"
+      role="group"
+      aria-label="知识图谱视图控制"
       @pointerdown.stop
       @pointerup.stop
       @pointermove.stop
       @wheel.stop
       @keydown.stop
-      @click.stop="labelMode = labelMode === 'progressive' ? 'all' : 'progressive'"
     >
-      <span>{{ labelMode === 'progressive' ? '分级标签' : '全部标签' }}</span>
-      <span aria-hidden="true" class="label-mode-arrow">⇄</span>
-    </button>
+      <button type="button" class="graph-control" aria-label="放大视图"
+        aria-describedby="zoom-in-tip" @click.stop="zoomBy(1.2)">
+        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(plusIcon)" />
+        <span id="zoom-in-tip" class="control-tooltip" role="tooltip">放大视图</span>
+      </button>
+      <button type="button" class="graph-control" aria-label="缩小视图"
+        aria-describedby="zoom-out-tip" @click.stop="zoomBy(1 / 1.2)">
+        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(minusIcon)" />
+        <span id="zoom-out-tip" class="control-tooltip" role="tooltip">缩小视图</span>
+      </button>
+      <button type="button" class="graph-control" aria-label="适应屏幕"
+        aria-describedby="fit-tip" @click.stop="fit">
+        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
+        <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
+      </button>
+      <button
+        type="button"
+        class="graph-control label-mode-toggle"
+        :aria-label="labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式'"
+        :aria-pressed="labelMode === 'all'"
+        aria-describedby="label-mode-tip"
+        @click.stop="labelMode = labelMode === 'progressive' ? 'all' : 'progressive'"
+      >
+        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelModeIcon)" />
+        <span id="label-mode-tip" class="control-tooltip" role="tooltip">
+          {{ labelMode === 'progressive' ? '切换为全部标签模式' : '切换为分级标签模式' }}
+        </span>
+      </button>
+    </div>
   </div>
 </template>
