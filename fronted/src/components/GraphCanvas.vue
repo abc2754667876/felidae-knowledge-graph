@@ -31,7 +31,7 @@ let cameraFrame: number | undefined
 let cameraTime = 0
 type InteractionSound = 'zoom' | 'move'
 // 音效音量：0 为静音，1 为原始音量。
-const soundVolume: Record<InteractionSound, number> = { zoom: 0.16, move: 0.16 }
+const soundVolume: Record<InteractionSound, number> = { zoom: 0.24, move: 0.24 }
 const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
 let audioContext: AudioContext | undefined
 let soundSource: AudioBufferSourceNode | undefined
