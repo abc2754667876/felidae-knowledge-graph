@@ -79,6 +79,108 @@ async function ready(page: Page) {
   await expect(page.locator('.graph-node')).toHaveCount(5)
 }
 const camera = (page: Page) => page.locator('.graph-camera')
+type SoundEvent = { action: 'play' | 'pause'; duration: number; loop: boolean; loopEnd: number }
+declare global {
+  interface Window { graphSoundEvents: SoundEvent[] }
+}
+
+test.describe('图谱交互音效', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.graphSoundEvents = []
+      const createSource = AudioContext.prototype.createBufferSource
+      AudioContext.prototype.resume = () => Promise.resolve()
+      AudioContext.prototype.createBufferSource = function () {
+        const source = createSource.call(this)
+        const record = (action: SoundEvent['action']) => {
+          window.graphSoundEvents.push({ action, duration: source.buffer!.duration,
+            loop: source.loop, loopEnd: source.loopEnd })
+        }
+        source.start = () => record('play')
+        source.stop = () => record('pause')
+        return source
+      }
+    })
+    await ready(page)
+    await page.clock.install()
+    await page.clock.pauseAt(new Date())
+  })
+
+  const events = (page: Page) => page.evaluate(() => window.graphSoundEvents)
+
+  test('滚轮、按钮及键盘缩放循环播放，动画结束后停止', async ({ page }) => {
+    expect(await events(page)).toEqual([])
+    const surface = page.locator('.graph-surface')
+    for (const trigger of [
+      () => surface.dispatchEvent('wheel', { deltaY: -100, clientX: 300, clientY: 200 }),
+      () => page.getByRole('button', { name: '放大视图', exact: true }).click(),
+      () => surface.press('-'),
+    ]) {
+      await page.evaluate(() => { window.graphSoundEvents = [] })
+      await trigger()
+      await expect.poll(async () => (await events(page)).length).toBe(1)
+      await page.clock.runFor(200)
+      expect(await events(page)).toEqual([
+        { action: 'play', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
+      ])
+      // A decoded source loops without media-element seek gaps and omits padding.
+      expect((await events(page))[0]!.loopEnd).toBeLessThan(0.075)
+      await page.clock.runFor(1800)
+      expect(await events(page)).toEqual([
+        { action: 'play', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'pause', duration: expect.closeTo(0.08467, 4), loop: true, loopEnd: expect.any(Number) },
+      ])
+    }
+  })
+
+  test('拖动画布和节点播放移动音效，静止及松手后停止', async ({ page }) => {
+    for (const target of ['canvas', 'node']) {
+      const node = await page.locator('.node-genus .node-dot').boundingBox()
+      const start = target === 'canvas' ? { x: 20, y: 120 } :
+        { x: node!.x + node!.width / 2, y: node!.y + node!.height / 2 }
+      await page.evaluate(() => { window.graphSoundEvents = [] })
+      await page.mouse.move(start.x, start.y)
+      await page.mouse.down()
+      expect(await events(page)).toEqual([])
+      await page.mouse.move(start.x + 20, start.y + 20, { steps: 5 })
+      await expect.poll(async () => (await events(page)).length).toBe(1)
+      expect(await events(page)).toEqual([
+        { action: 'play', duration: expect.closeTo(0.102, 4), loop: true, loopEnd: expect.any(Number) },
+      ])
+      expect((await events(page))[0]!.loopEnd).toBeLessThan(0.085)
+      await page.clock.runFor(200)
+      expect((await events(page)).at(-1)?.action).toBe('pause')
+      await page.mouse.move(start.x + 40, start.y + 40)
+      await expect.poll(async () => (await events(page)).at(-1)?.action).toBe('play')
+      expect((await events(page)).at(-1)?.action).toBe('play')
+      await page.mouse.up()
+      expect((await events(page)).at(-1)?.action).toBe('pause')
+    }
+  })
+
+  test('失焦停止音效和缩放动画，播放失败不影响交互', async ({ page }) => {
+    const surface = page.locator('.graph-surface')
+    const before = await camera(page).getAttribute('transform')
+    await surface.dispatchEvent('wheel', { deltaY: -100, clientX: 300, clientY: 200 })
+    await expect.poll(async () => (await events(page)).length).toBe(1)
+    await page.clock.runFor(64)
+    expect(await camera(page).getAttribute('transform')).not.toBe(before)
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+    expect((await events(page)).at(-1)?.action).toBe('pause')
+    const stopped = await camera(page).getAttribute('transform')
+    await page.clock.runFor(1000)
+    expect(await camera(page).getAttribute('transform')).toBe(stopped)
+    await page.evaluate(() => {
+      window.graphSoundEvents = []
+      AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
+    })
+    await surface.dispatchEvent('wheel', { deltaY: -100, clientX: 300, clientY: 200 })
+    await page.clock.runFor(64)
+    expect(await camera(page).getAttribute('transform')).not.toBe(stopped)
+    expect(await events(page)).toEqual([])
+  })
+})
+
 async function waitForCameraIdle(page: Page) {
   await camera(page).evaluate((element) => new Promise<void>((resolve) => {
     let previous = element.getAttribute('transform')

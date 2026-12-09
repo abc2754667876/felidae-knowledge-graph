@@ -4,6 +4,8 @@ import plusIcon from '../assets/icons/plus.svg'
 import minusIcon from '../assets/icons/minus.svg'
 import fitIcon from '../assets/icons/viewfinder.svg'
 import labelModeIcon from '../assets/icons/arrow.left.arrow.right.svg'
+import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
+import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
 import { placeLabels } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
@@ -27,9 +29,75 @@ const camera = ref<Camera>({ x: 400, y: 350, scale: 1 })
 let cameraTarget: Camera | undefined
 let cameraFrame: number | undefined
 let cameraTime = 0
+type InteractionSound = 'zoom' | 'move'
+const sounds: Partial<Record<InteractionSound, Promise<AudioBuffer>>> = {}
+let audioContext: AudioContext | undefined
+let soundSource: AudioBufferSourceNode | undefined
+let soundGeneration = 0
+let activeSound: InteractionSound | undefined
+let soundTimer: ReturnType<typeof setTimeout> | undefined
+let cameraSound: InteractionSound = 'zoom'
+
+function stopInteractionSound() {
+  clearTimeout(soundTimer)
+  soundTimer = undefined
+  soundGeneration++
+  soundSource?.stop()
+  soundSource?.disconnect()
+  soundSource = undefined
+  activeSound = undefined
+}
+function loadSound(kind: InteractionSound) {
+  const context = audioContext ??= new AudioContext()
+  return sounds[kind] ??= fetch(kind === 'zoom' ? zoomSoundUrl : moveSoundUrl)
+    .then((response) => response.arrayBuffer())
+    .then((data) => context.decodeAudioData(data))
+}
+function soundLoopEnd(buffer: AudioBuffer) {
+  // Keep the audible tail but skip the near-silent padding between repetitions.
+  const samples = buffer.getChannelData(0)
+  let peak = 0
+  for (const sample of samples) peak = Math.max(peak, Math.abs(sample))
+  if (!peak) return buffer.duration
+  let end = samples.length - 1
+  while (end > 0 && Math.abs(samples[end]!) < peak * 0.01) end--
+  return Math.min(buffer.duration, (end + 1) / buffer.sampleRate + 0.003)
+}
+function playInteractionSound(kind: InteractionSound) {
+  if (document.hidden) return
+  if (activeSound !== kind) {
+    stopInteractionSound()
+    activeSound = kind
+    const generation = soundGeneration
+    // Audio restrictions or an unavailable device must not interrupt the graph.
+    try {
+      const buffer = loadSound(kind)
+      const context = audioContext!
+      void Promise.all([buffer, context.resume()]).then(([buffer]) => {
+        if (generation !== soundGeneration || document.hidden) return
+        const source = context.createBufferSource()
+        source.buffer = buffer
+        source.loop = true
+        source.loopEnd = kind === 'zoom' ? 0.35 : 0.55
+        source.connect(context.destination)
+        source.start()
+        soundSource = source
+      }).catch(() => {})
+    } catch {
+      // Web Audio may be unavailable in the current browser.
+    }
+  }
+  // Wheel, pointer and key events have no shared end event. Stay audible while
+  // input (or the smooth camera animation) continues, then stop when it is idle.
+  clearTimeout(soundTimer)
+  soundTimer = setTimeout(stopInteractionSound, 160)
+}
 
 function stopCameraAnimation() {
-  if (cameraFrame !== undefined) cancelAnimationFrame(cameraFrame)
+  if (cameraFrame !== undefined) {
+    cancelAnimationFrame(cameraFrame)
+    stopInteractionSound()
+  }
   cameraFrame = undefined
   cameraTarget = undefined
 }
@@ -50,17 +118,28 @@ function animateCamera(time: number) {
     camera.value = target
     cameraFrame = undefined
     cameraTarget = undefined
+    stopInteractionSound()
     return
   }
   camera.value = next
+  playInteractionSound(cameraSound)
   cameraFrame = requestAnimationFrame(animateCamera)
 }
 function moveCamera(target: Camera, animate = true) {
+  const current = camera.value
+  const changed = target.scale !== current.scale || target.x !== current.x || target.y !== current.y
+  cameraSound = target.scale !== current.scale ? 'zoom' : 'move'
   if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     stopCameraAnimation()
     camera.value = target
+    if (animate && changed) playInteractionSound(cameraSound)
     return
   }
+  if (!changed) {
+    stopCameraAnimation()
+    return
+  }
+  playInteractionSound(cameraSound)
   cameraTarget = target
   if (cameraFrame === undefined) {
     cameraTime = performance.now()
@@ -206,6 +285,7 @@ function keyboard(event: KeyboardEvent) {
     default: return
   }
   event.preventDefault()
+  if (event.key.startsWith('Arrow')) playInteractionSound('move')
   emit('interact')
 }
 function fit() {
@@ -270,6 +350,7 @@ function pointerDown(event: PointerEvent, node?: PositionedNode) {
   surface.value?.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
   if (pointers.size === 2) {
+    stopInteractionSound()
     const [a, b] = [...pointers.values()]
     pinchDistance = Math.hypot(a!.x - b!.x, a!.y - b!.y)
     if (gesture) {
@@ -300,8 +381,10 @@ function pointerMove(event: PointerEvent) {
   const dx = event.clientX - gesture.x,
     dy = event.clientY - gesture.y
   if (!gesture.moved && Math.hypot(dx, dy) < 4) return
+  if (dx === 0 && dy === 0) return
   gesture.moved = true
   dragging.value = true
+  playInteractionSound('move')
   if (gesture.node) {
     gesture.node.x += dx / camera.value.scale
     gesture.node.y += dy / camera.value.scale
@@ -314,10 +397,12 @@ function pointerMove(event: PointerEvent) {
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
+  if (event.type !== 'pointerup') stopCameraAnimation()
   if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.moved) {
     selected.value = gesture.node?.id === selected.value ? undefined : gesture.node?.id
   }
   pointers.delete(event.pointerId)
+  if (activeSound === 'move' || event.type !== 'pointerup') stopInteractionSound()
   if (surface.value?.hasPointerCapture(event.pointerId)) surface.value.releasePointerCapture(event.pointerId)
   if (pointers.size === 1 && gesture) {
     const remaining = [...pointers.values()][0]!
@@ -332,7 +417,24 @@ function pointerUp(event: PointerEvent) {
   pinchDistance = 0
 }
 let observer: ResizeObserver | undefined
+function cancelInteraction() {
+  stopCameraAnimation()
+  stopInteractionSound()
+  pointers.clear()
+  gesture = undefined
+  pinchDistance = 0
+  dragging.value = false
+}
+function visibilityChanged() {
+  if (document.hidden) cancelInteraction()
+}
 onMounted(() => {
+  // Decode ahead of the first gesture; resume the context from user input.
+  for (const kind of ['zoom', 'move'] as const) {
+    try { void loadSound(kind).catch(() => {}) } catch { /* Audio is optional. */ }
+  }
+  window.addEventListener('blur', cancelInteraction)
+  document.addEventListener('visibilitychange', visibilityChanged)
   observer = new ResizeObserver(([entry]) => {
     if (!entry) return
     width.value = entry.contentRect.width
@@ -345,7 +447,10 @@ onMounted(() => {
 watch(() => props.graph, layout)
 onBeforeUnmount(() => {
   observer?.disconnect()
-  stopCameraAnimation()
+  window.removeEventListener('blur', cancelInteraction)
+  document.removeEventListener('visibilitychange', visibilityChanged)
+  cancelInteraction()
+  void audioContext?.close().catch(() => {})
 })
 defineExpose({ fit, zoomBy })
 </script>
