@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { placeLabels } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
 import { createLayout, type PositionedNode, type PositionedLink as Link } from '../lib/graphLayout'
@@ -43,13 +44,38 @@ function edgePath(link: Link) {
     distance = Math.hypot(dx, dy) || 1
   return `M${s.x + (dx / distance) * (s.radius + 3)},${s.y + (dy / distance) * (s.radius + 3)}L${t.x - (dx / distance) * (t.radius + 5)},${t.y - (dy / distance) * (t.radius + 5)}`
 }
-function edgeLabel(link: Link) {
-  const s = endpoint(link.source), t = endpoint(link.target)
-  let angle = Math.atan2(t.y - s.y, t.x - s.x) * 180 / Math.PI
-  if (angle > 90) angle -= 180
-  if (angle < -90) angle += 180
-  return `translate(${(s.x + t.x) / 2},${(s.y + t.y) / 2}) rotate(${angle})`
+const textWidths = new Map<string, number>()
+let textContext: CanvasRenderingContext2D | null | undefined
+function textWidth(text: string, size: number, weight: number) {
+  const key = `${size}:${weight}:${text}`
+  if (!textWidths.has(key)) {
+    textContext ??= document.createElement('canvas').getContext('2d')
+    if (textContext) textContext.font = `${weight} ${size}px ${getComputedStyle(surface.value ?? document.documentElement).fontFamily}`
+    textWidths.set(key, (textContext?.measureText(text).width ?? text.length * size) + (size >= 15 ? text.length : 0))
+  }
+  return textWidths.get(key)!
 }
+const labels = computed(() => {
+  const screenNodes = nodes.value.map((node) => {
+    const size = node.type === 'Family' ? 16 : node.type === 'Subfamily' ? 15 : 12
+    return {
+      id: node.id, text: node.label, type: node.type,
+      x: camera.value.x + node.x * camera.value.scale,
+      y: camera.value.y + node.y * camera.value.scale,
+      radius: node.radius * camera.value.scale,
+      fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
+      priority: node.id === active.value ? 100 : connected.value.has(node.id) ? 50 :
+        node.type === 'Family' ? 40 : node.type === 'Subfamily' ? 30 : node.type === 'Genus' ? 20 : 10,
+    }
+  })
+  const screenEdges = links.value.flatMap((link, index) => {
+    if (!showRelations.value && !(active.value && isActiveEdge(link))) return []
+    const text = link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于'
+    return [{ id: String(index), source: endpoint(link.source).id, target: endpoint(link.target).id,
+      text, width: textWidth(text, 10, 400), active: Boolean(active.value && isActiveEdge(link)) }]
+  })
+  return placeLabels(screenNodes, screenEdges, width.value, height.value)
+})
 function keyboard(event: KeyboardEvent) {
   const step = 40
   switch (event.key) {
@@ -237,13 +263,7 @@ defineExpose({ fit, zoomBy })
               :d="edgePath(link)"
               :class="{ 'edge-uncertain': link.uncertain }"
             />
-            <text
-              v-if="showRelations || (active && isActiveEdge(link))"
-              class="edge-label"
-              :transform="edgeLabel(link)"
-              y="-7"
-              text-anchor="middle"
-            >{{ link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于' }}</text>
+
           </g>
         </g>
         <g
@@ -279,18 +299,28 @@ defineExpose({ fit, zoomBy })
             :r="node.radius + 7"
           />
           <circle class="node-dot" :r="node.radius" />
-          <text
-            class="node-label"
-            :class="{
-              'major-label':
-                node.type === 'Family' || node.type === 'Subfamily',
-            }"
-            :y="node.type === 'Family' ? 5 : node.radius + 21"
-            text-anchor="middle"
-          >
-            {{ node.label }}
-          </text>
+
         </g>
+      </g>
+      <g class="graph-labels" aria-hidden="true">
+        <g v-for="label in labels.nodes" :key="label.id"
+          :class="[`node-${label.node!.type.toLowerCase()}`, {
+            'node-muted': active && !connected.has(label.id),
+            'node-active': active === label.id,
+          }]">
+          <line v-if="Math.hypot(label.centerX - label.node!.x, label.centerY - label.node!.y) > label.node!.radius + label.height + 12"
+            class="label-leader" :x1="label.node!.x" :y1="label.node!.y"
+            :x2="label.centerX" :y2="label.centerY" />
+          <text class="node-label" :data-node-id="label.id"
+            :class="{ 'major-label': label.node!.type === 'Family' || label.node!.type === 'Subfamily',
+              'label-inside': label.centerX === label.node!.x && label.centerY === label.node!.y }"
+            :x="label.centerX" :y="label.centerY" dominant-baseline="central" text-anchor="middle"
+          >{{ label.text }}</text>
+        </g>
+        <text v-for="label in labels.edges" :key="`edge-${label.id}`"
+          class="edge-label" :class="{ 'label-active': label.active, 'label-muted': active && !label.active }"
+          :x="label.centerX" :y="label.centerY" dominant-baseline="central" text-anchor="middle"
+        >{{ label.text }}</text>
       </g>
     </svg>
   </div>

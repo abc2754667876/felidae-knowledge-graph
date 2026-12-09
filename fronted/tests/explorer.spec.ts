@@ -113,7 +113,7 @@ test('空白处拖动画布，节点拖动不改变相机或打开面板', async
   await page.mouse.move(100, 80, { steps: 5 })
   await page.mouse.up()
   await expect(camera(page)).not.toHaveAttribute('transform', initial!)
-  const node = page.locator('.node-genus')
+  const node = page.locator('.graph-node.node-genus')
   const original = await node.getAttribute('transform')
   const dot = await node.locator('.node-dot').boundingBox()
   const beforeDrag = await camera(page).getAttribute('transform')
@@ -129,13 +129,13 @@ test('空白处拖动画布，节点拖动不改变相机或打开面板', async
 
 test('悬停与键盘聚焦高亮节点及直接关联，移出恢复', async ({ page }) => {
   await ready(page)
-  const node = page.locator('.node-genus')
+  const node = page.locator('.graph-node.node-genus')
   await node.locator('.node-dot').hover()
   await expect(node).toHaveClass(/node-active/)
   await expect(page.locator('.edge-active')).toHaveCount(3)
-  await expect(page.locator('.node-muted')).toHaveCount(1)
+  await expect(page.locator('.graph-node.node-muted')).toHaveCount(1)
   await page.mouse.move(10, 10)
-  await expect(page.locator('.node-muted, .edge-active')).toHaveCount(0)
+  await expect(page.locator('.graph-node.node-muted, .edge-active')).toHaveCount(0)
   await node.focus()
   await expect(node).toHaveClass(/node-active/)
 })
@@ -185,7 +185,7 @@ test('双指捏合缩放后可继续单指平移', async ({ page }) => {
 
 test('关系文字仅在悬停、选择或放大时显示，选择不改变布局', async ({ page }) => {
   await ready(page)
-  const node = page.locator('.node-genus')
+  const node = page.locator('.graph-node.node-genus')
   const transforms = await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))
   await node.locator('.node-dot').hover()
   await expect(page.locator('.edge-label')).toHaveCount(3)
@@ -219,3 +219,61 @@ test('刷新布局坐标保持一致，初始画面有四周安全留白', async
   await expect(page.locator('.graph-node')).toHaveCount(5)
   expect(await coords()).toEqual(original)
 })
+
+
+test('节点及关系文字的屏幕尺寸不随缩放变化', async ({ page }) => {
+  await ready(page)
+  await page.locator('.graph-node.node-genus').locator('.node-dot').click()
+  await page.mouse.move(10, 10)
+  const label = page.locator('.node-label[data-node-id="genus:panthera"]')
+  const beforeNode = await label.boundingBox()
+  const edge = page.locator('.edge-label').first()
+  const beforeEdge = await edge.boundingBox()
+  await page.locator('.graph-surface').focus()
+  await page.keyboard.press('+')
+  const afterNode = await label.boundingBox()
+  const afterEdge = await edge.boundingBox()
+  expect(afterNode!.width).toBeCloseTo(beforeNode!.width, 1)
+  expect(afterNode!.height).toBeCloseTo(beforeNode!.height, 1)
+  expect(afterEdge!.width).toBeCloseTo(beforeEdge!.width, 1)
+  expect(afterEdge!.height).toBeCloseTo(beforeEdge!.height, 1)
+  await page.keyboard.press('-')
+  await page.keyboard.press('-')
+  const smaller = await label.boundingBox()
+  expect(smaller!.width).toBeCloseTo(beforeNode!.width, 1)
+  expect(smaller!.height).toBeCloseTo(beforeNode!.height, 1)
+})
+
+for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+  test(`密集物种群标签不重叠，屏幕 ${viewport.width}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    const dense = structuredClone(taxonomy)
+    dense.items[0]!.children[0]!.children[0]!.children = Array.from({ length: 24 }, (_, i) => ({
+      ...tiger, id: `dense:${i}`, displayName: ['扁头豹猫', '锈斑豹猫', '婆罗洲金猫', '异他豹猫', '渔猫', '豹猫'][i % 6]! + i, children: [],
+    }))
+    await page.route('**/api/v1/taxonomy', (route) => route.fulfill({ json: { data: dense } }))
+    await page.goto('/')
+    await expect(page.locator('.graph-node')).toHaveCount(27)
+    const assertNoOverlap = async () => {
+      const boxes = await page.locator('.node-label, .edge-label').evaluateAll((els) => els.map((el) => {
+        const box = el.getBoundingClientRect()
+        return { x: box.x, y: box.y, right: box.right, bottom: box.bottom, text: el.textContent }
+      }))
+      expect(boxes.length).toBeGreaterThan(10)
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i]!, b = boxes[j]!
+        expect(a.x < b.right && a.right > b.x && a.y < b.bottom && a.bottom > b.y, `${a.text} / ${b.text}`).toBe(false)
+      }
+    }
+    await assertNoOverlap()
+    await page.locator('.graph-surface').focus()
+    await page.keyboard.press('+')
+    await page.keyboard.press('+')
+    await page.keyboard.press('+')
+    await assertNoOverlap()
+    const node = page.getByLabel('扁头豹猫0，物种', { exact: true })
+    await node.focus()
+    await expect(page.locator('.node-label[data-node-id="dense:0"]')).toBeVisible()
+    await assertNoOverlap()
+  })
+}
