@@ -37,7 +37,7 @@ async function loadGraph() {
 onMounted(() => {
   minimumDurationTimer = setTimeout(() => {
     minimumDurationElapsed.value = true
-  }, 1500)
+  }, 3000)
   void loadGraph()
   window.addEventListener('online', loadGraph)
 })

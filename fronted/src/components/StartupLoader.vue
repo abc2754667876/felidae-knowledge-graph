@@ -24,7 +24,7 @@ import logoUrl from '../assets/icons/logo.svg'
 
 .startup-logo {
   position: relative;
-  width: clamp(80px, 8vw, 112px);
+  width: clamp(120px, 12vw, 168px);
   aspect-ratio: 934.731 / 1000;
 }
 
@@ -57,7 +57,7 @@ import logoUrl from '../assets/icons/logo.svg'
     #fff 58%,
     rgb(255 255 255 / .2) 78%,
     rgb(255 255 255 / 0));
-  filter: blur(3.5px);
+  filter: blur(16px);
   transform: rotate(45deg);
   animation: logo-shimmer 2.15s cubic-bezier(.77, 0, .175, 1) infinite both;
 }
@@ -77,7 +77,7 @@ import logoUrl from '../assets/icons/logo.svg'
 
 @keyframes logo-glow {
   0%, 22%, 92%, 100% { opacity: .06; }
-  42% { opacity: .24; }
+  42% { opacity: .16; }
 }
 
 .startup-loader-leave-active { transition: opacity 300ms ease; }
