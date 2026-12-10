@@ -7,10 +7,23 @@ const world = (node: PositionedNode) => new Vector3(node.x, -node.y, node.z)
 const orientation = (p: Pose) => new Quaternion().setFromEuler(new Euler(p.pitch, p.yaw, 0, 'YXZ'))
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const orbitRadiansPerMs = MathUtils.degToRad(1.2) / 1000
+
+function randomOrbitAxis(pitch: number) {
+  // A tilted axis gives a spatial orbit. Limit tilt near the poles so the
+  // upright camera can follow a full revolution without flipping.
+  const tiltLimit = Math.min(MathUtils.degToRad(18), Math.max(0, (1.48 - Math.abs(pitch)) / 2))
+  const axis = new Vector3().setFromSphericalCoords(1, Math.random() * tiltLimit, Math.random() * 2 * Math.PI)
+  return Math.random() < .5 ? axis.negate() : axis
+}
+
 export class GraphCamera {
   readonly lens = new PerspectiveCamera(44, 1, 1, 100000)
   private pose: Pose = { center: new Vector3(), distance: 800, yaw: 0, pitch: 0 }
   private goal?: Pose
+  private orbitAxis?: Vector3
+  private orbiting = false
+  private readonly orbitOffset = new Vector3()
   private frame?: number
   private lastTime = 0
   private motionTime = 0
@@ -26,7 +39,8 @@ export class GraphCamera {
   focus = 800
   speed = 0
 
-  constructor(private refresh: () => void, private play: (sound: Sound) => void, private stop: () => void) {}
+  constructor(private refresh: () => void, private play: (sound: Sound) => void, private stop: () => void,
+    private onViewChange: () => void) {}
 
   resize(width: number, height: number, inset: number) {
     this.height = height
@@ -80,7 +94,7 @@ export class GraphCamera {
   }
 
   zoomBy(factor: number, x = this.cx, y = this.cy, anchor?: PositionedNode, nodes: PositionedNode[] = []) {
-    if (factor <= 0 || !Number.isFinite(factor)) return
+    if (factor === 1 || factor <= 0 || !Number.isFinite(factor)) return
     const base = this.goal ?? this.pose
     const center = base.center.clone()
     let distance = base.distance
@@ -128,6 +142,7 @@ export class GraphCamera {
   }
 
   drag(node: PositionedNode, dx: number, dy: number) {
+    this.onViewChange()
     const delta = this.offset(dx, dy, this.project(node).depth, this.pose)
     node.x += delta.x
     node.y -= delta.y
@@ -146,7 +161,28 @@ export class GraphCamera {
     this.move({ ...this.pose, center: world(node), distance: Math.max(150, this.focal / 2.4, node.radius * 9) })
   }
 
+  startIdleOrbit() {
+    if (!this.subjects.length || reduced()) return
+    this.orbitAxis ??= randomOrbitAxis(this.pose.pitch)
+    this.orbiting = true
+    this.schedule()
+  }
+
+  pauseIdleOrbit() {
+    this.orbiting = false
+  }
+
+  stopIdleOrbit() {
+    this.pauseIdleOrbit()
+    this.orbitAxis = undefined
+  }
+
+  interruptMove() {
+    if (this.goal) this.cancel()
+  }
+
   cancel() {
+    this.pauseIdleOrbit()
     if (this.frame !== undefined) cancelAnimationFrame(this.frame)
     if (this.goal) this.stop()
     this.frame = undefined
@@ -158,10 +194,10 @@ export class GraphCamera {
     const p = this.pose
     if (p.center.equals(target.center) && p.distance === target.distance &&
         p.yaw === target.yaw && p.pitch === target.pitch) {
-      this.cancel()
-      this.update()
+      this.interruptMove()
       return
     }
+    this.onViewChange()
     this.sound = target.distance === p.distance ? 'move' : 'zoom'
     if (!animate || reduced()) {
       this.cancel()
@@ -206,6 +242,11 @@ export class GraphCamera {
         p.yaw = MathUtils.lerp(p.yaw, goal.yaw, blend)
         this.play(this.sound)
       }
+    } else if (this.orbiting && this.orbitAxis) {
+      const offset = this.orbitOffset.setFromSphericalCoords(1, Math.PI / 2 + p.pitch, p.yaw)
+      offset.applyAxisAngle(this.orbitAxis, orbitRadiansPerMs * dt)
+      p.yaw = Math.atan2(offset.x, offset.z)
+      p.pitch = Math.atan2(-offset.y, Math.hypot(offset.x, offset.z))
     }
     this.update(dt)
     this.lastTime = time
@@ -244,7 +285,7 @@ export class GraphCamera {
     const smooth = !reduced() && Math.abs(target - this.focus) > .1
     this.focus = smooth ? MathUtils.lerp(this.focus, target, 1 - Math.exp(-dt / 80)) : target
     this.refresh()
-    if (this.goal || smooth) this.schedule()
+    if (this.goal || this.orbiting || smooth) this.schedule()
   }
 }
 

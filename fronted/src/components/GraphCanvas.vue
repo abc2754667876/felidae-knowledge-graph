@@ -6,6 +6,7 @@ import fitIcon from '../assets/icons/viewfinder.svg'
 import tagIcon from '../assets/icons/tag.svg'
 import tagSlashIcon from '../assets/icons/tag.slash.svg'
 import { createGraphAudio } from '../lib/graphAudio'
+import { useIdleOrbit } from '../lib/useIdleOrbit'
 import { GraphCamera } from '../lib/graphCamera'
 import { createRenderer } from '../lib/graphRenderer'
 import { projectScene, edgePath } from '../lib/graphScene'
@@ -18,7 +19,7 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; theme: string; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean] }>()
@@ -31,7 +32,8 @@ const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound
 const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
 const revision = ref(0)
-const rig = new GraphCamera(() => revision.value++, playInteractionSound, stopInteractionSound)
+const rig: GraphCamera = new GraphCamera(() => revision.value++, playInteractionSound, stopInteractionSound, () => resetIdleOrbit())
+const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0)
 function restoreRenderer() {
   renderer.value = createRenderer(canvas.value!)
 }
@@ -227,7 +229,7 @@ function pointerDown(event: PointerEvent, node?: PositionedNode) {
   const rotate = event.shiftKey || event.button === 2
   if (event.button !== 0 && !rotate) return
   emit('interact')
-  rig.cancel()
+  rig.interruptMove()
   const capture = event.currentTarget as Element
   capture.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
@@ -274,7 +276,7 @@ function pointerMove(event: PointerEvent) {
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
-  if (event.type !== 'pointerup') rig.cancel()
+  if (event.type !== 'pointerup') rig.interruptMove()
   if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.rotate && !gesture.moved) {
     selected.value = gesture.node?.id === selected.value ? undefined : gesture.node?.id
   }
@@ -286,7 +288,7 @@ function pointerUp(event: PointerEvent) {
     gesture.x = remaining.x
     gesture.y = remaining.y
     gesture.moved = true
-    rig.cancel()
+    rig.interruptMove()
   }
   if (!pointers.size) {
     gesture = undefined
