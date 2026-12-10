@@ -80,3 +80,33 @@ for (const input of ['button', 'keyboard'] as const) {
     await page.mouse.up()
   })
 }
+
+test('侧栏打开和关闭分别播放一次音效，切换物种不重复播放', async ({ page }) => {
+  await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [{
+    id: 'family:felidae', rank: 'family', displayName: '猫科', children: [
+      { id: 'species:tiger', rank: 'species', displayName: '虎', children: [] },
+      { id: 'species:leopard', rank: 'species', displayName: '豹', children: [] },
+    ],
+  }] } } }))
+  await page.route('**/api/v1/species/**', route => route.fulfill({ status: 503 }))
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0)
+  const starts = () => page.evaluate(() => window.graphAudioDiagnostics?.starts ?? 0)
+  expect(await starts()).toBe(0)
+  const tiger = page.getByLabel('虎，物种', { exact: true })
+  await tiger.press('Enter')
+  await expect(page.getByRole('complementary')).toBeVisible()
+  await expect.poll(starts).toBe(1)
+  await expect.poll(() => page.evaluate(() => window.graphAudioDiagnostics.peak)).toBeGreaterThan(0.005)
+  await page.getByLabel('豹，物种', { exact: true }).press('Enter')
+  await expect(page.getByRole('heading', { name: '豹', exact: true })).toBeVisible()
+  expect(await starts()).toBe(1)
+  await page.getByRole('button', { name: '关闭物种详情' }).click()
+  await expect.poll(starts).toBe(2)
+  await expect(page.getByRole('complementary')).toHaveCount(0)
+  await tiger.press('Enter')
+  await expect.poll(starts).toBe(3)
+  await tiger.press('Escape')
+  await expect.poll(starts).toBe(4)
+  await expect(page.getByRole('complementary')).toHaveCount(0)
+})

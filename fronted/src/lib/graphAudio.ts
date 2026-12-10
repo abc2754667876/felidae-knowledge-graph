@@ -1,13 +1,16 @@
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
 import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
+import menuAppearSoundUrl from '../assets/sound_effects/menu_appear.ogg'
+import menuDisappearSoundUrl from '../assets/sound_effects/menu_disappear.ogg'
 
 export function createGraphAudio() {
   type InteractionSound = 'zoom' | 'move'
-  type SoundKind = InteractionSound | 'modeToggle'
-  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl }
+  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear'
+  type SoundKind = InteractionSound | SingleSound
+  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl }
   // 音效音量：0 为静音，1 为原始音量。
-  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16 }
+  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16 }
   // 每次重复的周期，单位为秒；短音效会补静音到该长度。
   const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
   const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
@@ -42,7 +45,7 @@ export function createGraphAudio() {
       })
       .then((data) => context.decodeAudioData(data))
       .then((buffer) => {
-        if (kind === 'modeToggle') return buffer
+        if (kind !== 'zoom' && kind !== 'move') return buffer
         // loopEnd cannot extend an audio file: pad the buffer for longer periods.
         const loop = context.createBuffer(buffer.numberOfChannels,
           Math.max(1, Math.round(soundRepeatInterval[kind] * buffer.sampleRate)), buffer.sampleRate)
@@ -133,15 +136,15 @@ export function createGraphAudio() {
     soundTimer = setTimeout(stopInteractionSound, 160)
   }
 
-  async function playModeToggleSound() {
+  async function playSingleSound(kind: SingleSound) {
     try {
       const context = getAudioContext()
-      const [buffer] = await Promise.all([loadSound('modeToggle'), context.resume()])
+      const [buffer] = await Promise.all([loadSound(kind), context.resume()])
       if (context !== audioContext || document.hidden) return
       const source = context.createBufferSource()
       source.buffer = buffer
       const gain = context.createGain()
-      gain.gain.value = soundVolume.modeToggle
+      gain.gain.value = soundVolume[kind]
       source.connect(gain)
       gain.connect(context.destination)
       source.onended = () => {
@@ -150,11 +153,13 @@ export function createGraphAudio() {
       }
       source.start()
     } catch {
-      // 音效加载或播放失败不影响模式切换。
+      // 音效加载或播放失败不影响界面操作。
     }
   }
   return {
-    loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound,
+    loadSound, unlockInteractionAudio, closeAudioOutput,
+    playModeToggleSound: () => playSingleSound('modeToggle'),
+    playSidebarSound: (open: boolean) => playSingleSound(open ? 'menuAppear' : 'menuDisappear'),
     playInteractionSound, stopInteractionSound,
     stopMove() {
       if (activeSound === 'move') stopInteractionSound()

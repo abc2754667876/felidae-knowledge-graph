@@ -27,7 +27,7 @@ const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
 const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
-const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound,
+const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound,
   playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
 const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
@@ -53,7 +53,10 @@ const backgroundSpeciesId = computed(() => {
   return selectedSpeciesId.value ?? hoveredSpecies?.id
 })
 watch(backgroundSpeciesId, id => emit('background-species', id), { immediate: true })
-watch(selectedSpeciesId, id => emit('selected-species', id), { immediate: true })
+watch(selectedSpeciesId, (id, previousId) => {
+  emit('selected-species', id)
+  if (!!id !== !!previousId) void playSidebarSound(!!id)
+}, { immediate: true })
 function enterNode(node: PositionedNode) {
   hovered.value = node.id
   pointerHoveredId.value = node.id
@@ -337,7 +340,7 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  void Promise.allSettled((['zoom', 'move', 'modeToggle'] as const).map(async (kind) => loadSound(kind)))
+  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear'] as const).map(async (kind) => loadSound(kind)))
     .then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
