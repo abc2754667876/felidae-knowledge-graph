@@ -4,6 +4,7 @@ import { createBackgroundMusic } from './lib/backgroundMusic'
 
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
+import SpeciesSidebar from './components/SpeciesSidebar.vue'
 import logo from './assets/icons/logo.svg'
 import sunIcon from './assets/icons/sun.max.fill.svg'
 import moonIcon from './assets/icons/moon.fill.svg'
@@ -89,6 +90,11 @@ onBeforeUnmount(() => {
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" />
+    <Transition name="species-sidebar">
+      <SpeciesSidebar v-if="selectedSpeciesId" :species-id="selectedSpeciesId"
+        :label="graph.nodes.find(node => node.id === selectedSpeciesId)?.label"
+        @close="graphCanvas?.clearSelection()" />
+    </Transition>
     <div
       class="titlebar-reveal"
       :class="{ 'is-visible': showHeader }"

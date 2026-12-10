@@ -1,0 +1,172 @@
+<script setup lang="ts">
+import { computed, reactive, ref, watch } from 'vue'
+import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, type SpeciesReportedStatus } from '../lib/api'
+import SpeciesGallery from './SpeciesGallery.vue'
+const props = defineProps<{ speciesId: string; label?: string }>()
+const emit = defineEmits<{ close: [] }>()
+function resource<T>() {
+  return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
+}
+const detail = resource<SpeciesDetail>(), regions = resource<Page<Distribution>>()
+const status = resource<SpeciesReportedStatus>(), evidence = resource<Page<Evidence>>()
+const sourcesOpen = ref(false), predicate = ref(''), regionPage = ref(1), evidencePage = ref(1)
+const predicates: Record<string, string> = {
+  scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
+  isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
+  typeLocality: '模式产地', typeLocalityPoint: '模式产地坐标', taxonomyFlagged: '分类待核标记',
+  taxonomyNotes: '分类备注', subspeciesRaw: '亚种原文', CHILD_OF: '分类关系',
+  REPORTED_IN: '报告分布', reportedConservationStatus: '转引保护状态',
+}
+const statusLabels: Record<string, string> = { EX: '灭绝', EW: '野外灭绝', CR: '极危', EN: '濒危', VU: '易危', NT: '近危', LC: '无危', DD: '数据缺乏', NE: '未评估' }
+const species = computed(() => detail.data)
+const reportedStatus = computed(() => status.data?.reportedStatus)
+const title = computed(() => species.value?.displayName || props.label || '物种详情')
+let controller: AbortController
+let evidenceController: AbortController | undefined
+async function request<T>(state: { data: T | undefined; loading: boolean; error: string }, path: string, signal: AbortSignal, append = false) {
+  state.loading = true
+  state.error = ''
+  try {
+    const data = await api<T>(path, signal)
+    if (signal.aborted) return
+    if (append && state.data) {
+      const previous = state.data as unknown as Page<unknown>, next = data as Page<unknown>
+      state.data = { ...next, items: [...previous.items, ...next.items] } as T
+    } else state.data = data
+  } catch (error) {
+    if (!signal.aborted) state.error = error instanceof Error ? error.message : '加载失败，请重试。'
+  } finally { if (!signal.aborted) state.loading = false }
+}
+const path = () => `/species/${idPath(props.speciesId)}`
+const loadDetail = () => request(detail, path(), controller.signal)
+const loadStatus = () => request(status, `${path()}/reported-status`, controller.signal)
+async function loadRegions(more = false) {
+  const next = more ? regionPage.value + 1 : 1
+  const signal = controller.signal
+  await request(regions, `${path()}/regions?page=${next}&pageSize=100`, signal, more)
+  if (!regions.error && !signal.aborted) regionPage.value = next
+}
+function loadEvidence(more = false) {
+  evidenceController?.abort()
+  evidenceController = new AbortController()
+  const next = more ? evidencePage.value + 1 : 1
+  const query = new URLSearchParams({ page: String(next), pageSize: '20' })
+  if (predicate.value) query.set('predicate', predicate.value)
+  const signal = evidenceController.signal
+  return request(evidence, `${path()}/evidence?${query}`, signal, more).then(() => {
+    if (!signal.aborted && !evidence.error) evidencePage.value = next
+  })
+}
+watch(() => props.speciesId, (_, __, onCleanup) => {
+  const current = new AbortController()
+  controller = current
+  onCleanup(() => { current.abort(); evidenceController?.abort() })
+  for (const state of [detail, regions, status, evidence]) {
+    state.data = undefined; state.error = ''; state.loading = false
+  }
+  sourcesOpen.value = false
+  predicate.value = ''
+  regionPage.value = evidencePage.value = 1
+  void Promise.allSettled([loadDetail(), loadRegions(), loadStatus()])
+}, { immediate: true, flush: 'sync' })
+watch([sourcesOpen, predicate], ([open]) => {
+  if (!open) { evidenceController?.abort(); evidence.loading = false; return }
+  evidence.data = undefined
+  void loadEvidence()
+})
+function factValue(item: Evidence) {
+  return item.valueString ?? (item.valueBoolean == null ? undefined : item.valueBoolean ? '是' : '否') ?? item.objectId ?? item.rawValue ?? '未提供事实值'
+}
+</script>
+<template>
+  <aside class="species-sidebar" aria-labelledby="species-title" @keydown.esc.stop.prevent="emit('close')">
+    <header class="species-sidebar-header">
+      <span class="sidebar-eyebrow">物种档案 <span>SPECIES</span></span>
+      <button type="button" class="sidebar-close" aria-label="关闭物种详情" @click="emit('close')">×</button>
+    </header>
+    <div class="species-sidebar-content">
+      <div class="species-heading">
+        <h1 id="species-title">{{ title }}</h1>
+        <p v-if="species" class="species-latin">{{ species.scientificName }}</p>
+        <p v-if="species?.nameEn" class="sidebar-muted">{{ species.nameEn }}</p>
+      </div>
+      <SpeciesGallery :species-id="speciesId" :label="title" />
+      <section aria-label="基本信息" :aria-busy="detail.loading">
+        <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
+        <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>
+        <template v-if="species">
+          <div class="species-badges">
+            <span v-if="species.isDomestic != null">{{ species.isDomestic ? '家养物种' : '野生物种' }}</span>
+            <span v-if="species.isExtinct">已灭绝</span><span v-if="species.taxonomyFlagged">分类待核</span>
+          </div>
+          <h2>分类与命名</h2>
+          <p class="taxonomy-path">{{ species.taxonomyPath.map(taxon => taxon.displayName).join(' › ') || '暂无分类路径' }}</p>
+          <dl class="species-facts">
+            <dt>中文名</dt><dd>{{ species.nameZh || '暂无记录' }}</dd>
+            <dt>别名</dt><dd>{{ species.aliases?.join('、') || '暂无记录' }}</dd>
+            <dt>命名人</dt><dd>{{ species.authority || '暂无记录' }}</dd>
+            <dt>命名年份</dt><dd>{{ species.authorityYear || '暂无记录' }}</dd>
+            <dt>模式产地</dt><dd>{{ species.typeLocality || '暂无记录' }}</dd>
+            <template v-if="species.typeLocalityPoint"><dt>产地坐标</dt><dd>{{ species.typeLocalityPoint.latitude }}°, {{ species.typeLocalityPoint.longitude }}°</dd></template>
+            <dt>分类版本</dt><dd>{{ species.taxonomyVersion }}</dd>
+          </dl>
+          <h3>分类备注</h3><p class="species-prose">{{ species.taxonomyNotes || '暂无记录' }}</p>
+          <h3>亚种原文</h3><p class="species-prose">{{ species.subspeciesRaw || '暂无记录' }}</p>
+        </template>
+      </section>
+      <section aria-label="报告分布" :aria-busy="regions.loading">
+        <h2>报告分布 <span v-if="regions.data" class="sidebar-count">{{ regions.data.page.total }}</span></h2>
+        <p class="sidebar-muted">区分报告记录与不确定记录。</p>
+        <div v-if="regions.data?.items.length" class="region-list">
+          <span v-for="region in regions.data.items" :key="`${region.id}:${region.presenceQualifier}`" class="region-chip" :class="{ uncertain: region.presenceQualifier === 'uncertain' }">
+            {{ region.displayName }}<small>{{ region.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</small>
+          </span>
+        </div>
+        <p v-else-if="regions.data" class="sidebar-muted">暂无报告分布记录</p>
+        <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
+        <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
+        <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" type="button" class="sidebar-text-button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
+      </section>
+      <section aria-label="MDD 转引保护状态" :aria-busy="status.loading">
+        <h2>MDD 转引保护状态</h2><p class="sidebar-muted">以下为 MDD 转引的来源记录。</p>
+        <p v-if="status.loading" class="sidebar-muted">正在加载保护状态…</p>
+        <p v-if="status.error" class="sidebar-error" role="alert">{{ status.error }} <button type="button" @click="loadStatus">重试状态</button></p>
+        <template v-if="reportedStatus">
+          <p class="reported-status"><strong>{{ reportedStatus.code || '未提供代码' }}</strong> {{ statusLabels[reportedStatus.code || ''] || reportedStatus.rawValue }}</p>
+          <dl class="species-facts">
+            <dt>原始记录</dt><dd>{{ reportedStatus.rawValue || '暂无记录' }}</dd>
+            <dt>学名限定</dt><dd>{{ reportedStatus.asName || '未限定' }}</dd>
+            <dt>来源学名</dt><dd>{{ reportedStatus.taxonNameAtSource || '暂无记录' }}</dd>
+            <dt>来源快照</dt><dd>{{ reportedStatus.sourceSnapshot || '暂无记录' }}</dd>
+            <dt>来源版本</dt><dd>{{ reportedStatus.sourceVersion || '暂无记录' }}</dd>
+          </dl>
+        </template>
+        <p v-else-if="status.data" class="sidebar-muted">暂无转引保护状态记录</p>
+      </section>
+      <section class="species-sources" aria-label="事实来源">
+        <button type="button" class="sources-toggle" :aria-expanded="sourcesOpen" aria-controls="species-evidence" @click="sourcesOpen = !sourcesOpen"><span>查看来源与事实证据</span><span aria-hidden="true">{{ sourcesOpen ? '−' : '+' }}</span></button>
+        <div v-if="sourcesOpen" id="species-evidence" :aria-busy="evidence.loading">
+          <label class="evidence-filter">筛选字段<select v-model="predicate"><option value="">全部字段</option><option v-for="(label, key) in predicates" :key="key" :value="key">{{ label }}</option></select></label>
+          <article v-for="item in evidence.data?.items" :key="item.statementId" class="evidence-card">
+            <h3>{{ predicates[item.predicate] || item.predicate }}</h3><p class="species-prose">{{ factValue(item) }}</p>
+            <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer">{{ item.sourceName || item.sourceId }} ↗</a>
+            <p v-else>{{ item.sourceName || item.sourceId }}</p>
+            <p v-if="item.citation" class="sidebar-muted species-prose">{{ item.citation }}</p>
+            <dl class="species-facts">
+              <dt>来源记录</dt><dd>{{ item.sourceRecordId }}</dd><dt>发布版本</dt><dd>{{ item.sourceVersion || item.releaseId }}</dd>
+              <template v-if="item.asName"><dt>学名限定</dt><dd>{{ item.asName }}</dd></template>
+              <template v-if="item.taxonNameAtSource"><dt>来源学名</dt><dd>{{ item.taxonNameAtSource }}</dd></template>
+              <template v-if="item.sourceSnapshot"><dt>来源快照</dt><dd>{{ item.sourceSnapshot }}</dd></template>
+              <template v-if="item.presenceQualifier"><dt>分布限定</dt><dd>{{ item.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</dd></template>
+              <template v-if="item.license"><dt>许可</dt><dd>{{ item.license }}</dd></template>
+            </dl>
+          </article>
+          <p v-if="evidence.loading" class="sidebar-muted">正在加载证据…</p>
+          <p v-if="evidence.error" class="sidebar-error" role="alert">{{ evidence.error }} <button type="button" @click="loadEvidence(!!evidence.data)">重试来源</button></p>
+          <p v-if="evidence.data && !evidence.data.items.length" class="sidebar-muted">暂无该字段的来源证据</p>
+          <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error" type="button" class="sidebar-text-button" :disabled="evidence.loading" @click="loadEvidence(true)">加载更多证据</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+</template>

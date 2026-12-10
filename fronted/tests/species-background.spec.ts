@@ -119,10 +119,12 @@ test('选中物种固定原图，移出和悬停其他节点均不切换，取�
   await page.mouse.move(5, 5)
   await page.waitForTimeout(500)
   await expect(page.locator('.species-photo img')).toHaveAttribute('src', src!)
-  await node(page, '豹').locator('.node-dot').hover()
+  // The new inspector can cover this fixture node; exercise the hover state directly.
+  await node(page, '豹').dispatchEvent('mouseenter')
   await page.waitForTimeout(300)
   await expect(page.locator('.species-photo img')).toHaveAttribute('src', src!)
   expect(requests).toBe(1)
+  await node(page, '豹').dispatchEvent('mouseleave')
   await page.mouse.move(5, 5)
   await page.locator('.graph-surface').press('Escape')
   await expect(page.locator('.species-photo')).toHaveCount(0)

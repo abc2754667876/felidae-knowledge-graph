@@ -21,6 +21,11 @@ export interface Species extends Taxon {
   isExtinct: boolean | null
 }
 export interface SpeciesDetail extends Species {
+  aliases: string[]
+  taxonomyNotes: string | null
+  subspeciesRaw: string | null
+  taxonomyFlagged: boolean | null
+  typeLocalityPoint: { longitude: number; latitude: number } | null
   authority: string | null
   authorityYear: string | null
   typeLocality: string | null
@@ -55,22 +60,46 @@ export interface Graph {
   centerId?: string
   truncated?: boolean
 }
-export interface Evidence {
+export interface SourceEvidence {
   statementId: string
   sourceRecordId: string
   releaseId: string
   sourceId: string
-  predicate: string
   sourceName: string | null
   sourceUrl: string | null
   citation: string | null
   license: string | null
 }
-export interface ReportedStatus {
-  code: string
-  rawValue: string
+export interface Evidence extends SourceEvidence {
+  predicate: string
+  valueKind: string
+  valueString: string | null
+  valueBoolean: boolean | null
+  objectId: string | null
+  rawValue: string | null
+  taxonNameAtSource: string | null
   asName: string | null
   sourceSnapshot: string | null
+  presenceQualifier: string | null
+  sourceVersion: string | null
+  reportedCode: string | null
+}
+export interface Distribution extends Region {
+  presenceQualifier: 'reported' | 'uncertain'
+  evidence: SourceEvidence[]
+}
+export interface SpeciesReportedStatus {
+  speciesId: string
+  reportedStatus: ReportedStatus | null
+}
+export interface ReportedStatus {
+  evidence: SourceEvidence[]
+  code: string | null
+  rawValue: string | null
+  asName: string | null
+  sourceSnapshot: string | null
+  taxonNameAtSource: string | null
+  sourceVersion: string | null
 }
 
 export const typeLabels: Record<NodeType, string> = {

@@ -12,7 +12,7 @@ async function validateImage(blob: Blob) {
   }
 }
 
-export function createSpeciesPhotoCache() {
+function createPhotoCache() {
   const controller = new AbortController()
   const pending = new Map<string, Promise<Blob>>()
 
@@ -61,5 +61,26 @@ export function createSpeciesPhotoCache() {
       return request
     },
     dispose() { controller.abort() },
+  }
+}
+
+// The graph background and inspector can request the same photo at once.
+// Share in-flight work and keep it alive while either surface is mounted.
+let sharedCache: ReturnType<typeof createPhotoCache> | undefined
+let consumers = 0
+export function createSpeciesPhotoCache() {
+  const cache = sharedCache ??= createPhotoCache()
+  consumers++
+  let disposed = false
+  return {
+    load: cache.load,
+    dispose() {
+      if (disposed) return
+      disposed = true
+      if (--consumers === 0) {
+        cache.dispose()
+        sharedCache = undefined
+      }
+    },
   }
 }

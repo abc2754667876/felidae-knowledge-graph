@@ -374,7 +374,11 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', visibilityChanged)
   cancelInteraction()
 })
-defineExpose({ focusNode, fit, zoomBy, playModeToggleSound })
+function clearSelection() {
+  selected.value = undefined
+  surface.value?.focus({ preventScroll: true })
+}
+defineExpose({ focusNode, fit, zoomBy, playModeToggleSound, clearSelection })
 </script>
 
 <template>

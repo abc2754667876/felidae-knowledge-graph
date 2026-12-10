@@ -1,0 +1,121 @@
+import { test, expect, type Page } from '@playwright/test'
+
+const tiger = 'mdd:1005982', leopard = 'mdd:1006019'
+const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6XcAAAAASUVORK5CYII=', 'base64')
+const taxon = (id: string, name: string) => ({ id, rank: 'species', displayName: name, scientificName: id === tiger ? 'Panthera tigris' : 'Panthera pardus', children: [] })
+const details = (id: string) => ({ ...taxon(id, id === tiger ? '虎' : '豹'), nameZh: id === tiger ? '虎' : '豹', nameEn: 'Tiger', aliases: ['老虎'], authority: 'Linnaeus', authorityYear: '1758', typeLocality: 'Asia', taxonomyPath: [{ displayName: '猫科' }, { displayName: '豹属' }], taxonomyVersion: 'MDD-2.5', taxonomyNotes: '分类备注原文', subspeciesRaw: '亚种原文内容', isDomestic: false, isExtinct: false })
+const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
+async function setup(page: Page, override?: (url: URL) => object | undefined) {
+  const calls: string[] = []
+  await page.route('**/api/v1/**', async route => {
+    const url = new URL(route.request().url())
+    if (url.pathname.includes('/species/')) calls.push(url.pathname + url.search)
+    const custom = override?.(url)
+    if (custom) return route.fulfill({ json: { data: custom } })
+    if (url.pathname.endsWith('/taxonomy')) return route.fulfill({ json: { data: { items: [{ id: 'family:felidae', rank: 'family', displayName: '猫科', children: [taxon(tiger, '虎'), taxon(leopard, '豹')] }] } } })
+    if (url.pathname.endsWith('/regions')) return route.fulfill({ json: { data: pageData([{ id: 'CN', displayName: '中国', presenceQualifier: 'reported' }, { id: 'XX', displayName: '待确认地区', presenceQualifier: 'uncertain' }]) } })
+    if (url.pathname.endsWith('/reported-status')) return route.fulfill({ json: { data: { reportedStatus: { code: 'EN', rawValue: 'Endangered', asName: '旧学名限定', taxonNameAtSource: '来源旧学名', sourceSnapshot: 'MDD 快照', sourceVersion: '2.5' } } } })
+    if (url.pathname.endsWith('/evidence')) return route.fulfill({ json: { data: pageData([{ statementId: 's1', predicate: url.searchParams.get('predicate') || 'scientificName', valueString: 'Panthera tigris', sourceName: 'MDD', sourceId: 'mdd', sourceRecordId: 'record:1', releaseId: 'mdd:2.5', sourceUrl: 'https://example.com/source', citation: '来源引文', license: 'CC BY' }]) } })
+    if (url.pathname.includes('/species/')) return route.fulfill({ json: { data: details(decodeURIComponent(url.pathname.split('/').at(-1)!)) } })
+    return route.abort()
+  })
+  await page.route('https://felidae.oss-cn-beijing.aliyuncs.com/**', route => route.fulfill({ body: image, contentType: 'image/png', headers: { 'Access-Control-Allow-Origin': '*' } }))
+  await page.route('**/sounds/bgm1.mp3', route => route.abort())
+  await page.goto('/')
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  await expect(page.locator('.graph-node')).toHaveCount(3)
+  return calls
+}
+const select = (page: Page, name = '虎') => page.getByLabel(`${name}，物种`, { exact: true }).press('Enter')
+
+test('点击首屏仅三个接口，浮层保留图谱尺寸，来源按需筛选，关闭和重新打开', async ({ page }) => {
+  const calls = await setup(page)
+  const graphBox = await page.locator('.graph-surface').boundingBox()
+  await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').click()
+  const sidebar = page.getByRole('complementary')
+  await expect(sidebar).toHaveClass(/species-sidebar-enter-active/)
+  await expect(sidebar.getByRole('heading', { name: '虎', exact: true })).toBeVisible()
+  await expect(sidebar).toContainText('旧学名限定')
+  await expect(sidebar).toContainText('亚种原文内容')
+  await expect(sidebar.locator('.region-chip.uncertain')).toContainText('不确定')
+  expect(calls).toHaveLength(3)
+  expect(await page.locator('.graph-surface').boundingBox()).toEqual(graphBox)
+  await expect(sidebar).not.toHaveClass(/enter-active/)
+  await page.screenshot({ path: 'test-results/species-sidebar-desktop.png' })
+  const box = (await sidebar.boundingBox())!
+  expect(box.width).toBeCloseTo(graphBox!.width / 3, 0)
+  await expect(sidebar).toHaveCSS('border-left-width', '0px')
+  await expect(sidebar).toHaveCSS('border-top-left-radius', '28px')
+  await expect(sidebar).toHaveCSS('backdrop-filter', 'blur(32px) saturate(1.35)')
+  await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+  await expect(sidebar.getByRole('link', { name: 'MDD' })).toBeVisible()
+  expect(calls.filter(url => url.includes('/evidence'))).toHaveLength(1)
+  await sidebar.getByLabel('筛选字段').selectOption('authority')
+  await expect.poll(() => calls.at(-1)).toContain('predicate=authority')
+  await expect(sidebar.locator('.evidence-card h3')).toHaveText('命名人')
+  await sidebar.getByRole('button', { name: '关闭物种详情' }).click()
+  await expect(sidebar).toHaveClass(/species-sidebar-leave-active/)
+  await expect(sidebar).toHaveCount(0)
+  await select(page)
+  await expect(sidebar).toBeVisible()
+  await sidebar.getByRole('button', { name: '关闭物种详情' }).focus()
+  await page.keyboard.press('Escape')
+  await expect(sidebar).toHaveCount(0)
+})
+
+test('快速切换物种不会被旧响应覆盖，单个接口失败不影响其他资料，支持重试', async ({ page }) => {
+  await setup(page)
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/species/mdd%3A1005982', async route => {
+    await pending
+    await route.fulfill({ json: { data: details(tiger) } }).catch(() => {})
+  })
+  let fail = true
+  await page.route('**/api/v1/species/mdd%3A1006019/regions?**', route => fail ? route.fulfill({ status: 503 }) : route.fulfill({ json: { data: pageData([]) } }))
+  await select(page)
+  await expect(page.getByRole('complementary')).toContainText('正在加载物种资料')
+  await select(page, '豹')
+  await expect(page.getByRole('heading', { name: '豹', exact: true })).toBeVisible()
+  release()
+  await expect(page.getByRole('complementary')).toContainText('数据服务暂时不可用')
+  await expect(page.getByRole('complementary')).toContainText('MDD 快照')
+  fail = false
+  await page.getByRole('button', { name: '重试分布' }).click()
+  await expect(page.getByRole('complementary')).toContainText('暂无报告分布记录')
+  await expect(page.getByRole('heading', { name: '豹', exact: true })).toBeVisible()
+})
+
+test('分布与证据分页、空状态及移动端适配', async ({ page }) => {
+  await setup(page, url => {
+    if (url.pathname.endsWith('/regions')) {
+      const next = url.searchParams.get('page') === '2'
+      return pageData([{ id: next ? 'RU' : 'CN', displayName: next ? '俄罗斯' : '中国', presenceQualifier: 'reported' }], 2, next ? 2 : 1)
+    }
+    if (url.pathname.endsWith('/reported-status')) return { reportedStatus: null }
+    if (url.pathname.endsWith('/evidence')) {
+      if (url.searchParams.has('predicate')) return pageData([])
+      const next = url.searchParams.get('page') === '2'
+      return pageData([{ statementId: next ? 's2' : 's1', predicate: 'alias', valueString: next ? '别名二' : '别名一', sourceUrl: 'javascript:alert(1)' }], 2, next ? 2 : 1)
+    }
+  })
+  await select(page)
+  const sidebar = page.getByRole('complementary')
+  await expect(sidebar).toContainText('暂无转引保护状态记录')
+  await sidebar.getByRole('button', { name: '加载更多分布' }).click()
+  await expect(sidebar.locator('.region-chip')).toHaveCount(2)
+  await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+  await sidebar.getByRole('button', { name: '加载更多证据' }).click()
+  await expect(sidebar.locator('.evidence-card')).toHaveCount(2)
+  await expect(sidebar.getByRole('link')).toHaveCount(0)
+  await sidebar.getByLabel('筛选字段').selectOption('alias')
+  await expect(sidebar).toContainText('暂无该字段的来源证据')
+  await page.locator('.theme-toggle').dispatchEvent('click')
+  await expect(sidebar).toHaveCSS('background-color', 'rgba(250, 250, 248, 0.72)')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(sidebar).not.toHaveClass(/enter-active/)
+  expect((await sidebar.boundingBox())!.width).toBeCloseTo(390 * .92, 0)
+  expect((await page.locator('.graph-surface').boundingBox())!.width).toBe(390)
+  await sidebar.locator('.species-sidebar-content').evaluate(el => { el.scrollTop = 0 })
+  await page.screenshot({ path: 'test-results/species-sidebar-mobile.png' })
+})
