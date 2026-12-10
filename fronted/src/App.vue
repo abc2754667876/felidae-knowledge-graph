@@ -16,6 +16,7 @@ const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
 const backgroundSpeciesId = ref<string>()
+const selectedSpeciesId = ref<string>()
 const theme = ref<'dark' | 'light'>('dark')
 const themeAction = computed(() => theme.value === 'dark' ? '切换为日间模式' : '切换为夜间模式')
 function toggleTheme() {
@@ -84,9 +85,10 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="graph-page" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
-    <SpeciesBackground :species-id="backgroundSpeciesId" />
+    <SpeciesBackground :species-id="backgroundSpeciesId" :selected-species-id="selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader" :top-inset="104" :occlusion-height="80"
-      @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event" />
+      @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
+      @selected-species="selectedSpeciesId = $event" />
     <div
       class="titlebar-reveal"
       :class="{ 'is-visible': showHeader }"

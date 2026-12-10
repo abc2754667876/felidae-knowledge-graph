@@ -22,7 +22,7 @@ function iconMask(url: string) {
 const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined] }>()
+const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -47,12 +47,13 @@ const selected = ref<string>()
 const pointerActive = ref(false)
 const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0,
   () => !!hovered.value || !!pointerHoveredId.value || !!selected.value || pointerActive.value)
+const selectedSpeciesId = computed(() => nodes.value.find(node => node.id === selected.value && node.type === 'Species')?.id)
 const backgroundSpeciesId = computed(() => {
-  const selectedSpecies = nodes.value.find(node => node.id === selected.value && node.type === 'Species')
   const hoveredSpecies = nodes.value.find(node => node.id === pointerHoveredId.value && node.type === 'Species')
-  return selectedSpecies?.id ?? hoveredSpecies?.id
+  return selectedSpeciesId.value ?? hoveredSpecies?.id
 })
 watch(backgroundSpeciesId, id => emit('background-species', id), { immediate: true })
+watch(selectedSpeciesId, id => emit('selected-species', id), { immediate: true })
 function enterNode(node: PositionedNode) {
   hovered.value = node.id
   pointerHoveredId.value = node.id

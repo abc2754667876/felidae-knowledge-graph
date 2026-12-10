@@ -58,6 +58,54 @@ test('200ms 悬停后加载，离开渐隐；缓存后离线刷新仍可显示',
   expect(requests).toBe(1)
 })
 
+test('悬停与刚选中时保持暗角，选中后移动才跟随，明暗主题均生效', async ({ page }) => {
+  let requests = 0
+  await page.route(`${origin}/images/**`, route => {
+    requests++
+    return route.fulfill({ body: image, contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
+  })
+  await ready(page)
+  const dot = node(page).locator('.node-dot')
+  const background = page.locator('.species-background')
+  await dot.hover()
+  await expect(page.locator('.species-photo')).toHaveAttribute('data-photo-url', firstUrl)
+  const src = await page.locator('.species-photo img').getAttribute('src')
+  const box = (await dot.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height / 2)
+  await expect(background).not.toHaveClass(/is-following/)
+  await expect(page.locator('.species-photo')).toHaveCSS('opacity', '1')
+  await dot.click()
+  await expect(background).not.toHaveClass(/is-following/)
+  const camera = await page.locator('.graph-camera').getAttribute('transform')
+  const focus = () => page.locator('.species-background').evaluate(el => {
+    const style = getComputedStyle(el)
+    return { x: Number.parseFloat(style.getPropertyValue('--photo-focus-x')), y: Number.parseFloat(style.getPropertyValue('--photo-focus-y')) }
+  })
+  await expect.poll(focus).toEqual({ x: 50, y: 50 })
+  await page.mouse.move(320, 180)
+  await expect(background).toHaveClass(/is-following/)
+  await expect.poll(focus).toEqual({ x: 25, y: 25 })
+  await page.mouse.move(960, 540)
+  await expect.poll(focus).toEqual({ x: 75, y: 75 })
+  const mask = () => page.locator('.species-photo').evaluate(el => getComputedStyle(el, '::after').backgroundImage)
+  expect(await mask()).toContain('at 75% 75%')
+  await page.locator('.theme-toggle').dispatchEvent('click')
+  expect(await mask()).toContain('rgba(255, 255, 255, 0.35)')
+  expect(await mask()).toContain('at 75% 75%')
+  await expect(page.locator('.graph-camera')).toHaveAttribute('transform', camera!)
+  // Toolbar gestures stop bubbling, but the spotlight should still follow.
+  await page.locator('.graph-controls .graph-control').first().hover()
+  await expect.poll(focus).not.toEqual({ x: 75, y: 75 })
+  await page.setViewportSize({ width: 960, height: 640 })
+  await page.mouse.move(240, 160)
+  await expect.poll(focus).toEqual({ x: 25, y: 25 })
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerout', { relatedTarget: null })))
+  await expect.poll(focus).toEqual({ x: 50, y: 50 })
+  await expect(background).not.toHaveClass(/is-following/)
+  await expect(page.locator('.species-photo img')).toHaveAttribute('src', src!)
+  expect(requests).toBe(1)
+})
+
 test('选中物种固定原图，移出和悬停其他节点均不切换，取消选择后淡出', async ({ page }) => {
   let requests = 0
   await page.route(`${origin}/images/**`, route => {
@@ -87,7 +135,11 @@ test('取消选择但鼠标仍悬停时保留原图，移出后才隐藏', async
   await dot.click()
   await expect(page.locator('.species-photo')).toHaveAttribute('data-photo-url', firstUrl)
   const src = await page.locator('.species-photo img').getAttribute('src')
+  const box = (await dot.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height / 2)
+  await expect(page.locator('.species-background')).toHaveClass(/is-following/)
   await dot.click()
+  await expect(page.locator('.species-background')).not.toHaveClass(/is-following/)
   await page.waitForTimeout(500)
   await expect(page.locator('.species-photo img')).toHaveAttribute('src', src!)
   await page.mouse.move(5, 5)

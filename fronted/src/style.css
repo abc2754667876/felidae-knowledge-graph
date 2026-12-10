@@ -84,7 +84,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .species-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .species-photo::after {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgb(var(--photo-mask-rgb) / .35) 0%, rgb(var(--photo-mask-rgb) / .5) 22%, rgb(var(--photo-mask-rgb) / .8) 48%, rgb(var(--photo-mask-rgb) / .96) 68%, rgb(var(--photo-mask-rgb)) 85%);
+  background: radial-gradient(ellipse 60% 60% at var(--photo-focus-x, 50%) var(--photo-focus-y, 50%), rgb(var(--photo-mask-rgb) / .35) 0%, rgb(var(--photo-mask-rgb) / .5) 22%, rgb(var(--photo-mask-rgb) / .8) 48%, rgb(var(--photo-mask-rgb) / .96) 68%, rgb(var(--photo-mask-rgb)) 85%);
 }
 .species-photo-enter-active, .species-photo-leave-active { transition: opacity 400ms ease; }
 .species-photo-enter-from, .species-photo-leave-to { opacity: 0; }
