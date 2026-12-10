@@ -4,10 +4,15 @@ import type { PositionedLink } from './graphLayout'
 export type Point = Projection & { opacity: number; blur: number }
 export type Segment = { source: Point; target: Point; link: PositionedLink; active: boolean; backbone: boolean }
 
+// Use the same reciprocal-depth tolerance for billboards and line fragments.
+// At rest, depths from about 0.88 to 1.16 times the focus distance stay sharp.
+const focusTolerance = .14
+const maxBlur = 3.6
+
 export function depthStyle(depth: number, focus: number, blurScale: number, light: boolean, important: boolean) {
   const distance = Math.max(1, depth)
-  const defocus = Math.max(0, Math.abs(1 - focus / distance) - .055)
-  const blur = important ? 0 : Math.min(3.6, defocus * blurScale)
+  const defocus = Math.max(0, Math.abs(1 - focus / distance) - focusTolerance)
+  const blur = Math.min(maxBlur, defocus * blurScale)
   const fog = Math.max(0, distance / focus - 1)
   const opacity = Math.min(1, Math.max(0, (depth - 15) / 46)) *
     (important ? 1 : .19 + .81 * Math.exp(-fog * (light ? 1.55 : 1.85)))
@@ -91,8 +96,8 @@ void main() {
     if (params.w > 0. && mod(local.x, 9.) > 4.) discard;
     // gl_FragCoord.z contains 1 - 1 / depth. A long segment can
     // cross the focal plane even when both endpoints are out of focus.
-    float defocus = max(0., abs(1. - focusDistance * (1. - gl_FragCoord.z)) - .055);
-    softness = aa + min(effects.x, defocus * aperture) * 1.65;
+    float defocus = max(0., abs(1. - focusDistance * (1. - gl_FragCoord.z)) - ${focusTolerance});
+    softness = aa + min(${maxBlur}, defocus * aperture) * 1.65;
     float width = params.y * .5;
     float alpha = coverage(abs(local.y) - width, softness) * min(1., (width + aa) / softness);
     result = vec4(color.rgb, alpha * color.a * effects.y);
@@ -171,7 +176,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
     gl.uniform2f(viewport, width, height)
     gl.uniform1f(aa, .7 / ratio)
     gl.uniform1f(focusDistance, focus)
-    gl.uniform1f(aperture, blurScale)
+    gl.uniform1f(aperture, blurScale * (cap === 1 ? .72 : 1))
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     const size = (points.length + edges.length) * stride
     if (data.length < size) {

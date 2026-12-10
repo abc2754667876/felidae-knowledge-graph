@@ -196,6 +196,7 @@ function layout() {
   const initial = !nodes.value.length
   const next = createLayout(props.graph, nodes.value, previousGraph)
   previousGraph = { nodes: props.graph.nodes.map((n) => ({ ...n })), edges: props.graph.edges.map((e) => ({ ...e })) }
+  rig.setSubjects(next.nodes)
   nodes.value = next.nodes
   links.value = next.links
   if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined

@@ -756,7 +756,7 @@ test('透视推进产生不同的尺寸变化，旋转后可复位，双击定�
   expect(box!.y + box!.height / 2).toBeCloseTo(412, 1)
 })
 
-test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => {
+async function disableWebGL(page: Page) {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext = new Proxy(original, {
@@ -765,6 +765,10 @@ test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => 
       },
     })
   })
+}
+
+test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => {
+  await disableWebGL(page)
   await ready(page)
   await expect(page.locator('.graph-svg')).not.toHaveClass(/accelerated/)
   await expect(page.locator('.graph-edge path').first()).toHaveAttribute('d', /^M/)
@@ -772,4 +776,23 @@ test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => 
   await node.locator('.node-dot').click()
   await page.mouse.move(10, 110)
   await expect(node).toHaveClass(/node-active/)
+})
+
+test('前景节点悬停时保留失焦，选择后镜头对焦到它的深度', async ({ page }) => {
+  await disableWebGL(page)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await ready(page)
+  await page.mouse.move(110, 220)
+  await page.mouse.down({ button: 'right' })
+  await page.mouse.move(350, 240)
+  await page.mouse.up({ button: 'right' })
+  const family = page.locator('.graph-node.node-family')
+  const filter = () => family.evaluate(node => getComputedStyle(node).filter)
+  const before = await filter()
+  expect(before).not.toBe('blur(0px)')
+  await family.locator('.node-dot').hover()
+  await expect(family).toHaveClass(/node-active/)
+  expect(await filter()).toBe(before)
+  await family.locator('.node-dot').click()
+  await expect.poll(filter).toBe('blur(0px)')
 })

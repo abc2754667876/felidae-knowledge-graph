@@ -21,6 +21,7 @@ export class GraphCamera {
   private halfHeight = 1
   private height = 1
   private fitDistance = 800
+  private subjects: PositionedNode[] = []
   private focusNode?: PositionedNode
   focus = 800
   speed = 0
@@ -35,6 +36,11 @@ export class GraphCamera {
     this.lens.setViewOffset(width, height, 0, -inset / 2, width, height)
     this.focal = height * this.lens.projectionMatrix.elements[5] / 2
     this.update()
+  }
+
+  setSubjects(nodes: PositionedNode[]) {
+    this.subjects = nodes
+    this.schedule()
   }
 
   fit(nodes: PositionedNode[], animate = true) {
@@ -127,6 +133,7 @@ export class GraphCamera {
     node.y -= delta.y
     node.z += delta.z
     this.refresh()
+    this.schedule()
   }
 
   focusOn(node?: PositionedNode) {
@@ -204,14 +211,37 @@ export class GraphCamera {
     this.lastTime = time
   }
 
+  private focusTarget() {
+    const visibleDepth = (node: PositionedNode) => {
+      const { x, y, depth } = this.project(node)
+      return depth > 15 && x >= 0 && x <= this.cx * 2 && y >= 0 && y <= this.height ? depth : undefined
+    }
+    const selectedDepth = this.focusNode && visibleDepth(this.focusNode)
+    if (selectedDepth !== undefined) return selectedDepth
+
+    // The orbit pivot stays in world space. Let the optical working distance
+    // travel with the eye, but keep it inside the visible graph's middle depths.
+    const depths: number[] = []
+    for (const node of this.subjects) {
+      const depth = visibleDepth(node)
+      if (depth !== undefined) depths.push(depth)
+    }
+    if (!depths.length) return this.pose.distance
+    depths.sort((a, b) => a - b)
+    const percentile = (fraction: number) => {
+      const i = (depths.length - 1) * fraction
+      return MathUtils.lerp(depths[Math.floor(i)]!, depths[Math.ceil(i)]!, i % 1)
+    }
+    return MathUtils.clamp(this.fitDistance, percentile(.2), percentile(.8))
+  }
+
   private update(dt = 0) {
     const p = this.pose
     this.lens.quaternion.copy(orientation(p))
     this.lens.position.set(0, 0, p.distance).applyQuaternion(this.lens.quaternion).add(p.center)
     this.lens.updateMatrixWorld()
-    const depth = this.focusNode && this.project(this.focusNode).depth
-    const target = depth && depth > 1 ? depth : p.distance
-    const smooth = dt && !reduced() && Math.abs(target - this.focus) > .1
+    const target = this.focusTarget()
+    const smooth = !reduced() && Math.abs(target - this.focus) > .1
     this.focus = smooth ? MathUtils.lerp(this.focus, target, 1 - Math.exp(-dt / 80)) : target
     this.refresh()
     if (this.goal || smooth) this.schedule()
