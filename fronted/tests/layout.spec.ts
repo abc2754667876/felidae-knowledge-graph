@@ -21,14 +21,15 @@ function fixture(): Graph {
   }
   return graph
 }
-const coords = (nodes: PositionedNode[]) => nodes.map((n) => [n.id, n.x, n.y])
+const coords = (nodes: PositionedNode[]) => nodes.map((n) => [n.id, n.x, n.y, n.z])
 
 test('固定种子与节点 ID 决定坐标，响应顺序不影响布局', () => {
   const graph = fixture()
   const first = createLayout(graph)
   const reversed = createLayout({ nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse() })
   expect(coords(reversed.nodes)).toEqual(coords(first.nodes))
-  expect(first.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y))).toBe(true)
+  expect(new Set(first.nodes.map(n => n.z)).size).toBe(first.nodes.length)
+  expect(first.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y) && Number.isFinite(n.z))).toBe(true)
 })
 
 test('大分支占用更大空间，物种相对根节点距离和尺寸存在自然变化', () => {

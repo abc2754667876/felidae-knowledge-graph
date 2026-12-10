@@ -53,7 +53,7 @@ test('首次滚轮被拦截时不显示提示，点击后无需拖动即可播�
   await expect.poll(async () => (await snapshot(cdp)).prompt).toBe(false)
   await page.mouse.wheel(0, -100)
   await expect.poll(async () => (await snapshot(cdp)).peak).toBeGreaterThan(0.005)
-  expect((await snapshot(cdp)).volume).toBeCloseTo(0.24)
+  expect((await snapshot(cdp)).volume).toBeCloseTo(0.16)
 })
 
 for (const input of ['button', 'keyboard'] as const) {

@@ -137,7 +137,9 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .graph-surface { width: 100%; height: 100%; position: relative; overflow: hidden; touch-action: none; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; }
 .graph-surface.dragging, .graph-surface.dragging .graph-node { cursor: grabbing; }
-.graph-svg { display: block; width: 100%; height: 100%; }
+.graph-webgl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.graph-svg.accelerated .graph-node, .accelerated .graph-edges { opacity: 0; transition: none; }
+.graph-svg { position: relative; display: block; width: 100%; height: 100%; }
 .graph-edge { transition: opacity 180ms ease; }
 .graph-edge path { fill: none; stroke: var(--edge); stroke-width: 1; opacity: .48; }
 .graph-edge.edge-backbone path { stroke-width: 1.4; opacity: .65; }

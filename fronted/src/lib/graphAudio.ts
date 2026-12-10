@@ -1,0 +1,163 @@
+import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
+import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
+import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
+
+export function createGraphAudio() {
+  type InteractionSound = 'zoom' | 'move'
+  type SoundKind = InteractionSound | 'modeToggle'
+  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl }
+  // 音效音量：0 为静音，1 为原始音量。
+  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16 }
+  // 每次重复的周期，单位为秒；短音效会补静音到该长度。
+  const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
+  const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
+  let decodingContext: OfflineAudioContext | undefined
+  let audioContext: AudioContext | undefined
+  let audioUnlocked = false
+  let soundSource: AudioBufferSourceNode | undefined
+  let soundGain: GainNode | undefined
+  let soundGeneration = 0
+  let activeSound: InteractionSound | undefined
+  let soundTimer: ReturnType<typeof setTimeout> | undefined
+
+
+  function stopInteractionSound() {
+    clearTimeout(soundTimer)
+    soundTimer = undefined
+    soundGeneration++
+    soundSource?.stop()
+    soundSource?.disconnect()
+    soundSource = undefined
+    soundGain?.disconnect()
+    soundGain = undefined
+    activeSound = undefined
+  }
+  function loadSound(kind: SoundKind) {
+    // Preloading must not open Safari's speaker session before a user gesture.
+    const context = decodingContext ??= new OfflineAudioContext(1, 1, 48000)
+    return sounds[kind] ??= fetch(soundUrls[kind])
+      .then((response) => {
+        if (!response.ok) throw new Error(`音效加载失败：${response.status}`)
+        return response.arrayBuffer()
+      })
+      .then((data) => context.decodeAudioData(data))
+      .then((buffer) => {
+        if (kind === 'modeToggle') return buffer
+        // loopEnd cannot extend an audio file: pad the buffer for longer periods.
+        const loop = context.createBuffer(buffer.numberOfChannels,
+          Math.max(1, Math.round(soundRepeatInterval[kind] * buffer.sampleRate)), buffer.sampleRate)
+        const end = Math.min(loop.length, Math.ceil(soundLoopEnd(buffer) * buffer.sampleRate))
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+          loop.copyToChannel(buffer.getChannelData(channel).subarray(0, end), channel)
+        }
+        return loop
+      }).catch((error: unknown) => {
+        delete sounds[kind]
+        throw error
+      })
+  }
+  function getAudioContext() {
+    return audioContext ??= new AudioContext({ latencyHint: 'interactive' })
+  }
+  function closeAudioOutput() {
+    const context = audioContext
+    audioContext = undefined
+    audioUnlocked = false
+    void context?.close().catch(() => {})
+  }
+  function unlockInteractionAudio(event?: Event) {
+    if (event && !event.isTrusted) return
+    try {
+      const context = getAudioContext()
+      // Safari needs a source started synchronously inside the trusted gesture;
+      // a running context or a resolved resume() alone does not prove output works.
+      if (!audioUnlocked) {
+        const source = context.createBufferSource()
+        source.buffer = context.createBuffer(1, 1, context.sampleRate)
+        source.connect(context.destination)
+        source.onended = () => source.disconnect()
+        source.start()
+        audioUnlocked = true
+      }
+      // Retry even when Safari reports running, and never reuse a pending resume.
+      void context.resume().catch(() => {
+        if (context === audioContext) audioUnlocked = false
+      })
+    } catch {
+      audioUnlocked = false
+    }
+  }
+  function soundLoopEnd(buffer: AudioBuffer) {
+    // Keep the audible tail but skip the near-silent padding between repetitions.
+    const samples = buffer.getChannelData(0)
+    let peak = 0
+    for (const sample of samples) peak = Math.max(peak, Math.abs(sample))
+    if (!peak) return buffer.duration
+    let end = samples.length - 1
+    while (end > 0 && Math.abs(samples[end]!) < peak * 0.01) end--
+    return Math.min(buffer.duration, (end + 1) / buffer.sampleRate + 0.003)
+  }
+  function playInteractionSound(kind: InteractionSound) {
+    if (document.hidden) return
+    if (activeSound !== kind) {
+      stopInteractionSound()
+      activeSound = kind
+      const generation = soundGeneration
+      // Audio restrictions or an unavailable device must not interrupt the graph.
+      try {
+        const buffer = loadSound(kind)
+        const context = getAudioContext()
+        void Promise.all([buffer, context.resume()]).then(([buffer]) => {
+          if (generation !== soundGeneration || context !== audioContext || document.hidden) return
+          const source = context.createBufferSource()
+          source.buffer = buffer
+          source.loop = true
+          source.loopEnd = buffer.duration
+          const gain = context.createGain()
+          gain.gain.value = soundVolume[kind]
+          source.connect(gain)
+          gain.connect(context.destination)
+          source.start()
+          soundSource = source
+          soundGain = gain
+        }).catch(() => {
+          if (generation === soundGeneration) stopInteractionSound()
+        })
+      } catch {
+        // Web Audio may be unavailable in the current browser.
+      }
+    }
+    // Wheel, pointer and key events have no shared end event. Stay audible while
+    // input (or the smooth camera animation) continues, then stop when it is idle.
+    clearTimeout(soundTimer)
+    soundTimer = setTimeout(stopInteractionSound, 160)
+  }
+
+  async function playModeToggleSound() {
+    try {
+      const context = getAudioContext()
+      const [buffer] = await Promise.all([loadSound('modeToggle'), context.resume()])
+      if (context !== audioContext || document.hidden) return
+      const source = context.createBufferSource()
+      source.buffer = buffer
+      const gain = context.createGain()
+      gain.gain.value = soundVolume.modeToggle
+      source.connect(gain)
+      gain.connect(context.destination)
+      source.onended = () => {
+        source.disconnect()
+        gain.disconnect()
+      }
+      source.start()
+    } catch {
+      // 音效加载或播放失败不影响模式切换。
+    }
+  }
+  return {
+    loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound,
+    playInteractionSound, stopInteractionSound,
+    stopMove() {
+      if (activeSound === 'move') stopInteractionSound()
+    },
+  }
+}

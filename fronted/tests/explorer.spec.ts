@@ -150,9 +150,9 @@ test.describe('图谱交互音效', () => {
       await page.mouse.move(start.x + 20, start.y + 20, { steps: 5 })
       await expect.poll(async () => (await events(page)).length).toBe(1)
       expect(await events(page)).toEqual([
-        { action: 'play', duration: expect.closeTo(0.1, 4), loop: true, loopEnd: expect.any(Number) },
+        { action: 'play', duration: expect.closeTo(0.08, 4), loop: true, loopEnd: expect.any(Number) },
       ])
-      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.1, 4)
+      expect((await events(page))[0]!.loopEnd).toBeCloseTo(0.08, 4)
       await page.clock.runFor(200)
       expect((await events(page)).at(-1)?.action).toBe('pause')
       await page.mouse.move(start.x + 40, start.y + 40)
@@ -723,4 +723,53 @@ test('拖动画布接管缩放拖尾，松手后相机不再漂移', async ({ pa
   expect(dragged).not.toBe(before)
   await page.clock.runFor(1200)
   expect(await camera(page).getAttribute('transform')).toBe(dragged)
+})
+
+test('透视推进产生不同的尺寸变化，旋转后可复位，双击定位对准目标', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await ready(page)
+  const nodes = page.locator('.graph-node')
+  const snapshot = () => nodes.evaluateAll(elements => elements.map(element => ({
+    depth: Number(element.getAttribute('data-depth')),
+    width: element.querySelector('.node-dot')!.getBoundingClientRect().width,
+    id: element.getAttribute('aria-label'),
+  })))
+  const initial = await snapshot()
+  await page.getByRole('button', { name: '放大视图', exact: true }).click()
+  const closer = await snapshot()
+  const ratios = closer.map((point, index) => point.width / initial[index]!.width)
+  expect(Math.min(...ratios)).toBeGreaterThan(1)
+  expect(Math.max(...ratios) - Math.min(...ratios)).toBeGreaterThan(.005)
+  await page.mouse.move(90, 200)
+  await page.mouse.down({ button: 'right' })
+  await page.mouse.move(270, 260)
+  await page.mouse.up({ button: 'right' })
+  expect(await snapshot()).not.toEqual(closer)
+  await page.getByRole('button', { name: '适应屏幕', exact: true }).click()
+  expect(await snapshot()).toEqual(initial)
+  const genus = page.locator('.graph-node.node-genus')
+  await genus.locator('.node-dot').dblclick()
+  await page.locator('.label-mode-toggle').hover()
+  await expect(genus).toHaveClass(/node-active/)
+  const box = await genus.boundingBox()
+  expect(box!.x + box!.width / 2).toBeCloseTo(640, 1)
+  expect(box!.y + box!.height / 2).toBeCloseTo(412, 1)
+})
+
+test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = new Proxy(original, {
+      apply(target, canvas, args) {
+        return args[0] === 'webgl2' ? null : Reflect.apply(target, canvas, args)
+      },
+    })
+  })
+  await ready(page)
+  await expect(page.locator('.graph-svg')).not.toHaveClass(/accelerated/)
+  await expect(page.locator('.graph-edge path').first()).toHaveAttribute('d', /^M/)
+  const node = page.locator('.graph-node.node-genus')
+  await node.locator('.node-dot').click()
+  await page.mouse.move(10, 110)
+  await expect(node).toHaveClass(/node-active/)
 })

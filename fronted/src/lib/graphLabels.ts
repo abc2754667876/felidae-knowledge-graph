@@ -36,7 +36,7 @@ function overlaps(a: LabelBox, b: LabelBox, gap = 4) {
 function hitsNode(box: LabelBox, node: ScreenNode) {
   const dx = node.x - Math.max(box.x, Math.min(node.x, box.x + box.width))
   const dy = node.y - Math.max(box.y, Math.min(node.y, box.y + box.height))
-  return Math.hypot(dx, dy) < node.radius + 5
+  return dx * dx + dy * dy < (node.radius + 5) ** 2
 }
 
 // All measurements are in screen pixels. Zooming never changes label size or
@@ -46,7 +46,17 @@ export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: num
   const nodeLabels: PlacedLabel[] = [], edgeLabels: PlacedLabel[] = []
   const inView = (b: LabelBox) => b.x >= 8 && b.y >= 8 && b.x + b.width <= width - 8 && b.y + b.height <= height - 8
   const visible = nodes.filter((n) => n.x + n.radius >= 0 && n.y + n.radius >= 0 && n.x - n.radius <= width && n.y - n.radius <= height)
-  const sorted = visible.filter((n) => n.labelVisible).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id, 'en'))
+  // Points arrive in painter order. A fully occluded disk should not leave
+  // a floating caption in front of its occluder.
+  const sorted = visible.filter((n, index) => {
+    if (!n.labelVisible) return false
+    if (n.priority >= 90) return true
+    for (let i = index + 1; i < visible.length; i++) {
+      const front = visible[i]!
+      if (front.radius > n.radius && (front.x - n.x) ** 2 + (front.y - n.y) ** 2 < (front.radius - n.radius) ** 2) return false
+    }
+    return true
+  }).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id, 'en'))
   const boxAt = (x: number, y: number, w: number, h: number): LabelBox => ({ x: x - w / 2, y: y - h / 2, width: w, height: h })
   for (const node of sorted) {
     const w = node.width + 8, h = node.fontSize + 8
@@ -84,7 +94,7 @@ export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: num
     const distance = Math.hypot(dx, dy) || 1
     let placed = false
     for (const fraction of [.5, .35, .65, .25, .75]) {
-      for (const offset of [-12, 12, -24, 24]) {
+      for (const offset of [-12, 12, -24, 24, -36, 36, -48, 48]) {
         const x = source.x + dx * fraction - dy / distance * offset
         const y = source.y + dy * fraction + dx / distance * offset
         const box = boxAt(x, y, edge.width + 8, 18)

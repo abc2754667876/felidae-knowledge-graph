@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffect } from 'vue'
 import plusIcon from '../assets/icons/plus.svg'
 import minusIcon from '../assets/icons/minus.svg'
 import fitIcon from '../assets/icons/viewfinder.svg'
 import tagIcon from '../assets/icons/tag.svg'
 import tagSlashIcon from '../assets/icons/tag.slash.svg'
-import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
-import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
-import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
-import { placeLabels } from '../lib/graphLabels'
+import { createGraphAudio } from '../lib/graphAudio'
+import { GraphCamera } from '../lib/graphCamera'
+import { createRenderer } from '../lib/graphRenderer'
+import { projectScene, edgePath } from '../lib/graphScene'
+import { placeLabels, type PlacedLabel } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
 import { createLayout, type PositionedNode, type PositionedLink as Link } from '../lib/graphLayout'
@@ -17,202 +18,26 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ graph: Graph; theme: string; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
-const nodes = ref<PositionedNode[]>([]),
-  links = ref<Link[]>([])
-type Camera = { x: number; y: number; scale: number }
-const camera = ref<Camera>({ x: 400, y: 350, scale: 1 })
-let cameraTarget: Camera | undefined
-let cameraFrame: number | undefined
-let cameraTime = 0
-type InteractionSound = 'zoom' | 'move'
-type SoundKind = InteractionSound | 'modeToggle'
-const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl }
-// 音效音量：0 为静音，1 为原始音量。
-const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16 }
-// 每次重复的周期，单位为秒；短音效会补静音到该长度。
-const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
-const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
-let decodingContext: OfflineAudioContext | undefined
-let audioContext: AudioContext | undefined
-let audioUnlocked = false
-let soundSource: AudioBufferSourceNode | undefined
-let soundGain: GainNode | undefined
-let soundGeneration = 0
-let activeSound: InteractionSound | undefined
-let soundTimer: ReturnType<typeof setTimeout> | undefined
-let cameraSound: InteractionSound = 'zoom'
-
-function stopInteractionSound() {
-  clearTimeout(soundTimer)
-  soundTimer = undefined
-  soundGeneration++
-  soundSource?.stop()
-  soundSource?.disconnect()
-  soundSource = undefined
-  soundGain?.disconnect()
-  soundGain = undefined
-  activeSound = undefined
+const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
+const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound,
+  playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
+const canvas = ref<HTMLCanvasElement>()
+const renderer = shallowRef<ReturnType<typeof createRenderer>>()
+const revision = ref(0)
+const rig = new GraphCamera(() => revision.value++, playInteractionSound, stopInteractionSound)
+function restoreRenderer() {
+  renderer.value = createRenderer(canvas.value!)
 }
-function loadSound(kind: SoundKind) {
-  // Preloading must not open Safari's speaker session before a user gesture.
-  const context = decodingContext ??= new OfflineAudioContext(1, 1, 48000)
-  return sounds[kind] ??= fetch(soundUrls[kind])
-    .then((response) => {
-      if (!response.ok) throw new Error(`音效加载失败：${response.status}`)
-      return response.arrayBuffer()
-    })
-    .then((data) => context.decodeAudioData(data))
-    .then((buffer) => {
-      if (kind === 'modeToggle') return buffer
-      // loopEnd cannot extend an audio file: pad the buffer for longer periods.
-      const loop = context.createBuffer(buffer.numberOfChannels,
-        Math.max(1, Math.round(soundRepeatInterval[kind] * buffer.sampleRate)), buffer.sampleRate)
-      const end = Math.min(loop.length, Math.ceil(soundLoopEnd(buffer) * buffer.sampleRate))
-      for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
-        loop.copyToChannel(buffer.getChannelData(channel).subarray(0, end), channel)
-      }
-      return loop
-    }).catch((error: unknown) => {
-      delete sounds[kind]
-      throw error
-    })
-}
-function getAudioContext() {
-  return audioContext ??= new AudioContext({ latencyHint: 'interactive' })
-}
-function closeAudioOutput() {
-  const context = audioContext
-  audioContext = undefined
-  audioUnlocked = false
-  void context?.close().catch(() => {})
-}
-function unlockInteractionAudio(event?: Event) {
-  if (event && !event.isTrusted) return
-  try {
-    const context = getAudioContext()
-    // Safari needs a source started synchronously inside the trusted gesture;
-    // a running context or a resolved resume() alone does not prove output works.
-    if (!audioUnlocked) {
-      const source = context.createBufferSource()
-      source.buffer = context.createBuffer(1, 1, context.sampleRate)
-      source.connect(context.destination)
-      source.onended = () => source.disconnect()
-      source.start()
-      audioUnlocked = true
-    }
-    // Retry even when Safari reports running, and never reuse a pending resume.
-    void context.resume().catch(() => {
-      if (context === audioContext) audioUnlocked = false
-    })
-  } catch {
-    audioUnlocked = false
-  }
-}
-function soundLoopEnd(buffer: AudioBuffer) {
-  // Keep the audible tail but skip the near-silent padding between repetitions.
-  const samples = buffer.getChannelData(0)
-  let peak = 0
-  for (const sample of samples) peak = Math.max(peak, Math.abs(sample))
-  if (!peak) return buffer.duration
-  let end = samples.length - 1
-  while (end > 0 && Math.abs(samples[end]!) < peak * 0.01) end--
-  return Math.min(buffer.duration, (end + 1) / buffer.sampleRate + 0.003)
-}
-function playInteractionSound(kind: InteractionSound) {
-  if (document.hidden) return
-  if (activeSound !== kind) {
-    stopInteractionSound()
-    activeSound = kind
-    const generation = soundGeneration
-    // Audio restrictions or an unavailable device must not interrupt the graph.
-    try {
-      const buffer = loadSound(kind)
-      const context = getAudioContext()
-      void Promise.all([buffer, context.resume()]).then(([buffer]) => {
-        if (generation !== soundGeneration || context !== audioContext || document.hidden) return
-        const source = context.createBufferSource()
-        source.buffer = buffer
-        source.loop = true
-        source.loopEnd = buffer.duration
-        const gain = context.createGain()
-        gain.gain.value = soundVolume[kind]
-        source.connect(gain)
-        gain.connect(context.destination)
-        source.start()
-        soundSource = source
-        soundGain = gain
-      }).catch(() => {
-        if (generation === soundGeneration) stopInteractionSound()
-      })
-    } catch {
-      // Web Audio may be unavailable in the current browser.
-    }
-  }
-  // Wheel, pointer and key events have no shared end event. Stay audible while
-  // input (or the smooth camera animation) continues, then stop when it is idle.
-  clearTimeout(soundTimer)
-  soundTimer = setTimeout(stopInteractionSound, 160)
-}
-
-function stopCameraAnimation() {
-  if (cameraFrame !== undefined) {
-    cancelAnimationFrame(cameraFrame)
-    stopInteractionSound()
-  }
-  cameraFrame = undefined
-  cameraTarget = undefined
-}
-function animateCamera(time: number) {
-  const target = cameraTarget!
-  // Time-based damping keeps the same feel at different refresh rates.
-  // Input updates the destination while the rendered camera catches up.
-  const blend = 1 - Math.exp(-(time - cameraTime) / 85)
-  cameraTime = time
-  const current = camera.value
-  const next = {
-    x: current.x + (target.x - current.x) * blend,
-    y: current.y + (target.y - current.y) * blend,
-    scale: current.scale + (target.scale - current.scale) * blend,
-  }
-  if (Math.hypot(target.x - next.x, target.y - next.y) < 0.05 &&
-      Math.abs(target.scale - next.scale) < 0.0001) {
-    camera.value = target
-    cameraFrame = undefined
-    cameraTarget = undefined
-    stopInteractionSound()
-    return
-  }
-  camera.value = next
-  playInteractionSound(cameraSound)
-  cameraFrame = requestAnimationFrame(animateCamera)
-}
-function moveCamera(target: Camera, animate = true) {
-  const current = camera.value
-  const changed = target.scale !== current.scale || target.x !== current.x || target.y !== current.y
-  cameraSound = target.scale !== current.scale ? 'zoom' : 'move'
-  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    stopCameraAnimation()
-    camera.value = target
-    if (animate && changed) playInteractionSound(cameraSound)
-    return
-  }
-  if (!changed) {
-    stopCameraAnimation()
-    return
-  }
-  playInteractionSound(cameraSound)
-  cameraTarget = target
-  if (cameraFrame === undefined) {
-    cameraTime = performance.now()
-    cameraFrame = requestAnimationFrame(animateCamera)
-  }
+function loseRenderer(event: Event) {
+  event.preventDefault()
+  renderer.value = undefined
 }
 const hovered = ref<string>()
 const dragging = ref(false)
@@ -223,31 +48,11 @@ function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
   void playModeToggleSound()
 }
-async function playModeToggleSound() {
-  try {
-    const context = getAudioContext()
-    const [buffer] = await Promise.all([loadSound('modeToggle'), context.resume()])
-    if (context !== audioContext || document.hidden) return
-    const source = context.createBufferSource()
-    source.buffer = buffer
-    const gain = context.createGain()
-    gain.gain.value = soundVolume.modeToggle
-    source.connect(gain)
-    gain.connect(context.destination)
-    source.onended = () => {
-      source.disconnect()
-      gain.disconnect()
-    }
-    source.start()
-  } catch {
-    // 音效加载或播放失败不影响模式切换。
-  }
-}
-const fitScale = ref(1)
-const showRelations = computed(() => camera.value.scale >= fitScale.value * 1.65)
-function isActiveEdge(link: Link) {
-  return endpoint(link.source).id === active.value || endpoint(link.target).id === active.value
-}
+const scene = computed(() => {
+  void revision.value
+  return projectScene(rig, nodes.value, links.value, active.value, selected.value, connected.value, props.theme === 'light')
+})
+const camera = computed(() => scene.value.plane)
 const connected = computed(() => {
   const set = new Set<string>()
   if (!active.value) return set
@@ -260,16 +65,25 @@ const connected = computed(() => {
   })
   return set
 })
-function endpoint(value: Link['source']): PositionedNode {
-  return value as PositionedNode
+watchEffect(() => {
+  renderer.value?.draw(width.value, height.value, scene.value.points, scene.value.edges,
+    active.value, connected.value, rig.focus, scene.value.blurScale)
+})
+watch(() => props.theme, () => {
+  renderer.value?.palette()
+  revision.value++
+}, { flush: 'post' })
+watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === selected.value)))
+function labelStyle(id: string) {
+  const point = scene.value.byId.get(id)!
+  const opacity = Math.min(1, point.opacity * 1.12) * (1 - point.blur * .08)
+  return { opacity: active.value && !connected.value.has(id) && selected.value !== id ? .16 * opacity : opacity }
 }
-function edgePath(link: Link) {
-  const s = endpoint(link.source),
-    t = endpoint(link.target)
-  const dx = t.x - s.x,
-    dy = t.y - s.y,
-    distance = Math.hypot(dx, dy) || 1
-  return `M${s.x + (dx / distance) * (s.radius + 3)},${s.y + (dy / distance) * (s.radius + 3)}L${t.x - (dx / distance) * (t.radius + 5)},${t.y - (dy / distance) * (t.radius + 5)}`
+function leaderStart(label: PlacedLabel) {
+  const node = label.node!
+  const dx = label.centerX - node.x, dy = label.centerY - node.y
+  const fraction = (node.radius + 3) / Math.hypot(dx, dy)
+  return { x: node.x + dx * fraction, y: node.y + dy * fraction }
 }
 const textWidths = new Map<string, number>()
 let textContext: CanvasRenderingContext2D | null | undefined
@@ -283,37 +97,35 @@ function textWidth(text: string, size: number, weight: number) {
   return textWidths.get(key)!
 }
 const labels = computed(() => {
-  const detailZoom = camera.value.scale / fitScale.value
-  const screenNodes = nodes.value.map((node) => {
+  const detailZoom = scene.value.zoom
+  const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
     const focused = node.id === hovered.value || node.id === selected.value
-    const screenRadius = node.radius * camera.value.scale
+    const screenRadius = node.radius * scale
     // Unlock finer ranks progressively, then let screen-space collision checks
     // decide which labels fit near their nodes. Hidden labels still block text
     // from covering their circles.
-    const labelVisible = labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ||
+    const labelVisible = (labelMode.value === 'all' && (screenRadius >= 2 || detailZoom >= 1)) || focused || node.type === 'Family' || node.type === 'Subfamily' ||
       ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
       ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
     const size = node.type === 'Family' ? 16 : node.type === 'Subfamily' ? 15 : 12
     return {
       id: node.id, text: node.label, type: node.type,
-      x: camera.value.x + node.x * camera.value.scale,
-      y: camera.value.y + node.y * camera.value.scale,
+      x, y,
       radius: screenRadius,
       labelVisible,
       maxOffset: labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
-      priority: node.id === active.value ? 100 : connected.value.has(node.id) ? 50 :
+      priority: node.id === active.value ? 100 : focused ? 90 : connected.value.has(node.id) ? 50 :
         node.type === 'Family' ? 40 : node.type === 'Subfamily' ? 30 : node.type === 'Genus' ? 20 : 10,
     }
   })
   const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
-  const screenEdges = links.value.flatMap((link, index) => {
-    const focused = Boolean(active.value && isActiveEdge(link))
-    if (!focused && (!showRelations.value || !labelCandidates.has(endpoint(link.source).id) || !labelCandidates.has(endpoint(link.target).id))) return []
+  const screenEdges = scene.value.edges.flatMap(({ link, source, target, active }, index) => {
+    if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
     const text = link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于'
-    return [{ id: String(index), source: endpoint(link.source).id, target: endpoint(link.target).id,
-      text, width: textWidth(text, 10, 400), active: Boolean(active.value && isActiveEdge(link)) }]
+    return [{ id: String(index), source: source.node.id, target: target.node.id,
+      text, width: textWidth(text, 10, 400), active }]
   })
   const controlMargin = width.value <= 600 ? 16 : 24
   const controlWidth = 50, controlHeight = 176
@@ -326,8 +138,6 @@ const labels = computed(() => {
 const headerOverlap = computed(() => {
   const barHeight = Math.min(props.occlusionHeight, height.value)
   if (barHeight <= 0) return false
-  const { x, y, scale } = camera.value
-  const point = (node: PositionedNode) => ({ x: x + node.x * scale, y: y + node.y * scale })
   const intersectsLine = (a: { x: number; y: number }, b: { x: number; y: number }) => {
     let start = 0, end = 1
     for (const [origin, delta, limit] of [[a.x, b.x - a.x, width.value], [a.y, b.y - a.y, barHeight]] as const) {
@@ -342,21 +152,12 @@ const headerOverlap = computed(() => {
     }
     return true
   }
-  if (nodes.value.some((node) => {
-    const p = point(node)
-    const radius = (node.radius + (node.type !== 'Species' || active.value === node.id ? 7 : 1)) * scale
+  if (scene.value.points.some(p => {
+    const radius = (p.node.radius + (p.node.type !== 'Species' || active.value === p.node.id ? 7 : 1)) * p.scale
     return Math.hypot(p.x - Math.max(0, Math.min(width.value, p.x)),
       p.y - Math.max(0, Math.min(barHeight, p.y))) < radius
   })) return true
-  if (links.value.some((link) => {
-    const source = endpoint(link.source), target = endpoint(link.target)
-    const a = point(source), b = point(target)
-    const dx = b.x - a.x, dy = b.y - a.y, distance = Math.hypot(dx, dy) || 1
-    return intersectsLine(
-      { x: a.x + dx / distance * (source.radius + 3) * scale, y: a.y + dy / distance * (source.radius + 3) * scale },
-      { x: b.x - dx / distance * (target.radius + 5) * scale, y: b.y - dy / distance * (target.radius + 5) * scale },
-    )
-  })) return true
+  if (scene.value.edges.some(edge => intersectsLine(edge.source, edge.target))) return true
   return [...labels.value.nodes, ...labels.value.edges].some((label) =>
     label.x < width.value && label.x + label.width > 0 && label.y < barHeight && label.y + label.height > 0 ||
     label.node && Math.hypot(label.centerX - label.node.x, label.centerY - label.node.y) > label.node.radius + label.height + 12 &&
@@ -366,42 +167,29 @@ watch(headerOverlap, (overlaps) => emit('header-overlap', overlaps), { immediate
 
 function keyboard(event: KeyboardEvent) {
   const step = 40
-  if (event.key.startsWith('Arrow')) stopCameraAnimation()
   switch (event.key) {
     case '+': case '=': zoomBy(1.2); break
     case '-': case '_': zoomBy(1 / 1.2); break
     case '0': case 'Home': fit(); break
-    case 'ArrowLeft': camera.value.x += step; break
-    case 'ArrowRight': camera.value.x -= step; break
-    case 'ArrowUp': camera.value.y += step; break
-    case 'ArrowDown': camera.value.y -= step; break
+    case 'ArrowLeft': rig.pan(step, 0, true); break
+    case 'ArrowRight': rig.pan(-step, 0, true); break
+    case 'ArrowUp': rig.pan(0, step, true); break
+    case 'ArrowDown': rig.pan(0, -step, true); break
     case 'Escape': hovered.value = undefined; selected.value = undefined; break
     default: return
   }
   event.preventDefault()
-  if (event.key.startsWith('Arrow')) playInteractionSound('move')
   emit('interact')
 }
 function fit() {
-  fitCamera()
+  rig.fit(nodes.value)
 }
-function fitCamera(animate = true) {
-  if (!nodes.value.length) return
-  const left = Math.min(...nodes.value.map((n) => n.x - Math.max(50, n.label.length * 7))),
-    right = Math.max(...nodes.value.map((n) => n.x + Math.max(50, n.label.length * 7)))
-  const top = Math.min(...nodes.value.map((n) => n.y - 40)),
-    bottom = Math.max(...nodes.value.map((n) => n.y + 50))
-  const scale = Math.min(
-    Math.max(1, width.value * .8) / (right - left),
-    Math.max(1, (height.value - props.topInset) * .8) / (bottom - top),
-    1.5,
-  )
-  fitScale.value = scale
-  moveCamera({
-    x: width.value / 2 - ((left + right) / 2) * scale,
-    y: props.topInset + (height.value - props.topInset) / 2 - ((top + bottom) / 2) * scale,
-    scale,
-  }, animate)
+function focusNode(id: string) {
+  const node = nodes.value.find(n => n.id === id)
+  if (!node) return
+  hovered.value = undefined
+  selected.value = id
+  rig.locate(node)
 }
 let previousGraph: Graph | undefined
 function layout() {
@@ -411,17 +199,14 @@ function layout() {
   nodes.value = next.nodes
   links.value = next.links
   if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined
-  if (initial) fitCamera(false)
+  if (!nodes.value.some(n => n.id === hovered.value)) hovered.value = undefined
+  if (initial) rig.fit(nodes.value, false)
+  if (initial && props.graph.centerId) focusNode(props.graph.centerId)
 }
-function zoomBy(factor: number, x = width.value / 2, y = height.value / 2) {
-  const old = cameraTarget ?? camera.value,
-    scale = Math.min(3.5, Math.max(0.15, old.scale * factor)),
-    ratio = scale / old.scale
-  moveCamera({
-    x: x - (x - old.x) * ratio,
-    y: y - (y - old.y) * ratio,
-    scale,
-  })
+function zoomBy(factor: number, x?: number, y?: number) {
+  const anchor = x === undefined || y === undefined ? undefined :
+    [...scene.value.points].reverse().find(p => Math.hypot(p.x - x, p.y - y) <= Math.max(14, p.node.radius * p.scale))
+  rig.zoomBy(factor, x, y, anchor?.node, nodes.value)
 }
 function wheel(event: WheelEvent) {
   emit('interact')
@@ -435,13 +220,15 @@ function wheel(event: WheelEvent) {
 }
 const pointers = new Map<number, { x: number; y: number }>()
 let gesture:
-  { x: number; y: number; node?: PositionedNode; moved: boolean } | undefined
+  { x: number; y: number; node?: PositionedNode; rotate: boolean; moved: boolean } | undefined
 let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
-  if (event.button !== 0) return
+  const rotate = event.shiftKey || event.button === 2
+  if (event.button !== 0 && !rotate) return
   emit('interact')
-  stopCameraAnimation()
-  surface.value?.setPointerCapture(event.pointerId)
+  rig.cancel()
+  const capture = event.currentTarget as Element
+  capture.setPointerCapture(event.pointerId)
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
   if (pointers.size === 2) {
     stopInteractionSound()
@@ -453,7 +240,7 @@ function pointerDown(event: PointerEvent, node?: PositionedNode) {
     }
     return
   }
-  gesture = { x: event.clientX, y: event.clientY, node, moved: false }
+  gesture = { x: event.clientX, y: event.clientY, node: rotate ? undefined : node, rotate, moved: false }
 }
 function pointerMove(event: PointerEvent) {
   if (!pointers.has(event.pointerId) || !gesture) return
@@ -471,7 +258,6 @@ function pointerMove(event: PointerEvent) {
     pinchDistance = distance
     return
   }
-  stopCameraAnimation()
   const dx = event.clientX - gesture.x,
     dy = event.clientY - gesture.y
   if (!gesture.moved && Math.hypot(dx, dy) < 4) return
@@ -479,30 +265,27 @@ function pointerMove(event: PointerEvent) {
   gesture.moved = true
   dragging.value = true
   playInteractionSound('move')
-  if (gesture.node) {
-    gesture.node.x += dx / camera.value.scale
-    gesture.node.y += dy / camera.value.scale
-  } else {
-    camera.value.x += dx
-    camera.value.y += dy
-  }
+  if (gesture.node) rig.drag(gesture.node, dx, dy)
+  else if (gesture.rotate) rig.rotate(dx, dy)
+  else rig.pan(dx, dy)
   gesture.x = event.clientX
   gesture.y = event.clientY
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
-  if (event.type !== 'pointerup') stopCameraAnimation()
-  if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.moved) {
+  if (event.type !== 'pointerup') rig.cancel()
+  if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.rotate && !gesture.moved) {
     selected.value = gesture.node?.id === selected.value ? undefined : gesture.node?.id
   }
   pointers.delete(event.pointerId)
-  if (activeSound === 'move' || event.type !== 'pointerup') stopInteractionSound()
-  if (surface.value?.hasPointerCapture(event.pointerId)) surface.value.releasePointerCapture(event.pointerId)
+  if (event.type !== 'pointerup') stopInteractionSound()
+  else if (!gesture?.rotate) stopMove()
   if (pointers.size === 1 && gesture) {
     const remaining = [...pointers.values()][0]!
     gesture.x = remaining.x
     gesture.y = remaining.y
     gesture.moved = true
+    rig.cancel()
   }
   if (!pointers.size) {
     gesture = undefined
@@ -512,7 +295,7 @@ function pointerUp(event: PointerEvent) {
 }
 let observer: ResizeObserver | undefined
 function cancelInteraction() {
-  stopCameraAnimation()
+  rig.cancel()
   stopInteractionSound()
   // Safari can keep reporting running after losing its audio output in the
   // background. A fresh session on the next gesture avoids reusing that output.
@@ -536,15 +319,26 @@ onMounted(() => {
   document.addEventListener('visibilitychange', visibilityChanged)
   observer = new ResizeObserver(([entry]) => {
     if (!entry) return
+    if (entry.contentRect.width === width.value && entry.contentRect.height === height.value) return
     width.value = entry.contentRect.width
     height.value = entry.contentRect.height
-    fitCamera(false)
+    if (!width.value || !height.value) return
+    rig.resize(width.value, height.value, props.topInset)
+    rig.fit(nodes.value, false)
   })
+  restoreRenderer()
+  width.value = surface.value!.clientWidth
+  height.value = surface.value!.clientHeight
+  rig.resize(width.value, height.value, props.topInset)
   observer.observe(surface.value!)
   layout()
 })
 watch(() => props.graph, layout)
+watch(() => props.graph.centerId, id => {
+  if (id && id !== selected.value) focusNode(id)
+})
 onBeforeUnmount(() => {
+  renderer.value?.dispose()
   observer?.disconnect()
   window.removeEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
@@ -553,7 +347,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', visibilityChanged)
   cancelInteraction()
 })
-defineExpose({ fit, zoomBy, playModeToggleSound })
+defineExpose({ focusNode, fit, zoomBy, playModeToggleSound })
 </script>
 
 <template>
@@ -563,7 +357,9 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
     :class="{ dragging }"
     tabindex="0"
     role="region"
-    aria-label="交互图谱，滚轮或双指缩放，拖动平移；加减键缩放，方向键平移，0 键复位"
+    aria-label="交互图谱，滚轮或双指缩放，拖动平移，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位"
+    @dblclick.self="fit"
+    @contextmenu.prevent
     @keydown="keyboard"
     @wheel.prevent="wheel"
     @pointerdown="pointerDown($event)"
@@ -572,8 +368,11 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
     @pointercancel="pointerUp"
     @lostpointercapture="pointerUp"
   >
+    <canvas class="graph-webgl" ref="canvas" aria-hidden="true"
+      @webglcontextlost="loseRenderer" @webglcontextrestored="restoreRenderer" />
     <svg
       class="graph-svg"
+      :class="{ accelerated: renderer }"
       @dblclick.self="fit"
       :viewBox="`0 0 ${width} ${height}`"
       aria-label="猫科动物交互式知识图谱"
@@ -584,24 +383,27 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
       >
         <g class="graph-edges">
           <g
-            v-for="(link, index) in links"
+            v-for="(edge, index) in scene.edges"
             :key="index"
+            v-memo="[renderer, active, edge.link, renderer ? null : edge]"
             class="graph-edge"
             :class="{
-              'edge-backbone': link.kind === 'CHILD_OF' && endpoint(link.source).type !== 'Species',
-              'edge-active': active && isActiveEdge(link),
-              'edge-muted': active && !isActiveEdge(link),
+              'edge-backbone': edge.backbone,
+              'edge-active': edge.active,
+              'edge-muted': active && !edge.active,
             }"
           >
             <path
-              :d="edgePath(link)"
-              :class="{ 'edge-uncertain': link.uncertain }"
+              :d="renderer ? undefined : edgePath(edge, camera)"
+              :style="renderer ? undefined : { opacity: (edge.source.opacity + edge.target.opacity) * .32,
+                filter: 'blur(' + (edge.source.blur + edge.target.blur) / (2 * camera.scale) + 'px)' }"
+              :class="{ 'edge-uncertain': edge.link.uncertain }"
             />
 
           </g>
         </g>
         <g
-          v-for="node in nodes"
+          v-for="{ node, x, y, scale, opacity, blur, depth } in scene.points"
           :key="node.id"
           class="graph-node"
           :class="[
@@ -613,7 +415,11 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
               'node-muted': active && !connected.has(node.id),
             },
           ]"
-          :transform="`translate(${node.x},${node.y})`"
+          :transform="`translate(${(x-camera.x)/camera.scale},${(y-camera.y)/camera.scale}) scale(${scale/camera.scale})`"
+          :data-depth="depth"
+          :style="renderer ? undefined : { filter: 'blur(' + blur / scale + 'px)', opacity: opacity * (active && !connected.has(node.id) ? .16 : 1) }"
+          @dblclick.stop="focusNode(node.id)"
+          @keydown.f.prevent="focusNode(node.id)"
           role="graphics-symbol"
           tabindex="0"
           :aria-label="`${node.label}，${typeLabels[node.type]}`"
@@ -626,7 +432,7 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
           @keydown.space.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
-          <circle class="node-hit" :r="Math.max(node.radius + 10, 18)" />
+          <circle class="node-hit" :r="Math.max(node.radius + 5 / scale, 10 / scale)" />
           <circle
             v-if="node.type !== 'Species' || active === node.id"
             class="node-halo"
@@ -637,13 +443,13 @@ defineExpose({ fit, zoomBy, playModeToggleSound })
         </g>
       </g>
       <g class="graph-labels" aria-hidden="true">
-        <g v-for="label in labels.nodes" :key="label.id"
+        <g v-for="label in labels.nodes" :key="label.id" :style="labelStyle(label.id)"
           :class="[`node-${label.node!.type.toLowerCase()}`, {
             'node-muted': active && !connected.has(label.id),
             'node-active': active === label.id,
           }]">
           <line v-if="Math.hypot(label.centerX - label.node!.x, label.centerY - label.node!.y) > label.node!.radius + label.height + 12"
-            class="label-leader" :x1="label.node!.x" :y1="label.node!.y"
+            class="label-leader" :x1="leaderStart(label).x" :y1="leaderStart(label).y"
             :x2="label.centerX" :y2="label.centerY" />
           <text class="node-label" :data-node-id="label.id"
             :class="{ 'major-label': label.node!.type === 'Family' || label.node!.type === 'Subfamily',
