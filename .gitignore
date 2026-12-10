@@ -62,6 +62,7 @@ data-pipeline/data/interim/traits/
 data-pipeline/data/raw/gbif/downloads/
 
 # 编辑器临时文件
+.idea/
 *.swp
 *.swo
 *~

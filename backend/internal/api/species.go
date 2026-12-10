@@ -18,6 +18,10 @@ import (
 const queryTimeout = 5 * time.Second
 
 type Catalog interface {
+	TaxonStats(context.Context, string, model.SidebarFilter) (model.TaxonStatistics, error)
+	TaxonSpecies(context.Context, string, model.SidebarFilter) (model.TaxonMemberList, error)
+	TaxonRegions(context.Context, string, model.SidebarFilter) (model.TaxonRegionList, error)
+	TaxonEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
 	SpeciesGraph(context.Context, string, model.GraphInclude) (model.SpeciesGraph, error)
 	Stats(context.Context) (model.Statistics, error)
 	SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
@@ -35,6 +39,7 @@ type Catalog interface {
 }
 
 func registerCatalog(mux *http.ServeMux, c Catalog) {
+	registerSidebar(mux, c)
 	registerGraph(mux, c)
 	registerRegions(mux, c)
 	registerEvidence(mux, c)

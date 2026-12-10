@@ -122,3 +122,20 @@ GET /api/v1/stats
 ```sh
 python3 backend/deploy/test-graph-stats.py https://felidae-api.zhuanzhugk.com
 ```
+
+## 节点侧边栏接口
+
+```text
+GET /api/v1/taxa/{id}/stats
+GET /api/v1/taxa/{id}/species
+GET /api/v1/taxa/{id}/regions
+GET /api/v1/taxa/{id}/evidence
+```
+
+科、亚科、属共用四个入口。成员与统计默认包含家猫；成员支持 `include=reportedStatus,regionsSummary` 批量摘要，分布汇总保留确定／不确定限定。高阶详情新增完整分类路径及下级物种数量；物种详情新增别名、分类备注、亚种原文和模式产地坐标。所有字段沿用公开事实证据检查，受限数据不因此公开。完整契约见 [API 文档](docs/api.md)。图片继续使用前端已有配置与图片代理。
+
+```sh
+python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
+```
+
+真实数据库只读集成测试增加 `TestSidebarIntegration`，与 `TestCatalogIntegration` 使用相同 NEO4J_* 和 NEO4J_INTEGRATION 配置。

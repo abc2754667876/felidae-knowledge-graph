@@ -82,3 +82,16 @@ func (s fixtureRepo) ListSources(context.Context, model.EvidenceFilter) (model.S
 func (s fixtureRepo) ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error) {
 	return model.ReleaseList{}, nil
 }
+
+func (r fixtureRepo) TaxonSpecies(context.Context, string, model.SidebarFilter) ([]string, model.Page, error) {
+	return nil, model.Page{}, nil
+}
+func (r fixtureRepo) TaxonRegions(context.Context, []string, model.SidebarFilter) (model.TaxonRegionList, error) {
+	return model.TaxonRegionList{}, nil
+}
+func (r fixtureRepo) SidebarDistributions(context.Context, []string) ([]model.SidebarDistribution, error) {
+	return nil, nil
+}
+func (r fixtureRepo) TaxonEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error) {
+	return model.EvidenceList{}, nil
+}

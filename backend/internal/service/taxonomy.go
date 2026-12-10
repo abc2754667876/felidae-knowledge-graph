@@ -13,6 +13,10 @@ var ErrNotFound = errors.New("resource not found")
 var ErrDatabaseUnavailable = errors.New("database unavailable")
 
 type Repository interface {
+	TaxonEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
+	TaxonSpecies(context.Context, string, model.SidebarFilter) ([]string, model.Page, error)
+	SidebarDistributions(context.Context, []string) ([]model.SidebarDistribution, error)
+	TaxonRegions(context.Context, []string, model.SidebarFilter) (model.TaxonRegionList, error)
 	SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error)
 	ListSources(context.Context, model.EvidenceFilter) (model.SourceList, error)
 	ListReleases(context.Context, model.EvidenceFilter) (model.ReleaseList, error)
@@ -72,6 +76,9 @@ func (s *Catalog) Species(ctx context.Context, id string) (model.SpeciesDetail, 
 		return model.SpeciesDetail{}, ErrNotFound
 	}
 	result := row.SpeciesDetail
+	if result.Aliases == nil {
+		result.Aliases = []string{}
+	}
 	result.TaxonomyVersion = model.TaxonomyVersion
 	result.TaxonomyPath = []model.Taxon{}
 	parent := row.ParentID
@@ -120,13 +127,32 @@ func (s *Catalog) Taxon(ctx context.Context, id string) (model.TaxonDetail, erro
 	if !ok || row.Rank == "species" {
 		return model.TaxonDetail{}, ErrNotFound
 	}
-	result := model.TaxonDetail{Taxon: row.Taxon, TaxonomyVersion: model.TaxonomyVersion, Children: []model.Taxon{}}
+	result := model.TaxonDetail{Taxon: row.Taxon, TaxonomyVersion: model.TaxonomyVersion, Children: []model.SpeciesGroup{}}
+	result.TaxonomyPath, err = ancestors(row, byID)
+	if err != nil {
+		return result, err
+	}
+
 	if p, ok := byID[row.ParentID]; ok {
 		result.Parent = &p.Taxon
 	}
 	for _, r := range rows {
 		if r.ParentID == id {
-			result.Children = append(result.Children, r.Taxon)
+			count := 0
+			if r.Rank == "species" {
+				count = 1
+			} else {
+				members, err := descendants(rows, r.ID, true)
+				if err != nil {
+					return result, err
+				}
+				for _, m := range members {
+					if m.Rank == "species" {
+						count++
+					}
+				}
+			}
+			result.Children = append(result.Children, model.SpeciesGroup{Taxon: r.Taxon, SpeciesCount: count})
 		}
 	}
 	return result, nil

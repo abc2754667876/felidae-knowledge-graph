@@ -159,3 +159,20 @@ func (s *catalogStub) Stats(context.Context) (model.Statistics, error) {
 	s.calls++
 	return model.Statistics{}, s.err
 }
+
+func (s *catalogStub) TaxonStats(context.Context, string, model.SidebarFilter) (model.TaxonStatistics, error) {
+	s.calls++
+	return model.TaxonStatistics{}, s.err
+}
+func (s *catalogStub) TaxonSpecies(context.Context, string, model.SidebarFilter) (model.TaxonMemberList, error) {
+	s.calls++
+	return model.TaxonMemberList{}, s.err
+}
+func (s *catalogStub) TaxonRegions(context.Context, string, model.SidebarFilter) (model.TaxonRegionList, error) {
+	s.calls++
+	return model.TaxonRegionList{}, s.err
+}
+func (s *catalogStub) TaxonEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error) {
+	s.calls++
+	return model.EvidenceList{}, s.err
+}

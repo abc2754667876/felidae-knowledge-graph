@@ -46,7 +46,7 @@ def listing(path, **params):
 
 allowed = {"scientificName", "nameEn", "displayNameZh", "alias", "isDomestic", "isExtinct",
            "authority", "authorityYear", "typeLocality", "taxonomyFlagged",
-           "reportedConservationStatus", "CHILD_OF", "REPORTED_IN"}
+           "reportedConservationStatus", "CHILD_OF", "REPORTED_IN", "taxonomyNotes", "subspeciesRaw", "typeLocalityPoint"}
 sources = listing("/api/v1/sources")
 releases = listing("/api/v1/releases")
 source_ids = {s["id"] for s in sources}

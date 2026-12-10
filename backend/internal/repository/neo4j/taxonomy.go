@@ -2,8 +2,10 @@ package neo4jrepo
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -24,13 +26,19 @@ func publicStatements(node string) string {
 
 const publicFactsQuery = `MATCH (st:Statement)
  WHERE st.reviewStatus = 'accepted' AND st.isSelected = true
- AND st.predicate IN ['scientificName','nameEn','displayNameZh','alias','isDomestic','isExtinct','authority','authorityYear','typeLocality','taxonomyFlagged','reportedConservationStatus']
+ AND st.predicate IN ['scientificName','nameEn','displayNameZh','alias','isDomestic','isExtinct','authority','authorityYear','typeLocality','taxonomyFlagged','reportedConservationStatus','taxonomyNotes','subspeciesRaw','typeLocalityPoint']
  WITH st
  MATCH (st)-[:SUBJECT]->(taxon:Taxon) WHERE taxon.id IN $publicTaxa
  WITH st, taxon
  MATCH (st)-[:SUPPORTED_BY]->(rec:SourceRecord)-[:IN_RELEASE]->(release:DatasetRelease)
  WHERE ` + approvedStatement + `
+ OPTIONAL MATCH (st)-[:OBJECT]->(status:ConservationStatus)
+ WHERE st.predicate='reportedConservationStatus' AND status.code IN ['EX','EW','CR','EN','VU','NT','LC','DD','NE']
+ OPTIONAL MATCH (release)-[:FROM_SOURCE]->(source:Source)
+ WITH taxon,st,rec,release,status,source ORDER BY st.id,rec.id,release.id,source.id
  RETURN taxon.id AS id, collect(DISTINCT {predicate:st.predicate, valueString:st.valueString,
+ code:CASE WHEN source IS NOT NULL THEN status.code ELSE null END,qualifiers:st.qualifiersJson,
+ taxonNameAtSource:st.taxonNameAtSource,sourceVersion:release.version,
  valueBoolean:st.valueBoolean, rawValue: CASE WHEN st.predicate = 'reportedConservationStatus' THEN st.rawValue ELSE null END}) AS statements`
 
 // Resolve the small public classification projection once per query. Starting
@@ -93,7 +101,12 @@ const projection = `n.id AS id, n.rank AS rank, n.scientificName AS scientificNa
  head([s IN statements WHERE s.predicate = 'authority' | s.valueString]) AS authority,
  head([s IN statements WHERE s.predicate = 'authorityYear' | s.valueString]) AS authorityYear,
  head([s IN statements WHERE s.predicate = 'typeLocality' | s.valueString]) AS typeLocality,
- head([s IN statements WHERE s.predicate = 'taxonomyFlagged' | s.valueBoolean]) AS taxonomyFlagged`
+ head([s IN statements WHERE s.predicate = 'taxonomyFlagged' | s.valueBoolean]) AS taxonomyFlagged,
+ [s IN statements WHERE s.predicate = 'alias' | s.valueString] AS aliases,
+ head([s IN statements WHERE s.predicate = 'taxonomyNotes' | s.valueString]) AS taxonomyNotes,
+ head([s IN statements WHERE s.predicate = 'subspeciesRaw' | s.valueString]) AS subspeciesRaw,
+ head([s IN statements WHERE s.predicate = 'typeLocalityPoint' | s.valueString]) AS typeLocalityPoint,
+ head([s IN statements WHERE s.predicate = 'reportedConservationStatus' AND s.code IS NOT NULL]) AS reportedStatus`
 
 func (c *Client) Taxa(ctx context.Context) ([]model.TaxonRecord, error) {
 	return readTransaction(c, ctx, func(tx neo4j.ManagedTransaction) ([]model.TaxonRecord, error) {
@@ -156,8 +169,48 @@ func optionalBool(r *neo4j.Record, k string) *bool {
 	return nil
 }
 func decodeTaxon(r *neo4j.Record) model.TaxonRecord {
-	return model.TaxonRecord{SpeciesDetail: model.SpeciesDetail{
+	row := model.TaxonRecord{SpeciesDetail: model.SpeciesDetail{
 		Species:         model.Species{Taxon: model.Taxon{ID: str(r, "id"), Rank: str(r, "rank"), ScientificName: str(r, "scientificName"), NameZh: optionalString(r, "nameZh"), NameEn: optionalString(r, "nameEn")}, IsDomestic: optionalBool(r, "isDomestic"), IsExtinct: optionalBool(r, "isExtinct")},
 		TaxonomyVersion: model.TaxonomyVersion, Authority: optionalString(r, "authority"), AuthorityYear: optionalString(r, "authorityYear"), TypeLocality: optionalString(r, "typeLocality"), TaxonomyFlagged: optionalBool(r, "taxonomyFlagged"),
 	}, ParentID: str(r, "parentId")}
+	row.Aliases = []string{}
+	if v, ok := r.Get("aliases"); ok {
+		if values, ok := v.([]any); ok {
+			seen := map[string]bool{}
+			for _, value := range values {
+				if alias, ok := value.(string); ok && alias != "" && !seen[alias] {
+					row.Aliases = append(row.Aliases, alias)
+					seen[alias] = true
+				}
+			}
+		}
+	}
+	sort.Strings(row.Aliases)
+	row.TaxonomyNotes = optionalString(r, "taxonomyNotes")
+	row.SubspeciesRaw = optionalString(r, "subspeciesRaw")
+	var point []float64
+	if json.Unmarshal([]byte(str(r, "typeLocalityPoint")), &point) == nil && len(point) == 2 && point[0] >= -180 && point[0] <= 180 && point[1] >= -90 && point[1] <= 90 {
+		row.TypeLocalityPoint = &model.GeoPoint{Longitude: point[0], Latitude: point[1]}
+	}
+	if v, ok := r.Get("reportedStatus"); ok {
+		if m, ok := v.(map[string]any); ok && mapString(m, "code") != "" {
+			status := &model.StatusSummary{Code: mapString(m, "code"), RawValue: mapOptionalString(m, "rawValue"), TaxonNameAtSource: mapOptionalString(m, "taxonNameAtSource"), SourceVersion: mapOptionalString(m, "sourceVersion")}
+			var q struct {
+				AsName         *string `json:"asName"`
+				SourceSnapshot *string `json:"sourceSnapshot"`
+			}
+			if json.Unmarshal([]byte(mapString(m, "qualifiers")), &q) == nil {
+				status.AsName = q.AsName
+				status.SourceSnapshot = q.SourceSnapshot
+			}
+			if status.AsName != nil && *status.AsName == "" {
+				status.AsName = nil
+			}
+			if status.SourceSnapshot != nil && *status.SourceSnapshot == "" {
+				status.SourceSnapshot = nil
+			}
+			row.ReportedStatus = status
+		}
+	}
+	return row
 }

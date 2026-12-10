@@ -2,7 +2,7 @@ package model
 
 // PublicPredicates is the complete public fact allowlist. Restricted assessment
 // and observation predicates must never be added implicitly.
-var PublicPredicates = []string{"scientificName", "nameEn", "displayNameZh", "alias", "isDomestic", "isExtinct", "authority", "authorityYear", "typeLocality", "taxonomyFlagged", "reportedConservationStatus", "CHILD_OF", "REPORTED_IN"}
+var PublicPredicates = []string{"scientificName", "nameEn", "displayNameZh", "alias", "isDomestic", "isExtinct", "authority", "authorityYear", "typeLocality", "taxonomyFlagged", "reportedConservationStatus", "CHILD_OF", "REPORTED_IN", "taxonomyNotes", "subspeciesRaw", "typeLocalityPoint"}
 
 type EvidenceFilter struct {
 	Predicate      string

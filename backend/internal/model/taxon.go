@@ -15,7 +15,23 @@ type Species struct {
 	IsDomestic *bool `json:"isDomestic"`
 	IsExtinct  *bool `json:"isExtinct"`
 }
+type GeoPoint struct {
+	Longitude float64 `json:"longitude"`
+	Latitude  float64 `json:"latitude"`
+}
+type StatusSummary struct {
+	Code              string  `json:"code"`
+	RawValue          *string `json:"rawValue"`
+	AsName            *string `json:"asName"`
+	TaxonNameAtSource *string `json:"taxonNameAtSource"`
+	SourceSnapshot    *string `json:"sourceSnapshot"`
+	SourceVersion     *string `json:"sourceVersion"`
+}
 type SpeciesDetail struct {
+	Aliases           []string  `json:"aliases"`
+	TaxonomyNotes     *string   `json:"taxonomyNotes"`
+	SubspeciesRaw     *string   `json:"subspeciesRaw"`
+	TypeLocalityPoint *GeoPoint `json:"typeLocalityPoint"`
 	Species
 	TaxonomyVersion string  `json:"taxonomyVersion"`
 	Authority       *string `json:"authority"`
@@ -26,7 +42,8 @@ type SpeciesDetail struct {
 }
 type TaxonRecord struct {
 	SpeciesDetail
-	ParentID string
+	ParentID       string
+	ReportedStatus *StatusSummary
 }
 type Page struct {
 	Number int   `json:"number"`
@@ -52,7 +69,8 @@ type Taxonomy struct {
 }
 type TaxonDetail struct {
 	Taxon
-	TaxonomyVersion string  `json:"taxonomyVersion"`
-	Parent          *Taxon  `json:"parent"`
-	Children        []Taxon `json:"children"`
+	TaxonomyVersion string         `json:"taxonomyVersion"`
+	Parent          *Taxon         `json:"parent"`
+	Children        []SpeciesGroup `json:"children"`
+	TaxonomyPath    []Taxon        `json:"taxonomyPath"`
 }

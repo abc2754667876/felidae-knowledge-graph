@@ -30,7 +30,7 @@ const evidenceCandidates = `UNWIND $evidenceIDs AS statementId
  OPTIONAL MATCH (st)-[:OBJECT]->(target:Entity)
  WITH st,subject,rec,release,source,target
  WHERE
- (st.predicate IN ['scientificName','nameEn','displayNameZh','alias','isDomestic','isExtinct','authority','authorityYear','typeLocality','taxonomyFlagged'] AND target IS NULL)
+ (st.predicate IN ['scientificName','nameEn','displayNameZh','alias','isDomestic','isExtinct','authority','authorityYear','typeLocality','taxonomyFlagged','taxonomyNotes','subspeciesRaw','typeLocalityPoint'] AND target IS NULL)
  OR (st.predicate = 'reportedConservationStatus' AND subject:Species AND target:ConservationStatus
      AND target.code IN ['EX','EW','CR','EN','VU','NT','LC','DD','NE'])
  OR (st.predicate = 'CHILD_OF' AND target.id IN $visibleTaxa AND EXISTS {
@@ -40,7 +40,7 @@ const evidenceCandidates = `UNWIND $evidenceIDs AS statementId
      AND edge.presenceQualifier IN ['reported','uncertain'] AND st.id IN edge.statementIds })
  `
 
-func evidenceParams(ctx context.Context, tx neo4j.ManagedTransaction, f model.EvidenceFilter, id string) (map[string]any, error) {
+func evidenceParams(ctx context.Context, tx neo4j.ManagedTransaction, f model.EvidenceFilter, id string, high bool) (map[string]any, error) {
 	p := baseParams()
 	p["predicates"], p["predicate"], p["speciesId"] = model.PublicPredicates, f.Predicate, id
 	p["skip"], p["limit"] = int64(f.Page-1)*int64(f.PageSize), f.PageSize
@@ -56,7 +56,11 @@ func evidenceParams(ctx context.Context, tx neo4j.ManagedTransaction, f model.Ev
 	}
 	p["visibleTaxa"], _ = rows[0].Get("ids")
 	if id != "" {
-		rows, err = queryRows(ctx, tx, candidate("Species")+`WITH n WHERE n.id=$speciesId RETURN n.id AS id`, p)
+		label, condition := "Species", ""
+		if high {
+			label, condition = "Taxon", " AND n.rank IN ['family','subfamily','genus']"
+		}
+		rows, err = queryRows(ctx, tx, candidate(label)+`WITH n WHERE n.id=$speciesId`+condition+` RETURN n.id AS id`, p)
 		if err != nil {
 			return nil, err
 		}
@@ -93,9 +97,15 @@ func evidenceCount(ctx context.Context, tx neo4j.ManagedTransaction, p map[strin
 	return n, nil
 }
 func (c *Client) SpeciesEvidence(ctx context.Context, id string, f model.EvidenceFilter) (model.EvidenceList, error) {
+	return c.taxonEvidence(ctx, id, f, false)
+}
+func (c *Client) TaxonEvidence(ctx context.Context, id string, f model.EvidenceFilter) (model.EvidenceList, error) {
+	return c.taxonEvidence(ctx, id, f, true)
+}
+func (c *Client) taxonEvidence(ctx context.Context, id string, f model.EvidenceFilter, high bool) (model.EvidenceList, error) {
 	return readTransaction(c, ctx, func(tx neo4j.ManagedTransaction) (model.EvidenceList, error) {
 		result := model.EvidenceList{Items: []model.Evidence{}, Page: model.Page{Number: f.Page, Size: f.PageSize}}
-		p, err := evidenceParams(ctx, tx, f, id)
+		p, err := evidenceParams(ctx, tx, f, id, high)
 		if err != nil {
 			return result, err
 		}
@@ -144,7 +154,7 @@ func (c *Client) SpeciesEvidence(ctx context.Context, id string, f model.Evidenc
 func (c *Client) ListSources(ctx context.Context, f model.EvidenceFilter) (model.SourceList, error) {
 	return readTransaction(c, ctx, func(tx neo4j.ManagedTransaction) (model.SourceList, error) {
 		result := model.SourceList{Items: []model.Source{}, Page: model.Page{Number: f.Page, Size: f.PageSize}}
-		p, err := evidenceParams(ctx, tx, f, "")
+		p, err := evidenceParams(ctx, tx, f, "", false)
 		if err != nil {
 			return result, err
 		}
@@ -165,7 +175,7 @@ func (c *Client) ListSources(ctx context.Context, f model.EvidenceFilter) (model
 func (c *Client) ListReleases(ctx context.Context, f model.EvidenceFilter) (model.ReleaseList, error) {
 	return readTransaction(c, ctx, func(tx neo4j.ManagedTransaction) (model.ReleaseList, error) {
 		result := model.ReleaseList{Items: []model.Release{}, Page: model.Page{Number: f.Page, Size: f.PageSize}}
-		p, err := evidenceParams(ctx, tx, f, "")
+		p, err := evidenceParams(ctx, tx, f, "", false)
 		if err != nil {
 			return result, err
 		}

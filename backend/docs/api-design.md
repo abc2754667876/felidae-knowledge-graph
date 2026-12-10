@@ -2,7 +2,7 @@
 
 ## 1. 范围与状态
 
-本文记录基于 `data-pipeline/exports/neo4j-preimport/formal/` 的拟新增 RESTful 查询接口，暂不涉及智能体功能、数据编辑或导入管理。**3.1 物种与分类、3.2 地区与分布、3.3 保护状态、证据和来源、3.4 图谱与统计的十四个接口已实现**，完整契约见 [api.md](api.md)；第 4 节受限接口仍为设计草案。运维接口 `GET /api/health` 和 `GET /api/ready` 继续保留。
+本文记录基于 `data-pipeline/exports/neo4j-preimport/formal/` 的拟新增 RESTful 查询接口，暂不涉及智能体功能、数据编辑或导入管理。**3.1 物种与分类、3.2 地区与分布、3.3 保护状态、证据和来源、3.4 图谱与统计的十四个接口已实现，侧边栏另新增四个高阶分类接口并扩展两类详情**，完整契约见 [api.md](api.md)；第 4 节受限接口仍为设计草案。运维接口 `GET /api/health` 和 `GET /api/ready` 继续保留。
 
 正式图数据包含 46 个物种（45 个野生、1 个家养）、14 个属、2 个亚科、152 个国家、5 个大洲，以及分类、分布和证据链。数据库中另有 38 份 IUCN 评估、53 类栖息地、79 类威胁与 159,843 条 GBIF 观测，但这些数据当前具有公开展示限制。数量以导入包的 `database-import-verification.json` 为准，不写死在业务代码中。
 
@@ -76,6 +76,10 @@ MDD 的 `reportedConservationStatus` 有 46 条声明，是二手快照；其中
 ```
 
 示例只展示响应结构，不代表该物种的完整子图。图谱接口应有固定的关系类型白名单、最大节点数和查询超时，避免把整张图或大批观测记录一次返回给浏览器。
+
+### 3.5 侧边栏接口（已实现）
+
+新增 `GET /taxa/{id}/stats`、`/taxa/{id}/species`、`/taxa/{id}/regions`、`/taxa/{id}/evidence`（均加 `/api/v1` 前缀）。高阶详情增加 taxonomyPath 和下级 speciesCount；物种详情增加 aliases、taxonomyNotes、subspeciesRaw、typeLocalityPoint。仅使用获准公开声明，完整参数与字段见 api.md 第 15—18 节。成员默认包含家猫，分布汇总默认同时包含 reported 与 uncertain；可按参数筛选。
 
 ## 4. 暂不对公网开放的接口契约
 

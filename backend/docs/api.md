@@ -1,6 +1,6 @@
 # 猫科动物知识图谱 API
 
-本文对应 `api-design.md` 的 3.1 至 3.4，十四个接口均已实现。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
+本文对应 `api-design.md` 的 3.1 至 3.4，十八个业务接口均已实现（含侧边栏扩展）。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
 
 所有查询使用当前发布的 `MDD-2.5` 猫科分类投影及获准公开的声明。ID 是字符串业务 ID，不是 Neo4j 内部 ID；路径参数应 URL 编码（例如 `mdd%3A1005979`）。响应字段采用白名单，不返回原始记录、受限评估、观测点或数据库内部属性。
 
@@ -149,6 +149,10 @@ GET /api/v1/species/mdd%3A1005979 HTTP/1.1
 | `data.authorityYear` | string | null | 命名年份原文，不强制转整数 |
 | `data.typeLocality` | string | null | 模式产地原文 |
 | `data.taxonomyFlagged` | boolean | null | 来源的分类争议标记 |
+| `data.aliases` | array<string> | 获准公开的别名／其他俗名，排序去重；无值为 []，不等同于学名同义词 |
+| `data.taxonomyNotes` | string 或 null | 来源分类备注原文 |
+| `data.subspeciesRaw` | string 或 null | 来源亚种原文，未经结构化名录验证，不据此计算有效亚种数 |
+| `data.typeLocalityPoint` | object 或 null | 模式产地坐标：longitude、latitude；与一般分布、观测点分开 |
 | `data.taxonomyPath` | array<object> | 科到直接父级的有序路径，不含物种自身 |
 | `data.taxonomyPath[].id` | string | 业务 ID |
 | `data.taxonomyPath[].rank` | string | family / subfamily / genus / species |
@@ -377,6 +381,8 @@ GET /api/v1/taxa/mdd%3A2.5%3Agenus%3AAcinonyx HTTP/1.1
 | `data.taxonomyVersion` | string | 固定 MDD-2.5 |
 | `data.parent` | object | null | 直接父级，字段同下表 |
 | `data.children` | array<object> | 直接下级，不递归，字段同下表 |
+| `data.children[].speciesCount` | integer | 此下级包含的公开物种数，包含家猫；下级为物种时为 1 |
+| `data.taxonomyPath` | array<object> | 科到直接父级的路径，不含自身；科为 []，元素为分类对象 |
 | `parent / children[].id` | string | 业务 ID |
 | `parent / children[].rank` | string | family / subfamily / genus / species |
 | `parent / children[].scientificName` | string | 学名 |
@@ -609,7 +615,7 @@ GET /api/v1/species/mdd%3A1005979/reported-status HTTP/1.1
 | `page` | query | integer | 否 | 1 | 十进制正整数，最大 2147483647 |
 | `pageSize` | query | integer | 否 | 20 | 十进制正整数，最大 100 |
 
-允许的 predicate：`scientificName`、`nameEn`、`displayNameZh`、`alias`、`isDomestic`、`isExtinct`、`authority`、`authorityYear`、`typeLocality`、`taxonomyFlagged`、`reportedConservationStatus`、`CHILD_OF`、`REPORTED_IN`。未列出的谓词、显式空值、未知参数或重复参数返回 400。
+允许的 predicate：`scientificName`、`nameEn`、`displayNameZh`、`alias`、`isDomestic`、`isExtinct`、`authority`、`authorityYear`、`typeLocality`、`taxonomyFlagged`、`reportedConservationStatus`、`CHILD_OF`、`REPORTED_IN`、`taxonomyNotes`、`subspeciesRaw`、`typeLocalityPoint`。未列出的谓词、显式空值、未知参数或重复参数返回 400。
 
 ```http
 GET /api/v1/species/mdd%3A1005979/evidence?predicate=reportedConservationStatus&page=1&pageSize=20 HTTP/1.1
@@ -631,6 +637,8 @@ GET /api/v1/species/mdd%3A1005979/evidence?predicate=reportedConservationStatus&
 | `asName / sourceSnapshot / presenceQualifier` | string 或 null | 仅展开明确的三项来源限定；空限定为 null |
 | `sourceVersion` | string 或 null | 发布版本 |
 | `reportedCode` | string 或 null | 仅状态声明返回公开类别字典代码 |
+
+新增的 typeLocalityPoint 证据在 valueString 中保留来源声明的 JSON 坐标对 `[经度,纬度]`；详情接口提供命名经纬度对象。
 
 不会返回完整 qualifiersJson、propertiesJson、原始记录快照、存储路径、评估内容或观测坐标。CHILD_OF 必须与当前公开分类边及其 statementIds 相符；REPORTED_IN 必须连接公开地区且属于当前 reported/uncertain 分布边；状态目标必须是有效类别字典节点。所有声明均要求 selected、accepted，记录和发布均 approved，并限定 MDD-2.5 或获准编辑翻译层。
 
@@ -762,11 +770,83 @@ GET /api/v1/stats HTTP/1.1
 
 以上数字仅是当前数据示例，不是接口固定值；分组结构见上表。状态码：200、400 invalid_parameter、503 database_unavailable、500 internal_error。数据库查询失败返回错误，不以零计数掩盖失败。
 
+## 15. API 名称：高阶分类侧边栏统计
+
+- `GET /api/v1/taxa/{id}/stats`，仅接受科、亚科、属 ID；物种或不存在／未公开 ID 返回 404。
+- 唯一查询参数 `includeDomestic=true|false`，默认 true，与分类树及高阶详情一致。false 仅包含明确 isDomestic=false 的物种，未知标记也排除。
+- 返回 `data.taxonId`、`taxonomyVersion`、`includeDomestic`，以及下表字段。
+
+| 字段 | 含义 |
+| --- | --- |
+| `counts.subfamilies / genera` | 当前节点后代中的亚科／属数，不含自身；这是分类结构计数，不因排除家猫而删除空分类 |
+| `counts.species` | 按 ID 去重的符合筛选条件的物种数 |
+| `counts.wildSpecies / domesticSpecies / unknownDomesticSpecies` | 野生／家养／标记缺失的物种数，三者之和等于 species |
+| `speciesByChild[]` | 直接下级的分类对象及 speciesCount，按学名、ID 排序；无匹配成员的下级保留零计数 |
+| `reportedStatusCounts[]` | code、speciesCount；固定 EX/EW/CR/EN/VU/NT/LC/DD/NE 顺序，保留零计数 |
+| `missingReportedStatusCount` | 没有获准公开且目标类别有效的 MDD 转引状态的物种数；与 NE、DD 分开 |
+
+保护状态仅统计 MDD 转引快照，不读取正式 Assessment，不赋予高阶分类整体一个保护等级。多条状态声明按与物种 reported-status 相同的证据顺序选取第一条。
+
+## 16. API 名称：高阶分类物种成员
+
+- `GET /api/v1/taxa/{id}/species`，科、亚科、属使用相同入口，支持整个后代物种集合。
+- 数据库端去重计数和分页；按学名、ID 升序。不存在／未公开或物种 ID 返回 404，存在的分类没有匹配成员时返回空列表。
+
+| 参数 | 默认值 | 规则 |
+| --- | --- | --- |
+| `includeDomestic` | true | true / false，规则同第 15 节 |
+| `page / pageSize` | 1 / 20 | 通用分页，上限 2147483647 / 100 |
+| `regionId` | 不限 | 国家或大洲 ID；不匹配时为空列表 |
+| `presence` | reported | reported / uncertain / all；仅用于 regionId 筛选 |
+| `include` | 无 | 逗号分隔 reportedStatus、regionsSummary，可单项或两项；空值、重复、空格、未知项均返回 400 |
+
+响应 `data.items`、`data.page` 与通用分页一致。成员始终返回物种基本字段，以及 `taxonomyFlagged`、`genus`、`subfamily`（后两者为分类对象，缺失为 null）。
+
+- `reportedStatus`：未请求或缺失时 null；请求后返回 `code / rawValue / asName / taxonNameAtSource / sourceSnapshot / sourceVersion`，与物种状态接口选择一致；逐项证据仍使用物种证据接口。
+- `regionsSummary`：仅请求时返回。包含 `continents`（去重的地区对象数组）、`reportedCountryCount / uncertainCountryCount / countryCount`。后者为两种限定的国家并集数，不能简单相加。没有分布时数组为 []、计数为 0。
+- 分布摘要始终描述该物种的完整公开报告分布，不随 regionId/presence 成员筛选而缩小；它不是观测地图或精确范围。
+- 可选摘要对当前页批量获取，不为每个物种分别查询数据库。图片使用现有前端物种图片配置和图片代理，无需增加图片目录接口。
+
+```http
+GET /api/v1/taxa/mdd%3A2.5%3Asubfamily%3AFelinae/species?include=reportedStatus,regionsSummary&pageSize=20
+```
+
+## 17. API 名称：高阶分类报告分布汇总
+
+- `GET /api/v1/taxa/{id}/regions`；只接受科、亚科、属 ID。
+- 参数：`includeDomestic` 默认 true；`presence=reported|uncertain|all` 默认 all；`kind=country|continent` 可选；`page / pageSize` 为通用分页。未知／重复／空参数返回 400。
+- 只汇总下属公开物种、公开地区及获准的 REPORTED_IN 声明；数据库端按地区去重计数和分页。
+
+响应 `data.items[]`：
+
+| 字段 | 含义 |
+| --- | --- |
+| `region` | 地区对象：id、kind、nameZh、nameEn、displayName、iso2、codeSystem |
+| `reportedSpeciesCount` | 经过筛选后明确报告分布于该地区的成员物种数 |
+| `uncertainSpeciesCount` | 经过筛选后具有不确定分布的成员物种数 |
+| `speciesCount` | 两类成员按物种 ID 去重后的并集数 |
+
+presence 先筛选再聚合，因此 presence=reported 时 uncertainSpeciesCount 为 0，反之亦然；all 时两类可能重叠。按地区英文名、ID 排序；page.total 是地区数，不是分布关系数。无匹配地区为 []，总数为 0。保留国家与大洲两个粒度，不用国家记录推造来源未声明的大洲事实。
+
+## 18. API 名称：高阶分类公开证据
+
+- `GET /api/v1/taxa/{id}/evidence`；只接受科、亚科、属 ID。
+- 参数、分页、字段、稳定排序、权限规则与第 10 节一致。支持相同 predicate 白名单；合法但不适用于该节点的谓词返回空列表。
+- 返回当前节点自身的名称和分类关系等证据，不把后代物种的分布／状态声明伪装为该节点的自身事实。汇总统计可通过成员接口和物种证据接口追溯。
+
+第 15—18 节统一支持 GET、HEAD；其他方法返回 405、Allow: GET, HEAD。参数错误 400、资源不存在或层级不符 404、数据库不可用 503、内部错误 500。整个请求共用 5 秒超时，节点与关系均沿用当前公开分类与字段级来源检查。不会开放正式保护评估、栖息地、威胁或 GBIF 观测。
+
+只读验收（从项目根目录执行，依据 public CSV 对照全部高阶分类及物种）：
+
+```sh
+python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
+```
+
 ## 查询边界
 
 业务查询最长 5 秒。列表在数据库端计数、排序及分页；分类树深度限定为当前科到物种最多三条 CHILD_OF 边。各路径节点及关系均限定为 MDD-2.5，并通过获准发布与记录、已选定且已接受的声明检查公开权限。地区筛选同样检查分布声明及目标地区的公开名称。请求不接受自定义 Cypher 或任意排序字段。
 
-状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上十四个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
+状态码仅描述上述 GET 路由；不存在的 API 路径为 404，以上十八个路径对不支持的 HTTP 方法返回 405、`error.code=method_not_allowed` 和 `Allow: GET, HEAD`。不要给 GET 请求附带请求体。
 
 地区和分布列表在数据库端计数、排序和分页。地区名称按公开声明筛选；英文名与代码要求存在获准公开的 MDD 分布声明。双向查询均检查分布声明与目标地区权限，物种分布还检查完整公开分类路径。
 
