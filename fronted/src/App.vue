@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 
 import { createBackgroundMusic } from './lib/backgroundMusic'
 
 import StartupLoader from './components/StartupLoader.vue'
+import SpeciesBackground from './components/SpeciesBackground.vue'
 import logo from './assets/icons/logo.svg'
 import sunIcon from './assets/icons/sun.max.fill.svg'
 import moonIcon from './assets/icons/moon.fill.svg'
@@ -14,6 +15,7 @@ const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
 const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
+const backgroundSpeciesId = ref<string>()
 const theme = ref<'dark' | 'light'>('dark')
 const themeAction = computed(() => theme.value === 'dark' ? '切换为日间模式' : '切换为夜间模式')
 function toggleTheme() {
@@ -82,8 +84,9 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="graph-page" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
+    <SpeciesBackground :species-id="backgroundSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader" :top-inset="104" :occlusion-height="80"
-      @header-overlap="headerOverlapsGraph = $event" />
+      @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event" />
     <div
       class="titlebar-reveal"
       :class="{ 'is-visible': showHeader }"

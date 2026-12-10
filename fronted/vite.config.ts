@@ -11,6 +11,20 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
+        '/api/v1/images': {
+          target: 'https://felidae.oss-cn-beijing.aliyuncs.com',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api\/v1/, ''),
+          bypass(req, res) {
+            if (!/^\/api\/v1\/images\/\d{1,20}\/[1-9]\d{0,19}\.jpg$/.test(req.url ?? '')) {
+              if (res) {
+                res.statusCode = 400
+                res.end('Invalid photo path')
+              }
+              return false
+            }
+          },
+        },
         '/api/v1/audio/bgm': {
           target: 'https://felidae.oss-cn-beijing.aliyuncs.com',
           changeOrigin: true,

@@ -22,7 +22,7 @@ function iconMask(url: string) {
 const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean] }>()
+const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -33,7 +33,6 @@ const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
 const revision = ref(0)
 const rig: GraphCamera = new GraphCamera(() => revision.value++, playInteractionSound, stopInteractionSound, () => resetIdleOrbit())
-const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0)
 function restoreRenderer() {
   renderer.value = createRenderer(canvas.value!)
 }
@@ -42,8 +41,27 @@ function loseRenderer(event: Event) {
   renderer.value = undefined
 }
 const hovered = ref<string>()
+const pointerHoveredId = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
+const pointerActive = ref(false)
+const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0,
+  () => !!hovered.value || !!pointerHoveredId.value || !!selected.value || pointerActive.value)
+const backgroundSpeciesId = computed(() => {
+  const selectedSpecies = nodes.value.find(node => node.id === selected.value && node.type === 'Species')
+  const hoveredSpecies = nodes.value.find(node => node.id === pointerHoveredId.value && node.type === 'Species')
+  return selectedSpecies?.id ?? hoveredSpecies?.id
+})
+watch(backgroundSpeciesId, id => emit('background-species', id), { immediate: true })
+function enterNode(node: PositionedNode) {
+  hovered.value = node.id
+  pointerHoveredId.value = node.id
+  emit('interact')
+}
+function leaveNode() {
+  hovered.value = undefined
+  pointerHoveredId.value = undefined
+}
 const active = computed(() => hovered.value ?? selected.value)
 const labelMode = ref<'progressive' | 'all'>('all')
 function toggleLabelMode() {
@@ -203,6 +221,7 @@ function layout() {
   links.value = next.links
   if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined
   if (!nodes.value.some(n => n.id === hovered.value)) hovered.value = undefined
+  if (!nodes.value.some(n => n.id === pointerHoveredId.value)) pointerHoveredId.value = undefined
   if (initial) rig.fit(nodes.value, false)
   if (initial && props.graph.centerId) focusNode(props.graph.centerId)
 }
@@ -228,6 +247,7 @@ let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
   const rotate = event.shiftKey || event.button === 2
   if (event.button !== 0 && !rotate) return
+  pointerActive.value = true
   emit('interact')
   rig.interruptMove()
   const capture = event.currentTarget as Element
@@ -293,6 +313,7 @@ function pointerUp(event: PointerEvent) {
   if (!pointers.size) {
     gesture = undefined
     dragging.value = false
+    pointerActive.value = false
   }
   pinchDistance = 0
 }
@@ -307,6 +328,8 @@ function cancelInteraction() {
   gesture = undefined
   pinchDistance = 0
   dragging.value = false
+  leaveNode()
+  pointerActive.value = false
 }
 function visibilityChanged() {
   if (document.hidden) cancelInteraction()
@@ -427,8 +450,8 @@ defineExpose({ focusNode, fit, zoomBy, playModeToggleSound })
           tabindex="0"
           :aria-label="`${node.label}，${typeLabels[node.type]}`"
           @pointerdown.stop="pointerDown($event, node)"
-          @mouseenter="hovered = node.id; emit('interact')"
-          @mouseleave="hovered = undefined"
+          @mouseenter="enterNode(node)"
+          @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
           @keydown.enter.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
