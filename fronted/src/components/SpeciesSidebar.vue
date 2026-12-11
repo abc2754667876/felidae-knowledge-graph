@@ -5,7 +5,7 @@ import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
 import chevronDownIcon from '../assets/icons/chevron.down.svg'
 const props = defineProps<{ speciesId: string; label?: string }>()
-const emit = defineEmits<{ close: []; 'photo-change': []; 'sources-toggle': [] }>()
+const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': [] }>()
 function resource<T>() {
   return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
 }
@@ -126,7 +126,7 @@ function factValue(item: Evidence) {
       </button>
     </header>
     <div class="species-sidebar-content">
-      <SpeciesGallery :species-id="speciesId" :label="title" @photo-change="emit('photo-change')" />
+      <SpeciesGallery :species-id="speciesId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
         <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
         <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>

@@ -28,6 +28,58 @@ async function setup(page: Page, override?: (url: URL) => object | undefined) {
 }
 const select = (page: Page, name = '虎') => page.getByLabel(`${name}，物种`, { exact: true }).press('Enter')
 
+test('大图从当前照片打开，保持原比例并支持循环切换、键盘和关闭后恢复焦点', async ({ page }) => {
+  await setup(page)
+  await page.route('**/images/1006019/*.jpg', route => {
+    const portrait = route.request().url().endsWith('/2.jpg')
+    return route.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${portrait ? 600 : 1200}" height="${portrait ? 1200 : 600}"><rect width="100%" height="100%" fill="tan"/></svg>`, headers: { 'Access-Control-Allow-Origin': '*' } })
+  })
+  await select(page, '豹')
+  const gallery = page.locator('.species-gallery')
+  await gallery.getByRole('button', { name: '下一张照片' }).click()
+  await expect(gallery.getByRole('img')).toHaveAttribute('alt', '豹，第 2 张照片')
+  const currentSrc = await gallery.getByRole('img').getAttribute('src')
+  await gallery.getByRole('button', { name: '查看大图' }).click()
+  const viewer = page.getByRole('dialog', { name: '豹大图预览' })
+  await expect(viewer.getByRole('img')).toHaveAttribute('src', currentSrc!)
+  const portrait = (await viewer.getByRole('img').boundingBox())!
+  expect(portrait.width / portrait.height).toBeCloseTo(.5, 2)
+  expect(portrait.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+  expect(await viewer.evaluate(el => getComputedStyle(el, '::backdrop').backdropFilter)).toBe('blur(12px)')
+  await viewer.getByRole('button', { name: '下一张照片' }).click()
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', '豹，第 1 张照片')
+  const landscape = (await viewer.getByRole('img').boundingBox())!
+  expect(landscape.width / landscape.height).toBeCloseTo(2, 2)
+  await page.keyboard.press('ArrowLeft')
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', '豹，第 2 张照片')
+  await page.keyboard.press('ArrowRight')
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', '豹，第 1 张照片')
+  await page.keyboard.press('Escape')
+  await expect(viewer).not.toBeVisible()
+  await expect(page.getByRole('complementary')).toBeVisible()
+  await expect(gallery.getByRole('button', { name: '查看大图' })).toBeFocused()
+  await expect(gallery.getByRole('img')).toHaveAttribute('alt', '豹，第 1 张照片')
+  await gallery.getByRole('button', { name: '查看大图' }).click()
+  await viewer.getByRole('button', { name: '关闭大图' }).click()
+  await expect(viewer).not.toBeVisible()
+})
+
+test('移动端单张大图隐藏切换按钮，点击背景关闭且不关闭侧边栏', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setup(page)
+  await select(page)
+  await page.getByRole('button', { name: '查看大图' }).click()
+  const viewer = page.getByRole('dialog')
+  await expect(viewer.getByRole('img')).toBeInViewport({ ratio: 1 })
+  await expect(viewer.getByRole('button', { name: '下一张照片' })).toHaveCount(0)
+  await expect(viewer.getByRole('button', { name: '上一张照片' })).toHaveCount(0)
+  await page.keyboard.press('ArrowRight')
+  await expect(viewer).toContainText('1 / 1')
+  await viewer.click({ position: { x: 8, y: 100 } })
+  await expect(viewer).not.toBeVisible()
+  await expect(page.getByRole('complementary')).toBeVisible()
+})
+
 test('点击首屏仅三个接口，浮层保留图谱尺寸，来源按需展开，关闭和重新打开', async ({ page }) => {
   const calls = await setup(page)
   const graphBox = await page.locator('.graph-surface').boundingBox()
