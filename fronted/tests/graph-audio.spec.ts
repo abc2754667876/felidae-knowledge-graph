@@ -161,7 +161,7 @@ test('节点鼠标进入点亮时播放音效，点击和已点亮节点不重�
   await expect.poll(starts).toBe(2)
 })
 
-test('侧栏上一张和下一张按钮各播放一次点击音效并切换照片', async ({ page }) => {
+test('侧栏图片切换和来源展开收起均播放点击音效，箭头及内容有动画', async ({ page }) => {
   await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [{
     id: 'family:felidae', rank: 'family', displayName: '猫科', children: [
       { id: 'mdd:1006019', rank: 'species', displayName: '豹', children: [] },
@@ -185,4 +185,24 @@ test('侧栏上一张和下一张按钮各播放一次点击音效并切换照�
   await page.getByRole('button', { name: '上一张照片' }).click()
   await expect(gallery).toContainText('1 / 2')
   await expect.poll(starts).toBe(3)
+  const toggle = page.getByRole('button', { name: '查看来源与事实证据' })
+  const arrow = toggle.locator('.sources-chevron')
+  const panel = page.locator('#species-evidence')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(panel).toHaveAttribute('inert', '')
+  expect((await panel.boundingBox())!.height).toBe(0)
+  await expect(arrow).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+  await toggle.click()
+  await expect.poll(starts).toBe(4)
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(arrow).toHaveCSS('transform', 'matrix(-1, 0, 0, -1, 0, 0)')
+  await expect(panel).toHaveCSS('opacity', '1')
+  await expect.poll(async () => (await panel.boundingBox())!.height).toBeGreaterThan(0)
+  await expect(panel).toHaveCSS('transition-property', 'height, opacity')
+  await toggle.click()
+  await expect.poll(starts).toBe(5)
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(panel).toHaveAttribute('inert', '')
+  await expect(arrow).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+  await expect.poll(async () => (await panel.boundingBox())!.height).toBe(0)
 })

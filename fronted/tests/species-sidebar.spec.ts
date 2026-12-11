@@ -28,7 +28,7 @@ async function setup(page: Page, override?: (url: URL) => object | undefined) {
 }
 const select = (page: Page, name = '虎') => page.getByLabel(`${name}，物种`, { exact: true }).press('Enter')
 
-test('点击首屏仅三个接口，浮层保留图谱尺寸，来源按需筛选，关闭和重新打开', async ({ page }) => {
+test('点击首屏仅三个接口，浮层保留图谱尺寸，来源按需展开，关闭和重新打开', async ({ page }) => {
   const calls = await setup(page)
   const graphBox = await page.locator('.graph-surface').boundingBox()
   await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').click()
@@ -57,11 +57,13 @@ test('点击首屏仅三个接口，浮层保留图谱尺寸，来源按需筛�
   await expect(sidebar).toHaveCSS('border-top-left-radius', '28px')
   await expect(sidebar).toHaveCSS('backdrop-filter', 'blur(32px) saturate(1.35)')
   await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+  const titleSize = await conservation.getByRole('heading').evaluate(el => getComputedStyle(el).fontSize)
+  await expect(sidebar.getByRole('button', { name: '查看来源与事实证据' })).toHaveCSS('font-size', titleSize)
+  await expect(sidebar.getByRole('combobox')).toHaveCount(0)
   await expect(sidebar.getByRole('link', { name: 'MDD' })).toBeVisible()
   expect(calls.filter(url => url.includes('/evidence'))).toHaveLength(1)
-  await sidebar.getByLabel('筛选字段').selectOption('authority')
-  await expect.poll(() => calls.at(-1)).toContain('predicate=authority')
-  await expect(sidebar.locator('.evidence-card h3')).toHaveText('命名人')
+  expect(calls.find(url => url.includes('/evidence'))).not.toContain('predicate=')
+  await expect(sidebar.locator('.evidence-card h3')).toHaveText('学名')
   await sidebar.getByRole('button', { name: '关闭物种详情' }).click()
   await expect(sidebar).toHaveClass(/species-sidebar-leave-active/)
   await expect(sidebar).toHaveCount(0)
@@ -103,7 +105,6 @@ test('分布与证据分页、空状态及移动端适配', async ({ page }) => 
     }
     if (url.pathname.endsWith('/reported-status')) return { reportedStatus: null }
     if (url.pathname.endsWith('/evidence')) {
-      if (url.searchParams.has('predicate')) return pageData([])
       const next = url.searchParams.get('page') === '2'
       return pageData([{ statementId: next ? 's2' : 's1', predicate: 'alias', valueString: next ? '别名二' : '别名一', sourceUrl: 'javascript:alert(1)' }], 2, next ? 2 : 1)
     }
@@ -119,8 +120,10 @@ test('分布与证据分页、空状态及移动端适配', async ({ page }) => 
   await sidebar.getByRole('button', { name: '加载更多证据' }).click()
   await expect(sidebar.locator('.evidence-card')).toHaveCount(2)
   await expect(sidebar.getByRole('link')).toHaveCount(0)
-  await sidebar.getByLabel('筛选字段').selectOption('alias')
-  await expect(sidebar).toContainText('暂无该字段的来源证据')
+  await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+  await page.route('**/api/v1/species/**/evidence?**', route => route.fulfill({ json: { data: pageData([]) } }))
+  await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+  await expect(sidebar).toContainText('暂无来源证据')
   await page.locator('.theme-toggle').dispatchEvent('click')
   await expect(sidebar).toHaveCSS('background-color', 'rgba(250, 250, 248, 0.72)')
   await page.setViewportSize({ width: 390, height: 844 })
@@ -129,4 +132,47 @@ test('分布与证据分页、空状态及移动端适配', async ({ page }) => 
   expect((await page.locator('.graph-surface').boundingBox())!.width).toBe(390)
   await sidebar.locator('.species-sidebar-content').evaluate(el => { el.scrollTop = 0 })
   await page.screenshot({ path: 'test-results/species-sidebar-mobile.png' })
+})
+
+test('延迟返回的事实长列表完整展开，分页和重新展开后仍可见', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await setup(page)
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/v1/species/**/evidence?**', async route => {
+    await pending
+    const more = new URL(route.request().url()).searchParams.get('page') === '2'
+    const items = Array.from({ length: more ? 1 : 20 }, (_, index) => ({
+      statementId: `fact:${more ? 20 : index}`, predicate: 'alias',
+      valueString: `事实 ${more ? 21 : index + 1}：较长的事实内容用于验证异步加载后完整展示。`,
+      sourceRecordId: 'record:long-source-record-identifier', releaseId: 'mdd:2.5',
+    }))
+    await route.fulfill({ json: { data: pageData(items, 21, more ? 2 : 1) } })
+  })
+  await select(page)
+  const toggle = page.getByRole('button', { name: '查看来源与事实证据' })
+  const panel = page.locator('#species-evidence')
+  const cards = panel.locator('.evidence-card')
+  await toggle.click()
+  await expect(panel).toContainText('正在加载证据')
+  await expect(panel).toHaveCSS('opacity', '1')
+  release()
+  await expect(cards).toHaveCount(20)
+  await expect(cards.first()).toBeInViewport({ ratio: 1 })
+  const fullyExpanded = () => panel.evaluate(el =>
+    el.getBoundingClientRect().height >= el.firstElementChild!.getBoundingClientRect().height - 1)
+  await expect.poll(fullyExpanded).toBe(true)
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(cards.last()).toBeInViewport()
+  await page.getByRole('button', { name: '加载更多证据' }).click()
+  await expect(cards).toHaveCount(21)
+  await expect.poll(fullyExpanded).toBe(true)
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(cards.last()).toBeInViewport()
+  await toggle.click()
+  await expect.poll(async () => (await panel.boundingBox())!.height).toBe(0)
+  await toggle.click()
+  await expect(cards).toHaveCount(20)
+  await expect(cards.first()).toBeInViewport({ ratio: 1 })
+  await expect.poll(fullyExpanded).toBe(true)
 })

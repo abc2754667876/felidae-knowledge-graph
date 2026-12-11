@@ -94,6 +94,7 @@ onBeforeUnmount(() => {
       <SpeciesSidebar v-if="selectedSpeciesId" :species-id="selectedSpeciesId"
         :label="graph.nodes.find(node => node.id === selectedSpeciesId)?.label"
         @photo-change="graphCanvas?.playButtonClickSound()"
+        @sources-toggle="graphCanvas?.playButtonClickSound()"
         @close="graphCanvas?.clearSelection()" />
     </Transition>
     <div

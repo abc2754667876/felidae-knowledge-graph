@@ -1,16 +1,46 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
+import chevronDownIcon from '../assets/icons/chevron.down.svg'
 const props = defineProps<{ speciesId: string; label?: string }>()
-const emit = defineEmits<{ close: []; 'photo-change': [] }>()
+const emit = defineEmits<{ close: []; 'photo-change': []; 'sources-toggle': [] }>()
 function resource<T>() {
   return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
 }
 const detail = resource<SpeciesDetail>(), regions = resource<Page<Distribution>>()
 const status = resource<SpeciesReportedStatus>(), evidence = resource<Page<Evidence>>()
-const sourcesOpen = ref(false), predicate = ref(''), regionPage = ref(1), evidencePage = ref(1)
+const sourcesOpen = ref(false), regionPage = ref(1), evidencePage = ref(1)
+const sourcesContent = ref<HTMLElement>()
+const sourcesHeight = ref(0)
+let sourcesObserver: ResizeObserver | undefined
+let revealSourcesPending = false
+function measureSources() {
+  sourcesHeight.value = sourcesOpen.value ? sourcesContent.value?.scrollHeight ?? 0 : 0
+}
+function revealSources(event?: TransitionEvent) {
+  if (event && event.propertyName !== 'height') return
+  if (!revealSourcesPending || !sourcesOpen.value || evidence.loading) return
+  const content = sourcesContent.value
+  const viewport = content?.closest('.species-sidebar-content')
+  const first = content?.firstElementChild
+  if (!viewport || !first) return
+  const bounds = viewport.getBoundingClientRect(), item = first.getBoundingClientRect()
+  if (item.bottom > bounds.bottom) {
+    viewport.scrollTo({ top: viewport.scrollTop + item.top - bounds.top - 12, behavior: 'smooth' })
+  }
+  revealSourcesPending = false
+}
+onMounted(() => {
+  sourcesObserver = new ResizeObserver(measureSources)
+  if (sourcesContent.value) sourcesObserver.observe(sourcesContent.value)
+})
+onBeforeUnmount(() => sourcesObserver?.disconnect())
+watch(sourcesOpen, measureSources, { flush: 'post' })
+watch(() => evidence.loading, (loading) => {
+  if (!loading && sourcesHeight.value === sourcesContent.value?.scrollHeight) revealSources()
+}, { flush: 'post' })
 const predicates: Record<string, string> = {
   scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
   isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
@@ -57,7 +87,6 @@ function loadEvidence(more = false) {
   evidenceController = new AbortController()
   const next = more ? evidencePage.value + 1 : 1
   const query = new URLSearchParams({ page: String(next), pageSize: '20' })
-  if (predicate.value) query.set('predicate', predicate.value)
   const signal = evidenceController.signal
   return request(evidence, `${path()}/evidence?${query}`, signal, more).then(() => {
     if (!signal.aborted && !evidence.error) evidencePage.value = next
@@ -71,15 +100,19 @@ watch(() => props.speciesId, (_, __, onCleanup) => {
     state.data = undefined; state.error = ''; state.loading = false
   }
   sourcesOpen.value = false
-  predicate.value = ''
   regionPage.value = evidencePage.value = 1
   void Promise.allSettled([loadDetail(), loadRegions(), loadStatus()])
 }, { immediate: true, flush: 'sync' })
-watch([sourcesOpen, predicate], ([open]) => {
+watch(sourcesOpen, (open) => {
   if (!open) { evidenceController?.abort(); evidence.loading = false; return }
   evidence.data = undefined
   void loadEvidence()
 })
+function toggleSources() {
+  sourcesOpen.value = !sourcesOpen.value
+  revealSourcesPending = sourcesOpen.value
+  emit('sources-toggle')
+}
 function factValue(item: Evidence) {
   return item.valueString ?? (item.valueBoolean == null ? undefined : item.valueBoolean ? '是' : '否') ?? item.objectId ?? item.rawValue ?? '未提供事实值'
 }
@@ -140,27 +173,30 @@ function factValue(item: Evidence) {
         <p v-else-if="status.data" class="sidebar-muted">暂无转引保护状态记录</p>
       </section>
       <section class="species-sources" aria-label="事实来源">
-        <button type="button" class="sources-toggle" :aria-expanded="sourcesOpen" aria-controls="species-evidence" @click="sourcesOpen = !sourcesOpen"><span>查看来源与事实证据</span><span aria-hidden="true">{{ sourcesOpen ? '−' : '+' }}</span></button>
-        <div v-if="sourcesOpen" id="species-evidence" :aria-busy="evidence.loading">
-          <label class="evidence-filter">筛选字段<select v-model="predicate"><option value="">全部字段</option><option v-for="(label, key) in predicates" :key="key" :value="key">{{ label }}</option></select></label>
-          <article v-for="item in evidence.data?.items" :key="item.statementId" class="evidence-card">
-            <h3>{{ predicates[item.predicate] || item.predicate }}</h3><p class="species-prose">{{ factValue(item) }}</p>
-            <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer">{{ item.sourceName || item.sourceId }} ↗</a>
-            <p v-else>{{ item.sourceName || item.sourceId }}</p>
-            <p v-if="item.citation" class="sidebar-muted species-prose">{{ item.citation }}</p>
-            <dl class="species-facts">
-              <dt>来源记录</dt><dd>{{ item.sourceRecordId }}</dd><dt>发布版本</dt><dd>{{ item.sourceVersion || item.releaseId }}</dd>
-              <template v-if="item.asName"><dt>学名限定</dt><dd>{{ item.asName }}</dd></template>
-              <template v-if="item.taxonNameAtSource"><dt>来源学名</dt><dd>{{ item.taxonNameAtSource }}</dd></template>
-              <template v-if="item.sourceSnapshot"><dt>来源快照</dt><dd>{{ item.sourceSnapshot }}</dd></template>
-              <template v-if="item.presenceQualifier"><dt>分布限定</dt><dd>{{ item.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</dd></template>
-              <template v-if="item.license"><dt>许可</dt><dd>{{ item.license }}</dd></template>
-            </dl>
-          </article>
-          <p v-if="evidence.loading" class="sidebar-muted">正在加载证据…</p>
-          <p v-if="evidence.error" class="sidebar-error" role="alert">{{ evidence.error }} <button type="button" @click="loadEvidence(!!evidence.data)">重试来源</button></p>
-          <p v-if="evidence.data && !evidence.data.items.length" class="sidebar-muted">暂无该字段的来源证据</p>
-          <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error" type="button" class="sidebar-text-button" :disabled="evidence.loading" @click="loadEvidence(true)">加载更多证据</button>
+        <button type="button" class="sources-toggle" :aria-expanded="sourcesOpen" aria-controls="species-evidence" @click="toggleSources">
+          <span>查看来源与事实证据</span>
+          <span class="graph-control-icon sources-chevron" :class="{ 'is-open': sourcesOpen }" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(chevronDownIcon)})` }" />
+        </button>
+        <div id="species-evidence" class="sources-panel" :class="{ 'is-open': sourcesOpen }" :style="{ height: `${sourcesHeight}px` }" :aria-busy="evidence.loading" :aria-hidden="!sourcesOpen" :inert="!sourcesOpen" @transitionend.self="revealSources">
+          <div ref="sourcesContent" class="sources-panel-content">
+            <article v-for="item in evidence.data?.items" :key="item.statementId" class="evidence-card">
+              <h3>{{ predicates[item.predicate] || item.predicate }}</h3><p class="species-prose">{{ factValue(item) }}</p>
+              <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer">{{ item.sourceName || item.sourceId }} ↗</a>
+              <p v-else>{{ item.sourceName || item.sourceId }}</p>
+              <dl class="species-facts">
+                <dt>来源记录</dt><dd>{{ item.sourceRecordId }}</dd><dt>发布版本</dt><dd>{{ item.sourceVersion || item.releaseId }}</dd>
+                <template v-if="item.asName"><dt>学名限定</dt><dd>{{ item.asName }}</dd></template>
+                <template v-if="item.taxonNameAtSource"><dt>来源学名</dt><dd>{{ item.taxonNameAtSource }}</dd></template>
+                <template v-if="item.sourceSnapshot"><dt>来源快照</dt><dd>{{ item.sourceSnapshot }}</dd></template>
+                <template v-if="item.presenceQualifier"><dt>分布限定</dt><dd>{{ item.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</dd></template>
+                <template v-if="item.license"><dt>许可</dt><dd>{{ item.license }}</dd></template>
+              </dl>
+            </article>
+            <p v-if="evidence.loading" class="sidebar-muted">正在加载证据…</p>
+            <p v-if="evidence.error" class="sidebar-error" role="alert">{{ evidence.error }} <button type="button" @click="loadEvidence(!!evidence.data)">重试来源</button></p>
+            <p v-if="evidence.data && !evidence.data.items.length" class="sidebar-muted">暂无来源证据</p>
+            <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error" type="button" class="sidebar-text-button" :disabled="evidence.loading" @click="loadEvidence(true)">加载更多证据</button>
+          </div>
         </div>
       </section>
     </div>
