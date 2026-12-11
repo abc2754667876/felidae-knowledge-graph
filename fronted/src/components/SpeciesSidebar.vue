@@ -10,7 +10,7 @@ import DistributionGlobeButton from './DistributionGlobeButton.vue'
 import { useSidebarResize } from '../lib/useSidebarResize'
 const { sidebar, resizing, currentWidth, minWidth, maxWidth, widthStyle, startResize, resize, stopResize, resizeWithKeyboard } = useSidebarResize()
 const props = defineProps<{ speciesId: string; label?: string; nodeType?: NodeType }>()
-const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': []; 'member-open': [id: string]; 'member-return': [] }>()
+const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': []; 'link-click': []; 'member-open': [id: string]; 'member-return': [] }>()
 function resource<T>() {
   return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
 }
@@ -200,7 +200,7 @@ function factValue(item: Evidence) {
         <SidebarDisclosure id="species-evidence" title="查看来源与事实证据" :open="sourcesOpen" :loading="evidence.loading" @toggle="toggleSources">
             <article v-for="item in evidence.data?.items" :key="item.statementId" class="evidence-card">
               <h3>{{ predicates[item.predicate] || item.predicate }}</h3><p class="species-prose">{{ factValue(item) }}</p>
-              <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer">{{ item.sourceName || item.sourceId }} ↗</a>
+              <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer" @click="emit('link-click')" @auxclick="$event.button === 1 && emit('link-click')">{{ item.sourceName || item.sourceId }} ↗</a>
               <p v-else>{{ item.sourceName || item.sourceId }}</p>
               <dl class="species-facts">
                 <dt>来源记录</dt><dd>{{ item.sourceRecordId }}</dd><dt>发布版本</dt><dd>{{ item.sourceVersion || item.releaseId }}</dd>

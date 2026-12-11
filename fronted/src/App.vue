@@ -101,6 +101,7 @@ onBeforeUnmount(() => {
         @photo-change="graphCanvas?.playButtonClickSound()"
         @viewer-toggle="graphCanvas?.playButtonClickSound()"
         @sources-toggle="graphCanvas?.playButtonClickSound()"
+        @link-click="graphCanvas?.playLinkClickSound()"
         @member-open="sidebarSpeciesId = $event" @member-return="sidebarSpeciesId = undefined"
         @close="graphCanvas?.clearSelection()" />
     </Transition>

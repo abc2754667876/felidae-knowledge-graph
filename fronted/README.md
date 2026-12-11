@@ -38,6 +38,8 @@ npm run test:e2e
 
 浏览器测试首次运行前执行 `npx playwright install chromium`。`npm run test:e2e` 使用固定 API 响应验证交互和失败重试，不依赖公网数据的变化；默认自动启动 Vite。
 
+侧边栏数据卡片的来源链接使用 `src/assets/sound_effects/link_click.ogg`：鼠标点击、键盘 Enter 或中键激活时播放一次，保留原有新标签页打开行为。音效在首屏阶段预加载，采用独立的短音频输出，避免新标签页导致原页面失焦时被交互音效停止逻辑截断；播放结束后自动释放输出资源。音效加载或播放失败不影响链接访问。
+
 ## 物种背景照片
 
 - `src/config/speciesPhotos.ts` 保存 45 个物种、273 张照片的静态索引；每个目录的编号从 `1.jpg` 连续到配置的数量，`getSpeciesPhotoUrls(id)` 返回全部 OSS 地址。调整照片时需同步修改数量并保持编号连续。

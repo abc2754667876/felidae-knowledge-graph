@@ -5,18 +5,20 @@ import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
 import menuAppearSoundUrl from '../assets/sound_effects/menu_appear.ogg'
 import menuDisappearSoundUrl from '../assets/sound_effects/menu_disappear.ogg'
 import buttonClickSoundUrl from '../assets/sound_effects/button_click.ogg'
+import linkClickSoundUrl from '../assets/sound_effects/link_click.ogg'
 import nodeMouseEnterSoundUrl from '../assets/sound_effects/node_mouse_enter.ogg'
 
 export function createGraphAudio() {
   type InteractionSound = 'zoom' | 'move'
-  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'buttonClick' | 'nodeMouseEnter'
+  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'buttonClick' | 'linkClick' | 'nodeMouseEnter'
   type SoundKind = InteractionSound | SingleSound
-  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl, buttonClick: buttonClickSoundUrl, nodeMouseEnter: nodeMouseEnterSoundUrl }
+  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl, buttonClick: buttonClickSoundUrl, linkClick: linkClickSoundUrl, nodeMouseEnter: nodeMouseEnterSoundUrl }
   // 音效音量：0 为静音，1 为原始音量。
-  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16, snowLeopard: 0.16, buttonClick: 0.16, nodeMouseEnter: 0.16 }
+  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16, snowLeopard: 0.16, buttonClick: 0.16, linkClick: 0.16, nodeMouseEnter: 0.16 }
   // 每次重复的周期，单位为秒；短音效会补静音到该长度。
   const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
   const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
+  let linkClickBuffer: AudioBuffer | undefined
   let decodingContext: OfflineAudioContext | undefined
   let audioContext: AudioContext | undefined
   let audioUnlocked = false
@@ -57,6 +59,9 @@ export function createGraphAudio() {
           loop.copyToChannel(buffer.getChannelData(channel).subarray(0, end), channel)
         }
         return loop
+      }).then(buffer => {
+        if (kind === 'linkClick') linkClickBuffer = buffer
+        return buffer
       }).catch((error: unknown) => {
         delete sounds[kind]
         throw error
@@ -159,9 +164,41 @@ export function createGraphAudio() {
       // 音效加载或播放失败不影响界面操作。
     }
   }
+  function playLinkClickSound() {
+    try {
+      // A foreground tab opened by the link blurs this page and closes the
+      // interaction output. Let this short click finish on its own output.
+      const context = new AudioContext({ latencyHint: 'interactive' })
+      let closed = false
+      const close = () => {
+        if (closed) return
+        closed = true; clearTimeout(timer)
+        void context.close().catch(() => {})
+      }
+      const timer = setTimeout(close, 5000)
+      const play = (buffer: AudioBuffer) => {
+        if (closed) return
+        const source = context.createBufferSource(), gain = context.createGain()
+        source.buffer = buffer; gain.gain.value = soundVolume.linkClick
+        source.connect(gain); gain.connect(context.destination)
+        source.onended = () => { source.disconnect(); gain.disconnect(); close() }
+        source.start()
+      }
+      if (linkClickBuffer) {
+        play(linkClickBuffer) // Start inside the gesture, before opening the tab.
+        void context.resume().catch(close)
+      } else {
+        const prime = context.createBufferSource()
+        prime.buffer = context.createBuffer(1, 1, context.sampleRate)
+        prime.connect(context.destination); prime.onended = () => prime.disconnect(); prime.start()
+        void Promise.all([loadSound('linkClick'), context.resume()]).then(([buffer]) => play(buffer)).catch(close)
+      }
+    } catch { /* Optional audio must not interfere with link navigation. */ }
+  }
   return {
     loadSound, unlockInteractionAudio, closeAudioOutput,
     playButtonClickSound: () => playSingleSound('buttonClick'),
+    playLinkClickSound,
     playNodeMouseEnterSound() {
       // 悬停无法解锁浏览器音频；跳过未解锁的事件，避免延迟到点击时播放。
       if (!audioUnlocked || audioContext?.state !== 'running') return

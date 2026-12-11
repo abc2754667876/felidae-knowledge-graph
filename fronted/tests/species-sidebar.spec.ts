@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { prepareAudioGraph } from './helpers/graphAudio'
 
 const tiger = 'mdd:1005982', leopard = 'mdd:1006019'
 const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6XcAAAAASUVORK5CYII=', 'base64')
@@ -301,4 +302,60 @@ test('延迟返回的事实长列表完整展开，分页和重新展开后仍�
   await expect(cards).toHaveCount(20)
   await expect(cards.first()).toBeInViewport({ ratio: 1 })
   await expect.poll(fullyExpanded).toBe(true)
+})
+
+
+declare global { interface Window { linkClickStarts: { frames: number; rate: number; energy: number; loop: boolean }[] } }
+
+test('来源链接点击、键盘和中键各播放一次指定音效，保留新标签页导航', async ({ page }) => {
+  await prepareAudioGraph(page)
+  await page.addInitScript(() => {
+    window.linkClickStarts = []
+    const createSource = AudioContext.prototype.createBufferSource
+    AudioContext.prototype.createBufferSource = function () {
+      const source = createSource.call(this)
+      const start = source.start.bind(source)
+      source.start = (...args: Parameters<typeof source.start>) => {
+        const buffer = source.buffer
+        if (buffer && buffer.length > 1) window.linkClickStarts.push({ frames: buffer.length, rate: buffer.sampleRate,
+          energy: buffer.getChannelData(0).reduce((sum, value) => sum + value * value, 0), loop: source.loop })
+        start(...args)
+      }
+      return source
+    }
+  })
+  await page.route('**/earth/*_marble.jpg', route => route.abort())
+  await page.context().route('https://example.com/source', route => route.fulfill({ body: 'Source', contentType: 'text/html' }))
+  await setup(page)
+  await select(page)
+  await page.getByRole('button', { name: '查看来源与事实证据' }).click()
+  const link = page.getByRole('complementary').getByRole('link', { name: 'MDD ↗' })
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  const expected = await page.evaluate(async () => {
+    const bytes = await (await fetch('/src/assets/sound_effects/link_click.ogg')).arrayBuffer()
+    const buffer = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes)
+    return { frames: buffer.length, rate: buffer.sampleRate,
+      energy: buffer.getChannelData(0).reduce((sum, value) => sum + value * value, 0), loop: false }
+  })
+  for (const input of ['mouse', 'keyboard']) {
+    const before = await page.evaluate(() => window.linkClickStarts.length)
+    const opened = page.waitForEvent('popup')
+    if (input === 'keyboard') await link.press('Enter')
+    else await link.click()
+    const popup = await opened
+    await popup.waitForURL('https://example.com/source')
+    await expect.poll(() => page.evaluate(() => window.linkClickStarts.length)).toBe(before + 1)
+    const actual = await page.evaluate(() => window.linkClickStarts.at(-1))
+    expect(actual).toEqual(expected)
+    // The link has real audio samples, even after opening another tab.
+    await expect.poll(() => page.evaluate(() => window.graphAudioDiagnostics.peak)).toBeGreaterThan(0)
+    await popup.close()
+    await page.bringToFront()
+    await expect(page.getByRole('complementary')).toBeVisible()
+  }
+  const before = await page.evaluate(() => window.linkClickStarts.length)
+  await link.click({ button: 'middle' })
+  await expect.poll(() => page.evaluate(() => window.linkClickStarts.length)).toBe(before + 1)
+  expect(await page.evaluate(() => window.linkClickStarts.at(-1))).toEqual(expected)
 })
