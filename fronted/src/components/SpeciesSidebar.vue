@@ -1,21 +1,61 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
+import backIcon from '../assets/icons/arrow.backward.svg'
 import SidebarDisclosure from './SidebarDisclosure.vue'
 import TaxonSidebarContent from './TaxonSidebarContent.vue'
 import { useSidebarResize } from '../lib/useSidebarResize'
 const { sidebar, resizing, currentWidth, minWidth, maxWidth, widthStyle, startResize, resize, stopResize, resizeWithKeyboard } = useSidebarResize()
 const props = defineProps<{ speciesId: string; label?: string; nodeType?: NodeType }>()
-const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': [] }>()
+const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': []; 'member-open': [id: string]; 'member-return': [] }>()
 function resource<T>() {
   return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
 }
 const detail = resource<SpeciesDetail>(), regions = resource<Page<Distribution>>()
 const status = resource<SpeciesReportedStatus>(), evidence = resource<Page<Evidence>>()
 const sourcesOpen = ref(false), regionPage = ref(1), evidencePage = ref(1)
-const isSpecies = computed(() => !props.nodeType || props.nodeType === 'Species')
+const drilledMember = ref<{ id: string; label: string }>()
+const originScrollTop = ref(0)
+const content = ref<HTMLElement>()
+const taxonContent = ref<HTMLElement>()
+let restoreObserver: ResizeObserver | undefined
+onBeforeUnmount(() => restoreObserver?.disconnect())
+const backButton = ref<HTMLButtonElement>()
+const activeId = computed(() => drilledMember.value?.id ?? props.speciesId)
+const isSpecies = computed(() => !!drilledMember.value || !props.nodeType || props.nodeType === 'Species')
+function openMember(member: { id: string; label: string }) {
+  restoreObserver?.disconnect()
+  originScrollTop.value = content.value?.scrollTop ?? 0
+  drilledMember.value = member
+  emit('sources-toggle')
+  emit('member-open', member.id)
+  void nextTick(() => { if (content.value) content.value.scrollTop = 0; backButton.value?.focus() })
+}
+function returnToTaxon() {
+  const memberId = drilledMember.value?.id
+  drilledMember.value = undefined
+  emit('sources-toggle')
+  emit('member-return')
+  void nextTick(() => {
+    restoreObserver?.disconnect()
+    const restoreScroll = () => {
+      const viewport = content.value
+      if (!viewport || viewport.scrollHeight - viewport.clientHeight < originScrollTop.value - 1) return
+      viewport.scrollTop = originScrollTop.value
+      restoreObserver?.disconnect()
+    }
+    if (taxonContent.value) {
+      restoreObserver = new ResizeObserver(restoreScroll)
+      restoreObserver.observe(taxonContent.value)
+    }
+    restoreScroll()
+    const cards = content.value?.querySelectorAll<HTMLButtonElement>('.taxon-member')
+    Array.from(cards ?? []).find(card => card.dataset.memberId === memberId)?.focus({ preventScroll: true })
+  })
+}
+watch(() => props.speciesId, () => { drilledMember.value = undefined })
 const predicates: Record<string, string> = {
   scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
   isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
@@ -31,7 +71,7 @@ const regionGroups = computed(() => [
 ].map(group => ({ ...group, items: regions.data?.items.filter(region => region.presenceQualifier === group.qualifier) ?? [] }))
   .filter(group => group.items.length > 0))
 const taxonTitle = ref('')
-const title = computed(() => (isSpecies.value ? species.value?.displayName : taxonTitle.value) || props.label || (isSpecies.value ? '物种详情' : '分类详情'))
+const title = computed(() => (isSpecies.value ? species.value?.displayName : taxonTitle.value) || drilledMember.value?.label || props.label || (isSpecies.value ? '物种详情' : '分类详情'))
 let controller: AbortController
 let evidenceController: AbortController | undefined
 async function request<T>(state: { data: T | undefined; loading: boolean; error: string }, path: string, signal: AbortSignal, append = false) {
@@ -48,7 +88,7 @@ async function request<T>(state: { data: T | undefined; loading: boolean; error:
     if (!signal.aborted) state.error = error instanceof Error ? error.message : '加载失败，请重试。'
   } finally { if (!signal.aborted) state.loading = false }
 }
-const path = () => `/${isSpecies.value ? 'species' : 'taxa'}/${idPath(props.speciesId)}`
+const path = () => `/${isSpecies.value ? 'species' : 'taxa'}/${idPath(activeId.value)}`
 const loadDetail = () => request(detail, path(), controller.signal)
 const loadStatus = () => request(status, `${path()}/reported-status`, controller.signal)
 async function loadRegions(more = false) {
@@ -67,7 +107,7 @@ function loadEvidence(more = false) {
     if (!signal.aborted && !evidence.error) evidencePage.value = next
   })
 }
-watch(() => [props.speciesId, props.nodeType], (_, __, onCleanup) => {
+watch(() => [activeId.value, props.nodeType, isSpecies.value], (_, __, onCleanup) => {
   const current = new AbortController()
   controller = current
   onCleanup(() => { current.abort(); evidenceController?.abort() })
@@ -99,15 +139,16 @@ function factValue(item: Evidence) {
       @pointerdown.stop.prevent="startResize" @pointermove.stop="resize" @pointerup.stop="stopResize"
       @pointercancel.stop="stopResize" @lostpointercapture="stopResize" @keydown="resizeWithKeyboard" @click.stop />
     <header class="species-sidebar-header">
+      <button v-if="drilledMember" ref="backButton" type="button" class="sidebar-back" aria-label="返回上一级分类侧边栏" @click="returnToTaxon"><span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(backIcon)})` }" /></button>
       <h1 id="species-title">{{ title }}</h1>
       <button type="button" class="sidebar-close" :aria-label="isSpecies ? '关闭物种详情' : '关闭分类详情'" @click="emit('close')">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
       </button>
     </header>
-    <div id="species-sidebar-content" class="species-sidebar-content">
-      <TaxonSidebarContent v-if="!isSpecies" :key="speciesId" :taxon-id="speciesId" :node-type="nodeType!" @title="taxonTitle = $event" @toggle="emit('sources-toggle')" />
+    <div id="species-sidebar-content" ref="content" class="species-sidebar-content">
+      <div v-if="nodeType && nodeType !== 'Species'" v-show="!drilledMember" ref="taxonContent" class="taxon-sidebar-content"><TaxonSidebarContent :key="speciesId" :taxon-id="speciesId" :node-type="nodeType" @title="taxonTitle = $event" @toggle="emit('sources-toggle')" @member-select="openMember" /></div>
       <template v-if="isSpecies">
-      <SpeciesGallery :species-id="speciesId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
+      <SpeciesGallery :species-id="activeId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
         <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
         <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>

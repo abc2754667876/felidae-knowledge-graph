@@ -2,8 +2,9 @@
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { api, idPath, statusLabels, typeLabels, type NodeType, type TaxonDetail, type TaxonStatistics, type TaxonMember, type TaxonRegion, type Page } from '../lib/api'
 import SidebarDisclosure from './SidebarDisclosure.vue'
+import forwardIcon from '../assets/icons/chevron.forward.svg'
 const props = defineProps<{ taxonId: string; nodeType: NodeType }>()
-const emit = defineEmits<{ title: [title: string]; toggle: [] }>()
+const emit = defineEmits<{ title: [title: string]; toggle: []; 'member-select': [member: { id: string; label: string }] }>()
 function resource<T>() { return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' }) }
 const detail = resource<TaxonDetail>(), stats = resource<TaxonStatistics>()
 const members = resource<Page<TaxonMember>>(), regions = resource<Page<TaxonRegion>>()
@@ -107,8 +108,8 @@ if (props.nodeType === 'Genus') void loadMembers()
     <SidebarDisclosure id="taxon-members" :title="`物种名录${members.data ? `（${members.data.page.total}）` : ''}`" :open="membersOpen" :loading="members.loading" @toggle="toggleMembers">
       <div v-for="group in memberGroups" :key="group.id">
         <h3 v-if="nodeType !== 'Genus'">{{ group.name }}</h3>
-        <article v-for="member in group.items" :key="member.id" class="evidence-card taxon-member">
-          <h3>{{ member.displayName }}</h3><p class="species-latin">{{ member.scientificName }}</p>
+        <button v-for="member in group.items" :key="member.id" type="button" class="evidence-card taxon-member" :data-member-id="member.id" :aria-label="`查看${member.displayName}的物种详情`" @click="emit('member-select', { id: member.id, label: member.displayName })">
+          <span class="taxon-member-heading"><strong>{{ member.displayName }}</strong><span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(forwardIcon)})` }" /></span><span class="species-latin taxon-member-scientific">{{ member.scientificName }}</span>
           <p>{{ member.isDomestic == null ? '类别未记录' : member.isDomestic ? '家养物种' : '野生物种' }}<span v-if="member.isExtinct"> · 已灭绝</span><span v-if="member.taxonomyFlagged"> · 分类待核</span></p>
           <p>转引保护状态：{{ member.reportedStatus ? `${member.reportedStatus.code || ''} ${statusLabels[member.reportedStatus.code || ''] || member.reportedStatus.rawValue || ''}` : '暂无记录' }}</p>
           <template v-if="member.regionsSummary">
@@ -116,7 +117,7 @@ if (props.nodeType === 'Genus') void loadMembers()
             <p>报告分布 {{ member.regionsSummary.reportedCountryCount }} 国 · 不确定分布 {{ member.regionsSummary.uncertainCountryCount }} 国</p>
           </template>
           <p v-else class="sidebar-muted">暂无分布摘要</p>
-        </article>
+        </button>
       </div>
       <p v-if="members.loading" class="sidebar-muted">正在加载物种名录…</p>
       <p v-if="members.error" class="sidebar-error" role="alert">{{ members.error }} <button type="button" @click="loadMembers(!!members.data)">重试名录</button></p>

@@ -293,12 +293,16 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .sidebar-close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--control-hover); }
 .sidebar-close .graph-control-icon { width: 12px; height: 12px; }
 .sidebar-close:hover { background: var(--control-active); }
+.sidebar-back { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--control-hover); }
+.sidebar-back:hover { background: var(--control-active); }
+.sidebar-back .graph-control-icon { width: 15px; height: 15px; }
+
 .species-sidebar :focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 .species-sidebar-content { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 32px; scrollbar-width: thin; }
 .species-latin { font-style: italic; }
 .species-sidebar section { margin-top: 28px; }
-.species-sidebar-content > * + section { position: relative; }
-.species-sidebar-content > * + section::before {
+.species-sidebar-content > * + section, .taxon-sidebar-content > section + section { position: relative; }
+.species-sidebar-content > * + section::before, .taxon-sidebar-content > section + section::before {
   content: ''; position: absolute; inset: -14px 0 auto; height: 1px;
   background: var(--header-border); pointer-events: none;
 }
@@ -323,6 +327,14 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .sources-panel-content { display: flow-root; }
 .evidence-card { margin: 12px 0; padding: 4px 14px 10px; border-radius: 14px; background: var(--control-hover); overflow-wrap: anywhere; }
 .evidence-card a { color: var(--foreground); font-size: 13px; text-underline-offset: 3px; }
+.species-sidebar .taxon-member { display: block; width: 100%; padding: 20px; border: 0; text-align: left; background: var(--control-hover); transition: background 160ms ease; }
+.species-sidebar .taxon-member p { margin: 12px 0 0; }
+.species-sidebar .taxon-member:hover { background: var(--control-active); }
+.taxon-member-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.taxon-member-heading strong { font-size: 18px; font-weight: 600; line-height: 1.4; }
+.taxon-member-heading .graph-control-icon { width: 12px; height: 12px; flex-shrink: 0; }
+.taxon-member-scientific { display: block; margin-top: 8px; font-size: 13px; }
+
 .sidebar-error { color: var(--text); }
 .sidebar-text-button, .sidebar-error button { border: 0; border-radius: 8px; background: var(--control-hover); padding: 7px 10px; font-size: 12px !important; }
 .species-sidebar button:disabled { cursor: wait; opacity: .5; }

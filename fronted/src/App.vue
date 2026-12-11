@@ -18,6 +18,7 @@ const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
 const backgroundSpeciesId = ref<string>()
 const selectedSpeciesId = ref<string>()
+const sidebarSpeciesId = ref<string>()
 const selectedTaxonId = ref<string>()
 const selectedTaxon = computed(() => graph.value.nodes.find(node => node.id === selectedTaxonId.value))
 const theme = ref<'dark' | 'light'>('dark')
@@ -88,16 +89,17 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="graph-page" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
-    <SpeciesBackground :species-id="backgroundSpeciesId" :selected-species-id="selectedSpeciesId" />
+    <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
-      @selected-species="selectedSpeciesId = $event" @selected-taxon="selectedTaxonId = $event" />
+      @selected-species="selectedSpeciesId = $event" @selected-taxon="selectedTaxonId = $event; sidebarSpeciesId = undefined" />
     <Transition name="species-sidebar">
       <SpeciesSidebar v-if="selectedTaxonId" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
         :label="selectedTaxon?.label"
         @photo-change="graphCanvas?.playButtonClickSound()"
         @viewer-toggle="graphCanvas?.playButtonClickSound()"
         @sources-toggle="graphCanvas?.playButtonClickSound()"
+        @member-open="sidebarSpeciesId = $event" @member-return="sidebarSpeciesId = undefined"
         @close="graphCanvas?.clearSelection()" />
     </Transition>
     <div

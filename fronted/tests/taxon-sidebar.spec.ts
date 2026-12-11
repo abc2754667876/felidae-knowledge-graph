@@ -146,3 +146,67 @@ test('种切换到科时批量更新节点属性，不向种接口发送分类�
   await expect(page.getByRole('heading', { name: '分类信息', exact: true })).toBeVisible()
   expect(speciesCalls).toEqual([])
 })
+
+async function mockSpecies(page: Page) {
+  const calls: string[] = []
+  await page.route('**/api/v1/species/**', route => {
+    const url = new URL(route.request().url())
+    calls.push(url.pathname)
+    let data: unknown
+    if (url.pathname.endsWith('/regions')) data = pageData([])
+    else if (url.pathname.endsWith('/reported-status')) data = { reportedStatus: null }
+    else if (url.pathname.endsWith('/evidence')) data = pageData([])
+    else data = { ...species, aliases: [], taxonomyPath: [family, subfamily, genus], taxonomyVersion: 'MDD-2.5', isDomestic: false, isExtinct: false }
+    return route.fulfill({ json: { data } })
+  })
+  return calls
+}
+
+for (const label of ['猫科，科', '猫亚科，亚科', '猎豹属，属']) {
+  test(`${label}名录卡片打开物种侧边栏并返回原名录`, async ({ page }) => {
+    const taxonCalls = await setup(page)
+    const speciesCalls = await mockSpecies(page)
+    await select(page, label)
+    const sidebar = page.getByRole('complementary')
+    if (!label.startsWith('猎豹属')) await sidebar.getByRole('button', { name: '物种名录', exact: true }).click()
+    const card = sidebar.getByRole('button', { name: '查看猎豹的物种详情' })
+    await expect(card).toBeVisible()
+    await expect(card.locator('.taxon-member-heading strong')).toHaveCSS('font-size', '18px')
+    await expect(card.locator('.taxon-member-heading .graph-control-icon')).toHaveCSS('mask-image', /data:image\/svg\+xml/)
+    if (label.startsWith('猎豹属')) { await expect(sidebar).not.toHaveClass(/enter-active/); await card.scrollIntoViewIfNeeded(); await page.screenshot({ path: 'test-results/taxon-member-navigation.png' }) }
+    await card.scrollIntoViewIfNeeded()
+    await card.evaluate(element => element.addEventListener('click', () => { element.setAttribute('data-scroll-before', String(element.closest('.species-sidebar-content')?.scrollTop ?? 0)) }, { capture: true, once: true }))
+    const initialTaxonCalls = taxonCalls.length
+    await card.click({ position: { x: (await card.boundingBox())!.width - 10, y: (await card.boundingBox())!.height - 10 } })
+    const scrollBefore = Number(await sidebar.locator('.taxon-member').first().getAttribute('data-scroll-before'))
+    await expect(sidebar.getByRole('heading', { name: '猎豹', exact: true })).toBeVisible()
+    await expect(sidebar.getByRole('heading', { name: '分类与命名' })).toBeVisible()
+    await expect(sidebar.getByRole('button', { name: '返回上一级分类侧边栏' })).toBeFocused()
+    await expect(sidebar.locator('.taxon-member')).not.toBeVisible()
+    await expect.poll(() => speciesCalls.length).toBe(3)
+    expect(speciesCalls.every(path => decodeURIComponent(path).includes(species.id))).toBe(true)
+    await sidebar.getByRole('button', { name: '返回上一级分类侧边栏' }).click()
+    await expect(sidebar.getByRole('heading', { name: label.split('，')[0], exact: true })).toBeVisible()
+    await expect(card).toBeVisible()
+    await expect(card).toBeFocused()
+    await expect.poll(() => sidebar.locator('.species-sidebar-content').evaluate((element, target) => Math.abs(element.scrollTop - target), scrollBefore)).toBeLessThanOrEqual(1.5)
+    await expect(sidebar.getByRole('button', { name: /^物种名录/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(taxonCalls).toHaveLength(initialTaxonCalls)
+    await sidebar.getByRole('button', { name: '关闭分类详情' }).click()
+    await expect(sidebar).toHaveCount(0)
+  })
+}
+
+test('图谱直接选择物种时无返回按钮，从名录进入后选择其他节点清除返回路径', async ({ page }) => {
+  await setup(page)
+  await mockSpecies(page)
+  await select(page, '猎豹，物种')
+  const sidebar = page.getByRole('complementary')
+  await expect(sidebar.getByRole('button', { name: '返回上一级分类侧边栏' })).toHaveCount(0)
+  await select(page, '猎豹属，属')
+  await sidebar.getByRole('button', { name: '查看猎豹的物种详情' }).click()
+  await expect(sidebar.getByRole('button', { name: '返回上一级分类侧边栏' })).toBeVisible()
+  await select(page, '猫亚科，亚科')
+  await expect(sidebar.getByRole('heading', { name: '猫亚科', exact: true })).toBeVisible()
+  await expect(sidebar.getByRole('button', { name: '返回上一级分类侧边栏' })).toHaveCount(0)
+})
