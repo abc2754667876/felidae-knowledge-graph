@@ -10,7 +10,7 @@ const region = (code: string, name: string) => ({ id: `iso3166:${code}`, kind: '
 const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
 const fixture = (high: boolean) => fileURLToPath(new URL(`./fixtures/earth-${high ? '22k' : '4k'}.jpg`, import.meta.url))
 const fulfillTexture = (route: Route) => route.fulfill({ path: fixture(route.request().url().includes('22k')), contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
-declare global { interface Window { earthUploads: number[] } }
+declare global { interface Window { earthUploads: number[]; earthZoomFrames: { distance: number; time: number }[] } }
 async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true) {
   await prepareAudioGraph(page)
   const calls: string[] = [], errors: string[] = [], earthRequests: string[] = []
@@ -135,6 +135,64 @@ test('滚轮和双指缩放只播放缩放音效，拖动只播放移动音效�
   await cdp.detach()
   await page.getByRole('button', { name: '关闭分布地球' }).click()
 })
+
+for (const reducedMotion of [false, true]) {
+  test(`地球缩放${reducedMotion ? '遵循减少动态效果' : '具有自然拖尾且平滑停稳，反向输入及时响应'}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: reducedMotion ? 'reduce' : 'no-preference' })
+    await page.addInitScript(() => {
+      window.earthZoomFrames = []
+      const names = new WeakMap<WebGLUniformLocation, string>()
+      const getLocation = WebGL2RenderingContext.prototype.getUniformLocation
+      WebGL2RenderingContext.prototype.getUniformLocation = function (program, name) {
+        const location = getLocation.call(this, program, name)
+        if (location) names.set(location, name)
+        return location
+      }
+      const matrix = WebGL2RenderingContext.prototype.uniformMatrix4fv
+      WebGL2RenderingContext.prototype.uniformMatrix4fv = function (...args: Parameters<typeof matrix>) {
+        if (args[0] && names.get(args[0]) === 'modelViewMatrix') {
+          const values = args[2] as Float32Array
+          const distance = Math.hypot(values[12]!, values[13]!, values[14]!)
+          const previous = window.earthZoomFrames.at(-1)
+          if (!previous || Math.abs(distance - previous.distance) > .002) {
+            window.earthZoomFrames.push({ distance, time: performance.now() })
+          }
+        }
+        return Reflect.apply(matrix, this, args)
+      }
+    })
+    await setup(page)
+    const { dialog } = await open(page)
+    await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+    await dialog.getByLabel('交互地球').focus()
+    await page.mouse.move(600, 350)
+    const baseline = await page.evaluate(() => window.earthZoomFrames.at(-1)!.distance)
+    await page.evaluate(() => { window.earthZoomFrames = [] })
+    await page.mouse.wheel(0, -160)
+    await page.evaluate(() => new Promise<void>(resolve => {
+      const until = performance.now() + 900
+      function frame() { if (performance.now() >= until) resolve(); else requestAnimationFrame(frame) }
+      requestAnimationFrame(frame)
+    }))
+    const samples = await page.evaluate(() => window.earthZoomFrames)
+    expect(samples.at(-1)!.distance).toBeLessThan(baseline - 5)
+    if (reducedMotion) expect(samples.length).toBeLessThanOrEqual(3)
+    else {
+      expect(samples.length).toBeGreaterThan(8)
+      expect(samples.at(-1)!.time - samples[0]!.time).toBeGreaterThan(200)
+      expect(samples.every((sample, index) => index === 0 || sample.distance <= samples[index - 1]!.distance + .01)).toBe(true)
+      const steps = samples.slice(1).map((sample, index) => Math.abs(sample.distance - samples[index]!.distance))
+      expect(steps.at(-1)!).toBeLessThan(Math.max(...steps) * .1)
+    }
+    const settled = samples.at(-1)!.distance
+    await page.mouse.wheel(0, 160)
+    await expect.poll(() => page.evaluate(() => window.earthZoomFrames.at(-1)!.distance)).toBeGreaterThan(settled + 5)
+    await page.getByRole('button', { name: '关闭分布地球' }).click()
+    const count = await page.evaluate(() => window.earthZoomFrames.length)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect(await page.evaluate(() => window.earthZoomFrames.length)).toBe(count)
+  })
+}
 
 for (const [label, type] of [['猫科', '科'], ['猫亚科', '亚科'], ['猫属', '属']]) {
   test(`${type}的地球按钮独立于分布折叠开关，并使用当前分类的全部汇总`, async ({ page }) => {

@@ -4,6 +4,7 @@ import Globe, { type GlobeInstance } from 'globe.gl'
 import { Color, MeshBasicMaterial, type MeshPhongMaterial, Texture, SRGBColorSpace } from 'three'
 import closeIcon from '../assets/icons/xmark.svg'
 import { createGraphAudio } from '../lib/graphAudio'
+import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
 import { countryTooltip, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
@@ -13,6 +14,7 @@ const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
 const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
 const audio = createGraphAudio()
 let world: GlobeInstance | undefined
+let zoomInertia: ReturnType<typeof createGlobeZoomInertia> | undefined
 let controller: AbortController | undefined
 let resizeObserver: ResizeObserver | undefined
 let surfaceTexture: Texture | undefined
@@ -27,6 +29,7 @@ const listeners = new AbortController()
 
 function close() { dialog.value?.close() }
 function disposeScene() {
+  zoomInertia?.dispose(); zoomInertia = undefined
   interacting = false; interactionUntil = 0; interactionKind = undefined; pointers.clear()
   removeControls?.(); removeControls = undefined
   resizeObserver?.disconnect()
@@ -60,6 +63,7 @@ function pointerInput(event: PointerEvent) {
   }
   if (pointers.has(event.pointerId)) {
     interactionKind = pointers.size > 1 || (event.buttons & 4) !== 0 ? 'zoom' : 'move'
+    if (interactionKind === 'move') zoomInertia?.cancel()
   }
 }
 function wheelInput(event: WheelEvent) {
@@ -67,6 +71,7 @@ function wheelInput(event: WheelEvent) {
   audio.unlockInteractionAudio(event)
 }
 function cancelAudio() {
+  zoomInertia?.cancel()
   interacting = false; interactionUntil = 0; interactionKind = undefined; pointers.clear()
   audio.stopInteractionSound(); audio.closeAudioOutput()
 }
@@ -79,6 +84,7 @@ function keyboard(event: KeyboardEvent) {
   const position = world.pointOfView()
   const direction = { ArrowLeft: -8, ArrowRight: 8, ArrowUp: 8, ArrowDown: -8 }[event.key]
   if (direction) {
+    zoomInertia?.cancel()
     interactionKind = 'move'
     event.preventDefault(); audio.unlockInteractionAudio(event)
     world.pointOfView(event.key === 'ArrowLeft' || event.key === 'ArrowRight'
@@ -87,8 +93,7 @@ function keyboard(event: KeyboardEvent) {
   } else if (['+', '=', '-', '_'].includes(event.key)) {
     interactionKind = 'zoom'
     event.preventDefault(); audio.unlockInteractionAudio(event)
-    world.pointOfView({ altitude: Math.max(.45, Math.min(9, position.altitude * (['+', '='].includes(event.key) ? .85 : 1.15))) })
-    audio.playInteractionSound('zoom')
+    zoomInertia?.by(['+', '='].includes(event.key) ? .85 : 1.15)
   }
 }
 async function applyTexture(image: EarthTextureImage, scene: GlobeInstance, signal: AbortSignal) {
@@ -163,6 +168,7 @@ async function load() {
     world.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2))
     const controls = world.controls()
     controls.enablePan = false; controls.minDistance = 145; controls.maxDistance = 1000
+    controls.zoomToCursor = false
     controls.enableDamping = true; controls.dampingFactor = .09; controls.rotateSpeed = .65; controls.zoomSpeed = .8
     const start = () => { interacting = true }
     const end = () => { interacting = false; interactionUntil = performance.now() + 180 }
@@ -171,9 +177,16 @@ async function load() {
     // Focus a representative reported country, rather than an ocean or an uncertain record.
     const focus = [...highlighted].sort((a, b) => b.distribution!.reported - a.distribution!.reported)[0]
     world.pointOfView({ lat: focus?.properties.lat ?? 18, lng: focus?.properties.lng ?? 15, altitude: viewportAltitude() })
+    zoomInertia = createGlobeZoomInertia(world, {
+      isZoomInput: () => interactionKind === 'zoom' && (interacting || performance.now() < interactionUntil),
+      play: () => audio.playInteractionSound('zoom'),
+      stop: audio.stopInteractionSound,
+    })
     let previousAltitude = viewportAltitude()
     resizeObserver = new ResizeObserver(() => {
       if (!world || !surface.value) return
+      zoomInertia?.cancel()
+      interacting = false; interactionUntil = 0; interactionKind = undefined
       world.width(surface.value.clientWidth).height(surface.value.clientHeight)
       const altitude = viewportAltitude()
       world.pointOfView({ altitude: Math.max(.45, Math.min(9, world.pointOfView().altitude * altitude / previousAltitude)) })
