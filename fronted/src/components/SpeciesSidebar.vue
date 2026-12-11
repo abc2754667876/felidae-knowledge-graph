@@ -4,6 +4,8 @@ import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
 import chevronDownIcon from '../assets/icons/chevron.down.svg'
+import { useSidebarResize } from '../lib/useSidebarResize'
+const { sidebar, resizing, currentWidth, minWidth, maxWidth, widthStyle, startResize, resize, stopResize, resizeWithKeyboard } = useSidebarResize()
 const props = defineProps<{ speciesId: string; label?: string }>()
 const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': [] }>()
 function resource<T>() {
@@ -118,14 +120,18 @@ function factValue(item: Evidence) {
 }
 </script>
 <template>
-  <aside class="species-sidebar" aria-labelledby="species-title" @keydown.esc.stop.prevent="emit('close')">
+  <aside ref="sidebar" class="species-sidebar" :class="{ 'is-resizing': resizing }" :style="widthStyle" aria-labelledby="species-title" @keydown.esc.stop.prevent="emit('close')">
+    <div class="sidebar-resize-handle" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical"
+      aria-controls="species-sidebar-content" :aria-valuemin="minWidth" :aria-valuemax="maxWidth" :aria-valuenow="currentWidth"
+      @pointerdown.stop.prevent="startResize" @pointermove.stop="resize" @pointerup.stop="stopResize"
+      @pointercancel.stop="stopResize" @lostpointercapture="stopResize" @keydown="resizeWithKeyboard" @click.stop />
     <header class="species-sidebar-header">
       <h1 id="species-title">{{ title }}</h1>
       <button type="button" class="sidebar-close" aria-label="关闭物种详情" @click="emit('close')">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
       </button>
     </header>
-    <div class="species-sidebar-content">
+    <div id="species-sidebar-content" class="species-sidebar-content">
       <SpeciesGallery :species-id="speciesId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
         <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
