@@ -1,3 +1,4 @@
+import snowLeopardSoundUrl from '../assets/sound_effects/zhe_shi_xue_bao.mp3'
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
 import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
@@ -6,11 +7,11 @@ import menuDisappearSoundUrl from '../assets/sound_effects/menu_disappear.ogg'
 
 export function createGraphAudio() {
   type InteractionSound = 'zoom' | 'move'
-  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear'
+  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard'
   type SoundKind = InteractionSound | SingleSound
-  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl }
+  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl }
   // 音效音量：0 为静音，1 为原始音量。
-  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16 }
+  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16, snowLeopard: 0.16 }
   // 每次重复的周期，单位为秒；短音效会补静音到该长度。
   const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
   const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
@@ -158,6 +159,7 @@ export function createGraphAudio() {
   }
   return {
     loadSound, unlockInteractionAudio, closeAudioOutput,
+    playSnowLeopardSound: () => playSingleSound('snowLeopard'),
     playModeToggleSound: () => playSingleSound('modeToggle'),
     playSidebarSound: (open: boolean) => playSingleSound(open ? 'menuAppear' : 'menuDisappear'),
     playInteractionSound, stopInteractionSound,

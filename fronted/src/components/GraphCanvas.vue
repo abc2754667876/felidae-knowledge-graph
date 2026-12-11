@@ -27,7 +27,7 @@ const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
 const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
-const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound,
+const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound, playSnowLeopardSound,
   playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
 const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
@@ -298,11 +298,15 @@ function pointerMove(event: PointerEvent) {
   gesture.x = event.clientX
   gesture.y = event.clientY
 }
+function toggleNodeSelection(id?: string) {
+  selected.value = id === selected.value ? undefined : id
+  if (id === 'mdd:1006024') void playSnowLeopardSound()
+}
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
   if (event.type !== 'pointerup') rig.interruptMove()
   if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.rotate && !gesture.moved) {
-    selected.value = gesture.node?.id === selected.value ? undefined : gesture.node?.id
+    toggleNodeSelection(gesture.node?.id)
   }
   pointers.delete(event.pointerId)
   if (event.type !== 'pointerup') stopInteractionSound()
@@ -340,7 +344,7 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear'] as const).map(async (kind) => loadSound(kind)))
+  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear', 'snowLeopard'] as const).map(async (kind) => loadSound(kind)))
     .then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
@@ -462,8 +466,8 @@ defineExpose({ focusNode, fit, zoomBy, playModeToggleSound, clearSelection })
           @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          @keydown.enter.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
-          @keydown.space.prevent="selected = selected === node.id ? undefined : node.id; emit('interact')"
+          @keydown.enter.prevent="toggleNodeSelection(node.id); emit('interact')"
+          @keydown.space.prevent="toggleNodeSelection(node.id); emit('interact')"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
           <circle class="node-hit" :r="Math.max(node.radius + 5 / scale, 10 / scale)" />

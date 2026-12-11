@@ -110,3 +110,29 @@ test('侧栏打开和关闭分别播放一次音效，切换物种不重复播�
   await expect.poll(starts).toBe(4)
   await expect(page.getByRole('complementary')).toHaveCount(0)
 })
+
+test('点击雪豹叠加专属音效，切换其他物种不播放专属音效', async ({ page }) => {
+  await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [{
+    id: 'family:felidae', rank: 'family', displayName: '猫科', children: [
+      { id: 'mdd:1006024', rank: 'species', displayName: '雪豹', children: [] },
+      { id: 'species:tiger', rank: 'species', displayName: '虎', children: [] },
+    ],
+  }] } } }))
+  await page.route('**/api/v1/species/**', route => route.fulfill({ status: 503 }))
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0)
+  const starts = () => page.evaluate(() => window.graphAudioDiagnostics?.starts ?? 0)
+  const snowLeopard = page.getByLabel('雪豹，物种', { exact: true })
+  // A pointer click starts both the existing sidebar sound and the new sound.
+  await snowLeopard.click({ force: true })
+  await expect(page.getByRole('heading', { name: '雪豹', exact: true })).toBeVisible()
+  await expect.poll(starts).toBe(2)
+  await page.getByLabel('虎，物种', { exact: true }).press('Enter')
+  await expect(page.getByRole('heading', { name: '虎', exact: true })).toBeVisible()
+  expect(await starts()).toBe(2)
+  // Keyboard selection also plays the special sound with the sidebar already open.
+  await snowLeopard.press('Enter')
+  await expect.poll(starts).toBe(3)
+  await page.getByRole('button', { name: '关闭物种详情' }).click()
+  await expect.poll(starts).toBe(4)
+})
