@@ -205,8 +205,9 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .graph-control {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 38px;
   width: 38px;
   height: 38px;
@@ -217,12 +218,15 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   color: var(--foreground);
   cursor: pointer;
   font: inherit;
+  line-height: 1;
   transition: background 150ms ease;
 }
 .graph-control:hover { background: var(--control-hover); }
 .graph-control:active { background: var(--control-active); }
 .graph-control:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 .graph-control-icon {
+  display: block;
+  flex-shrink: 0;
   width: 18px;
   height: 18px;
   background: currentColor;
@@ -271,19 +275,17 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .species-sidebar-enter-active, .species-sidebar-leave-active { transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
 .species-sidebar-enter-from, .species-sidebar-leave-to { transform: translateX(100%); }
 .species-sidebar-leave-active { pointer-events: none; }
-.species-sidebar-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 12px; flex-shrink: 0; }
-.sidebar-eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--edge-text); }
-.sidebar-eyebrow span { margin-left: 10px; font-size: 10px; letter-spacing: .18em; }
+.species-sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 12px; flex-shrink: 0; }
+.species-sidebar-header h1 { min-width: 0; margin: 0; font-size: 32px; font-weight: 550; letter-spacing: .04em; overflow-wrap: anywhere; }
 .species-sidebar button, .species-sidebar select { font: inherit; color: inherit; }
 .species-sidebar button { cursor: pointer; }
-.sidebar-close { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--control-hover); font-size: 24px !important; }
+.sidebar-close, .gallery-actions button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; line-height: 1; }
+.sidebar-close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--control-hover); }
+.sidebar-close .graph-control-icon { width: 12px; height: 12px; }
 .sidebar-close:hover { background: var(--control-active); }
 .species-sidebar :focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 .species-sidebar-content { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 32px; scrollbar-width: thin; }
-.species-heading { margin: 4px 0 24px; }
-.species-heading h1 { margin: 0 0 8px; font-size: 32px; font-weight: 550; letter-spacing: .04em; }
-.species-heading p { margin: 5px 0; }
-.species-latin { font-size: 17px; font-style: italic; }
+.species-latin { font-style: italic; }
 .species-sidebar section { margin-top: 28px; }
 .species-sidebar h2 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
 .species-sidebar h3 { font-size: 13px; font-weight: 550; margin: 20px 0 8px; }
@@ -294,8 +296,8 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .species-facts { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px 14px; font-size: 13px; line-height: 1.7; margin: 16px 0; }
 .species-facts dt { color: var(--edge-text); }
 .species-facts dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.species-badges, .region-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.species-badges span, .region-chip { background: var(--control-hover); border-radius: 10px; padding: 6px 10px; font-size: 12px; }
+.region-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.region-chip { background: var(--control-hover); border-radius: 10px; padding: 6px 10px; font-size: 12px; }
 .region-chip small { display: block; margin-top: 3px; font-size: 10px; color: var(--edge-text); }
 .region-chip.uncertain { background: rgb(185 145 65 / .15); }
 .sidebar-count { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--edge-text); }
@@ -313,7 +315,10 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .gallery-placeholder { height: 100%; display: grid; place-items: center; font-size: 12px; color: var(--edge-text); }
 .species-gallery figcaption { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 24px 12px 10px; background: linear-gradient(transparent, rgb(0 0 0 / .6)); color: white; font-size: 11px; }
 .gallery-actions { display: flex; gap: 6px; }
-.gallery-actions button { border: 0; border-radius: 50%; width: 28px; height: 28px; background: rgb(255 255 255 / .2); font-size: 22px !important; }
+.gallery-actions button { border: 0; border-radius: 50%; width: 28px; height: 28px; background: rgb(255 255 255 / .16); -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+.gallery-actions button:hover { background: rgb(255 255 255 / .28); }
+.gallery-actions button:active { background: rgb(255 255 255 / .36); }
+.gallery-actions .graph-control-icon { width: 10px; height: 10px; }
 @media (max-width: 1000px) { .species-sidebar { width: 42%; } }
 @media (max-width: 600px) {
   .species-sidebar { width: min(92%, 400px); border-radius: 22px 0 0 22px; }

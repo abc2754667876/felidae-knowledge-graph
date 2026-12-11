@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
+import closeIcon from '../assets/icons/xmark.svg'
 const props = defineProps<{ speciesId: string; label?: string }>()
 const emit = defineEmits<{ close: [] }>()
 function resource<T>() {
@@ -81,28 +82,24 @@ function factValue(item: Evidence) {
 <template>
   <aside class="species-sidebar" aria-labelledby="species-title" @keydown.esc.stop.prevent="emit('close')">
     <header class="species-sidebar-header">
-      <span class="sidebar-eyebrow">物种档案 <span>SPECIES</span></span>
-      <button type="button" class="sidebar-close" aria-label="关闭物种详情" @click="emit('close')">×</button>
+      <h1 id="species-title">{{ title }}</h1>
+      <button type="button" class="sidebar-close" aria-label="关闭物种详情" @click="emit('close')">
+        <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
+      </button>
     </header>
     <div class="species-sidebar-content">
-      <div class="species-heading">
-        <h1 id="species-title">{{ title }}</h1>
-        <p v-if="species" class="species-latin">{{ species.scientificName }}</p>
-        <p v-if="species?.nameEn" class="sidebar-muted">{{ species.nameEn }}</p>
-      </div>
       <SpeciesGallery :species-id="speciesId" :label="title" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
         <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
         <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>
         <template v-if="species">
-          <div class="species-badges">
-            <span v-if="species.isDomestic != null">{{ species.isDomestic ? '家养物种' : '野生物种' }}</span>
-            <span v-if="species.isExtinct">已灭绝</span><span v-if="species.taxonomyFlagged">分类待核</span>
-          </div>
           <h2>分类与命名</h2>
           <p class="taxonomy-path">{{ species.taxonomyPath.map(taxon => taxon.displayName).join(' › ') || '暂无分类路径' }}</p>
           <dl class="species-facts">
             <dt>中文名</dt><dd>{{ species.nameZh || '暂无记录' }}</dd>
+            <dt>学名</dt><dd class="species-latin">{{ species.scientificName || '暂无记录' }}</dd>
+            <dt>英文名</dt><dd>{{ species.nameEn || '暂无记录' }}</dd>
+            <dt>类别</dt><dd>{{ species.isDomestic == null ? '暂无记录' : species.isDomestic ? '家养物种' : '野生物种' }}<span v-if="species.isExtinct"> · 已灭绝</span><span v-if="species.taxonomyFlagged"> · 分类待核</span></dd>
             <dt>别名</dt><dd>{{ species.aliases?.join('、') || '暂无记录' }}</dd>
             <dt>命名人</dt><dd>{{ species.authority || '暂无记录' }}</dd>
             <dt>命名年份</dt><dd>{{ species.authorityYear || '暂无记录' }}</dd>
