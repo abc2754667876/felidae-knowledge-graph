@@ -139,3 +139,9 @@ python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
 ```
 
 真实数据库只读集成测试增加 `TestSidebarIntegration`，与 `TestCatalogIntegration` 使用相同 NEO4J_* 和 NEO4J_INTEGRATION 配置。
+
+## 地球贴图代理
+
+`GET /api/v1/earth/{filename}` 仅允许 `4k_marble.jpg` 和 `22k_marble.jpg`，从固定 OSS `earth/` 路径读取，拒绝其他文件和查询参数。响应为 `image/jpeg`，保留文件长度并提供一天的 HTTP 缓存头，也支持 HEAD。该接口不访问数据库；22K 文件较大，上游请求超时为两分钟，客户端断开时取消上游请求。
+
+前端优先读取本地 Cache Storage，再尝试 OSS 直连；OSS 未配置 CORS 时使用此接口。发布渐进地球贴图功能时需同时部署该接口。开发环境由 Vite 直接代理到相同 OSS 文件。

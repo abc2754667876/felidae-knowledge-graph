@@ -13,6 +13,17 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
+        '/api/v1/earth': {
+          target: 'https://felidae.oss-cn-beijing.aliyuncs.com',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api\/v1/, ''),
+          bypass(req, res) {
+            if (!/^\/api\/v1\/earth\/(4k|22k)_marble\.jpg$/.test(req.url ?? '')) {
+              if (res) { res.statusCode = 400; res.end('Invalid earth image path') }
+              return false
+            }
+          },
+        },
         '/api/v1/images': {
           target: 'https://felidae.oss-cn-beijing.aliyuncs.com',
           changeOrigin: true,

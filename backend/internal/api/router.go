@@ -11,6 +11,7 @@ func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duratio
 	mux := http.NewServeMux()
 	registerAudio(mux)
 	registerImages(mux)
+	registerEarthImages(mux)
 	if len(catalogs) > 0 {
 		registerCatalog(mux, catalogs[0])
 	}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { createBackgroundMusic } from './lib/backgroundMusic'
+import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
@@ -70,6 +71,7 @@ async function loadGraph() {
   }
 }
 onMounted(() => {
+  preloadEarthTextures()
   minimumDurationTimer = setTimeout(() => {
     minimumDurationElapsed.value = true
   }, 1500)

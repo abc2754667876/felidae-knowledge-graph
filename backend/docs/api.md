@@ -865,3 +865,7 @@ python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
 ```sh
 python3 backend/deploy/test-graph-stats.py https://felidae-api.zhuanzhugk.com
 ```
+
+## 地球颜色贴图资源
+
+`GET /api/v1/earth/{filename}`（也支持 HEAD）用于 OSS 缺少 CORS 时的同源回退。仅允许 `4k_marble.jpg`、`22k_marble.jpg` 两个固定文件，拒绝查询参数和其他文件名。接口直接流式返回 JPEG 字节，不使用业务 JSON 包装，不访问数据库。成功返回 Content-Type、Content-Length（上游提供时）、一天的 Cache-Control 和 nosniff；路径无效返回 400，上游不存在返回 404，上游异常返回 502，不支持的方法返回 405。

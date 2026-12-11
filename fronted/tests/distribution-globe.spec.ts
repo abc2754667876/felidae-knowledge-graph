@@ -1,4 +1,5 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page, type Route } from '@playwright/test'
+import { fileURLToPath } from 'node:url'
 import { prepareAudioGraph } from './helpers/graphAudio'
 
 const family = { id: 'family:felidae', rank: 'family', displayName: '猫科', scientificName: 'Felidae' }
@@ -7,9 +8,12 @@ const genus = { id: 'genus:felis', rank: 'genus', displayName: '猫属', scienti
 const species = { id: 'mdd:1005982', rank: 'species', displayName: '虎', scientificName: 'Panthera tigris' }
 const region = (code: string, name: string) => ({ id: `iso3166:${code}`, kind: 'country', iso2: code, displayName: name })
 const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
-async function setup(page: Page) {
+const fixture = (high: boolean) => fileURLToPath(new URL(`./fixtures/earth-${high ? '22k' : '4k'}.jpg`, import.meta.url))
+const fulfillTexture = (route: Route) => route.fulfill({ path: fixture(route.request().url().includes('22k')), contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
+declare global { interface Window { earthUploads: number[] } }
+async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true) {
   await prepareAudioGraph(page)
-  const calls: string[] = [], errors: string[] = []
+  const calls: string[] = [], errors: string[] = [], earthRequests: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/api/v1/**', route => {
     const url = new URL(route.request().url()), path = decodeURIComponent(url.pathname)
@@ -32,9 +36,22 @@ async function setup(page: Page) {
     return route.fulfill({ json: { data } })
   })
   await page.route('https://felidae.oss-cn-beijing.aliyuncs.com/**', route => route.abort())
+  await page.route('**/earth/*_marble.jpg', route => {
+    earthRequests.push(route.request().url())
+    return textureRoute(route)
+  })
+  await page.addInitScript(() => {
+    window.earthUploads = []
+    const upload = WebGL2RenderingContext.prototype.texSubImage2D
+    WebGL2RenderingContext.prototype.texSubImage2D = function (...args: Parameters<typeof upload>) {
+      const image = args.at(-1)
+      if (image instanceof ImageBitmap && image.width > 1) window.earthUploads.push(image.width)
+      return Reflect.apply(upload, this, args)
+    }
+  })
   await page.goto('/')
-  await expect(page.locator('.startup-loader')).toHaveCount(0)
-  return { calls, errors }
+  if (waitForStartup) await expect(page.locator('.startup-loader')).toHaveCount(0)
+  return { calls, errors, earthRequests }
 }
 async function open(page: Page, label = '虎', type = '物种') {
   await page.getByLabel(`${label}，${type}`, { exact: true }).press('Enter')
@@ -164,5 +181,100 @@ test('加载期间关闭取消请求，不影响原侧栏且不遗留画布', as
   await expect(dialog).toHaveCount(0)
   await expect(button).toBeFocused()
   await expect(page.locator('.distribution-globe-surface')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('首屏预取不阻塞开场，先上传 4K，22K 就绪后替换且不重置视角', async ({ page }) => {
+  let release!: () => void
+  const highReady = new Promise<void>(resolve => { release = resolve })
+  const { earthRequests, errors } = await setup(page, async route => {
+    if (route.request().url().includes('22k')) await highReady
+    await fulfillTexture(route)
+  }, false)
+  await expect(page.locator('.startup-loader')).toBeVisible()
+  await expect.poll(() => earthRequests.length).toBe(2)
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  const { dialog } = await open(page)
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128])
+  const canvas = await dialog.locator('canvas').elementHandle()
+  await dialog.getByLabel('交互地球').focus()
+  await page.keyboard.press('ArrowRight')
+  release()
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128, 256])
+  expect(await canvas!.evaluate(el => el.isConnected)).toBe(true)
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  expect(errors).toEqual([])
+})
+
+test('两级贴图刷新后从本地缓存读取，损坏缓存自动重新下载', async ({ page }) => {
+  const { earthRequests } = await setup(page)
+  let { dialog } = await open(page)
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128, 256])
+  expect(earthRequests).toHaveLength(2)
+  await page.reload()
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  ;({ dialog } = await open(page))
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128, 256])
+  expect(earthRequests).toHaveLength(2)
+  await page.evaluate(async () => {
+    const cache = await caches.open('felidae-earth-textures-v1')
+    await cache.put('https://felidae.oss-cn-beijing.aliyuncs.com/earth/22k_marble.jpg', new Response('broken jpeg'))
+  })
+  await page.reload()
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  ;({ dialog } = await open(page))
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128, 256])
+  expect(earthRequests.filter(url => url.includes('4k'))).toHaveLength(1)
+  expect(earthRequests.filter(url => url.includes('22k'))).toHaveLength(2)
+  await dialog.getByRole('button', { name: '关闭分布地球' }).click()
+})
+
+test('22K 失败保留 4K；关闭期间下载完成后重开仍可升级', async ({ page }) => {
+  let fail = true
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await setup(page, async route => {
+    if (route.request().url().includes('22k')) {
+      if (fail) { await route.fulfill({ status: 503 }); return }
+      await pending
+    }
+    await fulfillTexture(route)
+  })
+  const { dialog, button } = await open(page)
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await expect(dialog.getByRole('alert')).toHaveCount(0)
+  expect(await page.evaluate(() => window.earthUploads)).toEqual([128])
+  fail = false
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  await button.click()
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  release()
+  await expect.poll(() => page.evaluate(async () => !!await (await caches.open('felidae-earth-textures-v1')).match('https://felidae.oss-cn-beijing.aliyuncs.com/earth/22k_marble.jpg'))).toBe(true)
+  const previous = (await page.evaluate(() => window.earthUploads)).length
+  await button.click()
+  await expect.poll(() => page.evaluate(() => window.earthUploads.slice(-2))).toEqual([128, 256])
+  expect((await page.evaluate(() => window.earthUploads)).length).toBeGreaterThan(previous)
+  await dialog.getByRole('button', { name: '关闭分布地球' }).click()
+})
+
+test('OSS 无 CORS 时回退固定代理，存储不可用仍可展示并适配纹理上限', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'caches', { value: { open() { throw new Error('storage disabled') } } })
+    const getParameter = WebGL2RenderingContext.prototype.getParameter
+    WebGL2RenderingContext.prototype.getParameter = function (parameter: number) {
+      return parameter === this.MAX_TEXTURE_SIZE ? 128 : getParameter.call(this, parameter)
+    }
+  })
+  const { earthRequests, errors } = await setup(page, async route => {
+    if (route.request().url().startsWith('https://')) await route.abort()
+    else await fulfillTexture(route)
+  })
+  const { dialog } = await open(page)
+  await expect.poll(() => page.evaluate(() => window.earthUploads)).toEqual([128, 128])
+  expect(earthRequests.filter(url => url.includes('/api/v1/earth/'))).toHaveLength(2)
+  expect(earthRequests).toHaveLength(4)
+  await dialog.getByRole('button', { name: '关闭分布地球' }).click()
   expect(errors).toEqual([])
 })

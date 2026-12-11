@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
+  await page.route('**/earth/*_marble.jpg', route => route.abort())
   await page.route('**/sounds/bgm1.mp3', route => route.abort())
   await page.route('**/api/v1/audio/bgm', route => route.abort())
   await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
