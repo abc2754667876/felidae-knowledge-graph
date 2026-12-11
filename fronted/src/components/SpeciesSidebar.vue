@@ -21,6 +21,10 @@ const predicates: Record<string, string> = {
 const statusLabels: Record<string, string> = { EX: '灭绝', EW: '野外灭绝', CR: '极危', EN: '濒危', VU: '易危', NT: '近危', LC: '无危', DD: '数据缺乏', NE: '未评估' }
 const species = computed(() => detail.data)
 const reportedStatus = computed(() => status.data?.reportedStatus)
+const regionGroups = computed(() => [
+  { qualifier: 'reported', label: '报告分布' },
+  { qualifier: 'uncertain', label: '不确定分布' },
+].map(group => ({ ...group, items: regions.data?.items.filter(region => region.presenceQualifier === group.qualifier) ?? [] })))
 const title = computed(() => species.value?.displayName || props.label || '物种详情')
 let controller: AbortController
 let evidenceController: AbortController | undefined
@@ -117,11 +121,15 @@ function factValue(item: Evidence) {
       </section>
       <section aria-label="报告分布" :aria-busy="regions.loading">
         <h2>报告分布 <span v-if="regions.data" class="sidebar-count">{{ regions.data.page.total }}</span></h2>
-        <div v-if="regions.data?.items.length" class="region-list">
-          <span v-for="region in regions.data.items" :key="`${region.id}:${region.presenceQualifier}`" class="region-chip" :class="{ uncertain: region.presenceQualifier === 'uncertain' }">
-            {{ region.displayName }}<small>{{ region.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</small>
-          </span>
-        </div>
+        <template v-if="regions.data?.items.length">
+          <div v-for="group in regionGroups" :key="group.qualifier" class="region-group" role="group" :aria-label="group.label">
+            <h3>{{ group.label }}</h3>
+            <div v-if="group.items.length" class="region-list">
+              <span v-for="region in group.items" :key="region.id" class="region-chip">{{ region.displayName }}</span>
+            </div>
+            <p v-else class="sidebar-muted">暂无{{ group.label }}记录</p>
+          </div>
+        </template>
         <p v-else-if="regions.data" class="sidebar-muted">暂无报告分布记录</p>
         <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
         <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
