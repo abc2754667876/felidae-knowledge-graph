@@ -28,7 +28,7 @@ const width = ref(800),
   height = ref(700)
 const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
 const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound, playSnowLeopardSound,
-  playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
+  playButtonClickSound, playNodeMouseEnterSound, playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
 const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
 const revision = ref(0)
@@ -58,6 +58,7 @@ watch(selectedSpeciesId, (id, previousId) => {
   if (!!id !== !!previousId) void playSidebarSound(!!id)
 }, { immediate: true })
 function enterNode(node: PositionedNode) {
+  if (active.value !== node.id && !pointerActive.value) void playNodeMouseEnterSound()
   hovered.value = node.id
   pointerHoveredId.value = node.id
   emit('interact')
@@ -344,7 +345,7 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear', 'snowLeopard'] as const).map(async (kind) => loadSound(kind)))
+  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear', 'snowLeopard', 'buttonClick', 'nodeMouseEnter'] as const).map(async (kind) => loadSound(kind)))
     .then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
@@ -385,7 +386,7 @@ function clearSelection() {
   selected.value = undefined
   surface.value?.focus({ preventScroll: true })
 }
-defineExpose({ focusNode, fit, zoomBy, playModeToggleSound, clearSelection })
+defineExpose({ focusNode, fit, zoomBy, playModeToggleSound, playButtonClickSound, clearSelection })
 </script>
 
 <template>

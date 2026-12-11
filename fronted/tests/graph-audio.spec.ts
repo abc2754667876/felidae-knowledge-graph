@@ -136,3 +136,53 @@ test('点击雪豹叠加专属音效，切换其他物种不播放专属音效',
   await page.getByRole('button', { name: '关闭物种详情' }).click()
   await expect.poll(starts).toBe(4)
 })
+
+test('节点鼠标进入点亮时播放音效，点击和已点亮节点不重复触发', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0)
+  const node = page.getByLabel('猫科，科', { exact: true })
+  await node.hover({ force: true })
+  // Hover cannot unlock autoplay and must not queue sound until the next click.
+  expect(await page.evaluate(() => window.graphAudioDiagnostics)).toBeUndefined()
+  await page.mouse.move(10, 650)
+  await page.keyboard.press('Shift')
+  const starts = () => page.evaluate(() => window.graphAudioDiagnostics?.starts ?? 0)
+  expect(await starts()).toBe(0)
+  await node.hover({ force: true })
+  await expect.poll(starts).toBe(1)
+  await node.click({ force: true })
+  expect(await starts()).toBe(1)
+  await page.mouse.move(10, 650)
+  await node.hover({ force: true })
+  expect(await starts()).toBe(1)
+  await page.mouse.move(10, 650)
+  await page.keyboard.press('Escape')
+  await node.hover({ force: true })
+  await expect.poll(starts).toBe(2)
+})
+
+test('侧栏上一张和下一张按钮各播放一次点击音效并切换照片', async ({ page }) => {
+  await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [{
+    id: 'family:felidae', rank: 'family', displayName: '猫科', children: [
+      { id: 'mdd:1006019', rank: 'species', displayName: '豹', children: [] },
+    ],
+  }] } } }))
+  await page.route('**/api/v1/species/**', route => route.fulfill({ status: 503 }))
+  await page.route('https://felidae.oss-cn-beijing.aliyuncs.com/**', route => route.fulfill({
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>', contentType: 'image/svg+xml',
+    headers: { 'Access-Control-Allow-Origin': '*' },
+  }))
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveCount(0)
+  await page.getByLabel('豹，物种', { exact: true }).press('Enter')
+  const starts = () => page.evaluate(() => window.graphAudioDiagnostics?.starts ?? 0)
+  await expect.poll(starts).toBe(1)
+  const gallery = page.getByRole('figure', { name: '物种照片' })
+  await expect(gallery).toContainText('1 / 2')
+  await page.getByRole('button', { name: '下一张照片' }).click()
+  await expect(gallery).toContainText('2 / 2')
+  await expect.poll(starts).toBe(2)
+  await page.getByRole('button', { name: '上一张照片' }).click()
+  await expect(gallery).toContainText('1 / 2')
+  await expect.poll(starts).toBe(3)
+})
