@@ -121,7 +121,7 @@ function factValue(item: Evidence) {
         </template>
       </section>
       <section v-if="regionGroups.length || regions.loading || regions.error" aria-label="报告分布" :aria-busy="regions.loading">
-        <h2>报告分布 <span v-if="regions.data" class="sidebar-count">{{ regions.data.page.total }}</span></h2>
+        <h2>报告分布<template v-if="regions.data">（{{ regions.data.page.total }}）</template></h2>
         <div v-for="group in regionGroups" :key="group.qualifier" class="region-group" role="group" :aria-label="group.label">
           <h3>{{ group.label }}</h3>
           <div class="region-list">
@@ -132,20 +132,11 @@ function factValue(item: Evidence) {
         <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
         <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" type="button" class="sidebar-text-button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
       </section>
-      <section aria-label="MDD 转引保护状态" :aria-busy="status.loading">
-        <h2>MDD 转引保护状态</h2>
+      <section aria-label="保护状态" :aria-busy="status.loading">
+        <h2>保护状态</h2>
         <p v-if="status.loading" class="sidebar-muted">正在加载保护状态…</p>
         <p v-if="status.error" class="sidebar-error" role="alert">{{ status.error }} <button type="button" @click="loadStatus">重试状态</button></p>
-        <template v-if="reportedStatus">
-          <p class="reported-status"><strong>{{ reportedStatus.code || '未提供代码' }}</strong> {{ statusLabels[reportedStatus.code || ''] || reportedStatus.rawValue }}</p>
-          <dl class="species-facts">
-            <dt>原始记录</dt><dd>{{ reportedStatus.rawValue || '暂无记录' }}</dd>
-            <dt>学名限定</dt><dd>{{ reportedStatus.asName || '未限定' }}</dd>
-            <dt>来源学名</dt><dd>{{ reportedStatus.taxonNameAtSource || '暂无记录' }}</dd>
-            <dt>来源快照</dt><dd>{{ reportedStatus.sourceSnapshot || '暂无记录' }}</dd>
-            <dt>来源版本</dt><dd>{{ reportedStatus.sourceVersion || '暂无记录' }}</dd>
-          </dl>
-        </template>
+        <p v-if="reportedStatus" class="reported-status"><strong>{{ reportedStatus.code || '未提供代码' }}</strong> {{ statusLabels[reportedStatus.code || ''] || reportedStatus.rawValue }}</p>
         <p v-else-if="status.data" class="sidebar-muted">暂无转引保护状态记录</p>
       </section>
       <section class="species-sources" aria-label="事实来源">
