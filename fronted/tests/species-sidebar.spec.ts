@@ -87,7 +87,7 @@ test('快速切换物种不会被旧响应覆盖，单个接口失败不影响�
   await expect(page.getByRole('complementary')).toContainText('MDD 快照')
   fail = false
   await page.getByRole('button', { name: '重试分布' }).click()
-  await expect(page.getByRole('complementary')).toContainText('暂无报告分布记录')
+  await expect(page.getByRole('region', { name: '报告分布', exact: true })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: '豹', exact: true })).toBeVisible()
 })
 
@@ -107,6 +107,8 @@ test('分布与证据分页、空状态及移动端适配', async ({ page }) => 
   await select(page)
   const sidebar = page.getByRole('complementary')
   await expect(sidebar).toContainText('暂无转引保护状态记录')
+  await expect(sidebar.getByRole('group', { name: '报告分布', exact: true })).toBeVisible()
+  await expect(sidebar.getByRole('group', { name: '不确定分布', exact: true })).toHaveCount(0)
   await sidebar.getByRole('button', { name: '加载更多分布' }).click()
   await expect(sidebar.locator('.region-chip')).toHaveCount(2)
   await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
