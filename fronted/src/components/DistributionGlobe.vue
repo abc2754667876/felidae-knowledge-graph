@@ -5,6 +5,7 @@ import { Color, MeshBasicMaterial, type MeshPhongMaterial, Texture, SRGBColorSpa
 import closeIcon from '../assets/icons/xmark.svg'
 import { createGraphAudio } from '../lib/graphAudio'
 import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
+import { createGlobeIdleRotation } from '../lib/globeIdleRotation'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
 import { countryTooltip, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
@@ -15,6 +16,7 @@ const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
 const audio = createGraphAudio()
 let world: GlobeInstance | undefined
 let zoomInertia: ReturnType<typeof createGlobeZoomInertia> | undefined
+let idleRotation: ReturnType<typeof createGlobeIdleRotation> | undefined
 let controller: AbortController | undefined
 let resizeObserver: ResizeObserver | undefined
 let surfaceTexture: Texture | undefined
@@ -29,6 +31,7 @@ const listeners = new AbortController()
 
 function close() { dialog.value?.close() }
 function disposeScene() {
+  idleRotation?.dispose(); idleRotation = undefined
   zoomInertia?.dispose(); zoomInertia = undefined
   interacting = false; interactionUntil = 0; interactionKind = undefined; pointers.clear()
   removeControls?.(); removeControls = undefined
@@ -49,6 +52,8 @@ function viewportAltitude() {
   return Math.max(1.9, 2.7 / Math.max(.25, (surface.value?.clientWidth || 1) / (surface.value?.clientHeight || 1)) - 1)
 }
 function changed() {
+  if (idleRotation?.rotating) return // Automatic rotation is silent and does not reset its own idle clock.
+  idleRotation?.activity()
   // OrbitControls also emits correction/damping frames after a wheel event.
   // Keep the input's sound through those frames instead of inferring a new
   // gesture from tiny (or zero) camera-distance changes.
@@ -62,11 +67,13 @@ function pointerInput(event: PointerEvent) {
     audio.unlockInteractionAudio(event)
   }
   if (pointers.has(event.pointerId)) {
+    idleRotation?.activity()
     interactionKind = pointers.size > 1 || (event.buttons & 4) !== 0 ? 'zoom' : 'move'
     if (interactionKind === 'move') zoomInertia?.cancel()
   }
 }
 function wheelInput(event: WheelEvent) {
+  idleRotation?.activity()
   interactionKind = 'zoom'
   audio.unlockInteractionAudio(event)
 }
@@ -74,6 +81,7 @@ function cancelAudio() {
   zoomInertia?.cancel()
   interacting = false; interactionUntil = 0; interactionKind = undefined; pointers.clear()
   audio.stopInteractionSound(); audio.closeAudioOutput()
+  idleRotation?.activity()
 }
 function visibilityChanged() {
   if (document.hidden) { world?.pauseAnimation(); cancelAudio() }
@@ -84,6 +92,7 @@ function keyboard(event: KeyboardEvent) {
   const position = world.pointOfView()
   const direction = { ArrowLeft: -8, ArrowRight: 8, ArrowUp: 8, ArrowDown: -8 }[event.key]
   if (direction) {
+    idleRotation?.activity()
     zoomInertia?.cancel()
     interactionKind = 'move'
     event.preventDefault(); audio.unlockInteractionAudio(event)
@@ -91,6 +100,7 @@ function keyboard(event: KeyboardEvent) {
       ? { lng: position.lng + direction } : { lat: Math.max(-85, Math.min(85, position.lat + direction)) })
     audio.playInteractionSound('move')
   } else if (['+', '=', '-', '_'].includes(event.key)) {
+    idleRotation?.activity()
     interactionKind = 'zoom'
     event.preventDefault(); audio.unlockInteractionAudio(event)
     zoomInertia?.by(['+', '='].includes(event.key) ? .85 : 1.15)
@@ -170,8 +180,8 @@ async function load() {
     controls.enablePan = false; controls.minDistance = 145; controls.maxDistance = 1000
     controls.zoomToCursor = false
     controls.enableDamping = true; controls.dampingFactor = .09; controls.rotateSpeed = .65; controls.zoomSpeed = .8
-    const start = () => { interacting = true }
-    const end = () => { interacting = false; interactionUntil = performance.now() + 180 }
+    const start = () => { interacting = true; idleRotation?.activity() }
+    const end = () => { interacting = false; interactionUntil = performance.now() + 180; idleRotation?.activity() }
     controls.addEventListener('start', start); controls.addEventListener('change', changed); controls.addEventListener('end', end)
     removeControls = () => { controls.removeEventListener('start', start); controls.removeEventListener('change', changed); controls.removeEventListener('end', end) }
     // Focus a representative reported country, rather than an ocean or an uncertain record.
@@ -197,6 +207,7 @@ async function load() {
     await applyTexture(preview.image, sceneWorld, current.signal)
     if (disposed || current.signal.aborted || world !== sceneWorld) return
     loading.value = false
+    idleRotation = createGlobeIdleRotation(sceneWorld, () => pointers.size > 0 || interacting || !!zoomInertia?.active)
     if (preview.quality !== '22k') void upgradeTexture(sceneWorld, current.signal)
     if (document.hidden) world?.pauseAnimation()
   } catch (cause) {

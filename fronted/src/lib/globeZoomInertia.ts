@@ -71,6 +71,7 @@ export function createGlobeZoomInertia(world: GlobeInstance, audio: {
   motion.addEventListener('change', cancel)
   return {
     by, cancel,
+    get active() { return frame !== undefined },
     dispose() {
       cancel()
       controls.removeEventListener('change', change)

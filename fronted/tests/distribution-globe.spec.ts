@@ -10,7 +10,7 @@ const region = (code: string, name: string) => ({ id: `iso3166:${code}`, kind: '
 const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
 const fixture = (high: boolean) => fileURLToPath(new URL(`./fixtures/earth-${high ? '22k' : '4k'}.jpg`, import.meta.url))
 const fulfillTexture = (route: Route) => route.fulfill({ path: fixture(route.request().url().includes('22k')), contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
-declare global { interface Window { earthUploads: number[]; earthZoomFrames: { distance: number; time: number }[] } }
+declare global { interface Window { earthUploads: number[]; earthView: { lat: number; lng: number; distance: number }; earthZoomFrames: { distance: number; time: number }[] } }
 async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true) {
   await prepareAudioGraph(page)
   const calls: string[] = [], errors: string[] = [], earthRequests: string[] = []
@@ -193,6 +193,117 @@ for (const reducedMotion of [false, true]) {
     expect(await page.evaluate(() => window.earthZoomFrames.length)).toBe(count)
   })
 }
+
+async function captureEarthView(page: Page) {
+  await page.addInitScript(() => {
+    const names = new WeakMap<WebGLUniformLocation, string>()
+    const getLocation = WebGL2RenderingContext.prototype.getUniformLocation
+    WebGL2RenderingContext.prototype.getUniformLocation = function (program, name) {
+      const location = getLocation.call(this, program, name)
+      // Select the Phong globe surface; polygon and atmosphere matrices
+      // have different local rotations and are unsuitable as a camera probe.
+      if (location && name === 'modelViewMatrix' && getLocation.call(this, program, 'shininess')) names.set(location, name)
+      return location
+    }
+    const matrix = WebGL2RenderingContext.prototype.uniformMatrix4fv
+    WebGL2RenderingContext.prototype.uniformMatrix4fv = function (...args: Parameters<typeof matrix>) {
+      if (args[0] && names.get(args[0]) === 'modelViewMatrix') {
+        const m = args[2] as Float32Array
+        const x = -(m[0]! * m[12]! + m[1]! * m[13]! + m[2]! * m[14]!)
+        const y = -(m[4]! * m[12]! + m[5]! * m[13]! + m[6]! * m[14]!)
+        const z = -(m[8]! * m[12]! + m[9]! * m[13]! + m[10]! * m[14]!)
+        window.earthView = { lat: Math.asin(y / Math.hypot(x, y, z)) * 180 / Math.PI,
+          lng: Math.atan2(x, z) * 180 / Math.PI, distance: Math.hypot(m[12]!, m[13]!, m[14]!) }
+      }
+      return Reflect.apply(matrix, this, args)
+    }
+  })
+}
+const earthView = (page: Page) => page.evaluate(() => window.earthView)
+const angleDifference = (a: number, b: number) => ((a - b + 180) % 360 + 360) % 360 - 180
+
+test('闲置满五秒才自西向东自转，极轴及缩放稳定，交互、失焦和关闭暂停且保持静音', async ({ page }) => {
+  test.setTimeout(60000)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await captureEarthView(page)
+  await setup(page)
+  const { dialog } = await open(page)
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await page.bringToFront()
+  await page.clock.install({ time: new Date('2026-12-11T00:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-12-11T00:00:01Z'))
+  await dialog.getByLabel('交互地球').click({ position: { x: 50, y: 100 } })
+  await page.clock.runFor(32)
+  const initial = await earthView(page)
+  await page.clock.fastForward(4900)
+  expect(angleDifference((await earthView(page)).lng, initial.lng)).toBeCloseTo(0, 3)
+  await page.clock.runFor(1200)
+  const rotating = await earthView(page)
+  // A fixed inertial observer sees decreasing geographic longitude while the
+  // Earth spins eastward; at 144x time this is approximately 0.6 degrees/sec.
+  const rotation = angleDifference(rotating.lng, initial.lng)
+  expect(rotation).toBeLessThan(-.5)
+  expect(rotation).toBeGreaterThan(-.9)
+  expect(rotating.lat).toBeCloseTo(initial.lat, 3)
+  expect(rotating.distance).toBeCloseTo(initial.distance, 2)
+  expect(await page.evaluate(() => window.graphAudioDiagnostics.loopDurations)).toEqual([])
+  await page.mouse.down()
+  await page.clock.runFor(32)
+  const held = await earthView(page)
+  await page.clock.fastForward(8000)
+  expect(angleDifference((await earthView(page)).lng, held.lng)).toBeCloseTo(0, 3)
+  await page.mouse.up()
+  await page.clock.fastForward(4999)
+  expect(angleDifference((await earthView(page)).lng, held.lng)).toBeCloseTo(0, 3)
+  await page.clock.runFor(600)
+  expect(angleDifference((await earthView(page)).lng, held.lng)).toBeLessThan(-.2)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hasFocus', { configurable: true, value: () => false })
+    window.dispatchEvent(new Event('blur'))
+  })
+  await page.clock.runFor(32)
+  const blurred = await earthView(page)
+  await page.clock.fastForward(8000)
+  expect(angleDifference((await earthView(page)).lng, blurred.lng)).toBeCloseTo(0, 3)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hasFocus', { configurable: true, value: () => true })
+    window.dispatchEvent(new Event('focus'))
+  })
+  await page.clock.fastForward(4999)
+  expect(angleDifference((await earthView(page)).lng, blurred.lng)).toBeCloseTo(0, 3)
+  await page.clock.runFor(600)
+  expect(angleDifference((await earthView(page)).lng, blurred.lng)).toBeLessThan(-.2)
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  await expect(dialog).toHaveCount(0)
+})
+
+test('缩放拖尾结束后重新等待五秒自转，减少动态效果时保持静止', async ({ page }) => {
+  test.setTimeout(60000)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await captureEarthView(page)
+  await setup(page)
+  const { dialog } = await open(page)
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await page.bringToFront()
+  await page.clock.install({ time: new Date('2026-12-11T00:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-12-11T00:00:01Z'))
+  await dialog.getByLabel('交互地球').click({ position: { x: 50, y: 100 } })
+  await page.clock.runFor(32)
+  await page.clock.fastForward(4400)
+  await dialog.locator('canvas').dispatchEvent('wheel', { deltaY: -160, deltaMode: 0 })
+  await page.clock.runFor(1000)
+  const zoomed = await earthView(page)
+  await page.clock.fastForward(4000)
+  expect(angleDifference((await earthView(page)).lng, zoomed.lng)).toBeCloseTo(0, 3)
+  await page.clock.runFor(1500)
+  expect(angleDifference((await earthView(page)).lng, zoomed.lng)).toBeLessThan(-.1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.runFor(32)
+  const reduced = await earthView(page)
+  await page.clock.fastForward(10000)
+  expect(angleDifference((await earthView(page)).lng, reduced.lng)).toBeCloseTo(0, 3)
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+})
 
 for (const [label, type] of [['猫科', '科'], ['猫亚科', '亚科'], ['猫属', '属']]) {
   test(`${type}的地球按钮独立于分布折叠开关，并使用当前分类的全部汇总`, async ({ page }) => {
