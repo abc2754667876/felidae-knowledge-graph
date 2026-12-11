@@ -30,10 +30,13 @@ watch(() => props.loading, loading => {
 }, { flush: 'post' })
 </script>
 <template>
+  <div class="sidebar-disclosure-heading">
   <button type="button" class="sources-toggle" :aria-expanded="open" :aria-controls="id" @click="emit('toggle')">
     <span>{{ title }}</span>
     <span class="graph-control-icon sources-chevron" :class="{ 'is-open': open }" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(chevronDownIcon)})` }" />
   </button>
+  <div v-if="$slots.actions" class="sidebar-disclosure-actions"><slot name="actions" /></div>
+  </div>
   <div :id="id" class="sources-panel" :class="{ 'is-open': open }" :style="{ height: `${height}px` }" :aria-busy="loading" :aria-hidden="!open" :inert="!open" @transitionend.self="reveal">
     <div ref="content" class="sources-panel-content"><slot /></div>
   </div>

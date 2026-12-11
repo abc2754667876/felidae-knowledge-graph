@@ -1,0 +1,168 @@
+import { test, expect, type Page } from '@playwright/test'
+import { prepareAudioGraph } from './helpers/graphAudio'
+
+const family = { id: 'family:felidae', rank: 'family', displayName: '猫科', scientificName: 'Felidae' }
+const subfamily = { id: 'subfamily:felinae', rank: 'subfamily', displayName: '猫亚科', scientificName: 'Felinae' }
+const genus = { id: 'genus:felis', rank: 'genus', displayName: '猫属', scientificName: 'Felis' }
+const species = { id: 'mdd:1005982', rank: 'species', displayName: '虎', scientificName: 'Panthera tigris' }
+const region = (code: string, name: string) => ({ id: `iso3166:${code}`, kind: 'country', iso2: code, displayName: name })
+const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
+async function setup(page: Page) {
+  await prepareAudioGraph(page)
+  const calls: string[] = [], errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/api/v1/**', route => {
+    const url = new URL(route.request().url()), path = decodeURIComponent(url.pathname)
+    calls.push(path + url.search)
+    let data: unknown
+    if (path.endsWith('/taxonomy')) data = { items: [{ ...family, children: [{ ...subfamily, children: [{ ...genus, children: [{ ...species, children: [] }] }] }] }] }
+    else if (path.endsWith('/stats')) data = { counts: { species: 1, genera: 1, subfamilies: 1, wildSpecies: 1, domesticSpecies: 0 }, reportedStatusCounts: [], missingReportedStatusCount: 1 }
+    else if (path.endsWith('/regions')) {
+      const more = url.searchParams.get('page') === '2'
+      const entries = more ? [{ ...region('US', '美国'), presenceQualifier: 'uncertain' }]
+        : [{ ...region('CN', '中国'), presenceQualifier: 'reported' }, { ...region('CN', '中国'), presenceQualifier: 'uncertain' }]
+      data = pageData(path.includes('/taxa/') ? entries.map(item => ({ region: item, reportedSpeciesCount: item.presenceQualifier === 'reported' ? 1 : 0, uncertainSpeciesCount: item.presenceQualifier === 'uncertain' ? 1 : 0, speciesCount: 1 })) : entries, 3, more ? 2 : 1)
+    } else if (path.endsWith('/reported-status')) data = { reportedStatus: null }
+    else if (path.endsWith('/evidence') || path.endsWith('/species')) data = pageData([])
+    else {
+      const entity = [family, subfamily, genus, species].find(item => path.endsWith(item.id))
+      if (!entity) return route.abort()
+      data = { ...entity, taxonomyPath: [], children: [], aliases: [], taxonomyVersion: 'MDD-2.5' }
+    }
+    return route.fulfill({ json: { data } })
+  })
+  await page.route('https://felidae.oss-cn-beijing.aliyuncs.com/**', route => route.abort())
+  await page.goto('/')
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  return { calls, errors }
+}
+async function open(page: Page, label = '虎', type = '物种') {
+  await page.getByLabel(`${label}，${type}`, { exact: true }).press('Enter')
+  const button = page.getByRole('button', { name: `在地球上查看${label}的分布` })
+  await button.click()
+  const dialog = page.getByRole('dialog', { name: `${label}的分布地球` })
+  await expect(dialog).toBeVisible()
+  return { dialog, button }
+}
+
+test('物种地球透明渲染完整分页，保留两种限定，支持旋转缩放音效、关闭和焦点恢复', async ({ page }) => {
+  const { calls, errors } = await setup(page)
+  const { dialog, button } = await open(page)
+  await expect(dialog.locator('canvas')).toBeVisible()
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  await expect(dialog.locator('#distribution-globe-description')).toContainText('已标记 2 个国家')
+  expect(calls.some(call => call.includes('mdd:1005982/regions?page=2'))).toBe(true)
+  await expect(dialog).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  expect(await dialog.evaluate(el => getComputedStyle(el, '::backdrop').backdropFilter)).toBe('blur(12px)')
+  const surface = dialog.getByLabel('交互地球')
+  await surface.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect.poll(() => page.evaluate(() => window.graphAudioDiagnostics.starts)).toBeGreaterThan(0)
+  await expect.poll(() => page.evaluate(() => window.graphAudioDiagnostics.peak)).toBeGreaterThan(0)
+  const starts = await page.evaluate(() => window.graphAudioDiagnostics.starts)
+  await page.mouse.move(600, 350)
+  await page.mouse.wheel(0, -200)
+  await expect.poll(() => page.evaluate(() => window.graphAudioDiagnostics.starts)).toBeGreaterThan(starts)
+  await page.mouse.down()
+  await page.mouse.move(700, 390, { steps: 12 })
+  await page.mouse.up()
+  await page.screenshot({ path: 'test-results/distribution-globe-species.png' })
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(button).toBeFocused()
+  await expect(page.getByRole('complementary')).toBeVisible()
+  await button.click()
+  await expect(page.getByRole('dialog').locator('canvas')).toBeVisible()
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  await expect(button).toBeFocused()
+  expect(errors).toEqual([])
+})
+
+test('滚轮和双指缩放只播放缩放音效，拖动只播放移动音效，含惯性修正帧', async ({ page }) => {
+  await setup(page)
+  const { dialog } = await open(page)
+  await expect(dialog.locator('canvas')).toBeVisible()
+  await expect(dialog.getByText('正在加载分布地球…')).toHaveCount(0)
+  const settle = () => page.evaluate(() => new Promise<void>(resolve => {
+    let frames = 20
+    function frame() { if (--frames === 0) resolve(); else requestAnimationFrame(frame) }
+    requestAnimationFrame(frame)
+  }))
+  const loops = () => page.evaluate(() => window.graphAudioDiagnostics.loopDurations)
+  const clear = () => page.evaluate(() => { window.graphAudioDiagnostics.loopDurations = [] })
+  // The padded source buffers identify the actual sound being played:
+  // zoom = 0.10 s; move = 0.08 s. Checking only start() misses a wrong sound.
+  const onlySound = async (duration: number) => {
+    await expect.poll(async () => (await loops()).length).toBeGreaterThan(0)
+    await settle()
+    expect((await loops()).every(value => Math.abs(value - duration) < .0001)).toBe(true)
+  }
+  await dialog.getByLabel('交互地球').click({ position: { x: 620, y: 350 } })
+  await settle()
+  await clear()
+  await page.mouse.wheel(0, -200)
+  await onlySound(.10)
+  await clear()
+  await page.mouse.down()
+  await page.mouse.move(730, 400, { steps: 12 })
+  await page.mouse.up()
+  await onlySound(.08)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await settle()
+  await clear()
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 150, y: 420, id: 1 }, { x: 240, y: 420, id: 2 }] })
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 110, y: 420, id: 1 }, { x: 280, y: 420, id: 2 }] })
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await onlySound(.10)
+  await cdp.detach()
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+})
+
+for (const [label, type] of [['猫科', '科'], ['猫亚科', '亚科'], ['猫属', '属']]) {
+  test(`${type}的地球按钮独立于分布折叠开关，并使用当前分类的全部汇总`, async ({ page }) => {
+    const { calls, errors } = await setup(page)
+    const { dialog } = await open(page, label, type)
+    await expect(dialog.locator('canvas')).toBeVisible()
+    await expect(dialog.locator('#distribution-globe-description')).toContainText('已标记 2 个国家')
+    const id = type === '科' ? family.id : type === '亚科' ? subfamily.id : genus.id
+    expect(calls.some(call => call.includes(`/taxa/${id}/regions?page=2`))).toBe(true)
+    await page.getByRole('button', { name: '关闭分布地球' }).click()
+    await expect(page.getByRole('button', { name: '分布汇总', exact: true })).toHaveAttribute('aria-expanded', 'false')
+    await page.getByRole('button', { name: '分布汇总', exact: true }).click()
+    await expect(page.locator('#taxon-regions')).toContainText('中国')
+    expect(errors).toEqual([])
+  })
+}
+
+test('地图失败可重试；大洲和空记录不伪造国家分布；窄屏保持透明', async ({ page }) => {
+  await setup(page)
+  let fail = true
+  await page.route('**/globe/countries.geojson', route => fail ? route.fulfill({ status: 503 }) : route.continue())
+  const { dialog } = await open(page)
+  await expect(dialog.getByRole('alert')).toContainText('地图边界加载失败')
+  fail = false
+  await page.route('**/species/**/regions?**', route => route.fulfill({ json: { data: pageData([{ id: 'continent:Asia', kind: 'continent', displayName: '亚洲', presenceQualifier: 'reported' }]) } }))
+  await dialog.getByRole('button', { name: '重试' }).click()
+  await expect(dialog.locator('canvas')).toBeVisible()
+  await expect(dialog.getByRole('status')).toContainText('大洲记录不展开为国家分布')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(async () => (await dialog.locator('canvas').boundingBox())!.width).toBe(390)
+  await page.screenshot({ path: 'test-results/distribution-globe-mobile.png' })
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+})
+
+test('加载期间关闭取消请求，不影响原侧栏且不遗留画布', async ({ page }) => {
+  const { errors } = await setup(page)
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/globe/countries.geojson', async route => { await pending; await route.fulfill({ json: { features: [] } }).catch(() => {}) })
+  const { dialog, button } = await open(page)
+  await expect(dialog.getByRole('status')).toContainText('正在加载')
+  await page.getByRole('button', { name: '关闭分布地球' }).click()
+  release()
+  await expect(dialog).toHaveCount(0)
+  await expect(button).toBeFocused()
+  await expect(page.locator('.distribution-globe-surface')).toHaveCount(0)
+  expect(errors).toEqual([])
+})

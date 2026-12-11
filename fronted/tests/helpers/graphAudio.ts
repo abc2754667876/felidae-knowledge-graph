@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 
 declare global {
   interface Window {
-    graphAudioDiagnostics: { context: AudioContext; peak: number; starts: number; volume: number }
+    graphAudioDiagnostics: { context: AudioContext; peak: number; starts: number; volume: number; loopDurations: number[] }
   }
 }
 
@@ -18,7 +18,7 @@ export async function prepareAudioGraph(page: Page) {
     window.AudioContext = class extends NativeAudioContext {
       constructor(...args: ConstructorParameters<typeof AudioContext>) {
         super(...args)
-        window.graphAudioDiagnostics = { context: this, peak: 0, starts: 0, volume: 0 }
+        window.graphAudioDiagnostics = { context: this, peak: 0, starts: 0, volume: 0, loopDurations: [] }
       }
       createGain() {
         const gain = super.createGain()
@@ -42,6 +42,7 @@ export async function prepareAudioGraph(page: Page) {
         const start = source.start.bind(source)
         source.start = (...args: Parameters<typeof source.start>) => {
           if (source.buffer!.length > 1) diagnostics.starts++
+          if (source.loop) diagnostics.loopDurations.push(source.buffer!.duration)
           start(...args)
         }
         return source

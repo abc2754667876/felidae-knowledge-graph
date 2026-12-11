@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [vue()],
+    // Discover the lazy globe dependency before the first modal is opened.
+    optimizeDeps: { include: ['globe.gl'] },
     server: {
       port: 5173,
       proxy: {

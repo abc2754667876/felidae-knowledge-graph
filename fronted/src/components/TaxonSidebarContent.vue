@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import { api, idPath, statusLabels, typeLabels, type NodeType, type TaxonDetail, type TaxonStatistics, type TaxonMember, type TaxonRegion, type Page } from '../lib/api'
 import SidebarDisclosure from './SidebarDisclosure.vue'
+import DistributionGlobeButton from './DistributionGlobeButton.vue'
 import forwardIcon from '../assets/icons/chevron.forward.svg'
 const props = defineProps<{ taxonId: string; nodeType: NodeType }>()
 const emit = defineEmits<{ title: [title: string]; toggle: []; 'member-select': [member: { id: string; label: string }] }>()
@@ -127,6 +128,7 @@ if (props.nodeType === 'Genus') void loadMembers()
   </section>
   <section aria-label="分布汇总">
     <SidebarDisclosure id="taxon-regions" :title="`分布汇总${regions.data ? `（${regions.data.page.total}）` : ''}`" :open="regionsOpen" :loading="regions.loading" @toggle="toggleRegions">
+      <template #actions><DistributionGlobeButton :entity-id="taxonId" :label="detail.data?.displayName || '当前分类'" @toggle="emit('toggle')" /></template>
       <div class="region-list"><span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip">{{ item.region.displayName }} · {{ item.speciesCount }} 种（报告 {{ item.reportedSpeciesCount }} · 不确定 {{ item.uncertainSpeciesCount }}）</span></div>
       <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
       <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>

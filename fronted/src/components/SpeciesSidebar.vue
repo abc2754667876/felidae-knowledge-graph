@@ -6,6 +6,7 @@ import closeIcon from '../assets/icons/xmark.svg'
 import backIcon from '../assets/icons/arrow.backward.svg'
 import SidebarDisclosure from './SidebarDisclosure.vue'
 import TaxonSidebarContent from './TaxonSidebarContent.vue'
+import DistributionGlobeButton from './DistributionGlobeButton.vue'
 import { useSidebarResize } from '../lib/useSidebarResize'
 const { sidebar, resizing, currentWidth, minWidth, maxWidth, widthStyle, startResize, resize, stopResize, resizeWithKeyboard } = useSidebarResize()
 const props = defineProps<{ speciesId: string; label?: string; nodeType?: NodeType }>()
@@ -176,7 +177,7 @@ function factValue(item: Evidence) {
         </template>
       </section>
       <section v-if="regionGroups.length || regions.loading || regions.error" aria-label="报告分布" :aria-busy="regions.loading">
-        <h2>报告分布<template v-if="regions.data">（{{ regions.data.page.total }}）</template></h2>
+        <div class="distribution-heading"><h2>报告分布<template v-if="regions.data">（{{ regions.data.page.total }}）</template></h2><DistributionGlobeButton :key="activeId" :entity-id="activeId" :label="title" species @toggle="emit('viewer-toggle')" /></div>
         <div v-for="group in regionGroups" :key="group.qualifier" class="region-group" role="group" :aria-label="group.label">
           <h3>{{ group.label }}</h3>
           <div class="region-list">
