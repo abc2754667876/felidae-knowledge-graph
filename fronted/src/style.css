@@ -287,6 +287,11 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .species-sidebar-content { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 32px; scrollbar-width: thin; }
 .species-latin { font-style: italic; }
 .species-sidebar section { margin-top: 28px; }
+.species-sidebar-content > * + section { position: relative; }
+.species-sidebar-content > * + section::before {
+  content: ''; position: absolute; inset: -14px 0 auto; height: 1px;
+  background: var(--header-border); pointer-events: none;
+}
 .species-sidebar h2 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
 .species-sidebar h3 { font-size: 13px; font-weight: 550; margin: 20px 0 8px; }
 .species-sidebar p { font-size: 13px; line-height: 1.75; }
