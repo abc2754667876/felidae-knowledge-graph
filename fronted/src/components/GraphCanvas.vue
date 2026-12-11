@@ -22,7 +22,7 @@ function iconMask(url: string) {
 const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined] }>()
+const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-taxon': [id: string | undefined] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -53,8 +53,10 @@ const backgroundSpeciesId = computed(() => {
   return selectedSpeciesId.value ?? hoveredSpecies?.id
 })
 watch(backgroundSpeciesId, id => emit('background-species', id), { immediate: true })
-watch(selectedSpeciesId, (id, previousId) => {
-  emit('selected-species', id)
+watch(selectedSpeciesId, id => emit('selected-species', id), { immediate: true })
+const selectedTaxonId = computed(() => nodes.value.find(node => node.id === selected.value && ['Family', 'Subfamily', 'Genus', 'Species'].includes(node.type))?.id)
+watch(selectedTaxonId, (id, previousId) => {
+  emit('selected-taxon', id)
   if (!!id !== !!previousId) void playSidebarSound(!!id)
 }, { immediate: true })
 function enterNode(node: PositionedNode) {

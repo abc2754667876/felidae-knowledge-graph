@@ -1,0 +1,136 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { api, idPath, statusLabels, typeLabels, type NodeType, type TaxonDetail, type TaxonStatistics, type TaxonMember, type TaxonRegion, type Page } from '../lib/api'
+import SidebarDisclosure from './SidebarDisclosure.vue'
+const props = defineProps<{ taxonId: string; nodeType: NodeType }>()
+const emit = defineEmits<{ title: [title: string]; toggle: [] }>()
+function resource<T>() { return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' }) }
+const detail = resource<TaxonDetail>(), stats = resource<TaxonStatistics>()
+const members = resource<Page<TaxonMember>>(), regions = resource<Page<TaxonRegion>>()
+const membersOpen = ref(props.nodeType === 'Genus'), regionsOpen = ref(false)
+const controller = new AbortController()
+onBeforeUnmount(() => controller.abort())
+const path = `/taxa/${idPath(props.taxonId)}`
+async function request<T>(state: { data: T | undefined; loading: boolean; error: string }, url: string, append = false) {
+  if (state.loading) return
+  state.loading = true; state.error = ''
+  try {
+    const data = await api<T>(url, controller.signal)
+    if (controller.signal.aborted) return
+    if (append && state.data) {
+      const previous = state.data as unknown as Page<unknown>, next = data as unknown as Page<unknown>
+      state.data = { ...next, items: [...previous.items, ...next.items] } as T
+    } else state.data = data
+  } catch (error) {
+    if (!controller.signal.aborted) state.error = error instanceof Error ? error.message : '加载失败，请重试。'
+  } finally { if (!controller.signal.aborted) state.loading = false }
+}
+async function loadDetail() {
+  await request(detail, path)
+  if (detail.data) emit('title', detail.data.displayName)
+}
+const loadStats = () => request(stats, `${path}/stats`)
+function loadMembers(more = false) {
+  const page = more ? (members.data?.page.number ?? 0) + 1 : 1
+  return request(members, `${path}/species?include=reportedStatus,regionsSummary&page=${page}&pageSize=20`, more)
+}
+function loadRegions(more = false) {
+  const page = more ? (regions.data?.page.number ?? 0) + 1 : 1
+  return request(regions, `${path}/regions?page=${page}&pageSize=100`, more)
+}
+function toggleMembers() {
+  membersOpen.value = !membersOpen.value; emit('toggle')
+  if (membersOpen.value && !members.data) void loadMembers()
+}
+function toggleRegions() {
+  regionsOpen.value = !regionsOpen.value; emit('toggle')
+  if (regionsOpen.value && !regions.data) void loadRegions()
+}
+const taxonomyPath = computed(() => detail.data ? [...detail.data.taxonomyPath, detail.data] : [])
+const statusCounts = computed(() => stats.data?.reportedStatusCounts.filter(item => item.speciesCount > 0) ?? [])
+const memberGroups = computed(() => {
+  const groups = new Map<string, { id: string; name: string; items: TaxonMember[] }>()
+  for (const member of members.data?.items ?? []) {
+    const id = member.genus?.id ?? 'unknown'
+    if (!groups.has(id)) groups.set(id, { id, name: member.genus?.displayName ?? '属信息未记录', items: [] })
+    groups.get(id)!.items.push(member)
+  }
+  return [...groups.values()]
+})
+void loadDetail()
+void loadStats()
+if (props.nodeType === 'Genus') void loadMembers()
+</script>
+<template>
+  <section aria-label="基本信息" :aria-busy="detail.loading">
+    <p v-if="detail.loading" class="sidebar-muted">正在加载分类资料…</p>
+    <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>
+    <template v-if="detail.data">
+      <h2>分类信息</h2>
+      <p class="taxonomy-path">{{ taxonomyPath.map(taxon => taxon.displayName).join(' › ') }}</p>
+      <dl class="species-facts">
+        <dt>中文名</dt><dd>{{ detail.data.nameZh || '暂无记录' }}</dd>
+        <dt>学名</dt><dd class="species-latin">{{ detail.data.scientificName || '暂无记录' }}</dd>
+        <dt>英文名</dt><dd>{{ detail.data.nameEn || '暂无记录' }}</dd>
+        <dt>分类等级</dt><dd>{{ typeLabels[nodeType] }}</dd>
+        <template v-for="ancestor in detail.data.taxonomyPath" :key="ancestor.id">
+          <dt>{{ ancestor.rank === 'family' ? '所属科' : ancestor.rank === 'subfamily' ? '所属亚科' : '所属分类' }}</dt><dd>{{ ancestor.displayName }}</dd>
+        </template>
+        <dt>分类版本</dt><dd>{{ detail.data.taxonomyVersion }}</dd>
+      </dl>
+      <template v-if="nodeType !== 'Genus'">
+        <h3>下属分类</h3>
+        <dl class="species-facts"><template v-for="child in detail.data.children" :key="child.id"><dt>{{ child.displayName }}</dt><dd><span class="species-latin">{{ child.scientificName }}</span> · {{ child.speciesCount }} 种</dd></template></dl>
+        <p v-if="!detail.data.children.length" class="sidebar-muted">暂无下属分类记录</p>
+      </template>
+    </template>
+  </section>
+  <section aria-label="分类统计" :aria-busy="stats.loading">
+    <h2>分类统计</h2>
+    <p v-if="stats.loading" class="sidebar-muted">正在加载统计…</p>
+    <p v-if="stats.error" class="sidebar-error" role="alert">{{ stats.error }} <button type="button" @click="loadStats">重试统计</button></p>
+    <dl v-if="stats.data" class="species-facts">
+      <template v-if="nodeType === 'Family'"><dt>亚科数</dt><dd>{{ stats.data.counts.subfamilies }}</dd></template>
+      <template v-if="nodeType !== 'Genus'"><dt>属数</dt><dd>{{ stats.data.counts.genera }}</dd></template>
+      <dt>物种数</dt><dd>{{ stats.data.counts.species }}</dd>
+      <dt>野生物种</dt><dd>{{ stats.data.counts.wildSpecies }}</dd>
+      <dt>家养物种</dt><dd>{{ stats.data.counts.domesticSpecies }}</dd>
+      <template v-if="stats.data.counts.unknownDomesticSpecies"><dt>类别未记录</dt><dd>{{ stats.data.counts.unknownDomesticSpecies }}</dd></template>
+    </dl>
+    <template v-if="stats.data">
+      <h3>转引保护状态统计</h3>
+      <div class="region-list"><span v-for="status in statusCounts" :key="status.code" class="region-chip">{{ status.code }} {{ statusLabels[status.code] || status.code }} · {{ status.speciesCount }} 种</span></div>
+      <p class="sidebar-muted">未记录转引状态：{{ stats.data.missingReportedStatusCount }} 种</p>
+    </template>
+  </section>
+  <section aria-label="物种名录">
+    <SidebarDisclosure id="taxon-members" :title="`物种名录${members.data ? `（${members.data.page.total}）` : ''}`" :open="membersOpen" :loading="members.loading" @toggle="toggleMembers">
+      <div v-for="group in memberGroups" :key="group.id">
+        <h3 v-if="nodeType !== 'Genus'">{{ group.name }}</h3>
+        <article v-for="member in group.items" :key="member.id" class="evidence-card taxon-member">
+          <h3>{{ member.displayName }}</h3><p class="species-latin">{{ member.scientificName }}</p>
+          <p>{{ member.isDomestic == null ? '类别未记录' : member.isDomestic ? '家养物种' : '野生物种' }}<span v-if="member.isExtinct"> · 已灭绝</span><span v-if="member.taxonomyFlagged"> · 分类待核</span></p>
+          <p>转引保护状态：{{ member.reportedStatus ? `${member.reportedStatus.code || ''} ${statusLabels[member.reportedStatus.code || ''] || member.reportedStatus.rawValue || ''}` : '暂无记录' }}</p>
+          <template v-if="member.regionsSummary">
+            <p>{{ member.regionsSummary.continents.map(region => region.displayName).join('、') || '暂无大洲记录' }}</p>
+            <p>报告分布 {{ member.regionsSummary.reportedCountryCount }} 国 · 不确定分布 {{ member.regionsSummary.uncertainCountryCount }} 国</p>
+          </template>
+          <p v-else class="sidebar-muted">暂无分布摘要</p>
+        </article>
+      </div>
+      <p v-if="members.loading" class="sidebar-muted">正在加载物种名录…</p>
+      <p v-if="members.error" class="sidebar-error" role="alert">{{ members.error }} <button type="button" @click="loadMembers(!!members.data)">重试名录</button></p>
+      <p v-if="members.data && !members.data.items.length" class="sidebar-muted">暂无物种记录</p>
+      <button v-if="members.data && members.data.items.length < members.data.page.total && !members.error" class="sidebar-text-button" type="button" :disabled="members.loading" @click="loadMembers(true)">加载更多物种</button>
+    </SidebarDisclosure>
+  </section>
+  <section aria-label="分布汇总">
+    <SidebarDisclosure id="taxon-regions" :title="`分布汇总${regions.data ? `（${regions.data.page.total}）` : ''}`" :open="regionsOpen" :loading="regions.loading" @toggle="toggleRegions">
+      <div class="region-list"><span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip">{{ item.region.displayName }} · {{ item.speciesCount }} 种（报告 {{ item.reportedSpeciesCount }} · 不确定 {{ item.uncertainSpeciesCount }}）</span></div>
+      <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
+      <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
+      <p v-if="regions.data && !regions.data.items.length" class="sidebar-muted">暂无分布记录</p>
+      <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" class="sidebar-text-button" type="button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
+    </SidebarDisclosure>
+  </section>
+</template>

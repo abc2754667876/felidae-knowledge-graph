@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, type SpeciesReportedStatus } from '../lib/api'
+import { computed, reactive, ref, watch } from 'vue'
+import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
-import chevronDownIcon from '../assets/icons/chevron.down.svg'
+import SidebarDisclosure from './SidebarDisclosure.vue'
+import TaxonSidebarContent from './TaxonSidebarContent.vue'
 import { useSidebarResize } from '../lib/useSidebarResize'
 const { sidebar, resizing, currentWidth, minWidth, maxWidth, widthStyle, startResize, resize, stopResize, resizeWithKeyboard } = useSidebarResize()
-const props = defineProps<{ speciesId: string; label?: string }>()
+const props = defineProps<{ speciesId: string; label?: string; nodeType?: NodeType }>()
 const emit = defineEmits<{ close: []; 'photo-change': []; 'viewer-toggle': []; 'sources-toggle': [] }>()
 function resource<T>() {
   return reactive<{ data: T | undefined; loading: boolean; error: string }>({ data: undefined, loading: false, error: '' })
@@ -14,35 +15,7 @@ function resource<T>() {
 const detail = resource<SpeciesDetail>(), regions = resource<Page<Distribution>>()
 const status = resource<SpeciesReportedStatus>(), evidence = resource<Page<Evidence>>()
 const sourcesOpen = ref(false), regionPage = ref(1), evidencePage = ref(1)
-const sourcesContent = ref<HTMLElement>()
-const sourcesHeight = ref(0)
-let sourcesObserver: ResizeObserver | undefined
-let revealSourcesPending = false
-function measureSources() {
-  sourcesHeight.value = sourcesOpen.value ? sourcesContent.value?.scrollHeight ?? 0 : 0
-}
-function revealSources(event?: TransitionEvent) {
-  if (event && event.propertyName !== 'height') return
-  if (!revealSourcesPending || !sourcesOpen.value || evidence.loading) return
-  const content = sourcesContent.value
-  const viewport = content?.closest('.species-sidebar-content')
-  const first = content?.firstElementChild
-  if (!viewport || !first) return
-  const bounds = viewport.getBoundingClientRect(), item = first.getBoundingClientRect()
-  if (item.bottom > bounds.bottom) {
-    viewport.scrollTo({ top: viewport.scrollTop + item.top - bounds.top - 12, behavior: 'smooth' })
-  }
-  revealSourcesPending = false
-}
-onMounted(() => {
-  sourcesObserver = new ResizeObserver(measureSources)
-  if (sourcesContent.value) sourcesObserver.observe(sourcesContent.value)
-})
-onBeforeUnmount(() => sourcesObserver?.disconnect())
-watch(sourcesOpen, measureSources, { flush: 'post' })
-watch(() => evidence.loading, (loading) => {
-  if (!loading && sourcesHeight.value === sourcesContent.value?.scrollHeight) revealSources()
-}, { flush: 'post' })
+const isSpecies = computed(() => !props.nodeType || props.nodeType === 'Species')
 const predicates: Record<string, string> = {
   scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
   isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
@@ -50,7 +23,6 @@ const predicates: Record<string, string> = {
   taxonomyNotes: '分类备注', subspeciesRaw: '亚种原文', CHILD_OF: '分类关系',
   REPORTED_IN: '报告分布', reportedConservationStatus: '转引保护状态',
 }
-const statusLabels: Record<string, string> = { EX: '灭绝', EW: '野外灭绝', CR: '极危', EN: '濒危', VU: '易危', NT: '近危', LC: '无危', DD: '数据缺乏', NE: '未评估' }
 const species = computed(() => detail.data)
 const reportedStatus = computed(() => status.data?.reportedStatus)
 const regionGroups = computed(() => [
@@ -58,7 +30,8 @@ const regionGroups = computed(() => [
   { qualifier: 'uncertain', label: '不确定分布' },
 ].map(group => ({ ...group, items: regions.data?.items.filter(region => region.presenceQualifier === group.qualifier) ?? [] }))
   .filter(group => group.items.length > 0))
-const title = computed(() => species.value?.displayName || props.label || '物种详情')
+const taxonTitle = ref('')
+const title = computed(() => (isSpecies.value ? species.value?.displayName : taxonTitle.value) || props.label || (isSpecies.value ? '物种详情' : '分类详情'))
 let controller: AbortController
 let evidenceController: AbortController | undefined
 async function request<T>(state: { data: T | undefined; loading: boolean; error: string }, path: string, signal: AbortSignal, append = false) {
@@ -75,7 +48,7 @@ async function request<T>(state: { data: T | undefined; loading: boolean; error:
     if (!signal.aborted) state.error = error instanceof Error ? error.message : '加载失败，请重试。'
   } finally { if (!signal.aborted) state.loading = false }
 }
-const path = () => `/species/${idPath(props.speciesId)}`
+const path = () => `/${isSpecies.value ? 'species' : 'taxa'}/${idPath(props.speciesId)}`
 const loadDetail = () => request(detail, path(), controller.signal)
 const loadStatus = () => request(status, `${path()}/reported-status`, controller.signal)
 async function loadRegions(more = false) {
@@ -94,17 +67,18 @@ function loadEvidence(more = false) {
     if (!signal.aborted && !evidence.error) evidencePage.value = next
   })
 }
-watch(() => props.speciesId, (_, __, onCleanup) => {
+watch(() => [props.speciesId, props.nodeType], (_, __, onCleanup) => {
   const current = new AbortController()
   controller = current
   onCleanup(() => { current.abort(); evidenceController?.abort() })
   for (const state of [detail, regions, status, evidence]) {
     state.data = undefined; state.error = ''; state.loading = false
   }
+  taxonTitle.value = ''
   sourcesOpen.value = false
   regionPage.value = evidencePage.value = 1
-  void Promise.allSettled([loadDetail(), loadRegions(), loadStatus()])
-}, { immediate: true, flush: 'sync' })
+  if (isSpecies.value) void Promise.allSettled([loadDetail(), loadRegions(), loadStatus()])
+}, { immediate: true })
 watch(sourcesOpen, (open) => {
   if (!open) { evidenceController?.abort(); evidence.loading = false; return }
   evidence.data = undefined
@@ -112,7 +86,6 @@ watch(sourcesOpen, (open) => {
 })
 function toggleSources() {
   sourcesOpen.value = !sourcesOpen.value
-  revealSourcesPending = sourcesOpen.value
   emit('sources-toggle')
 }
 function factValue(item: Evidence) {
@@ -127,11 +100,13 @@ function factValue(item: Evidence) {
       @pointercancel.stop="stopResize" @lostpointercapture="stopResize" @keydown="resizeWithKeyboard" @click.stop />
     <header class="species-sidebar-header">
       <h1 id="species-title">{{ title }}</h1>
-      <button type="button" class="sidebar-close" aria-label="关闭物种详情" @click="emit('close')">
+      <button type="button" class="sidebar-close" :aria-label="isSpecies ? '关闭物种详情' : '关闭分类详情'" @click="emit('close')">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
       </button>
     </header>
     <div id="species-sidebar-content" class="species-sidebar-content">
+      <TaxonSidebarContent v-if="!isSpecies" :key="speciesId" :taxon-id="speciesId" :node-type="nodeType!" @title="taxonTitle = $event" @toggle="emit('sources-toggle')" />
+      <template v-if="isSpecies">
       <SpeciesGallery :species-id="speciesId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
         <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
@@ -178,13 +153,9 @@ function factValue(item: Evidence) {
         <p v-if="reportedStatus" class="reported-status"><strong>{{ reportedStatus.code || '未提供代码' }}</strong> {{ statusLabels[reportedStatus.code || ''] || reportedStatus.rawValue }}</p>
         <p v-else-if="status.data" class="sidebar-muted">暂无转引保护状态记录</p>
       </section>
+      </template>
       <section class="species-sources" aria-label="事实来源">
-        <button type="button" class="sources-toggle" :aria-expanded="sourcesOpen" aria-controls="species-evidence" @click="toggleSources">
-          <span>查看来源与事实证据</span>
-          <span class="graph-control-icon sources-chevron" :class="{ 'is-open': sourcesOpen }" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(chevronDownIcon)})` }" />
-        </button>
-        <div id="species-evidence" class="sources-panel" :class="{ 'is-open': sourcesOpen }" :style="{ height: `${sourcesHeight}px` }" :aria-busy="evidence.loading" :aria-hidden="!sourcesOpen" :inert="!sourcesOpen" @transitionend.self="revealSources">
-          <div ref="sourcesContent" class="sources-panel-content">
+        <SidebarDisclosure id="species-evidence" title="查看来源与事实证据" :open="sourcesOpen" :loading="evidence.loading" @toggle="toggleSources">
             <article v-for="item in evidence.data?.items" :key="item.statementId" class="evidence-card">
               <h3>{{ predicates[item.predicate] || item.predicate }}</h3><p class="species-prose">{{ factValue(item) }}</p>
               <a v-if="safeSourceUrl(item.sourceUrl)" :href="safeSourceUrl(item.sourceUrl)" target="_blank" rel="noopener noreferrer">{{ item.sourceName || item.sourceId }} ↗</a>
@@ -202,8 +173,7 @@ function factValue(item: Evidence) {
             <p v-if="evidence.error" class="sidebar-error" role="alert">{{ evidence.error }} <button type="button" @click="loadEvidence(!!evidence.data)">重试来源</button></p>
             <p v-if="evidence.data && !evidence.data.items.length" class="sidebar-muted">暂无来源证据</p>
             <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error" type="button" class="sidebar-text-button" :disabled="evidence.loading" @click="loadEvidence(true)">加载更多证据</button>
-          </div>
-        </div>
+        </SidebarDisclosure>
       </section>
     </div>
   </aside>

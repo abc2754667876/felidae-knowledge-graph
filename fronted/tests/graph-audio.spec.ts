@@ -137,7 +137,8 @@ test('点击雪豹叠加专属音效，切换其他物种不播放专属音效',
   await expect.poll(starts).toBe(4)
 })
 
-test('节点鼠标进入点亮时播放音效，点击和已点亮节点不重复触发', async ({ page }) => {
+test('节点悬停音效不重复触发，点击科节点播放侧栏音效', async ({ page }) => {
+  await page.route('**/api/v1/taxa/**', route => route.fulfill({ status: 503 }))
   await page.goto('/')
   await expect(page.getByRole('status')).toHaveCount(0)
   const node = page.getByLabel('猫科，科', { exact: true })
@@ -151,14 +152,14 @@ test('节点鼠标进入点亮时播放音效，点击和已点亮节点不重�
   await node.hover({ force: true })
   await expect.poll(starts).toBe(1)
   await node.click({ force: true })
-  expect(await starts()).toBe(1)
+  await expect.poll(starts).toBe(2)
   await page.mouse.move(10, 650)
   await node.hover({ force: true })
-  expect(await starts()).toBe(1)
+  await expect.poll(starts).toBe(2)
   await page.mouse.move(10, 650)
   await page.keyboard.press('Escape')
   await node.hover({ force: true })
-  await expect.poll(starts).toBe(2)
+  await expect.poll(starts).toBe(4)
 })
 
 test('侧栏图片切换和来源展开收起均播放点击音效，箭头及内容有动画', async ({ page }) => {

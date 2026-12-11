@@ -18,6 +18,8 @@ const graph = ref<Graph>({ nodes: [], edges: [] })
 const loading = ref(true)
 const backgroundSpeciesId = ref<string>()
 const selectedSpeciesId = ref<string>()
+const selectedTaxonId = ref<string>()
+const selectedTaxon = computed(() => graph.value.nodes.find(node => node.id === selectedTaxonId.value))
 const theme = ref<'dark' | 'light'>('dark')
 const themeAction = computed(() => theme.value === 'dark' ? '切换为日间模式' : '切换为夜间模式')
 function toggleTheme() {
@@ -89,10 +91,10 @@ onBeforeUnmount(() => {
     <SpeciesBackground :species-id="backgroundSpeciesId" :selected-species-id="selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
-      @selected-species="selectedSpeciesId = $event" />
+      @selected-species="selectedSpeciesId = $event" @selected-taxon="selectedTaxonId = $event" />
     <Transition name="species-sidebar">
-      <SpeciesSidebar v-if="selectedSpeciesId" :species-id="selectedSpeciesId"
-        :label="graph.nodes.find(node => node.id === selectedSpeciesId)?.label"
+      <SpeciesSidebar v-if="selectedTaxonId" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
+        :label="selectedTaxon?.label"
         @photo-change="graphCanvas?.playButtonClickSound()"
         @viewer-toggle="graphCanvas?.playButtonClickSound()"
         @sources-toggle="graphCanvas?.playButtonClickSound()"

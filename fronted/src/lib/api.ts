@@ -34,8 +34,32 @@ export interface SpeciesDetail extends Species {
 }
 export interface TaxonDetail extends Taxon {
   parent: Taxon | null
-  children: Taxon[]
+  children: (Taxon & { speciesCount: number })[]
+  taxonomyPath: Taxon[]
+  taxonomyVersion: string
 }
+export interface TaxonStatistics {
+  taxonId: string
+  taxonomyVersion: string
+  counts: { subfamilies: number; genera: number; species: number; wildSpecies: number; domesticSpecies: number; unknownDomesticSpecies: number }
+  speciesByChild: (Taxon & { speciesCount: number })[]
+  reportedStatusCounts: { code: string; speciesCount: number }[]
+  missingReportedStatusCount: number
+}
+export interface TaxonMember extends Species {
+  taxonomyFlagged: boolean | null
+  genus: Taxon | null
+  subfamily: Taxon | null
+  reportedStatus: Omit<ReportedStatus, 'evidence'> | null
+  regionsSummary?: { continents: Region[]; reportedCountryCount: number; uncertainCountryCount: number; countryCount: number }
+}
+export interface TaxonRegion {
+  region: Region
+  reportedSpeciesCount: number
+  uncertainSpeciesCount: number
+  speciesCount: number
+}
+export const statusLabels: Record<string, string> = { EX: '灭绝', EW: '野外灭绝', CR: '极危', EN: '濒危', VU: '易危', NT: '近危', LC: '无危', DD: '数据缺乏', NE: '未评估' }
 export interface Region {
   id: string
   kind: 'country' | 'continent'

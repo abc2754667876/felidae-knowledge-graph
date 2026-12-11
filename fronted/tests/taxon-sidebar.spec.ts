@@ -1,0 +1,148 @@
+import { test, expect, type Page } from '@playwright/test'
+import { prepareAudioGraph } from './helpers/graphAudio'
+const family = { id: 'mdd:2.5:family:Felidae', rank: 'family', displayName: '猫科', scientificName: 'Felidae', nameZh: '猫科', nameEn: 'Cats' }
+const subfamily = { id: 'mdd:2.5:subfamily:Felinae', rank: 'subfamily', displayName: '猫亚科', scientificName: 'Felinae', nameZh: '猫亚科', nameEn: null }
+const genus = { id: 'mdd:2.5:genus:Acinonyx', rank: 'genus', displayName: '猎豹属', scientificName: 'Acinonyx', nameZh: '猎豹属', nameEn: null }
+const species = { id: 'mdd:1005979', rank: 'species', displayName: '猎豹', scientificName: 'Acinonyx jubatus', nameZh: '猎豹', nameEn: 'Cheetah' }
+const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 20, total } })
+async function setup(page: Page) {
+  const calls: URL[] = []
+  await page.route('**/api/v1/**', route => {
+    const url = new URL(route.request().url()), path = decodeURIComponent(url.pathname)
+    if (path.includes('/taxa/')) calls.push(url)
+    let data: unknown
+    if (path.endsWith('/taxonomy')) data = { items: [{ ...family, children: [{ ...subfamily, children: [{ ...genus, children: [{ ...species, children: [] }] }] }] }] }
+    else if (path.endsWith('/stats')) data = { counts: { subfamilies: 1, genera: 1, species: 2, wildSpecies: 1, domesticSpecies: 1, unknownDomesticSpecies: 0 }, reportedStatusCounts: [{ code: 'VU', speciesCount: 1 }], missingReportedStatusCount: 1 }
+    else if (path.endsWith('/species')) {
+      const more = url.searchParams.get('page') === '2'
+      data = pageData([{ ...species, id: more ? 'member:2' : species.id, displayName: more ? '第二个物种' : '猎豹', isDomestic: false, taxonomyFlagged: true, genus, reportedStatus: { code: 'VU' }, regionsSummary: { continents: [{ displayName: '非洲' }], reportedCountryCount: 10, uncertainCountryCount: 2 } }], 2, more ? 2 : 1)
+    } else if (path.endsWith('/regions')) data = pageData([{ region: { id: 'CN', displayName: '中国' }, speciesCount: 1, reportedSpeciesCount: 1, uncertainSpeciesCount: 0 }])
+    else if (path.endsWith('/evidence')) data = pageData([{ statementId: 'fact:1', predicate: 'scientificName', valueString: '当前节点事实', sourceName: 'MDD', sourceUrl: 'https://example.com/source', sourceRecordId: 'record:1' }])
+    else {
+      const taxon = [family, subfamily, genus].find(item => path.endsWith(item.id))
+      if (!taxon) return route.abort()
+      const index = [family, subfamily, genus].findIndex(item => item.id === taxon.id)
+      data = { ...taxon, taxonomyVersion: 'MDD-2.5', taxonomyPath: [family, subfamily, genus].slice(0, index), children: [{ ...[subfamily, genus, species][index], speciesCount: 2 }] }
+    }
+    return route.fulfill({ json: { data } })
+  })
+  await page.route('**/sounds/bgm1.mp3', route => route.abort())
+  await page.goto('/')
+  await expect(page.locator('.startup-loader')).toHaveCount(0)
+  return calls
+}
+const select = (page: Page, label: string) => page.getByLabel(label, { exact: true }).press('Enter')
+
+for (const label of ['猫科，科', '猫亚科，亚科']) {
+  test(`${label}首屏两个请求，名录、分布及当前节点证据按需加载`, async ({ page }) => {
+    const calls = await setup(page)
+    await select(page, label)
+    const sidebar = page.getByRole('complementary')
+    await expect(sidebar.getByRole('heading', { name: '分类信息', exact: true })).toBeVisible()
+    await expect(sidebar).toContainText('VU 易危 · 1 种')
+    await expect(sidebar.locator('.taxonomy-path')).toHaveText(label.startsWith('猫科') ? '猫科' : '猫科 › 猫亚科')
+    expect(calls).toHaveLength(2)
+    await sidebar.getByRole('button', { name: '物种名录', exact: true }).click()
+    await expect(sidebar.locator('.taxon-member')).toHaveCount(1)
+    expect(calls[2]!.searchParams.get('include')).toBe('reportedStatus,regionsSummary')
+    await expect(sidebar.locator('#taxon-members')).toContainText('猎豹属')
+    await sidebar.getByRole('button', { name: '加载更多物种' }).click()
+    await expect(sidebar.locator('.taxon-member')).toHaveCount(2)
+    await sidebar.getByRole('button', { name: '分布汇总', exact: true }).click()
+    await expect(sidebar.locator('#taxon-regions')).toContainText('中国 · 1 种（报告 1 · 不确定 0）')
+    await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
+    await expect(sidebar.locator('.evidence-card').last()).toContainText('当前节点事实')
+    expect(calls.filter(url => url.pathname.endsWith('/evidence'))).toHaveLength(1)
+    expect(decodeURIComponent(calls.at(-1)!.pathname)).toContain(label.startsWith('猫科') ? family.id : subfamily.id)
+    await sidebar.getByRole('button', { name: '关闭分类详情' }).click()
+    await expect(sidebar).toHaveCount(0)
+  })
+}
+
+test('属首屏三个请求，成员包含状态、分类标记与分布摘要，切换分类重置折叠状态', async ({ page }) => {
+  const calls = await setup(page)
+  await select(page, '猎豹属，属')
+  const sidebar = page.getByRole('complementary')
+  await expect(sidebar.locator('.taxon-member')).toBeVisible()
+  await expect(sidebar.locator('.taxon-member')).toContainText('分类待核')
+  await expect(sidebar.locator('.taxon-member')).toContainText('VU 易危')
+  await expect(sidebar.locator('.taxon-member')).toContainText('报告分布 10 国 · 不确定分布 2 国')
+  expect(calls).toHaveLength(3)
+  await expect(sidebar).toContainText('所属亚科')
+  await sidebar.getByRole('button', { name: '分布汇总', exact: true }).click()
+  await expect(sidebar.locator('#taxon-regions')).toContainText('中国')
+  await select(page, '猫亚科，亚科')
+  await expect(sidebar.getByRole('heading', { name: '猫亚科', exact: true })).toBeVisible()
+  await expect(sidebar.getByRole('button', { name: '物种名录', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  await expect(sidebar.getByRole('button', { name: '分布汇总', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  expect(calls).toHaveLength(6)
+  await sidebar.getByRole('button', { name: '关闭分类详情' }).focus()
+  await page.keyboard.press('Escape')
+  await expect(sidebar).toHaveCount(0)
+})
+
+test('分类请求失败可独立重试，切换后忽略旧详情响应，窄屏复用宽度和主题', async ({ page }) => {
+  await setup(page)
+  let release!: () => void
+  const pending = new Promise<void>(resolve => { release = resolve })
+  await page.route(`**/taxa/${encodeURIComponent(family.id)}`, async route => {
+    await pending
+    await route.fulfill({ json: { data: { ...family, displayName: '过期标题' } } }).catch(() => {})
+  })
+  let fail = true
+  await page.route('**/taxa/**/stats', route => fail ? route.fulfill({ status: 503 }) : route.fulfill({ json: { data: { counts: { species: 1, genera: 1, wildSpecies: 1, domesticSpecies: 0 }, reportedStatusCounts: [], missingReportedStatusCount: 1 } } }))
+  await select(page, '猫科，科')
+  await expect(page.getByRole('complementary')).toContainText('正在加载分类资料')
+  await select(page, '猎豹属，属')
+  release()
+  const sidebar = page.getByRole('complementary')
+  await expect(sidebar.getByRole('heading', { name: '猎豹属', exact: true })).toBeVisible()
+  await expect(sidebar).toContainText('数据服务暂时不可用')
+  await expect(sidebar.locator('.taxon-member')).toBeVisible()
+  fail = false
+  await sidebar.getByRole('button', { name: '重试统计' }).click()
+  await expect(sidebar.getByRole('region', { name: '分类统计' })).toContainText('未记录转引状态：1 种')
+  await page.locator('.theme-toggle').dispatchEvent('click')
+  await expect(sidebar).toHaveCSS('background-color', 'rgba(250, 250, 248, 0.72)')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(sidebar).not.toHaveClass(/enter-active/)
+  expect((await sidebar.boundingBox())!.width).toBeCloseTo(390 * .92, 0)
+  await page.screenshot({ path: 'test-results/taxon-sidebar-mobile.png' })
+})
+
+
+test('各分类层级共用开关音效，层级切换不重播，展开内容播放按钮音效', async ({ page }) => {
+  await prepareAudioGraph(page)
+  await setup(page)
+  const starts = () => page.evaluate(() => window.graphAudioDiagnostics?.starts ?? 0)
+  await select(page, '猫科，科')
+  await expect.poll(starts).toBe(1)
+  await select(page, '猫亚科，亚科')
+  await expect(page.getByRole('heading', { name: '猫亚科', exact: true })).toBeVisible()
+  expect(await starts()).toBe(1)
+  await select(page, '猎豹属，属')
+  await expect(page.locator('.taxon-member')).toBeVisible()
+  expect(await starts()).toBe(1)
+  await page.getByRole('button', { name: '查看来源与事实证据' }).click()
+  await expect.poll(starts).toBe(2)
+  await page.getByRole('button', { name: '分布汇总', exact: true }).click()
+  await expect.poll(starts).toBe(3)
+  await page.getByRole('button', { name: '关闭分类详情' }).click()
+  await expect.poll(starts).toBe(4)
+  await expect(page.getByRole('complementary')).toHaveCount(0)
+})
+
+
+test('种切换到科时批量更新节点属性，不向种接口发送分类节点请求', async ({ page }) => {
+  await setup(page)
+  const speciesCalls: string[] = []
+  page.on('request', request => {
+    if (request.url().includes('/api/v1/species/')) speciesCalls.push(request.url())
+  })
+  await select(page, '猎豹，物种')
+  await expect.poll(() => speciesCalls.length).toBe(3)
+  speciesCalls.length = 0
+  await select(page, '猫科，科')
+  await expect(page.getByRole('heading', { name: '分类信息', exact: true })).toBeVisible()
+  expect(speciesCalls).toEqual([])
+})
