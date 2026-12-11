@@ -107,13 +107,16 @@ function factValue(item: Evidence) {
             <template v-if="species.typeLocalityPoint"><dt>产地坐标</dt><dd>{{ species.typeLocalityPoint.latitude }}°, {{ species.typeLocalityPoint.longitude }}°</dd></template>
             <dt>分类版本</dt><dd>{{ species.taxonomyVersion }}</dd>
           </dl>
-          <h3>分类备注</h3><p class="species-prose">{{ species.taxonomyNotes || '暂无记录' }}</p>
-          <h3>亚种原文</h3><p class="species-prose">{{ species.subspeciesRaw || '暂无记录' }}</p>
+          <template v-if="species.taxonomyNotes?.trim()">
+            <h3>分类备注</h3><p class="species-prose">{{ species.taxonomyNotes }}</p>
+          </template>
+          <template v-if="species.subspeciesRaw?.trim()">
+            <h3>亚种原文</h3><p class="species-prose">{{ species.subspeciesRaw }}</p>
+          </template>
         </template>
       </section>
       <section aria-label="报告分布" :aria-busy="regions.loading">
         <h2>报告分布 <span v-if="regions.data" class="sidebar-count">{{ regions.data.page.total }}</span></h2>
-        <p class="sidebar-muted">区分报告记录与不确定记录。</p>
         <div v-if="regions.data?.items.length" class="region-list">
           <span v-for="region in regions.data.items" :key="`${region.id}:${region.presenceQualifier}`" class="region-chip" :class="{ uncertain: region.presenceQualifier === 'uncertain' }">
             {{ region.displayName }}<small>{{ region.presenceQualifier === 'uncertain' ? '不确定' : '报告分布' }}</small>
@@ -125,7 +128,7 @@ function factValue(item: Evidence) {
         <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" type="button" class="sidebar-text-button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
       </section>
       <section aria-label="MDD 转引保护状态" :aria-busy="status.loading">
-        <h2>MDD 转引保护状态</h2><p class="sidebar-muted">以下为 MDD 转引的来源记录。</p>
+        <h2>MDD 转引保护状态</h2>
         <p v-if="status.loading" class="sidebar-muted">正在加载保护状态…</p>
         <p v-if="status.error" class="sidebar-error" role="alert">{{ status.error }} <button type="button" @click="loadStatus">重试状态</button></p>
         <template v-if="reportedStatus">
