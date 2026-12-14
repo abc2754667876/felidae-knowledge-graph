@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, useId } from 'vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 import { api, idPath, statusLabels, typeLabels, type NodeType, type TaxonDetail, type TaxonStatistics, type TaxonMember, type TaxonRegion, type Page } from '../lib/api'
 import SidebarDisclosure from './SidebarDisclosure.vue'
+import DistributionTooltip from './DistributionTooltip.vue'
+import { taxonDistribution, type GlobeDistribution } from '../lib/distributionGlobe'
 import DistributionGlobeButton from './DistributionGlobeButton.vue'
 import forwardIcon from '../assets/icons/chevron.forward.svg'
 const props = defineProps<{ taxonId: string; nodeType: NodeType }>()
@@ -11,6 +13,17 @@ function resource<T>() { return reactive<{ data: T | undefined; loading: boolean
 const detail = resource<TaxonDetail>(), stats = resource<TaxonStatistics>()
 const members = resource<Page<TaxonMember>>(), regions = resource<Page<TaxonRegion>>()
 const membersOpen = ref(props.nodeType === 'Genus'), regionsOpen = ref(false)
+const tooltipId = useId()
+const regionTip = shallowRef<{ anchor: HTMLElement; distribution: GlobeDistribution }>()
+function showRegion(event: Event, item: TaxonRegion) {
+  const anchor = event.currentTarget as HTMLElement
+  if (regionTip.value?.anchor !== anchor) regionTip.value = { anchor, distribution: taxonDistribution(item) }
+}
+function hideRegion(event: Event) {
+  if (regionTip.value?.anchor !== event.currentTarget) return
+  regionTip.value = undefined
+  event.stopPropagation()
+}
 const controller = new AbortController()
 onBeforeUnmount(() => controller.abort())
 const path = `/taxa/${idPath(props.taxonId)}`
@@ -46,6 +59,7 @@ function toggleMembers() {
   if (membersOpen.value && !members.data) void loadMembers()
 }
 function toggleRegions() {
+  regionTip.value = undefined
   regionsOpen.value = !regionsOpen.value; emit('toggle')
   if (regionsOpen.value && !regions.data) void loadRegions()
 }
@@ -130,7 +144,15 @@ if (props.nodeType === 'Genus') void loadMembers()
   <section aria-label="分布汇总">
     <SidebarDisclosure id="taxon-regions" :title="`分布汇总${regions.data ? `（${regions.data.page.total}）` : ''}`" :open="regionsOpen" :loading="regions.loading" @toggle="toggleRegions">
       <template #actions><DistributionGlobeButton :entity-id="taxonId" :label="detail.data?.displayName || '当前分类'" @toggle="emit('toggle')" /></template>
-      <div class="region-list"><span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip">{{ item.region.displayName }} · {{ item.speciesCount }} 种（报告 {{ item.reportedSpeciesCount }} · 不确定 {{ item.uncertainSpeciesCount }}）</span></div>
+      <div class="region-list">
+        <span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip" tabindex="0"
+          :aria-describedby="regionTip?.distribution.region.id === item.region.id ? tooltipId : undefined"
+          @mouseenter="showRegion($event, item)" @mouseleave="hideRegion"
+          @focus="showRegion($event, item)" @blur="hideRegion" @keydown.esc="hideRegion">{{ item.region.displayName }}（{{ item.speciesCount }}种）</span>
+      </div>
+      <Teleport to="body">
+        <DistributionTooltip :id="tooltipId" :anchor="regionTip?.anchor" :distribution="regionTip?.distribution" :taxon-id="taxonId" />
+      </Teleport>
       <LoadingSpinner v-if="regions.loading" />
       <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
       <p v-if="regions.data && !regions.data.items.length" class="sidebar-muted">暂无分布记录</p>

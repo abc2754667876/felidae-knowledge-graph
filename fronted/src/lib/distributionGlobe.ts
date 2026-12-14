@@ -14,6 +14,10 @@ export interface DistributionCountry extends CountryFeature {
   distribution?: GlobeDistribution
 }
 
+export function taxonDistribution(item: TaxonRegion): GlobeDistribution {
+  return { region: item.region, reported: item.reportedSpeciesCount, uncertain: item.uncertainSpeciesCount }
+}
+
 // Fetch every page independently of how many chips are expanded in the sidebar.
 export async function loadGlobeDistribution(entityId: string, species: boolean, signal: AbortSignal) {
   const items: GlobeDistribution[] = []
@@ -21,7 +25,7 @@ export async function loadGlobeDistribution(entityId: string, species: boolean, 
     const data = await api<Page<Distribution | TaxonRegion>>(
       `/${species ? 'species' : 'taxa'}/${idPath(entityId)}/regions?page=${page}&pageSize=100`, signal)
     for (const item of data.items) {
-      if ('region' in item) items.push({ region: item.region, reported: item.reportedSpeciesCount, uncertain: item.uncertainSpeciesCount })
+      if ('region' in item) items.push(taxonDistribution(item))
       else items.push({ region: item, reported: item.presenceQualifier === 'reported' ? 1 : 0, uncertain: item.presenceQualifier === 'uncertain' ? 1 : 0 })
     }
     if (items.length >= data.page.total) break

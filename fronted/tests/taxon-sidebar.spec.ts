@@ -49,7 +49,7 @@ for (const label of ['猫科，科', '猫亚科，亚科']) {
     await sidebar.getByRole('button', { name: '加载更多物种' }).click()
     await expect(sidebar.locator('.taxon-member')).toHaveCount(2)
     await sidebar.getByRole('button', { name: '分布汇总', exact: true }).click()
-    await expect(sidebar.locator('#taxon-regions')).toContainText('中国 · 1 种（报告 1 · 不确定 0）')
+    await expect(sidebar.locator('#taxon-regions')).toContainText('中国（1种）')
     await sidebar.getByRole('button', { name: '查看来源与事实证据' }).click()
     await expect(sidebar.locator('.evidence-card').last()).toContainText('当前节点事实')
     expect(calls.filter(url => url.pathname.endsWith('/evidence'))).toHaveLength(1)
@@ -58,6 +58,45 @@ for (const label of ['猫科，科', '猫亚科，亚科']) {
     await expect(sidebar).toHaveCount(0)
   })
 }
+
+test('分布汇总显示去重总数，悬停或聚焦仅查询有记录的物种名单', async ({ page }) => {
+  await setup(page)
+  const regions = [
+    { region: { id: 'iso3166:CN', displayName: '中国' }, speciesCount: 2, reportedSpeciesCount: 2, uncertainSpeciesCount: 1 },
+    { region: { id: 'iso3166:IN', displayName: '印度' }, speciesCount: 1, reportedSpeciesCount: 1, uncertainSpeciesCount: 0 },
+    { region: { id: 'iso3166:KH', displayName: '柬埔寨' }, speciesCount: 1, reportedSpeciesCount: 0, uncertainSpeciesCount: 1 },
+  ]
+  await page.route('**/taxa/**/regions?**', route => route.fulfill({ json: { data: pageData(regions) } }))
+  const queries: string[] = []
+  await page.route('**/taxa/**/species?**', route => {
+    const url = new URL(route.request().url())
+    const id = url.searchParams.get('regionId'), presence = url.searchParams.get('presence')
+    queries.push(`${id} ${presence}`)
+    const names = presence === 'uncertain' ? ['豹'] : id === 'iso3166:CN' ? ['虎', '豹'] : ['虎']
+    return route.fulfill({ json: { data: pageData(names.map(displayName => ({ displayName }))) } })
+  })
+  await select(page, '猫科，科')
+  await page.getByRole('button', { name: '分布汇总', exact: true }).click()
+  const chips = page.locator('#taxon-regions .region-chip')
+  await expect(chips).toHaveText(['中国（2种）', '印度（1种）', '柬埔寨（1种）'])
+  expect(queries).toEqual([])
+  const tooltip = page.getByRole('tooltip')
+  await chips.first().hover()
+  await expect(tooltip).toHaveText('中国报告分布虎、豹不确定分布豹')
+  await expect(tooltip).toBeInViewport({ ratio: 1 })
+  await page.screenshot({ path: 'test-results/taxon-region-tooltip.png', clip: { x: 805, y: 460, width: 475, height: 220 } })
+  await chips.nth(1).hover()
+  await expect(tooltip).toHaveText('印度报告分布虎')
+  await page.mouse.move(0, 0)
+  await expect(tooltip).toHaveCount(0)
+  await chips.last().focus()
+  await expect(tooltip).toHaveText('柬埔寨不确定分布豹')
+  await expect(tooltip).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toHaveCount(0)
+  await expect(chips.last()).toBeFocused()
+  expect(queries.sort()).toEqual(['iso3166:CN reported', 'iso3166:CN uncertain', 'iso3166:IN reported', 'iso3166:KH uncertain'])
+})
 
 test('属首屏三个请求，成员包含状态、分类标记与分布摘要，切换分类重置折叠状态', async ({ page }) => {
   const calls = await setup(page)

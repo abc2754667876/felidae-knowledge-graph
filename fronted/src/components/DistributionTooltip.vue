@@ -5,17 +5,36 @@ import LoadingSpinner from './LoadingSpinner.vue'
 
 const props = defineProps<{
   distribution?: GlobeDistribution
+  anchor?: HTMLElement
   pointer?: { x: number; y: number }
   taxonId?: string
 }>()
-const active = computed(() => props.pointer && props.distribution)
+const bounds = ref<DOMRect>()
+watch(() => props.anchor, (anchor, _, onCleanup) => {
+  if (!anchor) { bounds.value = undefined; return }
+  const update = () => { bounds.value = anchor.getBoundingClientRect() }
+  update()
+  window.addEventListener('scroll', update, true)
+  window.addEventListener('resize', update)
+  onCleanup(() => {
+    window.removeEventListener('scroll', update, true)
+    window.removeEventListener('resize', update)
+  })
+}, { immediate: true })
+const active = computed(() => (props.pointer || bounds.value) && props.distribution)
 const position = computed(() => {
-  if (!props.pointer) return
-  const { x, y } = props.pointer
+  const rect = bounds.value
+  const point = rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : props.pointer
+  if (!point) return
+  const { x, y } = point
   const above = y > window.innerHeight * .6
+  const offset = rect ? rect.height / 2 + 8 : above ? 10 : 21
+  const shift = rect
+    ? `clamp(${12 - x}px, -50%, calc(100vw - ${x + 12}px - 100%))`
+    : `${-100 * x / window.innerWidth}%`
   return {
-    left: `${x}px`, top: `${y + (above ? -10 : 21)}px`,
-    transform: `translate(${-100 * x / window.innerWidth}%, ${above ? -100 : 0}%)`,
+    left: `${x}px`, top: `${y + (above ? -offset : offset)}px`,
+    transform: `translate(${shift}, ${above ? -100 : 0}%)`,
   }
 })
 
@@ -50,10 +69,10 @@ watch(active, (data, _, onCleanup) => {
 </script>
 
 <template>
-  <div v-if="active" class="distribution-globe-tooltip" role="tooltip" :style="position">
+  <div v-if="active" class="distribution-tooltip" :class="anchor ? 'region-chip-tooltip' : 'distribution-globe-tooltip'" role="tooltip" :style="position">
     <strong>{{ active.region.displayName }}<template v-if="!taxonId && active.uncertain && !active.reported">（不确定）</template></strong>
     <div v-for="group in groups" :key="group.presence" class="distribution-group">
-      <span :class="group.presence">{{ labels[group.presence] }}</span>
+      <span class="distribution-label">{{ labels[group.presence] }}</span>
       <span v-if="group.names">{{ group.names }}</span>
       <LoadingSpinner v-else />
     </div>
@@ -61,7 +80,7 @@ watch(active, (data, _, onCleanup) => {
 </template>
 
 <style scoped>
-.distribution-globe-tooltip {
+.distribution-tooltip {
   position: absolute;
   pointer-events: none;
   width: max-content;
@@ -77,9 +96,9 @@ watch(active, (data, _, onCleanup) => {
   text-align: left;
   overflow-wrap: anywhere;
 }
+.region-chip-tooltip { position: fixed; z-index: 30; background: rgb(15 23 28 / .82); }
 strong { display: block; font-weight: 600; }
 .distribution-group { display: grid; grid-template-columns: 5em 1fr; gap: 10px; margin-top: 4px; }
-.reported { color: #a7ffdf; }
-.uncertain { color: #ffdb9f; }
+.distribution-label { color: rgb(255 255 255 / .7); }
 .loading-spinner { width: 14px; height: 14px; margin: auto 0; }
 </style>
