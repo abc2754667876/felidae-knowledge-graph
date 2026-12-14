@@ -81,10 +81,10 @@ onBeforeUnmount(() => {
 .mode-trigger { gap: 9px; width: 64px; border-radius: 19px; }
 .mode-icon { width: 23px; height: 23px; }
 .chevron { width: 11px; height: 11px; transition: transform 180ms ease; }
-.mode-trigger[aria-expanded="true"] { background: var(--control-hover); }
 .mode-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 [role="menu"] {
   position: absolute; left: 0; top: calc(100% + 10px); width: 164px;
+  display: grid; gap: 4px;
   padding: 6px; border: 0; border-radius: 18px; overflow-y: auto; max-height: calc(100dvh - 82px);
   background: var(--controls-background); box-shadow: 0 10px 38px rgb(0 0 0 / .16);
   -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
