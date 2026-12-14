@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import SpeciesTooltip from './SpeciesTooltip.vue'
 import DistributionTooltip from './DistributionTooltip.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 import Globe, { type GlobeInstance } from 'globe.gl'
@@ -9,9 +10,9 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
 import { createGlobeIdleRotation } from '../lib/globeIdleRotation'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
-import { type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
+import { type DistributionComparison, type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
-const props = defineProps<{ entityId: string; label: string; species?: boolean }>()
+const props = defineProps<{ entityId?: string; label: string; species?: boolean; comparison?: DistributionComparison }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
 const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
@@ -154,14 +155,15 @@ async function load() {
         if (!response.ok) throw new Error('地图边界加载失败，请重试。')
         return await response.json() as { features: CountryFeature[] }
       }),
-      loadGlobeDistribution(props.entityId, !!props.species, signal),
+      props.comparison?.items ?? loadGlobeDistribution(props.entityId!, !!props.species, signal),
       waitForEarthTexture('4k', signal).then(image => ({ image, quality: '4k' as const }))
         .catch(() => waitForEarthTexture('22k', signal).then(image => ({ image, quality: '22k' as const }))),
     ])
     if (disposed || current.signal.aborted || !surface.value) return
     const { countries, unmapped } = joinDistributionCountries(boundaries.features, distributions)
     const highlighted = countries.filter(country => country.distribution)
-    summary.value = `已标记 ${new Set(highlighted.map(item => item.distribution!.region.id)).size} 个国家／地区。青绿色为报告分布，琥珀色为不确定分布；两者并存时以琥珀色描边。`
+    summary.value = `已标记 ${new Set(highlighted.map(item => item.distribution!.region.id)).size} 个国家／地区。` +
+      (props.comparison ? '只显示报告分布。' : '青绿色为报告分布，琥珀色为不确定分布；两者并存时以琥珀色描边。')
     if (unmapped.length) notice.value = `以下地区暂无可用边界：${unmapped.map(item => item.region.displayName).join('、')}`
     if (!highlighted.length) notice.value = distributions.length ? '暂无可标记的国家级分布；大洲记录不展开为国家分布。' : '暂无公开分布记录。'
     sideMaterial = new MeshBasicMaterial({ visible: false })
@@ -173,11 +175,14 @@ async function load() {
       .polygonAltitude(item => (item as DistributionCountry).distribution ? .007 : .001)
       .polygonCapColor(item => {
         const data = (item as DistributionCountry).distribution
+        const color = data && props.comparison?.byRegion.get(data.region.id)?.color
+        if (color) return `#${new Color(color).getHexString()}99`
         return data ? data.reported ? 'rgba(75,225,180,0.46)' : 'rgba(255,186,86,0.48)' : 'rgba(0,0,0,0)'
       })
       .polygonSideMaterial(sideMaterial)
       .polygonStrokeColor(item => {
         const data = (item as DistributionCountry).distribution
+        if (data && props.comparison) return props.comparison.byRegion.get(data.region.id)!.color
         return data ? data.uncertain ? '#ffd18b' : '#80ebcd' : 'rgba(195,219,238,0.13)'
       })
       .polygonsTransitionDuration(0)
@@ -245,7 +250,18 @@ onBeforeUnmount(() => {
       <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
       <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
         @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerleave="pointer = undefined" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
-      <DistributionTooltip :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
+      <template v-if="comparison">
+        <div v-if="!loading && !error" class="comparison-legend" aria-label="报告分布图例">
+          <span v-for="entry in comparison.legend" :key="entry.color">
+            <i :style="{ background: entry.color }" />{{ entry.label }}
+          </span>
+        </div>
+        <SpeciesTooltip v-if="hovered && pointer" :pointer="pointer">
+          <strong>{{ hovered.region.displayName }}</strong>
+          {{ comparison.byRegion.get(hovered.region.id)?.names.join('、') }}
+        </SpeciesTooltip>
+      </template>
+      <DistributionTooltip v-else :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
       <LoadingSpinner v-if="loading" />
       <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
       <p v-else-if="notice" class="distribution-globe-notice" role="status">{{ notice }}</p>
@@ -255,3 +271,13 @@ onBeforeUnmount(() => {
     </dialog>
   </Teleport>
 </template>
+
+<style scoped>
+.comparison-legend {
+  position: absolute; top: 20px; left: 20px; max-width: calc(100% - 96px); max-height: 24dvh;
+  display: flex; gap: 8px 16px; flex-wrap: wrap; overflow: auto; padding: 10px 14px;
+  font-size: 13px; background: rgb(0 0 0 / .6); border-radius: 16px; backdrop-filter: blur(12px);
+}
+.comparison-legend span { display: flex; align-items: center; gap: 6px; }
+.comparison-legend i { width: 10px; height: 10px; border-radius: 50%; }
+</style>

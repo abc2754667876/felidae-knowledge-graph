@@ -3,6 +3,8 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
+import comparisonIcon from './assets/icons/rectangle.split.3x1.fill.svg'
+import SpeciesComparison from './components/SpeciesComparison.vue'
 import pathIcon from './assets/icons/point.3.filled.connected.trianglepath.dotted.svg'
 import RelationshipExplorer from './components/RelationshipExplorer.vue'
 import { classificationPath, regionPath, type Relationship } from './lib/relationship'
@@ -32,14 +34,18 @@ const graph = computed<Graph>(() => {
     edges: [...taxonomy.value.edges, ...regions.flatMap(item => item?.edges ?? [])],
   }
 })
-const exploring = ref(false)
+const mode = ref<'path' | 'comparison'>()
+const exploring = computed(() => !!mode.value)
 const pickedIds = ref<string[]>([])
 const selection = computed(() => {
   const nodes = new Map(graph.value.nodes.map(node => [node.id, node]))
   return pickedIds.value.flatMap(id => nodes.get(id) ?? [])
 })
+const species = computed(() => selection.value.filter(node => node.type === 'Species'))
+const speciesIds = computed(() => species.value.map(node => node.id))
 const selectedPath = computed(() => {
   if (!exploring.value || selection.value.length < 2) return
+  if (mode.value === 'comparison') return classificationPath(taxonomy.value, speciesIds.value)
   const area = selection.value.find(isRegion)
   return area ? regionPath(graph.value, selection.value, area) : classificationPath(taxonomy.value, pickedIds.value)
 })
@@ -54,13 +60,13 @@ function togglePick(id?: string) {
     ? pickedIds.value.filter(picked => picked !== id) : [...pickedIds.value, id]
   void graphCanvas.value?.playButtonClickSound()
 }
-function openExplorer() {
-  if (selection.value.length < 2) return
-  exploring.value = true
+function openExplorer(next: 'path' | 'comparison') {
+  if (selection.value.length < 2 || (next === 'comparison' && species.value.length < 2)) return
+  mode.value = next
   void graphCanvas.value?.playSidebarSound(true)
 }
 function closeExplorer() {
-  exploring.value = false
+  mode.value = undefined
   distribution.value = undefined
   pickedIds.value = []
   graphCanvas.value?.focusSurface()
@@ -82,6 +88,7 @@ async function openSearch() {
   void graphCanvas.value?.playSidebarSound(true)
 }
 function handleShortcut(event: KeyboardEvent) {
+  if (event.target instanceof Element && event.target.closest('dialog[open]')) return
   if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length)) {
     event.stopPropagation()
     if (exploring.value) closeExplorer()
@@ -176,7 +183,7 @@ async function loadGraph() {
     if (!controller.signal.aborted) {
       taxonomy.value = taxonomyGraph(data.items)
       pickedIds.value = selection.value.map(node => node.id)
-      if (exploring.value && pickedIds.value.length < 2) closeExplorer()
+      if (exploring.value && (mode.value === 'comparison' ? species.value : selection.value).length < 2) closeExplorer()
       attempts = 0
     }
   } catch {
@@ -221,18 +228,26 @@ onBeforeUnmount(() => {
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring"
-      :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
+      :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
-    <RelationshipExplorer v-if="exploring" :selection="selection" :selected-path="selectedPath"
+    <RelationshipExplorer v-if="mode === 'path'" :selection="selection" :selected-path="selectedPath"
       @distribution="distribution = $event" @close="closeExplorer" @interact="graphCanvas?.playButtonClickSound()" />
-    <Transition name="path-action">
-      <button v-if="!exploring && pickedIds.length >= 2" type="button" aria-label="关系路径探索"
-        class="graph-control relationship-toggle" @click="openExplorer">
+    <SpeciesComparison v-if="mode === 'comparison'" :selection="species" :path="selectedPath"
+      @close="closeExplorer" @interact="graphCanvas?.playButtonClickSound()" />
+    <TransitionGroup name="path-action" tag="div" class="selection-actions">
+      <button v-if="!exploring && pickedIds.length >= 2" key="path" type="button" aria-label="关系路径探索"
+        class="graph-control relationship-toggle" @click="openExplorer('path')">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(pathIcon)})` }" />
-        关系路径探索<span class="path-count">{{ pickedIds.length }}</span>
+        <span class="action-label">关系路径探索<span class="path-count">{{ pickedIds.length }}</span></span>
       </button>
-    </Transition>
+      <button v-if="!exploring && pickedIds.length >= 2" key="comparison" type="button" aria-label="物种对比"
+        :aria-disabled="species.length < 2" :title="species.length < 2 ? '请至少选择两个物种节点' : undefined"
+        class="graph-control comparison-toggle" @click="openExplorer('comparison')">
+        <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(comparisonIcon)})` }" />
+        <span class="action-label">物种对比<span class="path-count">{{ species.length }}</span></span>
+      </button>
+    </TransitionGroup>
     <Transition name="species-sidebar">
       <SpeciesSidebar ref="sidebar" v-if="selectedTaxonId" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
         :label="selectedTaxon?.label"

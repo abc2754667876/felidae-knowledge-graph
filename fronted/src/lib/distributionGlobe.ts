@@ -57,3 +57,29 @@ export async function loadRegionSpecies(taxonId: string, regionId: string, prese
   if (!members.length) throw new Error('地区物种名单不完整')
   return members.map(item => item.displayName || item.scientificName).join('、')
 }
+
+// Each input has already been deduplicated by loadGlobeDistribution.
+export function compareDistributions(columns: { label: string; regions: GlobeDistribution[] }[]) {
+  const legend = columns.map(({ label }, index) => ({
+    label, color: `hsl(${(168 + index * 137.5) % 360}, 82%, 65%)`,
+  }))
+  const shared = { label: '共同分布', color: '#ffcf62' }
+  const partial = { label: '部分物种共同报告', color: '#c6a1ff' }
+  const byRegion = new Map<string, { region: Region; names: string[]; color: string }>()
+  for (const [index, column] of columns.entries()) {
+    for (const { region, reported } of column.regions) {
+      if (!reported) continue
+      const entry = byRegion.get(region.id) ?? { region, names: [], color: legend[index]!.color }
+      entry.names.push(column.label)
+      if (entry.names.length === columns.length) entry.color = shared.color
+      else if (entry.names.length > 1) entry.color = partial.color
+      byRegion.set(region.id, entry)
+    }
+  }
+  if (columns.length > 2) legend.push(partial)
+  legend.push(shared)
+  const items = Array.from(byRegion.values(), ({ region, names }) => ({ region, reported: names.length, uncertain: 0 }))
+  return { items, legend, byRegion }
+}
+
+export type DistributionComparison = ReturnType<typeof compareDistributions>

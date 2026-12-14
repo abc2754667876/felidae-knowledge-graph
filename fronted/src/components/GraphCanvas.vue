@@ -210,7 +210,7 @@ const labels = computed(() => {
     width: controlWidth + 12, height: controlHeight + 12,
   }]
   if (!props.exploring && picked.value.size >= 2) {
-    reserved.push({ x: width.value / 2 - 96, y: height.value - controlMargin - 48, width: 192, height: 54 })
+    reserved.push({ x: width.value / 2 + (width.value <= 380 ? 32 : 0) - 121, y: height.value - controlMargin - 48, width: 242, height: 54 })
   }
   return placeLabels(screenNodes, screenEdges, width.value, height.value, reserved)
 })
@@ -563,7 +563,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          :aria-description="picked.has(node.id) ? '已选入关系路径' : undefined"
+          :aria-description="picked.has(node.id) ? '已多选' : undefined"
           @keydown.enter.prevent="$event.shiftKey ? togglePick(node.id) : toggleNodeSelection(node.id); emit('interact')"
           @keydown.space.prevent="toggleNodeSelection(node.id); emit('interact')"
         >
