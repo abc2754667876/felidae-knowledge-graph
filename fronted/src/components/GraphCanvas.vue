@@ -44,6 +44,8 @@ const hovered = ref<string>()
 const pointerHoveredId = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
+const previewed = ref<string>()
+let restoreSearchView: (() => void) | undefined
 const pointerActive = ref(false)
 const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0,
   () => !!hovered.value || !!pointerHoveredId.value || !!selected.value || pointerActive.value)
@@ -69,7 +71,7 @@ function leaveNode() {
   hovered.value = undefined
   pointerHoveredId.value = undefined
 }
-const active = computed(() => hovered.value ?? selected.value)
+const active = computed(() => previewed.value ?? hovered.value ?? selected.value)
 const labelMode = ref<'progressive' | 'all'>('all')
 function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
@@ -100,7 +102,7 @@ watch(() => props.theme, () => {
   renderer.value?.palette()
   revision.value++
 }, { flush: 'post' })
-watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === selected.value)))
+watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === (previewed.value ?? selected.value))))
 function labelStyle(id: string) {
   const point = scene.value.byId.get(id)!
   const opacity = Math.min(1, point.opacity * 1.12) * (1 - point.blur * .08)
@@ -219,6 +221,28 @@ function focusNode(id: string, focusSurface = false) {
   selected.value = id
   const region = node.type === 'Country' || node.type === 'Continent'
   rig.locate(node, region ? nodes.value.filter(n => connected.value.has(n.id) && n !== node) : [])
+}
+function startSearchPreview() {
+  restoreSearchView = rig.captureView()
+}
+function previewNode(id?: string) {
+  if (!id) {
+    if (previewed.value) {
+      previewed.value = undefined
+      restoreSearchView?.()
+    }
+    return
+  }
+  const node = nodes.value.find(n => n.id === id)
+  if (!node || !restoreSearchView) return
+  previewed.value = id
+  const region = node.type === 'Country' || node.type === 'Continent'
+  rig.locate(node, region ? nodes.value.filter(n => connected.value.has(n.id) && n !== node) : [])
+}
+function endSearchPreview(commit = false) {
+  if (!commit) previewNode()
+  previewed.value = undefined
+  restoreSearchView = undefined
 }
 let previousGraph: Graph | undefined
 function layout() {
@@ -390,7 +414,7 @@ function clearSelection() {
   selected.value = undefined
   surface.value?.focus({ preventScroll: true })
 }
-defineExpose({ focusNode, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>

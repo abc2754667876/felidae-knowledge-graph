@@ -156,6 +156,16 @@ export class GraphCamera {
     this.schedule()
   }
 
+  captureView() {
+    const pose = { ...this.pose, center: this.pose.center.clone() }
+    const focusNode = this.focusNode
+    this.cancel()
+    return () => {
+      this.focusOn(focusNode)
+      this.move({ ...pose, center: pose.center.clone() })
+    }
+  }
+
   locate(node: PositionedNode, context: PositionedNode[] = []) {
     this.focusOn(node)
     const center = world(node)

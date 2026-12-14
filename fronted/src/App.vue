@@ -5,7 +5,7 @@ import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
-import { isRegion, type SearchItem } from './lib/search'
+import { isRegion, loadRegionEdges, type SearchItem } from './lib/search'
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
 import SpeciesSidebar from './components/SpeciesSidebar.vue'
@@ -20,14 +20,23 @@ const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
 const taxonomy = ref<Graph>({ nodes: [], edges: [] })
 const region = ref<{ node: SearchItem; edges: GraphEdge[] }>()
-const graph = computed<Graph>(() => region.value ? {
-  nodes: [...taxonomy.value.nodes, region.value.node],
-  edges: [...taxonomy.value.edges, ...region.value.edges],
-} : taxonomy.value)
+const previewRegion = ref<{ node: SearchItem; edges: GraphEdge[] }>()
+const graph = computed<Graph>(() => {
+  const regions = [region.value, previewRegion.value].filter((item, index, items) =>
+    item && !items.slice(index + 1).some(next => next?.node.id === item.node.id))
+  return {
+    nodes: [...taxonomy.value.nodes, ...regions.flatMap(item => item ? [item.node] : [])],
+    edges: [...taxonomy.value.edges, ...regions.flatMap(item => item?.edges ?? [])],
+  }
+})
 const searchOpen = ref(false)
+let previewRequest: AbortController | undefined
+const previewEdges = new Map<string, GraphEdge[]>()
 function openSearch() {
   if (showStartupLoader.value || searchOpen.value) return
   searchOpen.value = true
+  graphCanvas.value?.startSearchPreview()
+  previewEdges.clear()
   void graphCanvas.value?.playSidebarSound(true)
 }
 function searchShortcut(event: KeyboardEvent) {
@@ -36,10 +45,40 @@ function searchShortcut(event: KeyboardEvent) {
   openSearch()
 }
 function closeSearch() {
+  previewRequest?.abort()
+  graphCanvas.value?.endSearchPreview()
+  previewRegion.value = undefined
   searchOpen.value = false
   void graphCanvas.value?.playSidebarSound(false)
 }
+async function previewResult(item?: SearchItem) {
+  previewRequest?.abort()
+  if (!item) {
+    graphCanvas.value?.previewNode()
+    previewRegion.value = undefined
+    return
+  }
+  const request = previewRequest = new AbortController()
+  if (isRegion(item)) {
+    try {
+      const edges = previewEdges.get(item.id) ?? await loadRegionEdges(item.id, taxonomy.value.nodes, request.signal)
+      if (request.signal.aborted || !searchOpen.value) return
+      previewEdges.set(item.id, edges)
+      previewRegion.value = { node: item, edges }
+    } catch {
+      // An unavailable preview must still allow selecting or leaving the result.
+      return
+    }
+  } else {
+    previewRegion.value = undefined
+  }
+  await nextTick()
+  if (!request.signal.aborted && searchOpen.value) graphCanvas.value?.previewNode(item.id)
+}
 async function locateResult(item: SearchItem, edges: GraphEdge[]) {
+  previewRequest?.abort()
+  graphCanvas.value?.endSearchPreview(true)
+  previewRegion.value = undefined
   searchOpen.value = false
   region.value = isRegion(item) ? { node: item, edges } : undefined
   if (sidebarSpeciesId.value && selectedTaxonId.value === item.id) sidebar.value?.resetMember()
@@ -117,6 +156,7 @@ onMounted(() => {
   window.addEventListener('online', loadGraph)
 })
 onBeforeUnmount(() => {
+  previewRequest?.abort()
   controller.abort()
   music?.dispose()
   clearTimeout(maximumDurationTimer)
@@ -177,6 +217,7 @@ onBeforeUnmount(() => {
       </Transition>
     </div>
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
+      @preview="previewResult"
       @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
   </main>
   <StartupLoader v-if="showStartupLoader" />
