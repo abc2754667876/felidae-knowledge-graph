@@ -53,6 +53,7 @@ test('四种图谱切换，区分地区、保护状态和共同关系', async ({
   await page.getByRole('combobox').selectOption('s0')
   await expect(page.getByLabel('中国，国家')).toHaveCount(1)
   await expect(page.locator('.edge-uncertain')).toHaveCount(1)
+  await expect(page.locator('.mode-context .mode-note')).toHaveCount(0)
   await page.getByRole('combobox').selectOption('')
   await expect(page.locator('.graph-node.node-species')).toHaveCount(2)
   await select(page, '保护图谱')

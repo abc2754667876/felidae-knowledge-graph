@@ -62,7 +62,7 @@ function countries(species: GraphNode, regions: GlobeDistribution[]): GraphView 
     }
   }
   return { mode: 'geography', speciesId: species.id, graph: { nodes, edges },
-    note: !edges.length ? '暂无国家分布记录' : edges.some(e => e.presenceQualifier === 'uncertain') ? '虚线表示分布待确认' : undefined }
+    note: !edges.length ? '暂无国家分布记录' : undefined }
 }
 
 function evidenceGraph(species: GraphNode, facts: Evidence[], names: Map<string, string>): GraphView {
