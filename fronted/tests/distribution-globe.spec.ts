@@ -62,6 +62,23 @@ async function open(page: Page, label = '虎', type = '物种') {
   return { dialog, button }
 }
 
+for (const [code, name, presenceQualifier, expected] of [
+  ['MM', '缅甸', 'reported', '缅甸'],
+  ['KH', '柬埔寨', 'uncertain', '柬埔寨（不确定）'],
+] as const) {
+  test(`物种地球悬停标签仅显示“${expected}”`, async ({ page }) => {
+    await setup(page)
+    const data = pageData([{ ...region(code, name), presenceQualifier }])
+    await page.route('**/species/**/regions?**', route => route.fulfill({ json: { data } }))
+    const { dialog } = await open(page)
+    await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+    await dialog.locator('canvas').hover()
+    const tooltip = dialog.locator('.distribution-globe-tooltip')
+    await expect(tooltip).toHaveText(expected)
+    await expect(tooltip).toHaveCSS('backdrop-filter', /blur\(/)
+  })
+}
+
 test('物种地球透明渲染完整分页，保留两种限定，支持旋转缩放音效、关闭和焦点恢复', async ({ page }) => {
   const { calls, errors } = await setup(page)
   const { dialog, button } = await open(page)

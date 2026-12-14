@@ -175,7 +175,7 @@ async function load() {
         return data ? data.uncertain ? '#ffd18b' : '#80ebcd' : 'rgba(195,219,238,0.13)'
       })
       .polygonsTransitionDuration(0)
-      .polygonLabel(item => countryTooltip(item as DistributionCountry))
+      .polygonLabel(item => countryTooltip(item as DistributionCountry, !!props.species))
     world.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2))
     const controls = world.controls()
     controls.enablePan = false; controls.minDistance = 145; controls.maxDistance = 1000

@@ -48,17 +48,24 @@ export function joinDistributionCountries(features: CountryFeature[], distributi
   return { countries, unmapped: distributions.filter(item => item.region.kind === 'country' && !mapped.has(item.region.id)) }
 }
 
-export function countryTooltip(country: DistributionCountry) {
+export function countryTooltip(country: DistributionCountry, species: boolean) {
   const element = document.createElement('div')
   element.className = 'distribution-globe-tooltip'
   const title = document.createElement('strong')
-  title.textContent = country.distribution?.region.displayName || country.properties.name
+  const { distribution } = country
+  title.textContent = distribution?.region.displayName || country.properties.name
+  element.append(title)
+  if (species) {
+    element.classList.add('distribution-globe-tooltip--species')
+    if (distribution?.uncertain && !distribution.reported) title.textContent += '（不确定）'
+    return element
+  }
   const detail = document.createElement('div')
-  detail.textContent = country.distribution
-    ? `报告分布 ${country.distribution.reported} 种 · 不确定分布 ${country.distribution.uncertain} 种`
+  detail.textContent = distribution
+    ? `报告分布 ${distribution.reported} 种 · 不确定分布 ${distribution.uncertain} 种`
     : '暂无公开分布记录'
   const note = document.createElement('small')
   note.textContent = '国家／地区级记录，不代表境内完整栖息范围'
-  element.append(title, detail, note)
+  element.append(detail, note)
   return element
 }
