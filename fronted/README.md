@@ -22,6 +22,28 @@ npm run test:e2e
 构建输出位于 `dist/`。生产部署时需将 `/api` 反向代理到 Go 后端；
 开发代理仅在 `npm run dev` 时生效，`npm run preview` 仅用于预览静态构建。
 
+## 生产部署
+
+[fel.zhuanzhugk.com](https://fel.zhuanzhugk.com) 和 [felidae.zhuanzhugk.com](https://felidae.zhuanzhugk.com) 共用一份前端。首次部署或锁文件变更后，在 `fronted/` 执行 `npm ci`。日常发布从仓库根目录运行：
+
+```sh
+cd fronted
+npm run deploy
+```
+
+[部署脚本](deploy/deploy.sh) 使用当前工作区代码做类型检查和生产构建，通过 SSH 和 rsync 将 `dist/` 中的非隐藏文件上传到 `root@39.102.208.5`。本机需有 Git、Bash、rsync 和免交互 SSH 登录权限。可用 `DEPLOY_TARGET` 覆盖 SSH 目标，目标机需有相同的域名、证书、Nginx 配置和后端服务。
+
+每次发布在 `/var/www/felidae/releases/` 新建目录，上传完成后原子切换 `current` 软链接。脚本在服务器上通过 HTTPS 分别核对两个域名的首页内容、`/api/ready` 和 `/api/v1/taxonomy`，任一检查失败就恢复原链接。历史版本保留在服务器上。日常发布不会修改 Nginx、证书或后端。
+
+[Nginx 配置](deploy/nginx-felidae.conf) 对应服务器的 `/etc/nginx/sites-available/felidae.zhuanzhugk.com`。HTTP 跳转到同域名的 HTTPS，Certbot 验证目录使用 `/var/www/letsencrypt`。两域名共用名为 `felidae.zhuanzhugk.com` 的 Let's Encrypt 证书，由 `snap.certbot.renew.timer` 续期，成功后通过已有钩子检查并重载 Nginx。可在服务器上运行以下命令验证：
+
+```sh
+nginx -t
+certbot renew --cert-name felidae.zhuanzhugk.com --dry-run
+```
+
+`/api/` 转发到 `127.0.0.1:8080`。线上 Go 服务尚未提供地球贴图接口，Nginx 单独将两张白名单贴图代理到项目 OSS，使用服务器的 `127.0.0.53` 解析域名。后续若改由 Go 提供贴图，先确认两个尺寸都能从后端读取，再移除该代理规则。
+
 ## 知识图谱
 
 - 页面以黑色背景展示猫科分类图谱，左下角提供毛玻璃胶囊视图工具栏（放大、缩小、适应屏幕、标签模式切换），图标支持悬停与键盘聚焦提示，不展示导航、卡片或图例。
