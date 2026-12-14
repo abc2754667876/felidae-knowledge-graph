@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import DistributionGlobeTooltip from './DistributionGlobeTooltip.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 import Globe, { type GlobeInstance } from 'globe.gl'
 import { Color, MeshBasicMaterial, type MeshPhongMaterial, Texture, SRGBColorSpace } from 'three'
@@ -8,12 +9,14 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
 import { createGlobeIdleRotation } from '../lib/globeIdleRotation'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
-import { countryTooltip, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
+import { type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
 const props = defineProps<{ entityId: string; label: string; species?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
 const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
+const hovered = shallowRef<GlobeDistribution>()
+const pointer = shallowRef<{ x: number; y: number }>()
 const audio = createGraphAudio()
 let world: GlobeInstance | undefined
 let zoomInertia: ReturnType<typeof createGlobeZoomInertia> | undefined
@@ -32,6 +35,8 @@ const listeners = new AbortController()
 
 function close() { dialog.value?.close() }
 function disposeScene() {
+  hovered.value = undefined
+  pointer.value = undefined
   idleRotation?.dispose(); idleRotation = undefined
   zoomInertia?.dispose(); zoomInertia = undefined
   interacting = false; interactionUntil = 0; interactionKind = undefined; pointers.clear()
@@ -63,6 +68,7 @@ function changed() {
   }
 }
 function pointerInput(event: PointerEvent) {
+  pointer.value = { x: event.clientX, y: event.clientY }
   if (event.type === 'pointerdown') {
     pointers.add(event.pointerId)
     audio.unlockInteractionAudio(event)
@@ -175,7 +181,8 @@ async function load() {
         return data ? data.uncertain ? '#ffd18b' : '#80ebcd' : 'rgba(195,219,238,0.13)'
       })
       .polygonsTransitionDuration(0)
-      .polygonLabel(item => countryTooltip(item as DistributionCountry, !!props.species))
+      .polygonLabel(() => '')
+      .onPolygonHover(item => { hovered.value = (item as DistributionCountry | null)?.distribution })
     world.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2))
     const controls = world.controls()
     controls.enablePan = false; controls.minDistance = 145; controls.maxDistance = 1000
@@ -237,7 +244,8 @@ onBeforeUnmount(() => {
     <dialog ref="dialog" class="distribution-globe" :aria-label="`${label}的分布地球`" aria-describedby="distribution-globe-description" @cancel.prevent="close" @close="emit('close')" @keydown.stop="keyboard">
       <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
       <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
-        @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
+        @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerleave="pointer = undefined" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
+      <DistributionGlobeTooltip :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
       <LoadingSpinner v-if="loading" />
       <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
       <p v-else-if="notice" class="distribution-globe-notice" role="status">{{ notice }}</p>

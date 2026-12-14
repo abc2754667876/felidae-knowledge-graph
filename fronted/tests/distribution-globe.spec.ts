@@ -79,6 +79,50 @@ for (const [code, name, presenceQualifier, expected] of [
   })
 }
 
+for (const [taxon, type, country, reported, uncertain] of [
+  [family, '科', region('DZ', '阿尔及利亚'), ['猎豹', '狞猫', '亚非野猫', '沙漠猫'], ['薮猫', '豹']],
+  [subfamily, '亚科', region('IN', '印度'), ['豹猫', '渔猫'], []],
+  [genus, '属', region('KG', '吉尔吉斯斯坦'), [], ['丛林猫']],
+] as const) {
+  test(`${type}的地球悬停标签按分布类型列出当地物种，隐藏空分类并缓存名单`, async ({ page }) => {
+    await setup(page)
+    const data = pageData([{ region: country, reportedSpeciesCount: reported.length, uncertainSpeciesCount: uncertain.length, speciesCount: reported.length + uncertain.length }])
+    await page.route('**/taxa/**/regions?**', route => route.fulfill({ json: { data } }))
+    const queries: string[] = []
+    await page.route('**/taxa/**/species?**', route => {
+      const url = new URL(route.request().url())
+      const query = url.searchParams
+      if (!query.has('regionId')) return route.fallback()
+      const presence = query.get('presence')
+      const names = presence === 'reported' ? reported : uncertain
+      const number = Number(query.get('page'))
+      queries.push(`${decodeURIComponent(url.pathname)} ${query.get('regionId')} ${presence} ${number}`)
+      const items = names.slice((number - 1) * 2, number * 2).map(displayName => ({ displayName }))
+      return route.fulfill({ json: { data: pageData(items, names.length, number) } })
+    })
+    const { dialog } = await open(page, taxon.displayName, type)
+    await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+    const canvas = dialog.locator('canvas')
+    await canvas.hover()
+    const tooltip = dialog.getByRole('tooltip')
+    const expected = [country.displayName, reported.length && '报告分布' + reported.join('、'), uncertain.length && '不确定分布' + uncertain.join('、')].filter(Boolean).join('')
+    await expect(tooltip).toHaveText(expected)
+    await expect(tooltip).toHaveCSS('backdrop-filter', /blur\(/)
+    await expect(tooltip).toHaveCSS('border-width', '0px')
+    await page.screenshot({ path: `test-results/globe-tooltip-${taxon.rank}.png`, clip: { x: 425, y: 240, width: 430, height: 270 } })
+    await page.mouse.move(10, 10)
+    await expect(tooltip).toHaveCount(0)
+    await canvas.hover()
+    await expect(tooltip).toHaveText(expected)
+    const prefix = `/api/v1/taxa/${taxon.id}/species ${country.id}`
+    expect(queries.sort()).toEqual([
+      ...(reported.length ? [`${prefix} reported 1`] : []),
+      ...(reported.length > 2 ? [`${prefix} reported 2`] : []),
+      ...(uncertain.length ? [`${prefix} uncertain 1`] : []),
+    ])
+  })
+}
+
 test('物种地球透明渲染完整分页，保留两种限定，支持旋转缩放音效、关闭和焦点恢复', async ({ page }) => {
   const { calls, errors } = await setup(page)
   const { dialog, button } = await open(page)

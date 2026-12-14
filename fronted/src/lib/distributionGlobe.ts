@@ -1,4 +1,4 @@
-import { api, idPath, type Distribution, type TaxonRegion, type Region, type Page } from './api'
+import { api, idPath, type Distribution, type TaxonRegion, type TaxonMember, type Region, type Page } from './api'
 
 export interface CountryFeature {
   type: 'Feature'
@@ -48,24 +48,13 @@ export function joinDistributionCountries(features: CountryFeature[], distributi
   return { countries, unmapped: distributions.filter(item => item.region.kind === 'country' && !mapped.has(item.region.id)) }
 }
 
-export function countryTooltip(country: DistributionCountry, species: boolean) {
-  const element = document.createElement('div')
-  element.className = 'distribution-globe-tooltip'
-  const title = document.createElement('strong')
-  const { distribution } = country
-  title.textContent = distribution?.region.displayName || country.properties.name
-  element.append(title)
-  if (species) {
-    element.classList.add('distribution-globe-tooltip--species')
-    if (distribution?.uncertain && !distribution.reported) title.textContent += '（不确定）'
-    return element
+export async function loadRegionSpecies(taxonId: string, regionId: string, presence: Distribution['presenceQualifier'], signal: AbortSignal) {
+  const names: string[] = []
+  const path = `/taxa/${idPath(taxonId)}/species?regionId=${idPath(regionId)}&presence=${presence}`
+  for (let page = 1; ; page++) {
+    const data = await api<Page<TaxonMember>>(`${path}&page=${page}&pageSize=100`, signal)
+    if (!data.items.length) throw new Error('地区物种名单不完整')
+    names.push(...data.items.map(item => item.displayName || item.scientificName))
+    if (names.length >= data.page.total) return names.join('、')
   }
-  const detail = document.createElement('div')
-  detail.textContent = distribution
-    ? `报告分布 ${distribution.reported} 种 · 不确定分布 ${distribution.uncertain} 种`
-    : '暂无公开分布记录'
-  const note = document.createElement('small')
-  note.textContent = '国家／地区级记录，不代表境内完整栖息范围'
-  element.append(detail, note)
-  return element
 }
