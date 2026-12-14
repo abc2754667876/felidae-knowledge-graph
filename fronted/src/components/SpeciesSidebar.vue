@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import LoadingSpinner from './LoadingSpinner.vue'
 import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
@@ -151,7 +152,7 @@ function factValue(item: Evidence) {
       <template v-if="isSpecies">
       <SpeciesGallery :species-id="activeId" :label="title" @photo-change="emit('photo-change')" @viewer-toggle="emit('viewer-toggle')" />
       <section aria-label="基本信息" :aria-busy="detail.loading">
-        <p v-if="detail.loading" class="sidebar-muted">正在加载物种资料…</p>
+        <LoadingSpinner v-if="detail.loading" />
         <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>
         <template v-if="species">
           <h2>分类与命名</h2>
@@ -184,13 +185,13 @@ function factValue(item: Evidence) {
             <span v-for="region in group.items" :key="region.id" class="region-chip">{{ region.displayName }}</span>
           </div>
         </div>
-        <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
+        <LoadingSpinner v-if="regions.loading" />
         <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
-        <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" type="button" class="sidebar-text-button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
+        <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error && !regions.loading" type="button" class="sidebar-text-button" @click="loadRegions(true)">加载更多分布</button>
       </section>
       <section aria-label="保护状态" :aria-busy="status.loading">
         <h2>保护状态</h2>
-        <p v-if="status.loading" class="sidebar-muted">正在加载保护状态…</p>
+        <LoadingSpinner v-if="status.loading" />
         <p v-if="status.error" class="sidebar-error" role="alert">{{ status.error }} <button type="button" @click="loadStatus">重试状态</button></p>
         <p v-if="reportedStatus" class="reported-status"><strong>{{ reportedStatus.code || '未提供代码' }}</strong> {{ statusLabels[reportedStatus.code || ''] || reportedStatus.rawValue }}</p>
         <p v-else-if="status.data" class="sidebar-muted">暂无转引保护状态记录</p>
@@ -211,10 +212,10 @@ function factValue(item: Evidence) {
                 <template v-if="item.license"><dt>许可</dt><dd>{{ item.license }}</dd></template>
               </dl>
             </article>
-            <p v-if="evidence.loading" class="sidebar-muted">正在加载证据…</p>
+            <LoadingSpinner v-if="evidence.loading" />
             <p v-if="evidence.error" class="sidebar-error" role="alert">{{ evidence.error }} <button type="button" @click="loadEvidence(!!evidence.data)">重试来源</button></p>
             <p v-if="evidence.data && !evidence.data.items.length" class="sidebar-muted">暂无来源证据</p>
-            <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error" type="button" class="sidebar-text-button" :disabled="evidence.loading" @click="loadEvidence(true)">加载更多证据</button>
+            <button v-if="evidence.data && evidence.data.items.length < evidence.data.page.total && !evidence.error && !evidence.loading" type="button" class="sidebar-text-button" @click="loadEvidence(true)">加载更多证据</button>
         </SidebarDisclosure>
       </section>
     </div>

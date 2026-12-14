@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import LoadingSpinner from './LoadingSpinner.vue'
 import { api, idPath, statusLabels, typeLabels, type NodeType, type TaxonDetail, type TaxonStatistics, type TaxonMember, type TaxonRegion, type Page } from '../lib/api'
 import SidebarDisclosure from './SidebarDisclosure.vue'
 import DistributionGlobeButton from './DistributionGlobeButton.vue'
@@ -65,7 +66,7 @@ if (props.nodeType === 'Genus') void loadMembers()
 </script>
 <template>
   <section aria-label="基本信息" :aria-busy="detail.loading">
-    <p v-if="detail.loading" class="sidebar-muted">正在加载分类资料…</p>
+    <LoadingSpinner v-if="detail.loading" />
     <p v-if="detail.error" class="sidebar-error" role="alert">{{ detail.error }} <button type="button" @click="loadDetail">重试资料</button></p>
     <template v-if="detail.data">
       <h2>分类信息</h2>
@@ -89,7 +90,7 @@ if (props.nodeType === 'Genus') void loadMembers()
   </section>
   <section aria-label="分类统计" :aria-busy="stats.loading">
     <h2>分类统计</h2>
-    <p v-if="stats.loading" class="sidebar-muted">正在加载统计…</p>
+    <LoadingSpinner v-if="stats.loading" />
     <p v-if="stats.error" class="sidebar-error" role="alert">{{ stats.error }} <button type="button" @click="loadStats">重试统计</button></p>
     <dl v-if="stats.data" class="species-facts">
       <template v-if="nodeType === 'Family'"><dt>亚科数</dt><dd>{{ stats.data.counts.subfamilies }}</dd></template>
@@ -120,20 +121,20 @@ if (props.nodeType === 'Genus') void loadMembers()
           <p v-else class="sidebar-muted">暂无分布摘要</p>
         </button>
       </div>
-      <p v-if="members.loading" class="sidebar-muted">正在加载物种名录…</p>
+      <LoadingSpinner v-if="members.loading" />
       <p v-if="members.error" class="sidebar-error" role="alert">{{ members.error }} <button type="button" @click="loadMembers(!!members.data)">重试名录</button></p>
       <p v-if="members.data && !members.data.items.length" class="sidebar-muted">暂无物种记录</p>
-      <button v-if="members.data && members.data.items.length < members.data.page.total && !members.error" class="sidebar-text-button" type="button" :disabled="members.loading" @click="loadMembers(true)">加载更多物种</button>
+      <button v-if="members.data && members.data.items.length < members.data.page.total && !members.error && !members.loading" class="sidebar-text-button" type="button" @click="loadMembers(true)">加载更多物种</button>
     </SidebarDisclosure>
   </section>
   <section aria-label="分布汇总">
     <SidebarDisclosure id="taxon-regions" :title="`分布汇总${regions.data ? `（${regions.data.page.total}）` : ''}`" :open="regionsOpen" :loading="regions.loading" @toggle="toggleRegions">
       <template #actions><DistributionGlobeButton :entity-id="taxonId" :label="detail.data?.displayName || '当前分类'" @toggle="emit('toggle')" /></template>
       <div class="region-list"><span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip">{{ item.region.displayName }} · {{ item.speciesCount }} 种（报告 {{ item.reportedSpeciesCount }} · 不确定 {{ item.uncertainSpeciesCount }}）</span></div>
-      <p v-if="regions.loading" class="sidebar-muted">正在加载分布…</p>
+      <LoadingSpinner v-if="regions.loading" />
       <p v-if="regions.error" class="sidebar-error" role="alert">{{ regions.error }} <button type="button" @click="loadRegions(!!regions.data)">重试分布</button></p>
       <p v-if="regions.data && !regions.data.items.length" class="sidebar-muted">暂无分布记录</p>
-      <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error" class="sidebar-text-button" type="button" :disabled="regions.loading" @click="loadRegions(true)">加载更多分布</button>
+      <button v-if="regions.data && regions.data.items.length < regions.data.page.total && !regions.error && !regions.loading" class="sidebar-text-button" type="button" @click="loadRegions(true)">加载更多分布</button>
     </SidebarDisclosure>
   </section>
 </template>

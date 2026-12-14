@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import LoadingSpinner from './LoadingSpinner.vue'
 import Globe, { type GlobeInstance } from 'globe.gl'
 import { Color, MeshBasicMaterial, type MeshPhongMaterial, Texture, SRGBColorSpace } from 'three'
 import closeIcon from '../assets/icons/xmark.svg'
@@ -237,7 +238,7 @@ onBeforeUnmount(() => {
       <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
       <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
         @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
-      <p v-if="loading" class="distribution-globe-message" role="status">正在加载分布地球…</p>
+      <LoadingSpinner v-if="loading" />
       <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
       <p v-else-if="notice" class="distribution-globe-notice" role="status">{{ notice }}</p>
       <button type="button" class="photo-viewer-close" aria-label="关闭分布地球" autofocus @click="close">

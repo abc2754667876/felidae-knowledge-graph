@@ -92,7 +92,7 @@ test('分类请求失败可独立重试，切换后忽略旧详情响应，窄�
   let fail = true
   await page.route('**/taxa/**/stats', route => fail ? route.fulfill({ status: 503 }) : route.fulfill({ json: { data: { counts: { species: 1, genera: 1, wildSpecies: 1, domesticSpecies: 0 }, reportedStatusCounts: [], missingReportedStatusCount: 1 } } }))
   await select(page, '猫科，科')
-  await expect(page.getByRole('complementary')).toContainText('正在加载分类资料')
+  await expect(page.getByRole('region', { name: '基本信息' }).getByRole('status', { name: '正在加载' })).toBeVisible()
   await select(page, '猎豹属，属')
   release()
   const sidebar = page.getByRole('complementary')

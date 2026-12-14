@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import LoadingSpinner from './LoadingSpinner.vue'
 import { getSpeciesPhotoUrls } from '../config/speciesPhotos'
 import { createSpeciesPhotoCache } from '../lib/speciesPhotoCache'
 import backwardIcon from '../assets/icons/chevron.backward.svg'
@@ -52,7 +53,8 @@ onBeforeUnmount(() => { viewer.value?.close(); cache.dispose() })
   <figure v-if="urls.length" class="species-gallery" aria-label="物种照片">
     <button type="button" class="gallery-preview" aria-label="查看大图" aria-haspopup="dialog" :disabled="!src" @click="openViewer">
       <img v-if="src" :src="src" :alt="`${label}，第 ${index + 1} 张照片`" />
-      <span v-else class="gallery-placeholder">{{ loading ? '照片加载中…' : '照片暂不可用' }}</span>
+      <LoadingSpinner v-else-if="loading" />
+      <span v-else class="gallery-placeholder">照片暂不可用</span>
     </button>
     <figcaption><span>{{ index + 1 }} / {{ urls.length }}</span>
       <div v-if="urls.length > 1" class="gallery-actions">
@@ -71,7 +73,8 @@ onBeforeUnmount(() => { viewer.value?.close(); cache.dispose() })
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
       </button>
       <img v-if="src" class="photo-viewer-image" :src="src" :alt="`${label}，第 ${index + 1} 张照片`" />
-      <p v-else class="photo-viewer-placeholder" role="status">{{ loading ? '照片加载中…' : '照片暂不可用' }}</p>
+      <LoadingSpinner v-else-if="loading" />
+      <p v-else class="photo-viewer-placeholder" role="status">照片暂不可用</p>
       <div class="photo-viewer-toolbar">
         <button v-if="urls.length > 1" type="button" aria-label="上一张照片" @click="changePhoto(-1)">
           <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(backwardIcon)})` }" />
