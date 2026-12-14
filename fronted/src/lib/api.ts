@@ -71,6 +71,9 @@ export interface GraphNode {
   id: string
   type: NodeType
   label: string
+  scientificName?: string
+  nameEn?: string | null
+  nameZh?: string | null
 }
 export interface GraphEdge {
   source: string
@@ -144,6 +147,9 @@ export const asGraphNode = (t: Taxon): GraphNode => ({
   id: t.id,
   type: rankTypes[t.rank],
   label: t.displayName,
+  scientificName: t.scientificName,
+  nameEn: t.nameEn,
+  nameZh: t.nameZh,
 })
 export const idPath = (id: string) => encodeURIComponent(id)
 

@@ -66,3 +66,17 @@ test('新增物种只调整邻近区域，远端和用户拖动过的位置保�
   const collapsed = createLayout(graph, updated.nodes, expanded)
   expect(collapsed.nodes.find((n) => n.id === remote.id)).toMatchObject({ x: remote.x, y: remote.y })
 })
+
+test('添加和移除搜索地区时保留所有分类节点的手动位置', () => {
+  const graph = fixture()
+  const original = createLayout(graph)
+  const leaf = original.nodes.find(node => node.type === 'Species')!
+  leaf.x += 120
+  const region: Graph = {
+    nodes: [...graph.nodes, { id: 'country', type: 'Country', label: '中国' }],
+    edges: [...graph.edges, { source: leaf.id, target: 'country', type: 'REPORTED_IN' }],
+  }
+  const expanded = createLayout(region, original.nodes, graph)
+  expect(coords(expanded.nodes.filter(node => node.type !== 'Country'))).toEqual(coords(original.nodes))
+  expect(coords(createLayout(graph, expanded.nodes, region).nodes)).toEqual(coords(original.nodes))
+})

@@ -107,19 +107,20 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
   // Added or removed children only relax their immediate neighborhood. Distant
   // nodes and the camera retain the user's spatial context and manual placement.
   const edgeKey = (e: Graph['edges'][number]) => `${e.source}:${e.target}:${e.type}`
+  // Temporary region links must not rearrange the taxonomy or undo manual drags.
   const beforeEdges = new Set(previousGraph?.edges.map(edgeKey) ?? [])
   const afterEdges = new Set(edges.map(edgeKey))
-  for (const e of previousGraph?.edges ?? []) if (!afterEdges.has(edgeKey(e))) {
+  for (const e of previousGraph?.edges ?? []) if (e.type === 'CHILD_OF' && !afterEdges.has(edgeKey(e))) {
     affected.add(e.source)
     affected.add(e.target)
   }
-  if (previousGraph) for (const e of edges) if (!beforeEdges.has(edgeKey(e))) {
+  if (previousGraph) for (const e of edges) if (e.type === 'CHILD_OF' && !beforeEdges.has(edgeKey(e))) {
     affected.add(e.source)
     affected.add(e.target)
   }
   for (let hop = 0; hop < 2; hop++) {
     const nearby = new Set(affected)
-    for (const e of edges) if (nearby.has(e.source) || nearby.has(e.target)) {
+    for (const e of edges) if (e.type === 'CHILD_OF' && (nearby.has(e.source) || nearby.has(e.target))) {
       affected.add(e.source)
       affected.add(e.target)
     }

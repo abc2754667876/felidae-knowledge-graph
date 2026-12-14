@@ -156,9 +156,20 @@ export class GraphCamera {
     this.schedule()
   }
 
-  locate(node: PositionedNode) {
+  locate(node: PositionedNode, context: PositionedNode[] = []) {
     this.focusOn(node)
-    this.move({ ...this.pose, center: world(node), distance: Math.max(150, this.focal / 2.4, node.radius * 9) })
+    const center = world(node)
+    let distance = Math.max(150, this.focal / 2.4, node.radius * 9)
+    // Keep the target centered and fit its neighbors in the current orientation.
+    const inverse = orientation(this.pose).invert()
+    for (const neighbor of context) {
+      const offset = world(neighbor).sub(center).applyQuaternion(inverse)
+      distance = Math.max(distance, offset.z + this.focal * Math.max(
+        (Math.abs(offset.x) + 46) / (this.cx * .85),
+        (Math.abs(offset.y) + 46) / (this.halfHeight * .85),
+      ))
+    }
+    this.move({ ...this.pose, center, distance })
   }
 
   startIdleOrbit() {

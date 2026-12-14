@@ -244,6 +244,17 @@ test.describe('图谱交互音效', () => {
     })
   }
 
+  test('全局搜索打开和取消时分别播放一次菜单音效', async ({ page }) => {
+    await page.keyboard.press('Control+k')
+    await expect.poll(async () => (await events(page)).length).toBe(1)
+    await page.keyboard.press('Escape')
+    await expect.poll(async () => (await events(page)).length).toBe(2)
+    for (const sound of await events(page)) {
+      expect(sound.action).toBe('play')
+      expect(sound.loop).toBe(false)
+    }
+  })
+
   test('日夜切换音效播放失败时仍能切换主题', async ({ page }) => {
     await page.evaluate(() => {
       AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
@@ -388,7 +399,9 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     const brand = await page.locator('.titlebar-brand').boundingBox()
     const button = await toggle.boundingBox()
     expect(button!.x).toBeGreaterThan(brand!.x + brand!.width)
-    expect(viewport.width - button!.x - button!.width).toBe(viewport.width <= 600 ? 16 : 24)
+    const search = await page.getByRole('button', { name: '全局搜索' }).boundingBox()
+    expect(search!.x).toBeGreaterThan(button!.x + button!.width)
+    expect(viewport.width - search!.x - search!.width).toBe(viewport.width <= 600 ? 16 : 24)
     await expect(graphPage).toHaveAttribute('data-theme', 'dark')
     await expect(toggle).toHaveAccessibleName('切换为日间模式')
     await expect(graphPage).toHaveCSS('background-color', 'rgb(8, 8, 8)')
@@ -851,4 +864,106 @@ test('前景节点悬停时保留失焦，选择后镜头对焦到它的深度',
   expect(await filter()).toBe(before)
   await family.locator('.node-dot').click()
   await expect.poll(filter).toBe('blur(0px)')
+})
+
+test.describe('全局搜索', () => {
+  const china = { id: 'country:CN', kind: 'country', displayName: '中国', nameEn: 'China', iso2: 'CN' }
+  const asia = { id: 'continent:AS', kind: 'continent', displayName: '亚洲', nameEn: 'Asia', iso2: null }
+  const list = (items: unknown[]) => ({ data: { items, page: { number: 1, size: 100, total: items.length } } })
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/api/v1/**', route => {
+      const url = new URL(route.request().url())
+      const path = decodeURIComponent(url.pathname)
+      const q = url.searchParams.get('q')
+      if (path.endsWith('/taxonomy')) return route.fallback()
+      if (path.endsWith('/regions')) {
+        const items = [china, asia].filter(region => q && region.displayName.includes(q))
+        return route.fulfill({ json: list(items) })
+      }
+      if (path.includes('/regions/') && path.endsWith('/species')) {
+        return route.fulfill({ json: list([url.searchParams.get('presence') === 'reported' ? leopard : tiger]) })
+      }
+      if (path.endsWith('/species')) {
+        return route.fulfill({ json: list(q === 'Ounce' || q === '豹' ? [leopard] : []) })
+      }
+      return route.fulfill({ status: 503 })
+    })
+    await ready(page)
+  })
+
+  test('匹配中英文名、学名及别名，键盘跨组导航并定位，最近记录可复用和清空', async ({ page }) => {
+    const input = page.getByRole('combobox')
+    const options = page.getByRole('option')
+    await page.getByRole('button', { name: '全局搜索' }).click()
+    await expect(input).toBeFocused()
+    for (const [query, label] of [['FELIDAE', '猫科'], ['Pantherinae', '豹亚科'], ['snow LEOPARD', '雪豹'], ['Ounce', '雪豹']] as const) {
+      await input.fill(query)
+      await expect(options.first()).toContainText(label)
+    }
+    await input.fill('豹')
+    await expect(page.getByRole('group', { name: '分类', exact: true }).getByRole('option')).toHaveCount(2)
+    await expect(page.getByRole('group', { name: '物种', exact: true }).getByRole('option')).toHaveCount(1)
+    await input.fill('Panthera')
+    await expect(options.first()).toContainText('豹属')
+    await input.press('ArrowUp')
+    await expect(page.getByRole('option', { selected: true })).toContainText('雪豹')
+    await input.press('ArrowDown')
+    await expect(page.getByRole('option', { selected: true })).toContainText('豹属')
+    await input.press('ArrowDown')
+    const before = await camera(page).getAttribute('transform')
+    await input.press('Enter')
+    await expect(input).toHaveCount(0)
+    await expect(page.locator('.species-sidebar h1')).toHaveText('虎')
+    await expect(camera(page)).not.toHaveAttribute('transform', before!)
+    await page.keyboard.press('Control+k')
+    await expect(page.getByRole('option')).toContainText('虎')
+    await input.press('Escape')
+    await expect(input).toHaveCount(0)
+    await expect(page.locator('.species-sidebar h1')).toHaveText('虎')
+    await page.reload()
+    await expect(page.locator('.graph-page')).not.toHaveAttribute('inert')
+    await page.keyboard.press('Meta+k')
+    await expect(options).toHaveCount(1)
+    await options.click()
+    await expect(page.locator('.species-sidebar h1')).toHaveText('虎')
+    await page.keyboard.press('Control+k')
+    await expect(options).toHaveCount(1)
+    await page.getByRole('button', { name: '清空记录' }).click()
+    await expect(options).toHaveCount(0)
+    await expect(input).toBeFocused()
+  })
+
+  test('地区定位保留两类分布关系，切换地区和取消选择时清理临时节点', async ({ page }) => {
+    const input = page.getByRole('combobox')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    for (const [label, selector] of [['中国', '.node-country'], ['亚洲', '.node-continent']] as const) {
+      await page.keyboard.press('Control+k')
+      await input.fill(label)
+      await page.getByRole('option', { name: new RegExp(label) }).click()
+      await expect(page.locator('.graph-node' + selector + '.node-active')).toHaveCount(1)
+      await expect(page.locator('.graph-node.node-country, .graph-node.node-continent')).toHaveCount(1)
+      await expect(page.locator('.edge-active')).toHaveCount(2)
+      await expect(page.locator('.edge-active .edge-uncertain')).toHaveCount(1)
+      await expect(page.locator('aside')).toHaveCount(0)
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.graph-node.node-country, .graph-node.node-continent')).toHaveCount(0)
+    await expect(page.locator('.graph-edge')).toHaveCount(4)
+  })
+
+  test('远端查询失败时仍可按学名定位分类，支持点击遮罩关闭', async ({ page }) => {
+    await page.route('**/api/v1/species?*', route => route.fulfill({ status: 503 }))
+    await page.locator('.label-mode-toggle').press('Control+k')
+    const input = page.getByRole('combobox')
+    await input.fill('Panthera')
+    await expect(page.getByRole('status')).toContainText('部分结果加载失败')
+    await input.press('Enter')
+    await expect(page.locator('.graph-node.node-genus.node-active')).toHaveCount(1)
+    await expect(page.locator('.species-sidebar h1')).toHaveText('豹属')
+    await page.keyboard.press('Control+k')
+    await expect(input).toBeFocused()
+    await page.mouse.click(8, 8)
+    await expect(input).toHaveCount(0)
+    await expect(page.locator('.species-sidebar h1')).toHaveText('豹属')
+  })
 })

@@ -57,7 +57,12 @@ function returnToTaxon() {
     Array.from(cards ?? []).find(card => card.dataset.memberId === memberId)?.focus({ preventScroll: true })
   })
 }
-watch(() => props.speciesId, () => { drilledMember.value = undefined })
+function resetMember() {
+  drilledMember.value = undefined
+  emit('member-return')
+}
+watch(() => props.speciesId, resetMember)
+defineExpose({ resetMember })
 const predicates: Record<string, string> = {
   scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
   isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',

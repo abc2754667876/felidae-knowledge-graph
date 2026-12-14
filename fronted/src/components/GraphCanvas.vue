@@ -22,7 +22,7 @@ function iconMask(url: string) {
 const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-taxon': [id: string | undefined] }>()
+const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
@@ -55,8 +55,8 @@ const backgroundSpeciesId = computed(() => {
 watch(backgroundSpeciesId, id => emit('background-species', id), { immediate: true })
 watch(selectedSpeciesId, id => emit('selected-species', id), { immediate: true })
 const selectedTaxonId = computed(() => nodes.value.find(node => node.id === selected.value && ['Family', 'Subfamily', 'Genus', 'Species'].includes(node.type))?.id)
+watch(selected, (id, previousId) => emit('selected-node', id, previousId))
 watch(selectedTaxonId, (id, previousId) => {
-  emit('selected-taxon', id)
   if (!!id !== !!previousId) void playSidebarSound(!!id)
 }, { immediate: true })
 function enterNode(node: PositionedNode) {
@@ -211,12 +211,14 @@ function keyboard(event: KeyboardEvent) {
 function fit() {
   rig.fit(nodes.value)
 }
-function focusNode(id: string) {
+function focusNode(id: string, focusSurface = false) {
   const node = nodes.value.find(n => n.id === id)
   if (!node) return
-  hovered.value = undefined
+  if (focusSurface) surface.value?.focus({ preventScroll: true })
+  leaveNode()
   selected.value = id
-  rig.locate(node)
+  const region = node.type === 'Country' || node.type === 'Continent'
+  rig.locate(node, region ? nodes.value.filter(n => connected.value.has(n.id) && n !== node) : [])
 }
 let previousGraph: Graph | undefined
 function layout() {
@@ -388,7 +390,7 @@ function clearSelection() {
   selected.value = undefined
   surface.value?.focus({ preventScroll: true })
 }
-defineExpose({ focusNode, fit, zoomBy, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ focusNode, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
