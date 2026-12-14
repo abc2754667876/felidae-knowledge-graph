@@ -14,6 +14,7 @@ import { createRenderer } from '../lib/graphRenderer'
 import { projectScene, edgePath, selectionDim } from '../lib/graphScene'
 import { placeLabels, type PlacedLabel } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
+import { edgeLabels } from '../lib/graphModes'
 import { typeLabels } from '../lib/api'
 import { createLayout, type PositionedNode, type PositionedLink as Link } from '../lib/graphLayout'
 
@@ -21,7 +22,7 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ graph: Graph; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ pick: [id?: string]; interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
@@ -120,7 +121,7 @@ const markedPoints = computed(() => scene.value.points.filter(point => picked.va
 const connected = computed(() => {
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
-  if (singleSelection.value) return new Set([singleSelection.value])
+  if (singleSelection.value && props.viewKey === 'taxonomy') return new Set([singleSelection.value])
   const set = new Set(picked.value)
   if (!active.value) return set
   set.add(active.value)
@@ -170,31 +171,33 @@ const labels = computed(() => {
     const focused = picked.value.has(node.id) || node.id === hovered.value || node.id === selected.value ||
       (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
+    const hub = node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||
+      (node.type === 'Continent' && props.viewKey !== 'taxonomy') || (node.type === 'Species' && node.radius > 20)
     // Unlock finer ranks progressively, then let screen-space collision checks
     // decide which labels fit near their nodes. Hidden labels still block text
     // from covering their circles.
-    const labelVisible = (labelMode.value === 'all' && (screenRadius >= 2 || detailZoom >= 1)) || focused || node.type === 'Family' || node.type === 'Subfamily' ||
+    const labelVisible = (labelMode.value === 'all' && (screenRadius >= 2 || detailZoom >= 1)) || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ||
       ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
       ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
-    const size = node.type === 'Family' ? 16 : node.type === 'Subfamily' ? 15 : 12
+    const size = node.type === 'Family' ? 16 : (node.type === 'Subfamily' || hub) ? 15 : 12
     return {
       id: node.id, text: node.label, type: node.type,
       x, y,
       radius: screenRadius,
       labelVisible,
       preferSide: !!pathLayout.value && node.type !== 'Species',
-      maxOffset: labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
+      maxOffset: labelMode.value === 'all' || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
       priority: node.id === active.value ? 100 : focused ? 90 : connected.value.has(node.id) ? 50 :
-        node.type === 'Family' ? 40 : node.type === 'Subfamily' ? 30 : node.type === 'Genus' ? 20 : 10,
+        node.type === 'Family' ? 40 : node.type === 'Subfamily' || hub ? 30 : node.type === 'Genus' ? 20 : 10,
     }
   })
   const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
   const screenEdges = scene.value.edges.flatMap(({ link, source, target, active }, index) => {
     if (pathLayout.value && (!active || labelMode.value !== 'all' || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
     if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
-    const text = link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于'
+    const text = link.uncertain ? '分布待确认' : edgeLabels[link.kind]
     return [{ id: String(index), source: source.node.id, target: target.node.id,
       text, width: textWidth(text, 10, 400), active }]
   })
@@ -209,6 +212,10 @@ const labels = computed(() => {
     x: controlMargin - 6, y: height.value - controlMargin - controlHeight - 6,
     width: controlWidth + 12, height: controlHeight + 12,
   }]
+  if (!props.exploring && !picked.value.size && props.viewKey !== 'taxonomy' && props.viewKey !== 'association') {
+    const w = Math.min(280, width.value - 90)
+    reserved.push({ x: (width.value - w) / 2 + (width.value <= 600 ? 28 : 0), y: height.value - 78, width: w, height: 78 })
+  }
   if (!props.exploring && picked.value.size >= 2) {
     reserved.push({ x: width.value / 2 + (width.value <= 380 ? 32 : 0) - 121, y: height.value - controlMargin - 48, width: 242, height: 54 })
   }
@@ -297,9 +304,40 @@ function endSearchPreview(commit = false) {
   restoreSearchView = undefined
 }
 let previousGraph: Graph | undefined
+let previousKey: string | undefined
+let endTransition: (() => void) | undefined
+function transitionNodes(before: PositionedNode[], after: PositionedNode[]) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const old = new Map(before.map(n => [n.id, n]))
+  const moves = after.flatMap(node => {
+    const start = old.get(node.id)
+    return start ? [{ node, start, end: { ...node } }] : []
+  })
+  if (!moves.length) return
+  let frame: number
+  const startTime = performance.now()
+  function update(now: number) {
+    const remaining = Math.max(0, 1 - Math.max(0, now - startTime) / 420) ** 3
+    for (const { node, start, end } of moves) {
+      for (const axis of ['x', 'y', 'z'] as const) node[axis] = end[axis] + (start[axis] - end[axis]) * remaining
+    }
+    revision.value++
+    if (remaining) frame = requestAnimationFrame(update)
+    else endTransition = undefined
+  }
+  update(startTime)
+  endTransition = () => {
+    cancelAnimationFrame(frame)
+    update(startTime + 420)
+  }
+}
 function layout() {
-  const initial = !nodes.value.length
-  const next = createLayout(props.graph, nodes.value, previousGraph)
+  endTransition?.()
+  const previous = nodes.value
+  const initial = !previous.length
+  const switched = previousKey !== props.viewKey
+  previousKey = props.viewKey
+  const next = switched ? createLayout(props.graph) : createLayout(props.graph, previous, previousGraph)
   previousGraph = { nodes: props.graph.nodes.map((n) => ({ ...n })), edges: props.graph.edges.map((e) => ({ ...e })) }
   rig.setSubjects(next.nodes)
   nodes.value = next.nodes
@@ -307,7 +345,11 @@ function layout() {
   if (!nodes.value.some((n) => n.id === selected.value)) selected.value = undefined
   if (!nodes.value.some(n => n.id === hovered.value)) hovered.value = undefined
   if (!nodes.value.some(n => n.id === pointerHoveredId.value)) pointerHoveredId.value = undefined
-  if (initial) rig.fit(nodes.value, false)
+  if (initial || switched) {
+    leaveNode()
+    rig.fit(nodes.value, !initial)
+    if (!initial) transitionNodes(previous, next.nodes)
+  }
   if (initial && props.graph.centerId) focusNode(props.graph.centerId)
 }
 function zoomBy(factor: number, x?: number, y?: number) {
@@ -330,6 +372,7 @@ let gesture:
   { x: number; y: number; node?: PositionedNode; rotate: boolean; moved: boolean; started: number } | undefined
 let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
+  endTransition?.()
   const rotate = event.shiftKey || event.button === 2
   if (event.button !== 0 && !rotate) return
   pointerActive.value = true
@@ -460,11 +503,12 @@ onMounted(() => {
   observer.observe(surface.value!)
   layout()
 })
-watch(() => props.graph, layout)
+watch([() => props.graph, () => props.viewKey], layout)
 watch(() => props.graph.centerId, id => {
   if (id && id !== selected.value) focusNode(id)
 })
 onBeforeUnmount(() => {
+  endTransition?.()
   renderer.value?.dispose()
   observer?.disconnect()
   window.removeEventListener('blur', cancelInteraction)
@@ -520,7 +564,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
             v-for="(edge, index) in scene.edges"
             :key="index"
             v-memo="[renderer, active, edge.link, edge.active, renderer ? null : edge]"
-            class="graph-edge"
+            class="graph-edge" :data-relation="edge.link.kind"
             :class="{
               'edge-backbone': edge.backbone,
               'edge-active': edge.active,
@@ -592,7 +636,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
             class="label-leader" :x1="leaderStart(label).x" :y1="leaderStart(label).y"
             :x2="label.centerX" :y2="label.centerY" />
           <text class="node-label" :data-node-id="label.id"
-            :class="{ 'major-label': label.node!.type === 'Family' || label.node!.type === 'Subfamily',
+            :class="{ 'major-label': label.node!.fontSize >= 15,
               'label-inside': label.centerX === label.node!.x && label.centerY === label.node!.y }"
             :x="label.centerX" :y="label.centerY" dominant-baseline="central" text-anchor="middle"
           >{{ label.text }}</text>

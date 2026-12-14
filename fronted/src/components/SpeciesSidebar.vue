@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import LoadingSpinner from './LoadingSpinner.vue'
-import { api, idPath, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
+import { api, idPath, predicates, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
 import closeIcon from '../assets/icons/xmark.svg'
 import backIcon from '../assets/icons/arrow.backward.svg'
@@ -63,13 +63,6 @@ function resetMember() {
 }
 watch(() => props.speciesId, resetMember)
 defineExpose({ resetMember })
-const predicates: Record<string, string> = {
-  scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
-  isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
-  typeLocality: '模式产地', typeLocalityPoint: '模式产地坐标', taxonomyFlagged: '分类待核标记',
-  taxonomyNotes: '分类备注', subspeciesRaw: '亚种原文', CHILD_OF: '分类关系',
-  REPORTED_IN: '报告分布', reportedConservationStatus: '转引保护状态',
-}
 const species = computed(() => detail.data)
 const reportedStatus = computed(() => status.data?.reportedStatus)
 const regionGroups = computed(() => [

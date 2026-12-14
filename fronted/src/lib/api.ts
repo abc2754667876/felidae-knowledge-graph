@@ -1,6 +1,7 @@
 export type Rank = 'family' | 'subfamily' | 'genus' | 'species'
 export type NodeType =
   'Family' | 'Subfamily' | 'Genus' | 'Species' | 'Country' | 'Continent'
+  | 'ConservationStatus' | 'Statement' | 'SourceRecord' | 'DatasetRelease' | 'Source'
 export interface Taxon {
   id: string
   rank: Rank
@@ -78,7 +79,7 @@ export interface GraphNode {
 export interface GraphEdge {
   source: string
   target: string
-  type: 'CHILD_OF' | 'REPORTED_IN'
+  type: 'CHILD_OF' | 'REPORTED_IN' | 'REPORTED_STATUS' | 'SUBJECT' | 'SUPPORTED_BY' | 'IN_RELEASE' | 'FROM_SOURCE'
   presenceQualifier?: 'reported' | 'uncertain'
 }
 export interface Graph {
@@ -96,6 +97,13 @@ export interface SourceEvidence {
   sourceUrl: string | null
   citation: string | null
   license: string | null
+}
+export const predicates: Record<string, string> = {
+  scientificName: '学名', nameEn: '英文名', displayNameZh: '中文名', alias: '别名',
+  isDomestic: '家养属性', isExtinct: '灭绝属性', authority: '命名人', authorityYear: '命名年份',
+  typeLocality: '模式产地', typeLocalityPoint: '模式产地坐标', taxonomyFlagged: '分类待核标记',
+  taxonomyNotes: '分类备注', subspeciesRaw: '亚种原文', CHILD_OF: '分类关系',
+  REPORTED_IN: '报告分布', reportedConservationStatus: '转引保护状态',
 }
 export interface Evidence extends SourceEvidence {
   predicate: string
@@ -136,6 +144,11 @@ export const typeLabels: Record<NodeType, string> = {
   Species: '物种',
   Country: '国家',
   Continent: '大洲',
+  ConservationStatus: '保护状态',
+  Statement: '知识事实',
+  SourceRecord: '来源记录',
+  DatasetRelease: '发布版本',
+  Source: '数据来源',
 }
 export const rankTypes: Record<Rank, NodeType> = {
   family: 'Family',

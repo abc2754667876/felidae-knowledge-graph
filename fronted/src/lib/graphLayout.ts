@@ -11,7 +11,7 @@ export interface PositionedNode extends GraphNode, SimulationNodeDatum {
   radius: number
 }
 export interface PositionedLink extends SimulationLinkDatum<PositionedNode> {
-  kind: string
+  kind: Graph['edges'][number]['type']
   uncertain: boolean
 }
 
@@ -30,10 +30,12 @@ function randomSource() {
 }
 const radii: Record<NodeType, number> = {
   Family: 29, Subfamily: 23, Genus: 16, Species: 9, Country: 8, Continent: 13,
+  ConservationStatus: 22, Statement: 8, SourceRecord: 15, DatasetRelease: 17, Source: 21,
 }
 
 export function createLayout(graph: Graph, previous: PositionedNode[] = [], previousGraph?: Graph) {
   const input = [...graph.nodes].sort((a, b) => a.id.localeCompare(b.id, 'en'))
+  const themed = !input.some(n => n.type === 'Family')
   const byId = new Map(input.map((node) => [node.id, node]))
   const edges = graph.edges.filter((e) => byId.has(e.source) && byId.has(e.target))
     .sort((a, b) => `${a.source}:${a.target}:${a.type}`.localeCompare(`${b.source}:${b.target}:${b.type}`, 'en'))
@@ -49,15 +51,20 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
     return value
   }
   input.forEach((n) => weight(n.id))
+  const singleSpecies = input.filter(n => n.type === 'Species').length === 1
   function radius(node: GraphNode) {
     const variation = (noise(node.id, 'radius') - .5) * (node.type === 'Species' ? 3 : 2)
     const size = node.type === 'Genus' || node.type === 'Subfamily' ? Math.sqrt(weight(node.id)) * .7 : 0
+    if (themed && node.type === 'Continent') return 21 + variation
+    if (themed && node.type === 'Species' && singleSpecies) return 23
     return radii[node.type] + variation + size
   }
   function length(link: PositionedLink) {
     const source = link.source as PositionedNode
     const target = link.target as PositionedNode
     const variation = noise(source.id + target.id, 'length')
+    if (link.kind === 'SUBJECT' || link.kind === 'SUPPORTED_BY') return 175 + variation * 70
+    if (link.kind === 'IN_RELEASE' || link.kind === 'FROM_SOURCE') return 180
     if (link.kind !== 'CHILD_OF') return 60 + variation * 40
     if (target.type === 'Family') return 120 + variation * 40
     if (source.type === 'Species') return 50 + variation * 40
@@ -89,7 +96,7 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
       z: anchor.z + (noise(node.id, 'depth') - .5) * spread * 1.4,
     })
   }
-  const backbone = input.filter((n) => n.type !== 'Species' && n.type !== 'Country' && n.type !== 'Continent')
+  const backbone = input.filter((n) => ['Family', 'Subfamily', 'Genus'].includes(n.type))
     .map((n) => ({ ...n, ...(anchors.get(n.id) ?? { x: 0, y: 0, z: 0 }), radius: radius(n) }))
   const backboneLinks = makeLinks(new Set(backbone.map((n) => n.id)))
   forceSimulation(backbone, 3).stop().randomSource(randomSource())
@@ -102,6 +109,24 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
     .tick(300)
   backbone.forEach((n) => anchors.set(n.id, { x: n.x, y: n.y, z: n.z }))
 
+  // Spread the hubs in the overview. Shared species are pulled toward every
+  // connected hub, while evidence follows the sequence from fact to source.
+  const hubs = input.filter(n => n.type === 'ConservationStatus' || n.type === 'Continent')
+  if (themed) hubs.forEach((node, i) => {
+    const angle = i * 2 * Math.PI / hubs.length
+    const radius = hubs.length > 1 ? 245 : 0
+    anchors.set(node.id, { x: radius * Math.cos(angle), y: radius * .72 * Math.sin(angle), z: 70 * Math.sin(2 * angle) })
+  })
+  if (input.some(n => n.type === 'Statement')) {
+    const columns: NodeType[] = ['Species', 'Statement', 'SourceRecord', 'DatasetRelease', 'Source']
+    columns.forEach((type, index) => {
+      const column = input.filter(n => n.type === type)
+      column.forEach((n, i) => anchors.set(n.id, {
+        x: (index - 2) * 185, y: (i - (column.length - 1) / 2) * Math.min(160, 520 / column.length),
+        z: 100 * (noise(n.id) - .5),
+      }))
+    })
+  }
   const old = new Map(previous.map((n) => [n.id, n]))
   const affected = new Set(input.filter((n) => !old.has(n.id)).map((n) => n.id))
   // Added or removed children only relax their immediate neighborhood. Distant
@@ -142,12 +167,16 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
     if (old.has(node.id)) return old.get(node.id)!
     return anchors.get(node.type === 'Species' ? parent.get(node.id) ?? node.id : node.id) ?? node
   }
+  const strength = (n: PositionedNode) => {
+    if (themed && anchors.has(n.id)) return n.type === 'Statement' ? .18 : .75
+    return .025
+  }
   forceSimulation(positioned, 3).stop().randomSource(randomSource())
     .force('links', forceLink<PositionedNode, PositionedLink>(links).id((n) => n.id).distance(length).strength((l) => (l.source as PositionedNode).type === 'Species' ? .65 : .5))
     .force('charge', forceManyBody<PositionedNode>().strength((n) => n.type === 'Species' ? -100 : -450).distanceMax(600))
     .force('collision', forceCollide<PositionedNode>().radius((n) => Math.max(n.radius + 15, Math.min(65, n.label.length * 5 + 10))).iterations(3))
-    .force('cluster-x', forceX<PositionedNode>((n) => groupAnchor(n).x).strength(.025))
-    .force('cluster-y', forceY<PositionedNode>((n) => groupAnchor(n).y).strength(.025))
+    .force('cluster-x', forceX<PositionedNode>((n) => groupAnchor(n).x).strength(strength))
+    .force('cluster-y', forceY<PositionedNode>((n) => groupAnchor(n).y).strength(strength))
     .force('cluster-z', forceZ<PositionedNode>((n) => groupAnchor(n).z).strength(.065))
     .tick(previous.length ? 180 : 360)
   for (const node of positioned) { delete node.fx; delete node.fy; delete node.fz }
