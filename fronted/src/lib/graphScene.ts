@@ -6,19 +6,25 @@ import { depthStyle, type Point, type Segment } from './graphRenderer'
 const rankOpacity: Partial<Record<NodeType, number>> = {
   Family: 1, Subfamily: .82, Genus: .60, Species: .40,
 }
+export const selectionDim = .6
 
 export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links: PositionedLink[],
-  active: string | undefined, selected: string | undefined, connected: Set<string>, light: boolean) {
+  active: string | undefined, singleSelection: string | undefined, connected: Set<string>, light: boolean, intensity?: (id: string) => number) {
   const blurScale = (light ? 4 : 4.6) * (1 + .25 * camera.speed)
   const points = nodes.map(node => {
     const view = camera.project(node)
-    const important = node.id === selected || connected.has(node.id)
+    const important = connected.has(node.id)
     const { blur, opacity, nearFade } = depthStyle(view.depth, camera.focus, blurScale, light, important)
     // Keep rank contrast stable as the camera orbits. Labels and edges retain the full depth fade.
     const rank = rankOpacity[node.type]
     let nodeOpacity = rank === undefined ? opacity : rank * nearFade
     if (active === node.id) nodeOpacity = nearFade
+    else if (singleSelection) nodeOpacity *= selectionDim
     else if (active && !connected.has(node.id)) nodeOpacity = opacity * .16
+    if (intensity) {
+      const strength = intensity(node.id)
+      return { ...view, blur, opacity: opacity * strength, nodeOpacity: (important ? nearFade : nodeOpacity) * strength }
+    }
     return { ...view, blur, opacity, nodeOpacity }
   }).sort((a, b) => b.depth - a.depth)
   const byId = new Map(points.map(point => [point.node.id, point]))
@@ -31,7 +37,8 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
     if (source.depth <= 15) source = clip(camera, source, target)
     if (target.depth <= 15) target = clip(camera, target, source)
     edges.push({ link, source, target,
-      active: source.node.id === active || target.node.id === active,
+      active: intensity ? connected.has(source.node.id) && connected.has(target.node.id)
+        : source.node.id === active || target.node.id === active,
       backbone: link.kind === 'CHILD_OF' && source.node.type !== 'Species' })
   }
   return { points: points.filter(p => p.opacity > 0), byId, edges, blurScale, plane: camera.plane, zoom: camera.zoom }

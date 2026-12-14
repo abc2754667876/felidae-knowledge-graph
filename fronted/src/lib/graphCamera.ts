@@ -159,10 +159,12 @@ export class GraphCamera {
   captureView() {
     const pose = { ...this.pose, center: this.pose.center.clone() }
     const focusNode = this.focusNode
+    const fitDistance = this.fitDistance
     this.cancel()
-    return () => {
+    return (animate = true) => {
+      this.fitDistance = fitDistance
       this.focusOn(focusNode)
-      this.move({ ...pose, center: pose.center.clone() })
+      this.move({ ...pose, center: pose.center.clone() }, animate)
     }
   }
 

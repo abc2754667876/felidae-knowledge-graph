@@ -7,9 +7,11 @@ import tagIcon from '../assets/icons/tag.svg'
 import tagSlashIcon from '../assets/icons/tag.slash.svg'
 import { createGraphAudio } from '../lib/graphAudio'
 import { useIdleOrbit } from '../lib/useIdleOrbit'
+import type { Relationship } from '../lib/relationship'
+import { animatePath, pathFrame, relationshipLayout } from '../lib/relationshipLayout'
 import { GraphCamera } from '../lib/graphCamera'
 import { createRenderer } from '../lib/graphRenderer'
-import { projectScene, edgePath } from '../lib/graphScene'
+import { projectScene, edgePath, selectionDim } from '../lib/graphScene'
 import { placeLabels, type PlacedLabel } from '../lib/graphLabels'
 import type { Graph } from '../lib/api'
 import { typeLabels } from '../lib/api'
@@ -19,13 +21,14 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ graph: Graph; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
-const emit = defineEmits<{ interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
+const emit = defineEmits<{ pick: [id?: string]; interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
 const surface = ref<HTMLElement>()
 const width = ref(800),
   height = ref(700)
+const horizontalControls = computed(() => props.exploring && width.value <= 600 && height.value >= 350)
 const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
 const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound, playSnowLeopardSound,
   playButtonClickSound, playLinkClickSound, playNodeMouseEnterSound, playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
@@ -44,13 +47,15 @@ const hovered = ref<string>()
 const pointerHoveredId = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
+const picked = computed(() => new Set(props.pickedIds))
 const previewed = ref<string>()
 let restoreSearchView: (() => void) | undefined
 const pointerActive = ref(false)
 const resetIdleOrbit = useIdleOrbit(rig, () => props.ready && nodes.value.length > 0,
-  () => !!hovered.value || !!pointerHoveredId.value || !!selected.value || pointerActive.value)
+  () => !!hovered.value || !!pointerHoveredId.value || !!selected.value || !!picked.value.size || pointerActive.value)
 const selectedSpeciesId = computed(() => nodes.value.find(node => node.id === selected.value && node.type === 'Species')?.id)
 const backgroundSpeciesId = computed(() => {
+  if (props.exploring || picked.value.size) return
   const hoveredSpecies = nodes.value.find(node => node.id === pointerHoveredId.value && node.type === 'Species')
   return selectedSpeciesId.value ?? hoveredSpecies?.id
 })
@@ -71,7 +76,34 @@ function leaveNode() {
   hovered.value = undefined
   pointerHoveredId.value = undefined
 }
-const active = computed(() => previewed.value ?? hovered.value ?? selected.value)
+// The panel changes the available viewport. Restore the lens after the full
+// surface is back, so the resize observer cannot replace the saved view with fit().
+let restoreView: ReturnType<GraphCamera['captureView']> | undefined
+watch(() => props.exploring, open => {
+  if (open) restoreView = rig.captureView()
+}, { flush: 'sync' })
+watch(() => props.exploring, open => {
+  if (open) return
+  resizeSurface()
+  restoreView?.(false)
+  restoreView = undefined
+  resetIdleOrbit()
+}, { flush: 'post' })
+const pathLayout = computed(() => props.relationship && relationshipLayout(props.relationship, nodes.value))
+const viewNodes = computed(() => pathLayout.value?.nodes ?? nodes.value)
+const elapsed = ref(0)
+watch(pathLayout, (layout, previous, onCleanup) => {
+  leaveNode()
+  rig.setSubjects(viewNodes.value)
+  if (props.exploring) fit()
+  if (layout) {
+    const cancel = animatePath(layout, !previous, time => { elapsed.value = time })
+    if (cancel) onCleanup(cancel)
+  }
+})
+const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
+  ? selectedTaxonId.value : undefined)
+const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value)
 const labelMode = ref<'progressive' | 'all'>('all')
 function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
@@ -79,11 +111,17 @@ function toggleLabelMode() {
 }
 const scene = computed(() => {
   void revision.value
-  return projectScene(rig, nodes.value, links.value, active.value, selected.value, connected.value, props.theme === 'light')
+  const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
+  return projectScene(rig, frame?.nodes ?? nodes.value, frame?.links ?? links.value,
+    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity)
 })
 const camera = computed(() => scene.value.plane)
+const markedPoints = computed(() => scene.value.points.filter(point => picked.value.has(point.node.id)))
 const connected = computed(() => {
-  const set = new Set<string>()
+  if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
+  // Keep the selected node's incident edges lit without lighting their other endpoints.
+  if (singleSelection.value) return new Set([singleSelection.value])
+  const set = new Set(picked.value)
   if (!active.value) return set
   set.add(active.value)
   props.graph.edges.forEach((e) => {
@@ -106,7 +144,8 @@ watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === 
 function labelStyle(id: string) {
   const point = scene.value.byId.get(id)!
   const opacity = Math.min(1, point.opacity * 1.12) * (1 - point.blur * .08)
-  return { opacity: active.value && !connected.value.has(id) && selected.value !== id ? .16 * opacity : opacity }
+  const muted = active.value && !connected.value.has(id) && selected.value !== id
+  return { opacity: muted ? opacity * (singleSelection.value ? selectionDim : .16) : opacity }
 }
 function leaderStart(label: PlacedLabel) {
   const node = label.node!
@@ -128,7 +167,8 @@ function textWidth(text: string, size: number, weight: number) {
 const labels = computed(() => {
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
-    const focused = node.id === hovered.value || node.id === selected.value
+    const focused = picked.value.has(node.id) || node.id === hovered.value || node.id === selected.value ||
+      (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
     // Unlock finer ranks progressively, then let screen-space collision checks
     // decide which labels fit near their nodes. Hidden labels still block text
@@ -142,6 +182,7 @@ const labels = computed(() => {
       x, y,
       radius: screenRadius,
       labelVisible,
+      preferSide: !!pathLayout.value && node.type !== 'Species',
       maxOffset: labelMode.value === 'all' || focused || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
@@ -151,17 +192,27 @@ const labels = computed(() => {
   })
   const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
   const screenEdges = scene.value.edges.flatMap(({ link, source, target, active }, index) => {
+    if (pathLayout.value && (!active || labelMode.value !== 'all' || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
     if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
     const text = link.kind === 'CHILD_OF' ? '属于' : link.uncertain ? '分布待确认' : '报告分布于'
     return [{ id: String(index), source: source.node.id, target: target.node.id,
       text, width: textWidth(text, 10, 400), active }]
   })
   const controlMargin = width.value <= 600 ? 16 : 24
+  if (horizontalControls.value) {
+    return placeLabels(screenNodes, screenEdges, width.value, height.value, [
+      { x: width.value / 2 - 94, y: 74, width: 188, height: 62 },
+    ])
+  }
   const controlWidth = 50, controlHeight = 176
-  return placeLabels(screenNodes, screenEdges, width.value, height.value, [{
+  const reserved = [{
     x: controlMargin - 6, y: height.value - controlMargin - controlHeight - 6,
     width: controlWidth + 12, height: controlHeight + 12,
-  }])
+  }]
+  if (!props.exploring && picked.value.size >= 2) {
+    reserved.push({ x: width.value / 2 - 96, y: height.value - controlMargin - 48, width: 192, height: 54 })
+  }
+  return placeLabels(screenNodes, screenEdges, width.value, height.value, reserved)
 })
 // Screen-space geometry follows camera animation and node dragging without DOM reads.
 const headerOverlap = computed(() => {
@@ -211,9 +262,10 @@ function keyboard(event: KeyboardEvent) {
   emit('interact')
 }
 function fit() {
-  rig.fit(nodes.value)
+  rig.fit(viewNodes.value)
 }
 function focusNode(id: string, focusSurface = false) {
+  if (props.exploring) return
   const node = nodes.value.find(n => n.id === id)
   if (!node) return
   if (focusSurface) surface.value?.focus({ preventScroll: true })
@@ -261,7 +313,7 @@ function layout() {
 function zoomBy(factor: number, x?: number, y?: number) {
   const anchor = x === undefined || y === undefined ? undefined :
     [...scene.value.points].reverse().find(p => Math.hypot(p.x - x, p.y - y) <= Math.max(14, p.node.radius * p.scale))
-  rig.zoomBy(factor, x, y, anchor?.node, nodes.value)
+  rig.zoomBy(factor, x, y, anchor?.node, viewNodes.value)
 }
 function wheel(event: WheelEvent) {
   emit('interact')
@@ -275,7 +327,7 @@ function wheel(event: WheelEvent) {
 }
 const pointers = new Map<number, { x: number; y: number }>()
 let gesture:
-  { x: number; y: number; node?: PositionedNode; rotate: boolean; moved: boolean } | undefined
+  { x: number; y: number; node?: PositionedNode; rotate: boolean; moved: boolean; started: number } | undefined
 let pinchDistance = 0
 function pointerDown(event: PointerEvent, node?: PositionedNode) {
   const rotate = event.shiftKey || event.button === 2
@@ -296,7 +348,7 @@ function pointerDown(event: PointerEvent, node?: PositionedNode) {
     }
     return
   }
-  gesture = { x: event.clientX, y: event.clientY, node: rotate ? undefined : node, rotate, moved: false }
+  gesture = { x: event.clientX, y: event.clientY, node, rotate, moved: false, started: event.timeStamp }
 }
 function pointerMove(event: PointerEvent) {
   if (!pointers.has(event.pointerId) || !gesture) return
@@ -321,21 +373,30 @@ function pointerMove(event: PointerEvent) {
   gesture.moved = true
   dragging.value = true
   playInteractionSound('move')
-  if (gesture.node) rig.drag(gesture.node, dx, dy)
-  else if (gesture.rotate) rig.rotate(dx, dy)
+  if (gesture.rotate) rig.rotate(dx, dy)
+  else if (gesture.node) rig.drag(gesture.node, dx, dy)
   else rig.pan(dx, dy)
   gesture.x = event.clientX
   gesture.y = event.clientY
 }
+function togglePick(id: string) {
+  if (props.exploring) return
+  if (selectedTaxonId.value) selected.value = undefined
+  emit('pick', id)
+}
 function toggleNodeSelection(id?: string) {
+  if (props.exploring) return
+  if (picked.value.size) emit('pick')
   selected.value = id === selected.value ? undefined : id
   if (id === 'mdd:1006024') void playSnowLeopardSound()
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
   if (event.type !== 'pointerup') rig.interruptMove()
-  if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.rotate && !gesture.moved) {
-    toggleNodeSelection(gesture.node?.id)
+  if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.moved) {
+    const longPress = event.pointerType === 'touch' && event.timeStamp - gesture.started >= 450
+    if ((event.button === 2 || longPress) && gesture.node) togglePick(gesture.node.id)
+    else if (!gesture.rotate) toggleNodeSelection(gesture.node?.id)
   }
   pointers.delete(event.pointerId)
   if (event.type !== 'pointerup') stopInteractionSound()
@@ -368,6 +429,15 @@ function cancelInteraction() {
   leaveNode()
   pointerActive.value = false
 }
+function resizeSurface() {
+  const element = surface.value
+  if (!element || !element.clientWidth || !element.clientHeight) return false
+  if (element.clientWidth === width.value && element.clientHeight === height.value) return false
+  width.value = element.clientWidth
+  height.value = element.clientHeight
+  rig.resize(width.value, height.value, horizontalControls.value ? 140 : props.topInset)
+  return true
+}
 function visibilityChanged() {
   if (document.hidden) cancelInteraction()
 }
@@ -380,19 +450,13 @@ onMounted(() => {
     document.addEventListener(type, unlockInteractionAudio, true)
   }
   document.addEventListener('visibilitychange', visibilityChanged)
-  observer = new ResizeObserver(([entry]) => {
-    if (!entry) return
-    if (entry.contentRect.width === width.value && entry.contentRect.height === height.value) return
-    width.value = entry.contentRect.width
-    height.value = entry.contentRect.height
-    if (!width.value || !height.value) return
-    rig.resize(width.value, height.value, props.topInset)
-    rig.fit(nodes.value, false)
+  observer = new ResizeObserver(() => {
+    if (resizeSurface()) rig.fit(viewNodes.value, false)
   })
   restoreRenderer()
   width.value = surface.value!.clientWidth
   height.value = surface.value!.clientHeight
-  rig.resize(width.value, height.value, props.topInset)
+  rig.resize(width.value, height.value, horizontalControls.value ? 140 : props.topInset)
   observer.observe(surface.value!)
   layout()
 })
@@ -410,11 +474,14 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', visibilityChanged)
   cancelInteraction()
 })
-function clearSelection() {
-  selected.value = undefined
+function focusSurface() {
   surface.value?.focus({ preventScroll: true })
 }
-defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+function clearSelection() {
+  selected.value = undefined
+  focusSurface()
+}
+defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
@@ -424,7 +491,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
     :class="{ dragging }"
     tabindex="0"
     role="region"
-    aria-label="交互图谱，滚轮或双指缩放，拖动平移，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位"
+    aria-label="交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位"
     @dblclick.self="fit"
     @contextmenu.prevent
     @keydown="keyboard"
@@ -452,7 +519,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           <g
             v-for="(edge, index) in scene.edges"
             :key="index"
-            v-memo="[renderer, active, edge.link, renderer ? null : edge]"
+            v-memo="[renderer, active, edge.link, edge.active, renderer ? null : edge]"
             class="graph-edge"
             :class="{
               'edge-backbone': edge.backbone,
@@ -462,7 +529,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           >
             <path
               :d="renderer ? undefined : edgePath(edge, camera)"
-              :style="renderer ? undefined : { opacity: (edge.source.opacity + edge.target.opacity) * .32,
+              :style="renderer ? undefined : { opacity: (edge.source.opacity + edge.target.opacity) * (relationship ? .47 : .32),
                 filter: 'blur(' + (edge.source.blur + edge.target.blur) / (2 * camera.scale) + 'px)' }"
               :class="{ 'edge-uncertain': edge.link.uncertain }"
             />
@@ -477,6 +544,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
             `node-${node.type.toLowerCase()}`,
             {
               'node-active': active === node.id,
+              'node-picked': picked.has(node.id),
               'node-connected': active && connected.has(node.id),
               'is-center': graph.centerId === node.id,
               'node-muted': active && !connected.has(node.id),
@@ -495,7 +563,8 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          @keydown.enter.prevent="toggleNodeSelection(node.id); emit('interact')"
+          :aria-description="picked.has(node.id) ? '已选入关系路径' : undefined"
+          @keydown.enter.prevent="$event.shiftKey ? togglePick(node.id) : toggleNodeSelection(node.id); emit('interact')"
           @keydown.space.prevent="toggleNodeSelection(node.id); emit('interact')"
         >
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
@@ -508,6 +577,10 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           <circle class="node-dot" :r="node.radius" />
 
         </g>
+      </g>
+      <g class="path-markers" aria-hidden="true">
+        <circle v-for="{ node, x, y, scale } in markedPoints" :key="node.id"
+          :cx="x" :cy="y" :r="node.radius * scale + 6" />
       </g>
       <g class="graph-labels" aria-hidden="true">
         <g v-for="label in labels.nodes" :key="label.id" :style="labelStyle(label.id)"
@@ -531,7 +604,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
       </g>
     </svg>
     <div
-      class="graph-controls"
+      class="graph-controls" :class="{ horizontal: horizontalControls }"
       role="group"
       aria-label="知识图谱视图控制"
       @click.capture="emit('interact')"

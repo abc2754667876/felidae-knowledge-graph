@@ -3,6 +3,9 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
+import pathIcon from './assets/icons/point.3.filled.connected.trianglepath.dotted.svg'
+import RelationshipExplorer from './components/RelationshipExplorer.vue'
+import { classificationPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
 import { isRegion, loadRegionEdges, type SearchItem } from './lib/search'
@@ -29,17 +32,62 @@ const graph = computed<Graph>(() => {
     edges: [...taxonomy.value.edges, ...regions.flatMap(item => item?.edges ?? [])],
   }
 })
+const exploring = ref(false)
+const pickedIds = ref<string[]>([])
+const selection = computed(() => {
+  const nodes = new Map(graph.value.nodes.map(node => [node.id, node]))
+  return pickedIds.value.flatMap(id => nodes.get(id) ?? [])
+})
+const selectedPath = computed(() => {
+  if (!exploring.value || selection.value.length < 2) return
+  const area = selection.value.find(isRegion)
+  return area ? regionPath(graph.value, selection.value, area) : classificationPath(taxonomy.value, pickedIds.value)
+})
+const distribution = ref<Relationship>()
+function togglePick(id?: string) {
+  if (exploring.value) return
+  if (!id) {
+    pickedIds.value = []
+    return
+  }
+  pickedIds.value = pickedIds.value.includes(id)
+    ? pickedIds.value.filter(picked => picked !== id) : [...pickedIds.value, id]
+  void graphCanvas.value?.playButtonClickSound()
+}
+function openExplorer() {
+  if (selection.value.length < 2) return
+  exploring.value = true
+  void graphCanvas.value?.playSidebarSound(true)
+}
+function closeExplorer() {
+  exploring.value = false
+  distribution.value = undefined
+  pickedIds.value = []
+  graphCanvas.value?.focusSurface()
+  void graphCanvas.value?.playSidebarSound(false)
+}
 const searchOpen = ref(false)
 let previewRequest: AbortController | undefined
 const previewEdges = new Map<string, GraphEdge[]>()
-function openSearch() {
+async function openSearch() {
   if (showStartupLoader.value || searchOpen.value) return
+  if (exploring.value) {
+    closeExplorer()
+    await nextTick()
+  }
+  pickedIds.value = []
   searchOpen.value = true
   graphCanvas.value?.startSearchPreview()
   previewEdges.clear()
   void graphCanvas.value?.playSidebarSound(true)
 }
-function searchShortcut(event: KeyboardEvent) {
+function handleShortcut(event: KeyboardEvent) {
+  if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length)) {
+    event.stopPropagation()
+    if (exploring.value) closeExplorer()
+    else togglePick()
+    return
+  }
   if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return
   event.preventDefault()
   openSearch()
@@ -127,6 +175,8 @@ async function loadGraph() {
     const data = await api<{ items: TaxonomyNode[] }>('/taxonomy', controller.signal, initialLoadSettled.value ? 12000 : 0)
     if (!controller.signal.aborted) {
       taxonomy.value = taxonomyGraph(data.items)
+      pickedIds.value = selection.value.map(node => node.id)
+      if (exploring.value && pickedIds.value.length < 2) closeExplorer()
       attempts = 0
     }
   } catch {
@@ -152,7 +202,7 @@ onMounted(() => {
   }, 1500)
   maximumDurationTimer = setTimeout(() => { maximumDurationElapsed.value = true }, 5000)
   void loadGraph()
-  window.addEventListener('keydown', searchShortcut, true)
+  window.addEventListener('keydown', handleShortcut, true)
   window.addEventListener('online', loadGraph)
 })
 onBeforeUnmount(() => {
@@ -162,17 +212,27 @@ onBeforeUnmount(() => {
   clearTimeout(maximumDurationTimer)
   clearTimeout(retry)
   clearTimeout(minimumDurationTimer)
-  window.removeEventListener('keydown', searchShortcut, true)
+  window.removeEventListener('keydown', handleShortcut, true)
   window.removeEventListener('online', loadGraph)
 })
 </script>
 
 <template>
-  <main class="graph-page" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
+  <main class="graph-page" :class="{ exploring }" :data-theme="theme" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader && !searchOpen" :top-inset="104" :occlusion-height="80"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring"
+      :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
+    <RelationshipExplorer v-if="exploring" :selection="selection" :selected-path="selectedPath"
+      @distribution="distribution = $event" @close="closeExplorer" @interact="graphCanvas?.playButtonClickSound()" />
+    <Transition name="path-action">
+      <button v-if="!exploring && pickedIds.length >= 2" type="button" aria-label="关系路径探索"
+        class="graph-control relationship-toggle" @click="openExplorer">
+        <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(pathIcon)})` }" />
+        关系路径探索<span class="path-count">{{ pickedIds.length }}</span>
+      </button>
+    </Transition>
     <Transition name="species-sidebar">
       <SpeciesSidebar ref="sidebar" v-if="selectedTaxonId" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
         :label="selectedTaxon?.label"

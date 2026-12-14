@@ -10,6 +10,7 @@ export interface ScreenNode {
   fontSize: number
   priority: number
   labelVisible: boolean
+  preferSide?: boolean
   maxOffset: number
 }
 export interface ScreenEdge {
@@ -67,10 +68,14 @@ export function placeLabels(nodes: ScreenNode[], edges: ScreenEdge[], width: num
     for (const extra of [0, 14, 30, 50, 76].filter((offset) => offset <= node.maxOffset)) {
       const dx = node.radius + w / 2 + 9 + extra
       const dy = node.radius + h / 2 + 9 + extra
+      const below = { x: node.x, y: node.y + dy }
+      const right = { x: node.x + dx, y: node.y }
+      const left = { x: node.x - dx, y: node.y }
+      // Keep vertical paths clear and mirror the labels of the two branches.
+      if (!node.preferSide) candidates.push(below, right, left)
+      else if (node.x < width / 2) candidates.push(left, right, below)
+      else candidates.push(right, left, below)
       candidates.push(
-        { x: node.x, y: node.y + dy },
-        { x: node.x + dx, y: node.y },
-        { x: node.x - dx, y: node.y },
         { x: node.x, y: node.y - dy },
         { x: node.x + dx * .8, y: node.y + dy * .8 },
         { x: node.x - dx * .8, y: node.y + dy * .8 },
