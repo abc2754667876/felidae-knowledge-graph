@@ -486,11 +486,13 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   padding: 9px 15px; font-size: 13px; line-height: 1.5;
 }
 .mode-feedback { top: 84px; left: 24px; }
+.mode-loading { position: absolute; inset: 0; z-index: 25; display: grid; place-items: center; color: var(--foreground); pointer-events: none; }
 .mode-feedback button { font: inherit; border: 0; padding: 3px 8px; border-radius: 8px; background: var(--control-hover); color: inherit; cursor: pointer; }
 .mode-context { left: 50%; bottom: 24px; transform: translateX(-50%); flex-direction: column; width: max-content; max-width: min(440px, 100% - 168px); }
 .mode-context label { display: flex; gap: 8px; align-items: center; white-space: nowrap; max-width: 100%; }
 .mode-context select { min-width: 0; padding: 4px; font: inherit; color: inherit; border: 0; border-radius: 8px; background: var(--control-hover); cursor: pointer; }
 .mode-context option { color: var(--foreground); background: var(--background); }
+.mode-context.mode-capsule, .mode-capsule select { border-radius: 999px; }
 .mode-note { overflow-wrap: anywhere; max-height: 18dvh; overflow: auto; width: 100%; }
 @media (max-width: 600px) {
   .mode-feedback { left: 16px; }

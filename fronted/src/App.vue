@@ -4,6 +4,7 @@ import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import GraphModeMenu from './components/GraphModeMenu.vue'
+import LoadingSpinner from './components/LoadingSpinner.vue'
 import { loadGraphView, modeLabels, type GraphMode, type GraphView } from './lib/graphModes'
 import comparisonIcon from './assets/icons/rectangle.split.3x1.fill.svg'
 import SpeciesComparison from './components/SpeciesComparison.vue'
@@ -305,25 +306,25 @@ onBeforeUnmount(() => {
 <template>
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? '')" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? '')" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring && !pending"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
-    <div v-if="pending || failed" class="mode-feedback mode-glass">
-      <span v-if="pending" role="status">正在加载{{ modeLabels[pending] }}…</span>
-      <template v-else-if="failed">
-        <span role="alert">{{ modeLabels[failed.mode] }}加载失败</span>
-        <button type="button" @click="switchGraph(failed.mode, failed.speciesId)">重试</button>
-        <button type="button" aria-label="关闭提示" @click="failed = undefined">×</button>
-      </template>
+    <div v-if="pending" class="mode-loading">
+      <LoadingSpinner aria-label="正在加载图谱" />
+    </div>
+    <div v-else-if="failed" class="mode-feedback mode-glass">
+      <span role="alert">{{ modeLabels[failed.mode] }}加载失败</span>
+      <button type="button" @click="switchGraph(failed.mode, failed.speciesId)">重试</button>
+      <button type="button" aria-label="关闭提示" @click="failed = undefined">×</button>
     </div>
     <div v-if="view && !exploring && !pickedIds.length && (view.note || dimension === 'geography' || dimension === 'evidence')"
-      class="mode-context mode-glass">
+      class="mode-context mode-glass" :class="{ 'mode-capsule': dimension === 'geography' }">
       <label v-if="dimension === 'geography' || dimension === 'evidence'">
-        {{ dimension === 'geography' ? '分布范围' : '证据物种' }}
+        {{ dimension === 'geography' ? '选择物种' : '证据物种' }}
         <select :value="view.speciesId ?? ''" @change="changeSubject">
-          <option v-if="dimension === 'geography'" value="">全部大洲</option>
-          <option v-for="node in subjects" :key="node.id" :value="node.id">{{ node.label }}{{ dimension === 'geography' ? ' · 国家' : '' }}</option>
+          <option v-if="dimension === 'geography'" value="">全部</option>
+          <option v-for="node in subjects" :key="node.id" :value="node.id">{{ node.label }}</option>
         </select>
       </label>
       <span v-if="selectedDetail || view.note" class="mode-note">{{ selectedDetail || view.note }}</span>

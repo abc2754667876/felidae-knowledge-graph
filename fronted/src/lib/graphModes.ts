@@ -47,8 +47,7 @@ function overview(mode: 'geography' | 'association' | 'conservation', taxonomy: 
       }
     }
   }
-  return { mode, graph: { nodes: [...nodes.values()], edges },
-    note: mode === 'conservation' ? 'MDD 转引保护状态快照' : undefined }
+  return { mode, graph: { nodes: [...nodes.values()], edges } }
 }
 
 function countries(species: GraphNode, regions: GlobeDistribution[]): GraphView {

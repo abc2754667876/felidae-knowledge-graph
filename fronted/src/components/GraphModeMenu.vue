@@ -12,7 +12,7 @@ const props = defineProps<{ current: GraphMode }>()
 const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ select: [mode: GraphMode]; interact: [] }>()
 const icons = { taxonomy: cat, geography: globe, conservation: shield, association: link, evidence }
-const modes = Object.keys(modeLabels) as GraphMode[]
+const modes: GraphMode[] = ['taxonomy', 'geography', 'conservation', 'association']
 const root = ref<HTMLElement>()
 const trigger = ref<HTMLButtonElement>()
 const menu = ref<HTMLElement>()
@@ -22,7 +22,7 @@ function close() {
   open.value = false
   trigger.value?.focus({ preventScroll: true })
 }
-async function show(index = modes.indexOf(props.current)) {
+async function show(index = Math.max(0, modes.indexOf(props.current))) {
   open.value = true
   await nextTick()
   menu.value?.querySelectorAll('button')[index]?.focus()

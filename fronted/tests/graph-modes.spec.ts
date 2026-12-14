@@ -8,8 +8,6 @@ const continent = { id: 'asia', kind: 'continent', displayName: '亚洲' }
 const members = species.map((s, i) => ({
   ...s, regionsSummary: { continents: [continent] }, reportedStatus: i ? null : { code: 'EN' },
 }))
-const fact = { statementId: 'st', sourceRecordId: 'record', releaseId: 'release', sourceId: 'source',
-  sourceVersion: '2.5', sourceName: 'MDD', predicate: 'scientificName', valueString: 'Panthera tigris' }
 function list(items: unknown[]) {
   return { json: { data: { items, page: { total: items.length } } } }
 }
@@ -27,13 +25,11 @@ test.beforeEach(async ({ page }) => {
     { id: 'cn', displayName: '中国', kind: 'country', presenceQualifier: 'uncertain' },
     { ...continent, presenceQualifier: 'reported' },
   ])))
-  await page.route('**/species/s0/evidence?*', route => route.fulfill(list([fact, fact])))
-  await page.route('**/species/s1/evidence?*', route => route.fulfill(list([])))
   await page.goto('/')
   await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
 })
 
-test('五种图谱切换，区分地区、保护状态、共同关系和事实来源', async ({ page }) => {
+test('四种图谱切换，区分地区、保护状态和共同关系', async ({ page }) => {
   const button = trigger(page)
   await expect(button).toHaveAccessibleName('切换图谱，当前为分类图谱')
   await expect(button).toHaveText('')
@@ -42,7 +38,8 @@ test('五种图谱切换，区分地区、保护状态、共同关系和事实�
   await button.click()
   await expect(page.getByRole('menu')).toHaveCSS('border-top-width', '0px')
   await expect(page.getByRole('menu')).toHaveCSS('backdrop-filter', /blur/)
-  await expect(page.getByRole('menuitemradio')).toHaveText(['分类图谱', '地理图谱', '保护图谱', '关联图谱', '证据图谱'])
+  await expect(page.getByRole('menuitemradio')).toHaveText(['分类图谱', '地理图谱', '保护图谱', '关联图谱'])
+  await expect(page.getByRole('menuitemradio', { name: '证据图谱' })).toHaveCount(0)
   await expect(page.getByRole('menuitemradio', { checked: true })).toHaveText('分类图谱')
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
@@ -50,26 +47,22 @@ test('五种图谱切换，区分地区、保护状态、共同关系和事实�
   await expect(icon).not.toHaveAttribute('style', initial!)
   await expect(page.getByLabel('亚洲，大洲')).toHaveCount(1)
   await expect(page.locator('.graph-edge')).toHaveCount(2)
+  await expect(page.getByRole('combobox')).toHaveAccessibleName('选择物种')
+  await expect(page.getByRole('combobox').locator('option')).toHaveText(['全部', '虎', '雪豹'])
+  await expect(page.locator('.mode-context')).toHaveCSS('border-radius', '999px')
   await page.getByRole('combobox').selectOption('s0')
   await expect(page.getByLabel('中国，国家')).toHaveCount(1)
   await expect(page.locator('.edge-uncertain')).toHaveCount(1)
   await page.getByRole('combobox').selectOption('')
   await expect(page.locator('.graph-node.node-species')).toHaveCount(2)
   await select(page, '保护图谱')
+  await expect(page.locator('.mode-context')).toHaveCount(0)
   await expect(page.getByLabel('暂无记录，保护状态')).toHaveCount(1)
   await page.getByLabel('濒危 EN，保护状态').press('Enter')
   await expect(page.locator('.species-sidebar')).toHaveCount(0)
   await select(page, '关联图谱')
   await expect(page.locator('[data-relation=CHILD_OF]')).toHaveCount(2)
   await expect(page.locator('[data-relation=REPORTED_IN]')).toHaveCount(2)
-  await select(page, '证据图谱')
-  await expect(page.locator('.graph-edge')).toHaveCount(4)
-  await expect(page.getByLabel('MDD，数据来源')).toHaveCount(1)
-  await expect(page.getByLabel('2.5，发布版本')).toHaveCount(1)
-  await page.locator('.graph-node.node-statement').press('Enter')
-  await expect(page.locator('.mode-note')).toContainText('Panthera tigris')
-  await page.getByRole('combobox').selectOption('s1')
-  await expect(page.locator('.mode-note')).toHaveText('暂无公开证据')
   await select(page, '分类图谱')
   await expect(icon).toHaveAttribute('style', initial!)
   await expect(page.getByLabel('猫科，科', { exact: true })).toHaveCount(1)
@@ -103,9 +96,16 @@ test('切换取消尚未完成的请求，搜索可定位当前图谱以外的�
     await route.fulfill(list(members))
   })
   await select(page, '地理图谱')
-  await expect(page.getByRole('status')).toContainText('正在加载地理图谱')
+  const spinner = page.getByRole('status', { name: '正在加载图谱' })
+  await expect(spinner).toBeVisible()
+  await expect(spinner).toHaveText('')
+  const bounds = await spinner.boundingBox()
+  const viewport = page.viewportSize()!
+  expect(bounds!.x + bounds!.width / 2).toBeCloseTo(viewport.width / 2, 0)
+  expect(bounds!.y + bounds!.height / 2).toBeCloseTo(viewport.height / 2, 0)
   await select(page, '保护图谱')
   await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'conservation')
+  await expect(spinner).toHaveCount(0)
   release()
   await page.route('**/api/v1/regions?*', route => route.fulfill(list([])))
   await page.route('**/api/v1/species?*', route => route.fulfill(list([])))
