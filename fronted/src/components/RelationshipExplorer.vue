@@ -84,8 +84,9 @@ watch([() => props.selection, geography, retry], async ([selection, showRegions]
 
 <style scoped>
 .relationship-panel {
-  width: min(540px, 100% - 24px); margin: 0 auto 16px; padding: 14px 18px;
-  position: relative; flex: none; max-height: 48dvh; overflow: auto;
+  width: min(540px, 100% - 24px); margin: 0; padding: 14px 18px;
+  position: absolute; z-index: 5; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); max-height: 48dvh; overflow: auto;
   background: var(--controls-background); border: 1px solid var(--tooltip-border);
   backdrop-filter: blur(22px) saturate(135%); border-radius: 24px;
   box-shadow: 0 6px 24px rgb(0 0 0 / .16); text-align: center; font-size: 14px;

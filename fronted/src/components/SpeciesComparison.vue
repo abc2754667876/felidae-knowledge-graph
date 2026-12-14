@@ -140,8 +140,9 @@ function toggleGlobe(open: boolean) {
 
 <style scoped>
 .comparison-panel {
-  display: flex; flex-direction: column; flex: none; align-self: center;
-  max-width: calc(100% - 24px); max-height: 56dvh; margin-bottom: 16px; overflow: hidden;
+  display: flex; flex-direction: column; width: max-content;
+  position: absolute; z-index: 5; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); max-width: calc(100% - 24px); max-height: 56dvh; overflow: hidden;
   border-radius: 24px; border: 1px solid var(--tooltip-border); background: var(--controls-background);
   backdrop-filter: blur(22px) saturate(135%); box-shadow: 0 6px 24px rgb(0 0 0 / .16);
   font-size: 13px; line-height: 1.5;
@@ -167,7 +168,7 @@ tr:last-child td { vertical-align: top; }
 .region-chip { padding: 3px 7px; }
 .loading-spinner { width: 16px; height: 16px; }
 @media (max-height: 540px) and (min-width: 570px) {
-  .comparison-panel { max-width: 55%; max-height: calc(100dvh - 92px); margin: 76px 12px 0 0; }
+  .comparison-panel { left: auto; right: 12px; transform: none; max-width: 55%; max-height: calc(100dvh - 92px); }
 }
 @media (max-width: 650px), (max-height: 540px) {
   .comparison-panel { font-size: 12px; }

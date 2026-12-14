@@ -68,6 +68,12 @@ test('混选只比较物种，按选择顺序显示分类、保护状态与分�
   await expect(compare(page).locator('.path-count')).toHaveText('3')
   await compare(page).click()
   const panel = page.getByRole('region', { name: '物种对比' })
+  const surface = (await page.locator('.graph-surface').boundingBox())!
+  const overlay = (await panel.boundingBox())!
+  expect(surface.width).toBe(320)
+  expect(surface.height).toBe(680)
+  expect(overlay.y).toBeGreaterThan(surface.y)
+  expect(overlay.y + overlay.height).toBeLessThanOrEqual(surface.y + surface.height)
   await expect(panel.getByRole('columnheader')).toHaveText(['对比维度', '虎', '雪豹', '猎豹'])
   await expect(panel.locator('header')).toHaveText('物种对比')
   await expect(panel).toContainText('Panthera uncia')

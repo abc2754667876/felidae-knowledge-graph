@@ -77,8 +77,8 @@ function leaveNode() {
   hovered.value = undefined
   pointerHoveredId.value = undefined
 }
-// The panel changes the available viewport. Restore the lens after the full
-// surface is back, so the resize observer cannot replace the saved view with fit().
+// Restore the view from before exploration after the overlay closes.
+// Resizing the surface first also handles an orientation change while exploring.
 let restoreView: ReturnType<GraphCamera['captureView']> | undefined
 watch(() => props.exploring, open => {
   if (open) restoreView = rig.captureView()

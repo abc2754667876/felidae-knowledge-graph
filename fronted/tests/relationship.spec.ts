@@ -148,8 +148,12 @@ test.describe('关系路径探索', () => {
     for (const dot of await page.locator('.node-dot').all()) {
       const box = (await dot.boundingBox())!
       expect(box.y).toBeGreaterThan(controls!.y + controls!.height)
-      expect(box.y + box.height).toBeLessThan((await page.locator('.relationship-panel').boundingBox())!.y)
     }
+    const surface = (await page.locator('.graph-surface').boundingBox())!
+    const panel = (await page.locator('.relationship-panel').boundingBox())!
+    expect(surface.height).toBe(680)
+    expect(panel.y + panel.height).toBeLessThanOrEqual(surface.y + surface.height)
+    expect(panel.y).toBeGreaterThan(surface.y)
     await page.getByRole('button', { name: '分类路径' }).click()
     await expect(page.locator('.node-country')).toHaveCount(0)
     await expect(page.locator('.graph-node')).toHaveCount(8)
