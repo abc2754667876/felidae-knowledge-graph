@@ -1,6 +1,11 @@
+import type { NodeType } from './api'
 import type { GraphCamera } from './graphCamera'
 import type { PositionedLink, PositionedNode } from './graphLayout'
 import { depthStyle, type Point, type Segment } from './graphRenderer'
+
+const rankOpacity: Partial<Record<NodeType, number>> = {
+  Family: 1, Subfamily: .82, Genus: .60, Species: .40,
+}
 
 export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links: PositionedLink[],
   active: string | undefined, selected: string | undefined, connected: Set<string>, light: boolean) {
@@ -8,7 +13,13 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
   const points = nodes.map(node => {
     const view = camera.project(node)
     const important = node.id === selected || connected.has(node.id)
-    return { ...view, ...depthStyle(view.depth, camera.focus, blurScale, light, important) }
+    const { blur, opacity, nearFade } = depthStyle(view.depth, camera.focus, blurScale, light, important)
+    // Keep rank contrast stable as the camera orbits. Labels and edges retain the full depth fade.
+    const rank = rankOpacity[node.type]
+    let nodeOpacity = rank === undefined ? opacity : rank * nearFade
+    if (active === node.id) nodeOpacity = nearFade
+    else if (active && !connected.has(node.id)) nodeOpacity = opacity * .16
+    return { ...view, blur, opacity, nodeOpacity }
   }).sort((a, b) => b.depth - a.depth)
   const byId = new Map(points.map(point => [point.node.id, point]))
   const edges: Segment[] = []
@@ -30,7 +41,7 @@ function clip(camera: GraphCamera, a: Point, b: Point): Point {
   const t = (15 - a.depth) / (b.depth - a.depth)
   const between = (axis: 'x' | 'y' | 'z') => a.node[axis] + (b.node[axis] - a.node[axis]) * t
   return { ...camera.project({ ...a.node, x: between('x'), y: between('y'), z: between('z'), radius: 0 }),
-    opacity: 0, blur: 3.6 }
+    opacity: 0, nodeOpacity: 0, blur: 3.6 }
 }
 
 export function edgePath({ source: a, target: b }: Segment, plane: GraphCamera['plane']) {

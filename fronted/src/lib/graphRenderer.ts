@@ -1,7 +1,7 @@
 import type { Projection } from './graphCamera'
 import type { PositionedLink } from './graphLayout'
 
-export type Point = Projection & { opacity: number; blur: number }
+export type Point = Projection & { opacity: number; nodeOpacity: number; blur: number }
 export type Segment = { source: Point; target: Point; link: PositionedLink; active: boolean; backbone: boolean }
 
 // Use the same reciprocal-depth tolerance for billboards and line fragments.
@@ -14,9 +14,9 @@ export function depthStyle(depth: number, focus: number, blurScale: number, ligh
   const defocus = Math.max(0, Math.abs(1 - focus / distance) - focusTolerance)
   const blur = Math.min(maxBlur, defocus * blurScale)
   const fog = Math.max(0, distance / focus - 1)
-  const opacity = Math.min(1, Math.max(0, (depth - 15) / 46)) *
-    (important ? 1 : .19 + .81 * Math.exp(-fog * (light ? 1.55 : 1.85)))
-  return { blur, opacity }
+  const nearFade = Math.min(1, Math.max(0, (depth - 15) / 46))
+  const opacity = nearFade * (important ? 1 : .19 + .81 * Math.exp(-fog * (light ? 1.55 : 1.85)))
+  return { blur, opacity, nearFade }
 }
 
 // Each instance is a camera-facing disk or a projected 3D segment. Interpolate
@@ -148,7 +148,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
       const hex = style.getPropertyValue('--' + name).trim().slice(1)
       return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
     }
-    for (const name of ['family', 'subfamily', 'genus', 'node', 'edge', 'edge-active', 'active-node',
+    for (const name of ['taxon', 'node', 'edge', 'edge-active', 'active-node',
       'family-border', 'subfamily-border', 'genus-border', 'node-border', 'connected-border', 'active-border'])
       colors.set(name, color(name))
     gl.uniform3fv(uniform('halo'), color('halo'))
@@ -185,18 +185,19 @@ export function createRenderer(canvas: HTMLCanvasElement) {
     }
     let offset = 0
     const quality = cap === 1 ? .72 : 1
-    for (const { node, x, y, depth, scale, blur, opacity } of points) {
-      if (!opacity) continue
+    for (const { node, x, y, depth, scale, blur, nodeOpacity } of points) {
+      if (!nodeOpacity) continue
       const lit = active === node.id, related = connected.has(node.id)
       const type = node.type.toLowerCase()
-      const base = colors.has(type) ? type : 'node'
+      const base = colors.has(type + '-border') ? type : 'node'
+      const fill = lit ? 'active-node' : type === 'country' || type === 'continent' ? 'node' : 'taxon'
       const border = lit ? 'active' : related ? 'connected' : base
       const line = lit || base === 'family' ? 3 : base === 'subfamily' ? 4 : 2
       data.set([x, y, depth, 0, 0, 0, 0, 0,
-        ...colors.get(lit ? 'active-node' : base)!, active && !related ? .16 : 1,
+        ...colors.get(fill)!, nodeOpacity,
         ...colors.get(border + '-border')!, lit ? .1 : .045,
         node.radius * scale, line * scale, lit || type !== 'species' ? 7 * scale : 0, lit ? .6 : .22,
-        blur * quality, opacity, 0, 0], offset)
+        blur * quality, 1, 0, 0], offset)
       offset += stride
     }
     // Draw the far-to-near disks first. Translucent lines only read depth,

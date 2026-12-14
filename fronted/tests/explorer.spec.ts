@@ -836,6 +836,28 @@ async function disableWebGL(page: Page) {
   })
 }
 
+test('日夜模式下分类节点逐级变淡，悬停时恢复高亮', async ({ page }) => {
+  await disableWebGL(page)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await ready(page)
+  const node = (rank: string) => page.locator(`.graph-node.node-${rank}`).first()
+  const checkRanks = async (fill: string) => {
+    await expect(node('family').locator('.node-dot')).toHaveCSS('fill', fill)
+    await expect(node('family')).toHaveCSS('opacity', '1')
+    await expect(node('subfamily')).toHaveCSS('opacity', '0.82')
+    await expect(node('genus')).toHaveCSS('opacity', '0.6')
+    await expect(node('species')).toHaveCSS('opacity', '0.4')
+  }
+  await checkRanks('rgb(255, 255, 255)')
+  await page.locator('.theme-toggle').click()
+  await checkRanks('rgb(0, 0, 0)')
+  await node('genus').locator('.node-dot').hover()
+  await expect(node('genus')).toHaveCSS('opacity', '1')
+  await expect(node('species')).toHaveCSS('opacity', '0.4')
+  await page.mouse.move(10, 110)
+  await expect(node('genus')).toHaveCSS('opacity', '0.6')
+})
+
 test('WebGL 不可用时保留三维投影和节点交互', async ({ page }) => {
   await disableWebGL(page)
   await ready(page)

@@ -12,11 +12,9 @@
   --node-border: #a6a6a6;
   --halo: #ffffff;
   --halo-border: #b8b8b8;
-  --family: #fafafa;
+  --taxon: #ffffff;
   --family-border: #d6d6d6;
-  --subfamily: #e8e8e8;
   --subfamily-border: #bfbfbf;
-  --genus: #c4c4c4;
   --genus-border: #a3a3a3;
   --label: #d6d6d6;
   --major-label: #f1f1f1;
@@ -54,11 +52,9 @@
   --node-border: #626262;
   --halo: #333333;
   --halo-border: #6b6b6b;
-  --family: #111111;
+  --taxon: #000000;
   --family-border: #454545;
-  --subfamily: #292929;
   --subfamily-border: #676767;
-  --genus: #444444;
   --genus-border: #6a6a6a;
   --label: #343434;
   --major-label: #232323;
@@ -163,11 +159,12 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-edge.edge-muted { opacity: .13; }
 .graph-node { cursor: grab; outline: none; transition: opacity 180ms ease; }
 .node-hit { fill: transparent; }
-.node-dot { fill: var(--node); stroke: var(--node-border); stroke-width: 2; }
+.node-dot { fill: var(--taxon); stroke: var(--node-border); stroke-width: 2; }
+.node-country .node-dot, .node-continent .node-dot { fill: var(--node); }
 .node-halo { fill: var(--halo); fill-opacity: .045; stroke: var(--halo-border); stroke-opacity: .22; stroke-width: 1; }
-.node-family .node-dot { fill: var(--family); stroke: var(--family-border); stroke-width: 3; }
-.node-subfamily .node-dot { fill: var(--subfamily); stroke: var(--subfamily-border); stroke-width: 4; }
-.node-genus .node-dot { fill: var(--genus); stroke: var(--genus-border); stroke-width: 2; }
+.node-family .node-dot { stroke: var(--family-border); stroke-width: 3; }
+.node-subfamily .node-dot { stroke: var(--subfamily-border); stroke-width: 4; }
+.node-genus .node-dot { stroke: var(--genus-border); stroke-width: 2; }
 .node-label { fill: var(--label); font-size: 12px; font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: var(--background); stroke-width: 9px; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
 .major-label { fill: var(--major-label); font-size: 15px; font-weight: 600; letter-spacing: 1px; }
 .node-family .node-label { font-size: 16px; font-weight: 600; }

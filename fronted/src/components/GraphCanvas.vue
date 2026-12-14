@@ -470,7 +470,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           </g>
         </g>
         <g
-          v-for="{ node, x, y, scale, opacity, blur, depth } in scene.points"
+          v-for="{ node, x, y, scale, nodeOpacity, blur, depth } in scene.points"
           :key="node.id"
           class="graph-node"
           :class="[
@@ -484,7 +484,7 @@ defineExpose({ focusNode, startSearchPreview, previewNode, endSearchPreview, fit
           ]"
           :transform="`translate(${(x-camera.x)/camera.scale},${(y-camera.y)/camera.scale}) scale(${scale/camera.scale})`"
           :data-depth="depth"
-          :style="renderer ? undefined : { filter: 'blur(' + blur / scale + 'px)', opacity: opacity * (active && !connected.has(node.id) ? .16 : 1) }"
+          :style="renderer ? undefined : { filter: 'blur(' + blur / scale + 'px)', opacity: nodeOpacity }"
           @dblclick.stop="focusNode(node.id)"
           @keydown.f.prevent="focusNode(node.id)"
           role="graphics-symbol"
