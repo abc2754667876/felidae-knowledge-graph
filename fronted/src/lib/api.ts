@@ -165,6 +165,17 @@ export async function api<T>(path: string, signal?: AbortSignal, timeoutMs = 120
   return body.data
 }
 
+export async function loadAllTaxonMembers(taxonId: string, filters: Record<string, string>, signal: AbortSignal) {
+  const members: TaxonMember[] = []
+  const path = `/taxa/${idPath(taxonId)}/species?${new URLSearchParams(filters)}`
+  for (let page = 1; ; page++) {
+    const data = await api<Page<TaxonMember>>(`${path}&page=${page}&pageSize=100`, signal)
+    members.push(...data.items)
+    if (members.length >= data.page.total) return members
+    if (!data.items.length) throw new Error('物种名单不完整')
+  }
+}
+
 export function taxonomyGraph(roots: TaxonomyNode[]): Graph {
   const nodes: GraphNode[] = [],
     edges: GraphEdge[] = []

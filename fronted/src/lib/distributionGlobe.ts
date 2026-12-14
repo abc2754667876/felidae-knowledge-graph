@@ -1,4 +1,4 @@
-import { api, idPath, type Distribution, type TaxonRegion, type TaxonMember, type Region, type Page } from './api'
+import { api, idPath, loadAllTaxonMembers, type Distribution, type TaxonRegion, type Region, type Page } from './api'
 
 export interface CountryFeature {
   type: 'Feature'
@@ -53,12 +53,7 @@ export function joinDistributionCountries(features: CountryFeature[], distributi
 }
 
 export async function loadRegionSpecies(taxonId: string, regionId: string, presence: Distribution['presenceQualifier'], signal: AbortSignal) {
-  const names: string[] = []
-  const path = `/taxa/${idPath(taxonId)}/species?regionId=${idPath(regionId)}&presence=${presence}`
-  for (let page = 1; ; page++) {
-    const data = await api<Page<TaxonMember>>(`${path}&page=${page}&pageSize=100`, signal)
-    if (!data.items.length) throw new Error('地区物种名单不完整')
-    names.push(...data.items.map(item => item.displayName || item.scientificName))
-    if (names.length >= data.page.total) return names.join('、')
-  }
+  const members = await loadAllTaxonMembers(taxonId, { regionId, presence }, signal)
+  if (!members.length) throw new Error('地区物种名单不完整')
+  return members.map(item => item.displayName || item.scientificName).join('、')
 }

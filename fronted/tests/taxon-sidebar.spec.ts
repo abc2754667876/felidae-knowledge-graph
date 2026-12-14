@@ -59,6 +59,70 @@ for (const label of ['猫科，科', '猫亚科，亚科']) {
   })
 }
 
+test('转引状态悬停按完整名录分组，未记录、未评估和数据缺乏各自独立', async ({ page }) => {
+  await setup(page)
+  const items = [
+    { displayName: '猎豹', reportedStatus: { code: 'VU' } },
+    { displayName: '物种甲', reportedStatus: null },
+    { displayName: '物种乙', reportedStatus: { code: 'NE' } },
+    { displayName: '物种丙', reportedStatus: { code: 'DD' } },
+    { displayName: '雪豹', reportedStatus: { code: 'VU' } },
+  ]
+  const data = {
+    counts: { species: items.length, wildSpecies: items.length, domesticSpecies: 0, genera: 2, subfamilies: 2 },
+    reportedStatusCounts: [{ code: 'VU', speciesCount: 2 }, { code: 'DD', speciesCount: 1 }, { code: 'NE', speciesCount: 1 }],
+    missingReportedStatusCount: 1,
+  }
+  await page.route('**/taxa/**/stats', route => route.fulfill({ json: { data } }))
+  const queries: string[] = []
+  await page.route('**/taxa/**/species?**', route => {
+    const url = new URL(route.request().url())
+    const number = Number(url.searchParams.get('page'))
+    queries.push(`${decodeURIComponent(url.pathname)} ${url.searchParams.get('include')} ${number}`)
+    return route.fulfill({ json: { data: pageData(items.slice((number - 1) * 3, number * 3), items.length, number) } })
+  })
+  await select(page, '猫科，科')
+  const stats = page.getByRole('region', { name: '分类统计' })
+  const tooltip = page.getByRole('tooltip')
+  const vu = stats.getByText('VU 易危 · 2 种')
+  await expect(vu).toBeVisible()
+  expect(queries).toEqual([])
+  await vu.hover()
+  await expect(tooltip).toHaveText('VU 易危猎豹、雪豹')
+  await expect(tooltip).toBeInViewport({ ratio: 1 })
+  const box = (await vu.boundingBox())!
+  await page.screenshot({ path: 'test-results/status-tooltip.png', clip: { x: box.x - 60, y: box.y - 120, width: 455, height: 240 } })
+  await stats.getByText('未记录转引状态：1 种').hover()
+  await expect(tooltip).toHaveText('未记录转引状态物种甲')
+  await stats.getByText('NE 未评估 · 1 种').hover()
+  await expect(tooltip).toHaveText('NE 未评估物种乙')
+  await page.mouse.move(0, 0)
+  await expect(tooltip).toHaveCount(0)
+  await stats.getByText('DD 数据缺乏 · 1 种').focus()
+  await expect(tooltip).toHaveText('DD 数据缺乏物种丙')
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toHaveCount(0)
+  await expect(stats).toBeVisible()
+  expect(queries).toEqual([1, 2].map(number => `/api/v1/taxa/${family.id}/species reportedStatus ${number}`))
+})
+
+test('属的转引保护状态复用已加载的完整名录，未记录为零时不显示浮层', async ({ page }) => {
+  const calls = await setup(page)
+  const data = { counts: { species: 1 }, reportedStatusCounts: [{ code: 'VU', speciesCount: 1 }], missingReportedStatusCount: 0 }
+  await page.route('**/taxa/**/stats', route => route.fulfill({ json: { data } }))
+  await page.route('**/taxa/**/species?**', route => {
+    if (!route.request().url().includes('regionsSummary')) return route.fallback()
+    return route.fulfill({ json: { data: pageData([{ ...species, genus, reportedStatus: { code: 'VU' } }]) } })
+  })
+  await select(page, '猎豹属，属')
+  await expect(page.locator('.taxon-member')).toBeVisible()
+  await page.getByText('VU 易危 · 1 种').hover()
+  await expect(page.getByRole('tooltip')).toHaveText('VU 易危猎豹')
+  await page.getByText('未记录转引状态：0 种').hover()
+  await expect(page.getByRole('tooltip')).toHaveCount(0)
+  expect(calls.filter(url => url.pathname.endsWith('/species'))).toHaveLength(0)
+})
+
 test('分布汇总显示去重总数，悬停或聚焦仅查询有记录的物种名单', async ({ page }) => {
   await setup(page)
   const regions = [
