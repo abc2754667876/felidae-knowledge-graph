@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/agent"
 	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/api"
 	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/config"
 	neo4jrepo "github.com/abc2754667876/felidae-knowledge-graph/backend/internal/repository/neo4j"
@@ -30,23 +31,35 @@ func run() error {
 		return fmt.Errorf("configuration: %w", err)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), cfg.ConnectTimeout)
-	client, err := neo4jrepo.Connect(ctx, cfg)
-	cancel()
-	if err != nil {
-		return fmt.Errorf("neo4j connection: %w", err)
-	}
-	defer func() {
-		closeCtx, closeCancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer closeCancel()
-		if err := client.Close(closeCtx); err != nil {
-			log.Printf("close neo4j driver: %v", err)
+	var router http.Handler
+	if cfg.RemoteCatalogURL != "" {
+		remoteCat := agent.NewRemoteCatalog(cfg.RemoteCatalogURL)
+		agentSvc := agent.NewService(cfg, remoteCat, nil)
+		router = api.NewRouterWithAgent(func(context.Context) error { return nil }, cfg.ReadyTimeout, nil, agentSvc)
+		log.Printf("Running in remote catalog mode (%s) without local Neo4j", cfg.RemoteCatalogURL)
+	} else {
+		ctx, cancel := context.WithTimeout(context.Background(), cfg.ConnectTimeout)
+		client, err := neo4jrepo.Connect(ctx, cfg)
+		cancel()
+		if err != nil {
+			return fmt.Errorf("neo4j connection: %w", err)
 		}
-	}()
+		defer func() {
+			closeCtx, closeCancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer closeCancel()
+			if err := client.Close(closeCtx); err != nil {
+				log.Printf("close neo4j driver: %v", err)
+			}
+		}()
+
+		catalog := service.NewCatalog(client)
+		agentSvc := agent.NewService(cfg, catalog, nil)
+		router = api.NewRouterWithAgent(client.Ready, cfg.ReadyTimeout, catalog, agentSvc)
+	}
 
 	server := &http.Server{
 		Addr:              net.JoinHostPort(cfg.ListenHost, cfg.Port),
-		Handler:           api.NewRouter(client.Ready, cfg.ReadyTimeout, service.NewCatalog(client)),
+		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

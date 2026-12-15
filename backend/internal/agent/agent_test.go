@@ -1,0 +1,416 @@
+package agent
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/config"
+	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/model"
+)
+
+func strPtr(s string) *string { return &s }
+func boolPtr(b bool) *bool    { return &b }
+
+type fakeCatalog struct{}
+
+func (f *fakeCatalog) Taxonomy(context.Context) (model.Taxonomy, error) {
+	felidae := &model.TaxonomyNode{
+		Taxon: model.Taxon{ID: "taxon:family:felidae", Rank: "family", ScientificName: "Felidae", NameZh: strPtr("猫科"), DisplayName: "猫科"},
+		Children: []*model.TaxonomyNode{
+			{
+				Taxon: model.Taxon{ID: "taxon:subfamily:pantherinae", Rank: "subfamily", ScientificName: "Pantherinae", NameZh: strPtr("豹亚科"), DisplayName: "豹亚科"},
+				Children: []*model.TaxonomyNode{
+					{
+						Taxon: model.Taxon{ID: "taxon:genus:panthera", Rank: "genus", ScientificName: "Panthera", NameZh: strPtr("豹属"), DisplayName: "豹属"},
+						Children: []*model.TaxonomyNode{
+							{Taxon: model.Taxon{ID: "mdd:1006024", Rank: "species", ScientificName: "Panthera uncia", NameZh: strPtr("雪豹"), DisplayName: "雪豹"}},
+							{Taxon: model.Taxon{ID: "mdd:1006023", Rank: "species", ScientificName: "Panthera tigris", NameZh: strPtr("虎"), DisplayName: "虎"}},
+						},
+					},
+				},
+			},
+			{
+				Taxon: model.Taxon{ID: "taxon:subfamily:felinae", Rank: "subfamily", ScientificName: "Felinae", NameZh: strPtr("猫亚科"), DisplayName: "猫亚科"},
+				Children: []*model.TaxonomyNode{
+					{
+						Taxon: model.Taxon{ID: "taxon:genus:felis", Rank: "genus", ScientificName: "Felis", NameZh: strPtr("猫属"), DisplayName: "猫属"},
+						Children: []*model.TaxonomyNode{
+							{Taxon: model.Taxon{ID: "mdd:1006000", Rank: "species", ScientificName: "Felis catus", NameZh: strPtr("家猫"), DisplayName: "家猫"}},
+						},
+					},
+				},
+			},
+		},
+	}
+	return model.Taxonomy{TaxonomyVersion: model.TaxonomyVersion, Items: []*model.TaxonomyNode{felidae}}, nil
+}
+
+func (f *fakeCatalog) ListSpecies(_ context.Context, filter model.SpeciesFilter) (model.SpeciesList, error) {
+	all := []model.Species{
+		{Taxon: model.Taxon{ID: "mdd:1006024", Rank: "species", ScientificName: "Panthera uncia", NameZh: strPtr("雪豹"), DisplayName: "雪豹"}, IsDomestic: boolPtr(false)},
+		{Taxon: model.Taxon{ID: "mdd:1006023", Rank: "species", ScientificName: "Panthera tigris", NameZh: strPtr("虎"), DisplayName: "虎"}, IsDomestic: boolPtr(false)},
+		{Taxon: model.Taxon{ID: "mdd:1006000", Rank: "species", ScientificName: "Felis catus", NameZh: strPtr("家猫"), DisplayName: "家猫"}, IsDomestic: boolPtr(true)},
+	}
+	var out []model.Species
+	q := strings.ToLower(filter.Q)
+	for _, sp := range all {
+		if q == "" || strings.Contains(strings.ToLower(sp.DisplayName), q) || strings.Contains(strings.ToLower(sp.ScientificName), q) {
+			out = append(out, sp)
+		}
+	}
+	return model.SpeciesList{Items: out, Page: model.Page{Number: 1, Size: 50, Total: int64(len(out))}}, nil
+}
+
+func (f *fakeCatalog) Species(_ context.Context, id string) (model.SpeciesDetail, error) {
+	switch id {
+	case "mdd:1006024":
+		return model.SpeciesDetail{
+			Species:         model.Species{Taxon: model.Taxon{ID: id, Rank: "species", ScientificName: "Panthera uncia", NameZh: strPtr("雪豹"), DisplayName: "雪豹"}, IsDomestic: boolPtr(false)},
+			TaxonomyVersion: model.TaxonomyVersion,
+			TaxonomyPath: []model.Taxon{
+				{ID: "taxon:family:felidae", Rank: "family", ScientificName: "Felidae", DisplayName: "猫科"},
+				{ID: "taxon:subfamily:pantherinae", Rank: "subfamily", ScientificName: "Pantherinae", DisplayName: "豹亚科"},
+				{ID: "taxon:genus:panthera", Rank: "genus", ScientificName: "Panthera", DisplayName: "豹属"},
+			},
+		}, nil
+	case "mdd:1006023":
+		return model.SpeciesDetail{
+			Species:         model.Species{Taxon: model.Taxon{ID: id, Rank: "species", ScientificName: "Panthera tigris", NameZh: strPtr("虎"), DisplayName: "虎"}, IsDomestic: boolPtr(false)},
+			TaxonomyVersion: model.TaxonomyVersion,
+			TaxonomyPath: []model.Taxon{
+				{ID: "taxon:family:felidae", Rank: "family", ScientificName: "Felidae", DisplayName: "猫科"},
+				{ID: "taxon:subfamily:pantherinae", Rank: "subfamily", ScientificName: "Pantherinae", DisplayName: "豹亚科"},
+				{ID: "taxon:genus:panthera", Rank: "genus", ScientificName: "Panthera", DisplayName: "豹属"},
+			},
+		}, nil
+	default:
+		return model.SpeciesDetail{}, errors.New("not found")
+	}
+}
+
+func (f *fakeCatalog) Taxon(context.Context, string) (model.TaxonDetail, error) {
+	return model.TaxonDetail{}, nil
+}
+func (f *fakeCatalog) TaxonStats(context.Context, string, model.SidebarFilter) (model.TaxonStatistics, error) {
+	return model.TaxonStatistics{}, nil
+}
+func (f *fakeCatalog) TaxonSpecies(context.Context, string, model.SidebarFilter) (model.TaxonMemberList, error) {
+	return model.TaxonMemberList{}, nil
+}
+func (f *fakeCatalog) TaxonRegions(context.Context, string, model.SidebarFilter) (model.TaxonRegionList, error) {
+	return model.TaxonRegionList{}, nil
+}
+func (f *fakeCatalog) ListRegions(context.Context, model.RegionFilter) (model.RegionList, error) {
+	return model.RegionList{Items: []model.Region{
+		{ID: "region:country:CN", Kind: "country", DisplayName: "中国", NameZh: strPtr("中国"), NameEn: strPtr("China"), ISO2: strPtr("CN")},
+		{ID: "region:country:IN", Kind: "country", DisplayName: "印度", NameZh: strPtr("印度"), NameEn: strPtr("India"), ISO2: strPtr("IN")},
+	}}, nil
+}
+func (f *fakeCatalog) Region(_ context.Context, id string) (model.Region, error) {
+	switch id {
+	case "region:country:CN":
+		return model.Region{ID: id, Kind: "country", DisplayName: "中国", ISO2: strPtr("CN")}, nil
+	case "region:country:IN":
+		return model.Region{ID: id, Kind: "country", DisplayName: "印度", ISO2: strPtr("IN")}, nil
+	default:
+		return model.Region{}, errors.New("not found")
+	}
+}
+func (f *fakeCatalog) RegionSpecies(_ context.Context, id string, filter model.SpeciesFilter) (model.SpeciesList, error) {
+	snowLeopard := model.Species{Taxon: model.Taxon{ID: "mdd:1006024", Rank: "species", ScientificName: "Panthera uncia", NameZh: strPtr("雪豹"), DisplayName: "雪豹"}}
+	tiger := model.Species{Taxon: model.Taxon{ID: "mdd:1006023", Rank: "species", ScientificName: "Panthera tigris", NameZh: strPtr("虎"), DisplayName: "虎"}}
+	domestic := model.Species{Taxon: model.Taxon{ID: "mdd:1006000", Rank: "species", ScientificName: "Felis catus", NameZh: strPtr("家猫"), DisplayName: "家猫"}}
+	if filter.Presence == "uncertain" {
+		if id == "region:country:IN" {
+			return model.SpeciesList{Items: []model.Species{snowLeopard}}, nil
+		}
+		return model.SpeciesList{}, nil
+	}
+	if id == "region:country:CN" {
+		return model.SpeciesList{Items: []model.Species{snowLeopard, tiger, domestic}}, nil
+	}
+	if id == "region:country:IN" {
+		return model.SpeciesList{Items: []model.Species{tiger}}, nil
+	}
+	return model.SpeciesList{}, nil
+}
+func (f *fakeCatalog) SpeciesRegions(_ context.Context, id string, _ model.RegionFilter) (model.DistributionList, error) {
+	cn := model.Region{ID: "region:country:CN", Kind: "country", DisplayName: "中国"}
+	in := model.Region{ID: "region:country:IN", Kind: "country", DisplayName: "印度"}
+	if id == "mdd:1006024" {
+		return model.DistributionList{Items: []model.Distribution{
+			{Region: cn, PresenceQualifier: "reported"},
+			{Region: in, PresenceQualifier: "uncertain"},
+		}}, nil
+	}
+	return model.DistributionList{Items: []model.Distribution{
+		{Region: cn, PresenceQualifier: "reported"},
+		{Region: in, PresenceQualifier: "reported"},
+	}}, nil
+}
+func (f *fakeCatalog) ReportedStatus(_ context.Context, id string) (model.SpeciesReportedStatus, error) {
+	code := "VU"
+	if id == "mdd:1006023" {
+		code = "EN"
+	}
+	return model.SpeciesReportedStatus{
+		SpeciesID:      id,
+		ReportedStatus: &model.ReportedStatus{Code: &code},
+	}, nil
+}
+func (f *fakeCatalog) SpeciesEvidence(context.Context, string, model.EvidenceFilter) (model.EvidenceList, error) {
+	return model.EvidenceList{}, nil
+}
+func (f *fakeCatalog) Stats(context.Context) (model.Statistics, error) {
+	return model.Statistics{
+		TaxonomyVersion: model.TaxonomyVersion,
+		Counts:          model.StatisticsCounts{Species: 46, Genera: 14, Subfamilies: 2, Families: 1},
+	}, nil
+}
+
+type mockLLM struct {
+	turns []func(LLMRequest, func(string) error) (LLMResponse, error)
+	step  int
+}
+
+func (m *mockLLM) ChatStream(_ context.Context, req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+	if m.step >= len(m.turns) {
+		return LLMResponse{}, errors.New("unexpected llm turn")
+	}
+	fn := m.turns[m.step]
+	m.step++
+	return fn(req, onDelta)
+}
+
+func TestServiceChatToolLoopAndActions(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(req LLMRequest, _ func(string) error) (LLMResponse, error) {
+				if !strings.Contains(req.Messages[0].Content, "mdd:1006024 | 雪豹") {
+					t.Fatalf("expected taxonomy roster in system prompt, got: %s", req.Messages[0].Content)
+				}
+				return LLMResponse{
+					ToolCalls: []LLMToolCall{
+						{
+							ID:       "tc_1",
+							Type:     "function",
+							Function: LLMToolCallFunction{Name: "find_taxonomy_relation", Arguments: `{"entityIdA":"mdd:1006024","entityIdB":"mdd:1006000"}`},
+						},
+						{
+							ID:       "tc_2",
+							Type:     "function",
+							Function: LLMToolCallFunction{Name: "control_canvas", Arguments: `{"action":"highlight_nodes","nodeIds":["mdd:1006024","mdd:1006000"],"focusNodeId":"taxon:family:felidae"}`},
+						},
+					},
+				}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				// Confirm tool output included LCA.
+				lastTool := req.Messages[len(req.Messages)-2].Content
+				if !strings.Contains(lastTool, "taxon:family:felidae") {
+					t.Fatalf("expected LCA felidae in tool output, got %s", lastTool)
+				}
+				_ = onDelta("雪豹和家猫")
+				_ = onDelta("同属猫科。")
+				return LLMResponse{Content: "雪豹和家猫同属猫科。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	if !svc.Enabled() {
+		t.Fatal("expected service with mock LLM to be enabled")
+	}
+
+	var events []StreamEvent
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "雪豹和家猫是什么关系？"}},
+	}, func(ev StreamEvent) error {
+		events = append(events, ev)
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+
+	var sawAction, sawDone bool
+	var text strings.Builder
+	for _, ev := range events {
+		switch ev.Event {
+		case "delta":
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		case "action":
+			sawAction = true
+			act := ev.Data.(UIAction)
+			if act.Type != "highlight_nodes" || len(act.NodeIDs) != 2 {
+				t.Fatalf("unexpected UIAction: %+v", act)
+			}
+		case "done":
+			sawDone = true
+			done := ev.Data.(donePayload)
+			if len(done.Entities) < 3 {
+				t.Fatalf("expected collected entities, got %+v", done.Entities)
+			}
+		}
+	}
+	if !sawAction || !sawDone || text.String() != "雪豹和家猫同属猫科。" {
+		t.Fatalf("unexpected stream summary: action=%v done=%v text=%q", sawAction, sawDone, text.String())
+	}
+}
+
+func TestIntersectRegionsAndCompareSpecies(t *testing.T) {
+	svc := NewService(config.Config{}, &fakeCatalog{}, &mockLLM{})
+	tracker := newTurnTracker(nil)
+
+	rawIntersect := svc.executeTool(context.Background(), tracker, "intersect_regions", `{"regionIds":["region:country:CN","region:country:IN"],"presence":"all"}`)
+	var inter struct {
+		SharedCount   int `json:"sharedCount"`
+		SharedSpecies []struct {
+			Species            model.Species     `json:"species"`
+			PresenceByRegionID map[string]string `json:"presenceByRegionId"`
+		} `json:"sharedSpecies"`
+	}
+	if err := json.Unmarshal([]byte(rawIntersect), &inter); err != nil {
+		t.Fatal(err)
+	}
+	if inter.SharedCount != 2 {
+		t.Fatalf("expected 2 shared species (tiger + snow leopard), got %d (%s)", inter.SharedCount, rawIntersect)
+	}
+
+	rawCompare := svc.executeTool(context.Background(), tracker, "compare_species", `{"speciesIds":["mdd:1006024","mdd:1006023"]}`)
+	if !strings.Contains(rawCompare, `"sharedReportedRegions"`) || !strings.Contains(rawCompare, `"CN"`) && !strings.Contains(rawCompare, `"中国"`) {
+		t.Fatalf("expected shared reported region China, got %s", rawCompare)
+	}
+}
+
+func TestRateLimiterAndDisabledState(t *testing.T) {
+	disabled := NewService(config.Config{}, &fakeCatalog{}, nil)
+	if disabled.Enabled() {
+		t.Fatal("expected empty LLMAPIKey to disable service")
+	}
+	if err := disabled.Chat(context.Background(), ChatRequest{Messages: []ChatMessage{{Role: "user", Content: "hi"}}}, func(StreamEvent) error { return nil }); !errors.Is(err, ErrDisabled) {
+		t.Fatalf("expected ErrDisabled, got %v", err)
+	}
+
+	now := time.Unix(1000, 0)
+	rl := NewRateLimiter(2, time.Minute)
+	rl.now = func() time.Time { return now }
+	if !rl.Allow("1.2.3.4") || !rl.Allow("1.2.3.4") {
+		t.Fatal("expected first two requests to pass")
+	}
+	if rl.Allow("1.2.3.4") {
+		t.Fatal("expected third request within window to be blocked")
+	}
+	now = now.Add(61 * time.Second)
+	if !rl.Allow("1.2.3.4") {
+		t.Fatal("expected request after window expiry to pass")
+	}
+}
+
+func TestOpenAIClientHandlesArrayDeltaChunk(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream; charset=utf-8")
+		_, _ = w.Write([]byte(strings.Join([]string{
+			`data: {"choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}`,
+			``,
+			`data: {"choices":[{"index":0,"delta":{"content":"你好"},"finish_reason":null}]}`,
+			``,
+			`data: {"choices":[{"index":0,"delta":[],"finish_reason":"stop"}]}`,
+			``,
+			`data: [DONE]`,
+			``,
+		}, "\n")))
+	}))
+	defer srv.Close()
+
+	client := newOpenAIClient(srv.URL, "local-steering", "free-ai", 5*time.Second)
+	var streamed strings.Builder
+	resp, err := client.ChatStream(context.Background(), LLMRequest{
+		Messages: []LLMMessage{{Role: "user", Content: "hi"}},
+	}, func(delta string) error {
+		streamed.WriteString(delta)
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("ChatStream failed: %v", err)
+	}
+	if streamed.String() != "你好" || resp.Content != "你好" {
+		t.Fatalf("unexpected streamed/content: %q / %q", streamed.String(), resp.Content)
+	}
+}
+
+func TestEmptyAfterToolCallFallback(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+				return LLMResponse{
+					ToolCalls: []LLMToolCall{{
+						ID:       "tc_cmp",
+						Type:     "function",
+						Function: LLMToolCallFunction{Name: "compare_species", Arguments: `{"speciesIds":["mdd:1006024","mdd:1006023"]}`},
+					}},
+				}, nil
+			},
+			func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+				// Simulate a provider returning empty content on role:"tool" turn.
+				return LLMResponse{}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				for _, m := range req.Messages {
+					if m.Role == "tool" {
+						t.Fatalf("fallback request should not contain role:tool messages")
+					}
+				}
+				_ = onDelta("雪豹与虎均为豹属物种。")
+				return LLMResponse{Content: "雪豹与虎均为豹属物种。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	var text strings.Builder
+	var sawDone bool
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "对比雪豹和虎"}},
+	}, func(ev StreamEvent) error {
+		if ev.Event == "delta" {
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		}
+		if ev.Event == "done" {
+			sawDone = true
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	if !sawDone || text.String() != "雪豹与虎均为豹属物种。" {
+		t.Fatalf("unexpected fallback result: done=%v text=%q", sawDone, text.String())
+	}
+}
+
+func TestValidateRequestAssistantAndUserLimits(t *testing.T) {
+	longAssistant := strings.Repeat("猫", 3000)
+	if err := ValidateRequest(ChatRequest{
+		Messages: []ChatMessage{
+			{Role: "user", Content: "对比物种"},
+			{Role: "assistant", Content: longAssistant},
+			{Role: "user", Content: "继续"},
+		},
+	}); err != nil {
+		t.Fatalf("expected 3000-rune assistant history to be accepted, got %v", err)
+	}
+
+	longUser := strings.Repeat("豹", 2001)
+	if err := ValidateRequest(ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: longUser}},
+	}); !errors.Is(err, ErrInvalidRequest) {
+		t.Fatalf("expected >2000-rune user message to be rejected, got %v", err)
+	}
+}

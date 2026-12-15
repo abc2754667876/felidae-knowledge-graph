@@ -507,3 +507,24 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .mode-feedback { left: 16px; }
   .mode-context { left: calc(50% + 28px); bottom: 16px; max-width: calc(100% - 104px); }
 }
+
+.agent-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 12;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--controls-background);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: var(--controls-shadow);
+}
+@media (max-width: 600px) {
+  .agent-fab {
+    right: 16px;
+    bottom: 16px;
+  }
+}

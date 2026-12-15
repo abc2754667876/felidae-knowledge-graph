@@ -49,6 +49,8 @@ const pointerHoveredId = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
 const picked = computed(() => new Set(props.pickedIds))
+const highlighted = ref<string[]>([])
+const highlightedSet = computed(() => new Set(highlighted.value))
 const previewed = ref<string>()
 let restoreSearchView: (() => void) | undefined
 const pointerActive = ref(false)
@@ -104,7 +106,7 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 })
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
-const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value)
+const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? highlighted.value[0])
 const labelMode = ref<'progressive' | 'all'>('all')
 function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
@@ -122,6 +124,9 @@ const connected = computed(() => {
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
   if (singleSelection.value && props.viewKey === 'taxonomy') return new Set([singleSelection.value])
+  if (highlightedSet.value.size && !previewed.value && !hovered.value && !selected.value) {
+    return new Set([...picked.value, ...highlightedSet.value])
+  }
   const set = new Set(picked.value)
   if (!active.value) return set
   set.add(active.value)
@@ -447,6 +452,7 @@ function togglePick(id: string) {
 function toggleNodeSelection(id?: string) {
   if (props.exploring) return
   if (picked.value.size) emit('pick')
+  highlighted.value = []
   selected.value = id === selected.value ? undefined : id
   if (id === 'mdd:1006024') void playSnowLeopardSound()
 }
@@ -538,11 +544,19 @@ onBeforeUnmount(() => {
 function focusSurface() {
   surface.value?.focus({ preventScroll: true })
 }
+function highlightNodes(ids?: string[], focusId?: string) {
+  highlighted.value = ids?.length ? [...new Set(ids)] : []
+  if (focusId) {
+    const node = nodes.value.find(n => n.id === focusId)
+    if (node) rig.locate(node, [])
+  }
+}
 function clearSelection() {
+  highlighted.value = []
   selected.value = undefined
   focusSurface()
 }
-defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
@@ -604,7 +618,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           :class="[
             `node-${node.type.toLowerCase()}`,
             {
-              'node-active': active === node.id,
+              'node-active': active === node.id || (!singleSelection && !previewed && !hovered && !selected && highlightedSet.has(node.id)),
               'node-picked': picked.has(node.id),
               'node-connected': active && connected.has(node.id),
               'is-center': graph.centerId === node.id,

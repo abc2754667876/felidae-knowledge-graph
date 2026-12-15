@@ -8,12 +8,21 @@ import (
 )
 
 func NewRouter(checkReady func(context.Context) error, readyTimeout time.Duration, catalogs ...Catalog) http.Handler {
+	var catalog Catalog
+	if len(catalogs) > 0 {
+		catalog = catalogs[0]
+	}
+	return NewRouterWithAgent(checkReady, readyTimeout, catalog, nil)
+}
+
+func NewRouterWithAgent(checkReady func(context.Context) error, readyTimeout time.Duration, catalog Catalog, agentSvc AgentService) http.Handler {
 	mux := http.NewServeMux()
 	registerAudio(mux)
 	registerImages(mux)
 	registerEarthImages(mux)
-	if len(catalogs) > 0 {
-		registerCatalog(mux, catalogs[0])
+	registerAgent(mux, agentSvc)
+	if catalog != nil {
+		registerCatalog(mux, catalog)
 	}
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, _ *http.Request) {
 		WriteJSON(w, http.StatusOK, map[string]string{
