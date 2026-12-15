@@ -10,7 +10,9 @@ import { searchPages } from '../lib/search'
 const props = defineProps<{ view: GraphView; subjects: GraphNode[] }>()
 const emit = defineEmits<{ select: [subject?: string | Region] }>()
 const mask = (icon: string) => ({ '--control-icon': `url(${JSON.stringify(icon)})` })
-const speciesName = computed(() => props.subjects.find(node => node.id === props.view.speciesId)?.label ?? '全部')
+const speciesName = computed(() => props.subjects.find(node => node.id === props.view.speciesId)?.label)
+// Each filtered graph contains the selected node and one node per distinct match.
+const matchCount = computed(() => props.view.graph.nodes.length - 1)
 
 const controller = new AbortController()
 const countries = ref<Region[]>([])
@@ -42,7 +44,7 @@ function choose(event: Event, kind: 'species' | 'country') {
     if (country) emit('select', country)
   } else {
     select.value = props.view.speciesId ?? ''
-    emit('select', id || undefined)
+    emit('select', id)
   }
 }
 </script>
@@ -52,21 +54,23 @@ function choose(event: Event, kind: 'species' | 'country') {
     <div class="mode-glass picker species-picker" :class="{ current: !view.country }">
       <span class="graph-control-icon" aria-hidden="true" :style="mask(cat)" />
       <span class="picker-label" aria-hidden="true">
-        选择物种
-        <span class="value">{{ speciesName }}</span>
+        <span v-if="view.speciesId" class="filter-summary species-filter">
+          <span>{{ speciesName }}</span> · {{ matchCount }} 个地区
+        </span>
+        <span v-else>选择物种</span>
         <span class="graph-control-icon arrow" :style="mask(chevron)" />
       </span>
       <select aria-label="选择物种" :value="view.speciesId ?? ''" @change="choose($event, 'species')">
-        <option value="">全部</option>
         <option v-for="node in subjects" :key="node.id" :value="node.id">{{ node.label }}</option>
       </select>
+      <button v-if="view.speciesId" type="button" class="clear" aria-label="清除物种筛选" @click="emit('select')">×</button>
     </div>
     <div class="mode-glass picker region-picker" :class="{ current: view.country }">
       <span class="graph-control-icon" aria-hidden="true" :style="mask(globe)" />
       <span class="picker-label" aria-hidden="true">
         <span v-if="failed">加载失败，重试</span>
-        <span v-else-if="view.country" class="country-filter">
-          <span>{{ view.country.displayName }}</span> · {{ view.graph.nodes.length - 1 }} 种
+        <span v-else-if="view.country" class="filter-summary country-filter">
+          <span>{{ view.country.displayName }}</span> · {{ matchCount }} 种
         </span>
         <span v-else-if="loading">加载地区中…</span>
         <span v-else>{{ countries.length ? '选择地区' : '暂无地区' }}</span>
@@ -95,9 +99,8 @@ function choose(event: Event, kind: 'species' | 'country') {
   display: flex; align-items: center; gap: 8px; min-width: 0; opacity: 0;
   transition: opacity 120ms ease;
 }
-.country-filter { display: flex; min-width: 0; gap: 4px; }
-.value, .country-filter span { overflow: hidden; text-overflow: ellipsis; }
-.value { background: var(--control-hover); border-radius: 999px; padding: 3px 9px; }
+.filter-summary { display: flex; min-width: 0; gap: 4px; }
+.filter-summary span { overflow: hidden; text-overflow: ellipsis; }
 .arrow { width: 10px; height: 10px; }
 .picker select, .retry { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .picker:has(:focus-visible) { outline: 2px solid var(--foreground); outline-offset: 3px; }
@@ -115,9 +118,10 @@ function choose(event: Event, kind: 'species' | 'country') {
 }
 .mode-note { bottom: calc(100% + 8px); justify-content: center; }
 @media (max-width: 370px) {
+  .geography-filters { max-width: calc(100% - 92px); }
   .picker, .picker-label { gap: 5px; font-size: 13px; }
-  .value { padding-inline: 5px; }
-  .region-picker:has(.clear) .arrow { display: none; }
+  .filter-summary { gap: 2px; }
+  .picker:has(.clear) .arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .picker, .picker-label { transition: none; }
