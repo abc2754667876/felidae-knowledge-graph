@@ -825,6 +825,27 @@ test('透视推进产生不同的尺寸变化，旋转后可复位，双击定�
   expect(box!.y + box!.height / 2).toBeCloseTo(412, 1)
 })
 
+test('WebGL 在切换主题时正确读取生产构建压缩的三位色值', async ({ page }) => {
+  await ready(page)
+  await expect(page.locator('.graph-svg')).toHaveClass(/accelerated/)
+  await page.addStyleTag({ content: `
+    .graph-page[data-theme="dark"] .graph-webgl { --halo: #fff; --halo-border: #b8b8b8; }
+    .graph-page[data-theme="light"] .graph-webgl { --halo: #333; --halo-border: #123; }
+  ` })
+  const palette = () => page.locator('canvas.graph-webgl').evaluate((canvas: HTMLCanvasElement) => {
+    const gl = canvas.getContext('webgl2')!
+    const program = gl.getParameter(gl.CURRENT_PROGRAM)
+    return ['halo', 'ring'].map(name => {
+      const rgb: Float32Array = gl.getUniform(program, gl.getUniformLocation(program, name)!)
+      return Array.from(rgb, value => Math.round(value * 255))
+    })
+  })
+  await page.locator('.theme-toggle').click()
+  expect(await palette()).toEqual([[51, 51, 51], [17, 34, 51]])
+  await page.locator('.theme-toggle').click()
+  expect(await palette()).toEqual([[255, 255, 255], [184, 184, 184]])
+})
+
 async function disableWebGL(page: Page) {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext

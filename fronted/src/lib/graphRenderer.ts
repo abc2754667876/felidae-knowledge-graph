@@ -1,3 +1,4 @@
+import { Color, ColorManagement } from 'three'
 import type { Projection } from './graphCamera'
 import type { PositionedLink } from './graphLayout'
 
@@ -145,8 +146,10 @@ export function createRenderer(canvas: HTMLCanvasElement) {
     const style = getComputedStyle(canvas)
     colors.clear()
     function color(name: string) {
-      const hex = style.getPropertyValue('--' + name).trim().slice(1)
-      return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      const css = style.getPropertyValue('--' + name).trim()
+      // Parse minified #rgb as well as #rrggbb. Our shader writes CSS channel
+      // values directly, so bypass Three's usual sRGB-to-linear conversion.
+      return new Color().setStyle(css, ColorManagement.workingColorSpace).toArray()
     }
     for (const name of ['taxon', 'node', 'edge', 'edge-active', 'active-node',
       'family-border', 'subfamily-border', 'genus-border', 'node-border', 'connected-border', 'active-border'])
