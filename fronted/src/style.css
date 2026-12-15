@@ -26,6 +26,7 @@
   --active-label: #ffffff;
   --leader: #5d5d5d;
   --controls-background: rgb(40 40 43 / .7);
+  --controls-shadow: 0 6px 24px rgb(0 0 0 / .2);
   --control-hover: rgb(255 255 255 / .1);
   --control-active: rgb(255 255 255 / .18);
   --tooltip-border: rgb(255 255 255 / .12);
@@ -213,7 +214,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   background: var(--controls-background);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   backdrop-filter: blur(22px) saturate(135%);
-  box-shadow: 0 6px 24px rgb(0 0 0 / .2);
+  box-shadow: var(--controls-shadow);
   cursor: default;
   touch-action: manipulation;
 }

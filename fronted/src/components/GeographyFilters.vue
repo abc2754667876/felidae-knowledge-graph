@@ -88,11 +88,17 @@ function choose(event: Event, kind: 'species' | 'country') {
 
 <style scoped>
 .geography-filters {
-  display: flex; flex-direction: row; gap: 8px; width: 268px;
+  display: flex; flex-direction: row; gap: 8px; width: 184px;
+  transition: width 320ms cubic-bezier(.22,.8,.25,1);
 }
+.geography-filters:has(.clear) { width: 268px; }
+/* Keep the opposite picker under the pointer as the selected summary collapses. */
+.geography-filters:has(.species-filter) { justify-content: flex-end; }
+.picker:not(:has(.clear)) { max-width: 132px; }
 .picker {
   position: relative; flex: 0 0 44px; min-width: 0; height: 44px; overflow: hidden; white-space: nowrap;
   justify-content: safe center; border-radius: 999px; padding: 0 13px; font-size: 14px;
+  box-shadow: var(--controls-shadow);
   transition: flex-grow 320ms cubic-bezier(.22,.8,.25,1);
 }
 .picker-label {
@@ -124,6 +130,6 @@ function choose(event: Event, kind: 'species' | 'country') {
   .picker:has(.clear) .arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .picker, .picker-label { transition: none; }
+  .geography-filters, .picker, .picker-label { transition: none; }
 }
 </style>
