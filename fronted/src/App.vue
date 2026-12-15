@@ -4,6 +4,7 @@ import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import { openGlobeKey, type GlobeSubject } from './lib/distributionGlobe'
+import GeographyFilters from './components/GeographyFilters.vue'
 import GraphModeMenu from './components/GraphModeMenu.vue'
 import LoadingSpinner from './components/LoadingSpinner.vue'
 import { countryView, loadGraphView, modeLabels, type GraphMode, type GraphView } from './lib/graphModes'
@@ -14,7 +15,7 @@ import RelationshipExplorer from './components/RelationshipExplorer.vue'
 import { classificationPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
-import { isRegion, loadRegionEdges, type RegionSpeciesGroup, type SearchItem } from './lib/search'
+import { isRegion, loadRegionEdges, loadRegionSpeciesGroups, type RegionSpeciesGroup, type SearchItem } from './lib/search'
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
 import SpeciesSidebar from './components/SpeciesSidebar.vue'
@@ -38,7 +39,7 @@ const dimension = computed(() => view.value?.mode ?? 'taxonomy')
 const base = computed(() => view.value?.graph ?? taxonomy.value)
 const subjects = computed(() => taxonomy.value.nodes.filter(n => n.type === 'Species'))
 const pending = ref<GraphMode>()
-const failed = ref<{ mode: GraphMode; speciesId?: string }>()
+const failed = ref<{ mode: GraphMode; subject?: string | Region }>()
 let viewRequest: AbortController | undefined
 
 function cancelSwitch() {
@@ -53,13 +54,16 @@ function applyView(result: GraphView) {
   view.value = result.mode === 'taxonomy' ? undefined : result
   void graphCanvas.value?.playModeToggleSound()
 }
-async function switchGraph(next: GraphMode, speciesId?: string) {
+async function switchGraph(next: GraphMode, subject?: string | Region) {
   cancelSwitch()
-  if (!view.value?.country && next === dimension.value && speciesId === view.value?.speciesId) return
+  const subjectId = typeof subject === 'object' ? subject.id : subject
+  if (next === dimension.value && subjectId === (view.value?.country?.id ?? view.value?.speciesId)) return
   const request = viewRequest = new AbortController()
   pending.value = next
   try {
-    const result = await loadGraphView(next, taxonomy.value, request.signal, speciesId)
+    const result = typeof subject === 'object'
+      ? countryView(subject, await loadRegionSpeciesGroups(subject.id, request.signal))
+      : await loadGraphView(next, taxonomy.value, request.signal, subject)
     if (request.signal.aborted) return
     if (exploring.value) {
       closeExplorer()
@@ -68,7 +72,7 @@ async function switchGraph(next: GraphMode, speciesId?: string) {
     }
     applyView(result)
   } catch {
-    if (!request.signal.aborted) failed.value = { mode: next, speciesId }
+    if (!request.signal.aborted) failed.value = { mode: next, subject }
   } finally {
     if (!request.signal.aborted) pending.value = undefined
   }
@@ -351,19 +355,16 @@ onBeforeUnmount(() => {
     </div>
     <div v-else-if="failed" class="mode-feedback mode-glass">
       <span role="alert">{{ modeLabels[failed.mode] }}加载失败</span>
-      <button type="button" @click="switchGraph(failed.mode, failed.speciesId)">重试</button>
+      <button type="button" @click="switchGraph(failed.mode, failed.subject)">重试</button>
       <button type="button" aria-label="关闭提示" @click="failed = undefined">×</button>
     </div>
-    <div v-if="view && !exploring && !pickedIds.length && (view.note || dimension === 'geography' || dimension === 'evidence')"
-      class="mode-context mode-glass" :class="{ 'mode-capsule': dimension === 'geography' }">
-      <div v-if="view.country" class="country-filter">
-        <span>{{ view.country.displayName }} · {{ view.graph.nodes.length - 1 }} 种</span>
-        <button type="button" aria-label="清除地区筛选" @click="switchGraph('geography')">×</button>
-      </div>
-      <label v-else-if="dimension === 'geography' || dimension === 'evidence'">
-        {{ dimension === 'geography' ? '选择物种' : '证据物种' }}
+    <GeographyFilters v-if="view?.mode === 'geography'" v-show="!exploring && !pickedIds.length"
+      :view="view" :subjects="subjects" @select="switchGraph('geography', $event)" />
+    <div v-else-if="view && !exploring && !pickedIds.length && (view.note || dimension === 'evidence')"
+      class="mode-context mode-glass">
+      <label v-if="dimension === 'evidence'">
+        证据物种
         <select :value="view.speciesId ?? ''" @change="changeSubject">
-          <option v-if="dimension === 'geography'" value="">全部</option>
           <option v-for="node in subjects" :key="node.id" :value="node.id">{{ node.label }}</option>
         </select>
       </label>

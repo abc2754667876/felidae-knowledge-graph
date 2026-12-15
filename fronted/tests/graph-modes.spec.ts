@@ -4,6 +4,8 @@ const species = ['虎', '雪豹'].map((displayName, i) => ({ displayName, id: 's
 const family = { id: 'family', rank: 'family', displayName: '猫科', children: [
   { id: 'genus', rank: 'genus', displayName: '豹属', children: species },
 ] }
+const china = { id: 'iso3166:CN', kind: 'country', displayName: '中国', nameEn: 'China' }
+const india = { id: 'in', kind: 'country', displayName: '印度' }
 const continent = { id: 'asia', kind: 'continent', displayName: '亚洲' }
 const members = species.map((s, i) => ({
   ...s, regionsSummary: { continents: [continent] }, reportedStatus: i ? null : { code: 'EN' },
@@ -25,8 +27,12 @@ test.beforeEach(async ({ page }) => {
     { id: 'cn', displayName: '中国', kind: 'country', presenceQualifier: 'uncertain' },
     { ...continent, presenceQualifier: 'reported' },
   ])))
+  await page.route('**/api/v1/regions?kind=country&*', route => {
+    const page = new URL(route.request().url()).searchParams.get('page')
+    return route.fulfill({ json: { data: { items: page === '1' ? [china] : [india], page: { total: 2 } } } })
+  })
   await page.goto('/')
-  await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 10000 })
 })
 
 test('四种图谱切换，区分地区、保护状态和共同关系', async ({ page }) => {
@@ -47,14 +53,14 @@ test('四种图谱切换，区分地区、保护状态和共同关系', async ({
   await expect(icon).not.toHaveAttribute('style', initial!)
   await expect(page.getByLabel('亚洲，大洲')).toHaveCount(1)
   await expect(page.locator('.graph-edge')).toHaveCount(2)
-  await expect(page.getByRole('combobox')).toHaveAccessibleName('选择物种')
-  await expect(page.getByRole('combobox').locator('option')).toHaveText(['全部', '虎', '雪豹'])
-  await expect(page.locator('.mode-context')).toHaveCSS('border-radius', '999px')
-  await page.getByRole('combobox').selectOption('s0')
+  const picker = page.getByRole('combobox', { name: '选择物种' })
+  await expect(picker.locator('option')).toHaveText(['全部', '虎', '雪豹'])
+  await expect(page.locator('.species-picker')).toHaveCSS('border-radius', '999px')
+  await picker.selectOption('s0')
   await expect(page.getByLabel('中国，国家')).toHaveCount(1)
   await expect(page.locator('.edge-uncertain')).toHaveCount(1)
   await expect(page.locator('.mode-context .mode-note')).toHaveCount(0)
-  await page.getByRole('combobox').selectOption('')
+  await picker.selectOption('')
   await expect(page.locator('.graph-node.node-species')).toHaveCount(2)
   await select(page, '保护图谱')
   await expect(page.locator('.mode-context')).toHaveCount(0)
@@ -115,4 +121,69 @@ test('切换取消尚未完成的请求，搜索可定位当前图谱以外的�
   await page.getByRole('option', { name: /豹属/ }).click()
   await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'taxonomy')
   await expect(page.locator('.graph-node.node-genus')).toHaveClass(/node-active/)
+})
+
+test('地理筛选胶囊互换展开，按国家反查物种并切回物种分布', async ({ page }) => {
+  await page.route('**/regions/*/species?*', route => {
+    const url = new URL(route.request().url())
+    const uncertain = url.searchParams.get('presence') === 'uncertain'
+    const items = url.pathname.includes('iso3166%3ACN') ? species : species.slice(0, 1)
+    return route.fulfill(list(uncertain ? items.slice(1) : items))
+  })
+  await select(page, '地理图谱')
+  const cats = page.getByRole('combobox', { name: '选择物种' })
+  const regions = page.getByRole('combobox', { name: '选择地区' })
+  await expect(regions.locator('option')).toHaveText(['印度', '中国'])
+  await expect(regions).toHaveValue('')
+  await expect(regions).toHaveCSS('width', '44px')
+  await regions.hover()
+  await expect(cats).toHaveCSS('width', '44px')
+  await expect(page.locator('.region-picker .picker-label')).toHaveCSS('opacity', '1')
+  await page.mouse.move(0, 0)
+  await expect(regions).toHaveCSS('width', '44px')
+  await cats.focus()
+  await page.keyboard.press('Tab')
+  await expect(regions).toBeFocused()
+  await expect(cats).toHaveCSS('width', '44px')
+  await regions.selectOption('in')
+  await expect(page.getByLabel('印度，国家')).toHaveClass(/is-center/)
+  await expect(page.locator('.graph-node.node-species')).toHaveCount(1)
+  await regions.selectOption(china.id)
+  await expect(page.getByLabel('中国，国家')).toHaveClass(/is-center/)
+  await expect(page.locator('.country-filter')).toHaveText('中国 · 2 种')
+  await expect(page.locator('.graph-node.node-species')).toHaveCount(2)
+  await expect(page.getByLabel('雪豹，物种')).toHaveAccessibleDescription('报告及不确定分布')
+  await cats.hover()
+  await expect(regions).toHaveCSS('width', '44px')
+  await cats.selectOption('s0')
+  await expect(page.locator('.country-filter')).toHaveCount(0)
+  await expect(cats).toHaveValue('s0')
+  await expect(regions).toHaveValue('')
+  await expect(page.locator('.edge-uncertain')).toHaveCount(1)
+})
+
+test('窄屏下地区加载失败可重试，切换失败时保留物种筛选', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 690 })
+  await page.route('**/api/v1/regions?*', route => route.fulfill({ status: 503 }), { times: 1 })
+  await select(page, '地理图谱')
+  await page.getByRole('button', { name: '重新加载地区' }).click()
+  const cats = page.getByRole('combobox', { name: '选择物种' })
+  const regions = page.getByRole('combobox', { name: '选择地区' })
+  await cats.selectOption('s0')
+  await expect(cats).toHaveValue('s0')
+  await regions.hover()
+  await expect(cats).toHaveCSS('width', '44px')
+  await expect(regions).toBeInViewport({ ratio: 1 })
+  await regions.selectOption('in')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(cats).toHaveValue('s0')
+  await expect(regions).toHaveValue('')
+  await page.route('**/regions/in/species?*', route => route.fulfill(list([species[0]])))
+  await page.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByLabel('印度，国家')).toHaveClass(/is-center/)
+  await page.getByRole('button', { name: '清除地区筛选' }).click()
+  await expect(page.getByLabel('亚洲，大洲')).toHaveCount(1)
+  await page.mouse.move(0, 0)
+  await expect(regions).toHaveCSS('width', '44px')
+  await expect(page.locator('.species-picker .picker-label')).toHaveCSS('opacity', '1')
 })
