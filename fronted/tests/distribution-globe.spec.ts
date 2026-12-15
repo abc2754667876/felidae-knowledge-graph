@@ -11,7 +11,7 @@ const region = (code: string, name: string) => ({ id: `iso3166:${code}`, kind: '
 const pageData = (items: unknown[], total = items.length, number = 1) => ({ items, page: { number, size: 100, total } })
 const fixture = (high: boolean) => fileURLToPath(new URL(`./fixtures/earth-${high ? '22k' : '4k'}.jpg`, import.meta.url))
 const fulfillTexture = (route: Route) => route.fulfill({ path: fixture(route.request().url().includes('22k')), contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
-declare global { interface Window { earthUploads: number[]; earthView: { lat: number; lng: number; distance: number }; earthZoomFrames: { distance: number; time: number }[] } }
+declare global { interface Window { menuSounds: string[]; earthUploads: number[]; earthView: { lat: number; lng: number; distance: number }; earthZoomFrames: { distance: number; time: number }[] } }
 async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true, members = [species]) {
   await prepareAudioGraph(page)
   const calls: string[] = [], errors: string[] = [], earthRequests: string[] = []
@@ -521,13 +521,13 @@ const leopard = { ...species, id: 'mdd:1006024', displayName: '雪豹', scientif
 const other = { ...species, id: 'other', displayName: '狮', scientificName: 'Panthera leo' }
 async function openOverview(page: Page) {
   await page.getByRole('button', { name: /^切换图谱/ }).click()
-  await page.getByRole('menuitem', { name: '地球反向探索' }).click()
+  await page.getByRole('menuitem', { name: '地球探索' }).click()
   const dialog = page.getByRole('dialog', { name: '猫科的分布地球' })
   await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
   return dialog
 }
 
-test('地球反向探索按国家反查两类分布，翻页后将去重物种和限定同步到地理图谱', async ({ page }) => {
+test('地球探索按国家反查两类分布，翻页后将去重物种和限定同步到地理图谱', async ({ page }) => {
   const { errors } = await setup(page, fulfillTexture, true, [species, leopard, other])
   await page.route('**/taxa/**/regions?**', route => route.fulfill({ json: { data: pageData([
     { region: { ...region('CN', '中国'), nameEn: 'China' }, reportedSpeciesCount: 2, uncertainSpeciesCount: 1 },
@@ -546,14 +546,22 @@ test('地球反向探索按国家反查两类分布，翻页后将去重物种�
     [species, leopard, other].map(item => ({ ...item, regionsSummary: { continents: [] } })),
   ) } }))
   const dialog = await openOverview(page)
-  await expect(dialog.locator('.globe-scale i')).toHaveCount(5)
-  await expect(dialog.locator('option')).toHaveText(['点击地球或选择地区', '中国'])
+  await expect(dialog.locator('.globe-picker, .globe-scale')).toHaveCount(0)
+  await expect(dialog.locator('option')).toHaveText(['选择国家或地区', '中国'])
   await dialog.locator('canvas').hover()
   await expect(dialog.getByRole('tooltip')).toContainText('中国报告分布 2 种不确定分布 1 种')
   expect(calls).toEqual([])
   await dialog.locator('canvas').click()
   const panel = dialog.getByRole('region', { name: '中国' })
   await expect(panel.getByText('China')).toBeVisible()
+  await expect(panel).toHaveCSS('backdrop-filter', /blur\(/)
+  await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(panel).toHaveCSS('scrollbar-width', 'none')
+  await expect(panel.locator('.region-members')).toHaveCSS('scrollbar-width', 'none')
+  for (const heading of ['.reported h3', '.uncertain h3']) {
+    await expect(panel.locator(heading)).toHaveCSS('color', 'rgba(255, 255, 255, 0.72)')
+    await expect(panel.locator(heading + ' span')).toHaveCSS('color', 'rgba(255, 255, 255, 0.72)')
+  }
   await expect(panel.locator('h3')).toHaveText(['报告分布物种2 种', '不确定分布物种1 种'])
   await expect(panel.locator('.reported button')).toHaveCount(2)
   await expect(panel.locator('.uncertain button')).toHaveCount(1)
@@ -588,6 +596,10 @@ test('物种地球也能反查其他物种，窄屏下可重试并打开侧栏',
     return route.fulfill({ json: { data: pageData(reported ? [] : [leopard]) } })
   })
   const picker = dialog.getByRole('combobox')
+  await expect(picker).toHaveCSS('clip-path', 'inset(50%)')
+  await dialog.getByLabel('交互地球').press('Tab')
+  await expect(picker).toBeFocused()
+  await expect(picker).toHaveCSS('clip-path', 'none')
   await picker.selectOption('iso3166:US')
   await expect(dialog.getByRole('alert')).toContainText('地区物种加载失败')
   fail = false
@@ -623,4 +635,48 @@ test('反查中切换国家丢弃旧请求，空名单不允许跳转，Esc 逐�
   await expect(dialog.getByLabel('交互地球')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
+})
+
+test('图谱菜单逐项悬停和地球地区详情开关分别播放指定音效', async ({ page }) => {
+  await setup(page)
+  await page.evaluate(async () => {
+    const decoder = new OfflineAudioContext(1, 1, 48000)
+    const names = ['node_mouse_enter', 'menu_appear', 'menu_disappear']
+    const samples = await Promise.all(names.map(async name => {
+      const response = await fetch(`/src/assets/sound_effects/${name}.ogg`)
+      return (await decoder.decodeAudioData(await response.arrayBuffer())).getChannelData(0)
+    }))
+    window.menuSounds = []
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      // The menu clips have the same duration. Compare the decoded waveform.
+      const data = this.buffer?.getChannelData(0)
+      const name = data && names[samples.findIndex(sample =>
+        sample.length === data.length && sample.every((value, i) => value === data[i]))]
+      if (name) window.menuSounds.push(name)
+      start.apply(this, args)
+    }
+  })
+  const played = () => page.evaluate(() => window.menuSounds)
+  await page.getByRole('button', { name: /^切换图谱/ }).click()
+  const geography = page.getByRole('menuitemradio', { name: '地理图谱' })
+  await geography.hover()
+  await expect.poll(played).toEqual(['node_mouse_enter'])
+  const globe = page.getByRole('menuitem', { name: '地球探索' })
+  const geographyIcon = await geography.locator('.graph-control-icon').getAttribute('style')
+  expect(await globe.locator('.graph-control-icon').getAttribute('style')).not.toBe(geographyIcon)
+  await globe.hover()
+  await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter'])
+  await globe.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+  await dialog.locator('canvas').click()
+  await expect(dialog.locator('.region-panel')).toBeVisible()
+  await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear'])
+  await dialog.getByRole('button', { name: '关闭地区详情' }).click()
+  await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear', 'menu_disappear'])
+  await dialog.locator('canvas').click()
+  await expect(dialog.locator('.region-panel')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear', 'menu_disappear', 'menu_appear', 'menu_disappear'])
 })

@@ -78,7 +78,9 @@ onBeforeUnmount(() => request.abort())
 .region-panel {
   position: absolute; right: 20px; top: 80px; width: min(340px, 100% - 40px); max-height: calc(100dvh - 110px);
   display: flex; flex-direction: column; gap: 14px; padding: 20px; outline: none; border-radius: 24px;
-  background: rgb(22 29 35 / .82); backdrop-filter: blur(28px) saturate(140%);
+  background: linear-gradient(135deg, rgb(255 255 255 / .14), rgb(255 255 255 / .07));
+  -webkit-backdrop-filter: blur(28px) saturate(140%) brightness(.72);
+  backdrop-filter: blur(28px) saturate(140%) brightness(.72);
   box-shadow: 0 16px 52px rgb(0 0 0 / .26), inset 0 0 0 1px rgb(255 255 255 / .09);
   font-size: 14px; overflow: auto; overscroll-behavior: contain;
 }
@@ -92,10 +94,11 @@ header span, .region-member i { display: block; margin-top: 3px; font-size: 12px
 .region-panel button:focus-visible { outline-offset: -2px; }
 header button { width: 32px; height: 32px; }
 .region-state button { width: auto; height: 32px; padding: 0 12px; border-radius: 16px; }
-.region-members { overflow-y: auto; min-height: 74px; scrollbar-width: thin; }
+.region-members { overflow-y: auto; min-height: 74px; }
+.region-panel, .region-members { scrollbar-width: none; }
+.region-panel::-webkit-scrollbar, .region-members::-webkit-scrollbar { display: none; }
 .region-members section + section { margin-top: 16px; }
-h3 { font-size: 13px; padding: 5px 4px 9px; color: #91e7c7; }
-.uncertain h3 { color: #ffd18b; }
+h3 { font-size: 13px; padding: 5px 4px 9px; color: rgb(255 255 255 / .72); }
 h3 span, .region-member svg { margin-left: auto; }
 .region-panel .region-member {
   text-align: left; justify-content: flex-start; gap: 12px; background: transparent;

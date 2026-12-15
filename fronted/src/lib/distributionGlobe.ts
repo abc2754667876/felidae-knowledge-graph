@@ -10,11 +10,11 @@ export interface GlobeSubject {
 export const openGlobeKey: InjectionKey<(subject: GlobeSubject) => void> = Symbol('openGlobe')
 
 // Only reported records contribute to the scale. Uncertain records have a separate outline.
-export const reportScale = [
-  { max: 2, label: '1–2', color: '#bcf6cd' },
-  { max: 5, label: '3–5', color: '#43d9a1' },
-  { max: 9, label: '6–9', color: '#009883' },
-  { max: Infinity, label: '10+', color: '#005f78' },
+const reportScale = [
+  { max: 2, color: '#bcf6cd' },
+  { max: 5, color: '#43d9a1' },
+  { max: 9, color: '#009883' },
+  { max: Infinity, color: '#005f78' },
 ]
 export function distributionColor(reported: number) {
   const grade = reported > 0 && reportScale.find(entry => reported <= entry.max)

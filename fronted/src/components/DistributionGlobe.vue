@@ -13,10 +13,10 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
 import { createGlobeIdleRotation } from '../lib/globeIdleRotation'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
-import { distributionColor, reportScale, type DistributionComparison, type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
+import { distributionColor, type DistributionComparison, type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
 const props = defineProps<{ entityId?: string; label: string; species?: boolean; overview?: boolean; comparison?: DistributionComparison }>()
-const emit = defineEmits<{ close: []; explore: [region: Region, groups: RegionSpeciesGroup[], member?: Species] }>()
+const emit = defineEmits<{ close: []; regionToggle: [open: boolean]; explore: [region: Region, groups: RegionSpeciesGroup[], member?: Species] }>()
 const areas = shallowRef<GlobeDistribution[]>([])
 const selected = shallowRef<Region>()
 const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
@@ -42,6 +42,7 @@ const listeners = new AbortController()
 function close() { dialog.value?.close() }
 function selectCountry(region?: Region) {
   if (disposed || props.comparison || loading.value) return
+  if (selected.value?.id !== region?.id) emit('regionToggle', !!region)
   selected.value = region
   idleRotation?.activity()
   pointer.value = undefined
@@ -272,6 +273,7 @@ onMounted(() => {
   void load()
 })
 onBeforeUnmount(() => {
+  if (selected.value) emit('regionToggle', false)
   disposed = true; controller?.abort(); listeners.abort()
   dialog.value?.close()
   disposeScene(); audio.closeAudioOutput()
@@ -295,19 +297,10 @@ onBeforeUnmount(() => {
         </SpeciesTooltip>
       </template>
       <template v-else-if="!loading && !error && areas.length">
-        <div class="globe-picker">
-          <select aria-label="选择国家或地区" :value="selected?.id ?? ''" @change="pickCountry">
-            <option value="">点击地球或选择地区</option>
-            <option v-for="area in areas" :key="area.region.id" :value="area.region.id">{{ area.region.displayName }}</option>
-          </select>
-          <div v-if="!species" class="globe-scale" aria-label="报告分布物种数量图例">
-            <span>{{ label }} · 报告分布（种）</span>
-            <div>
-              <span v-for="grade in reportScale" :key="grade.label"><i :style="{ background: grade.color }" />{{ grade.label }}</span>
-            </div>
-            <span><i class="uncertain-key" />含不确定分布</span>
-          </div>
-        </div>
+        <select class="keyboard-country" aria-label="选择国家或地区" :value="selected?.id ?? ''" @change="pickCountry">
+          <option value="">选择国家或地区</option>
+          <option v-for="area in areas" :key="area.region.id" :value="area.region.id">{{ area.region.displayName }}</option>
+        </select>
         <RegionSpeciesPanel v-if="selected" :key="selected.id" :region="selected" @close="dismissCountry"
           @explore="(groups, member) => emit('explore', selected!, groups, member)" />
         <SpeciesTooltip v-if="overview && hovered && pointer && !selected" :pointer="pointer">
@@ -328,25 +321,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.globe-picker {
-  position: absolute; top: max(16px, env(safe-area-inset-top)); left: 20px;
-  max-width: calc(100% - 96px); display: grid; gap: 12px; padding: 10px; border-radius: 18px;
-  background: rgb(15 23 28 / .68); backdrop-filter: blur(18px); font-size: 13px;
+.keyboard-country {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1;
+  padding: 8px 12px; border-radius: 10px; font: inherit;
 }
-.globe-picker select {
-  width: 100%; min-width: 0; background: rgb(255 255 255 / .11); border: 0;
-  border-radius: 10px; color: white; padding: 8px; font: inherit; cursor: pointer;
-}
-.globe-picker option { background: #161d23; }
-.globe-scale { display: grid; gap: 8px; padding: 0 6px 4px; font-size: 12px; }
-.globe-scale div, .globe-scale span { display: flex; gap: 5px; align-items: center; }
-.globe-scale div { gap: 12px; flex-wrap: wrap; }
-.globe-scale i { width: 12px; height: 12px; border-radius: 4px; }
-.uncertain-key { border: 1px solid #ffd18b; }
-@media (max-height: 480px) { .globe-scale { display: none; } }
-
+.keyboard-country:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 .comparison-legend {
-  position: absolute; top: 20px; left: 20px; max-width: calc(100% - 96px); max-height: 24dvh;
+  position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 40px); max-height: 24dvh;
   display: flex; gap: 8px 16px; flex-wrap: wrap; overflow: auto; padding: 10px 14px;
   font-size: 13px; background: rgb(0 0 0 / .6); border-radius: 16px; backdrop-filter: blur(12px);
 }

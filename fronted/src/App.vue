@@ -405,6 +405,7 @@ onBeforeUnmount(() => {
       <Transition name="titlebar">
         <header v-show="showHeader" class="titlebar" :class="{ 'has-content-behind': headerOverlapsGraph }">
           <GraphModeMenu v-model:open="menuOpen" :current="dimension" @select="chooseMode" @globe="openOverview"
+            @navigate="graphCanvas?.playNodeMouseEnterSound()"
             @interact="graphCanvas?.playButtonClickSound()" />
           <div class="titlebar-brand">
             <span class="titlebar-logo" aria-hidden="true" :style="{ '--brand-logo': `url(${JSON.stringify(logo)})` }" />
@@ -431,7 +432,8 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
-    <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry" />
+    <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry"
+      @region-toggle="graphCanvas?.playSidebarSound($event)" />
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
       @preview="previewResult"
       @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />

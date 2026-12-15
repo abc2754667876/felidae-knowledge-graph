@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import cat from '../assets/icons/cat.fill.svg'
+import geography from '../assets/icons/globe.fill.svg'
 import globe from '../assets/icons/globe.europe.africa.fill.svg'
 import shield from '../assets/icons/shield.pattern.checkered.svg'
 import link from '../assets/icons/link.svg'
@@ -10,8 +11,8 @@ import { modeLabels, type GraphMode } from '../lib/graphModes'
 
 const props = defineProps<{ current: GraphMode }>()
 const open = defineModel<boolean>('open', { required: true })
-const emit = defineEmits<{ select: [mode: GraphMode]; interact: []; globe: [] }>()
-const icons = { taxonomy: cat, geography: globe, conservation: shield, association: link, evidence }
+const emit = defineEmits<{ select: [mode: GraphMode]; interact: []; navigate: []; globe: [] }>()
+const icons = { taxonomy: cat, geography, conservation: shield, association: link, evidence }
 const modes: GraphMode[] = ['taxonomy', 'geography', 'conservation', 'association']
 const itemCount = modes.length + 1
 const root = ref<HTMLElement>()
@@ -19,6 +20,9 @@ const trigger = ref<HTMLButtonElement>()
 const menu = ref<HTMLElement>()
 const mask = (icon: string) => ({ '--control-icon': `url(${JSON.stringify(icon)})` })
 
+function hoverItem(event: PointerEvent) {
+  if (event.pointerType === 'mouse') emit('navigate')
+}
 function close() {
   open.value = false
   trigger.value?.focus({ preventScroll: true })
@@ -67,15 +71,15 @@ onBeforeUnmount(() => {
     </button>
     <Transition name="dropdown">
       <div v-if="open" ref="menu" id="graph-modes" role="menu" aria-label="切换图谱" @keydown="navigate">
-        <button v-for="mode in modes" :key="mode" type="button" role="menuitemradio" tabindex="-1"
+        <button v-for="mode in modes" :key="mode" type="button" role="menuitemradio" tabindex="-1" @pointerenter="hoverItem"
           :aria-checked="mode === current" @click="close(); emit('select', mode)">
           <span aria-hidden="true" class="graph-control-icon" :style="mask(icons[mode])" />
           {{ modeLabels[mode] }}
         </button>
-        <button type="button" role="menuitem" tabindex="-1" aria-haspopup="dialog"
+        <button type="button" role="menuitem" tabindex="-1" @pointerenter="hoverItem" aria-haspopup="dialog"
           @click="close(); emit('globe')">
           <span aria-hidden="true" class="graph-control-icon" :style="mask(globe)" />
-          地球反向探索
+          地球探索
         </button>
       </div>
     </Transition>
@@ -92,7 +96,8 @@ onBeforeUnmount(() => {
   position: absolute; left: 0; top: calc(100% + 10px); width: 164px;
   display: grid; gap: 4px;
   padding: 6px; border: 0; border-radius: 18px; overflow-y: auto; max-height: calc(100dvh - 82px);
-  background: var(--controls-background); box-shadow: 0 10px 38px rgb(0 0 0 / .16);
+  background: linear-gradient(135deg, rgb(255 255 255 / .08), transparent 70%), var(--menu-glass);
+  box-shadow: 0 10px 38px rgb(0 0 0 / .16), inset 0 0 0 1px rgb(255 255 255 / .12);
   -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
   transform-origin: top left;
 }
