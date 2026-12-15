@@ -4,6 +4,7 @@ import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import { openGlobeKey, type GlobeSubject } from './lib/distributionGlobe'
+import ExplorationGuide from './components/ExplorationGuide.vue'
 import GeographyFilters from './components/GeographyFilters.vue'
 import GraphModeMenu from './components/GraphModeMenu.vue'
 import LoadingSpinner from './components/LoadingSpinner.vue'
@@ -176,7 +177,7 @@ const searchOpen = ref(false)
 let previewRequest: AbortController | undefined
 const previewEdges = new Map<string, GraphEdge[]>()
 async function openSearch() {
-  if (showStartupLoader.value || searchOpen.value) return
+  if (showStartupLoader.value || !guideCompleted.value || searchOpen.value) return
   menuOpen.value = false
   cancelSwitch()
   if (exploring.value) {
@@ -286,6 +287,18 @@ const maximumDurationElapsed = ref(false)
 const minimumDurationElapsed = ref(false)
 const showStartupLoader = computed(() => !initialLoadSettled.value || !minimumDurationElapsed.value ||
   (!maximumDurationElapsed.value && (!resourcesSettled.value || !canvasResourcesSettled.value)))
+const guideKey = 'felidae-guide-completed'
+function readGuideCompleted() {
+  try { return localStorage.getItem(guideKey) === 'true' } catch { return false }
+}
+const guideCompleted = ref(readGuideCompleted())
+async function completeGuide() {
+  guideCompleted.value = true
+  try { localStorage.setItem(guideKey, 'true') } catch { /* Keep the in-memory preference. */ }
+  await nextTick()
+  graphCanvas.value?.focusSurface()
+}
+
 const controller = new AbortController()
 let minimumDurationTimer: ReturnType<typeof setTimeout> | undefined
 let maximumDurationTimer: ReturnType<typeof setTimeout> | undefined
@@ -346,7 +359,7 @@ onBeforeUnmount(() => {
 <template>
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring && !pending && !globe"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
@@ -438,6 +451,8 @@ onBeforeUnmount(() => {
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
       @preview="previewResult"
       @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
+    <ExplorationGuide v-if="!showStartupLoader && !guideCompleted" @complete="completeGuide"
+      @interact="graphCanvas?.playButtonClickSound()" />
   </main>
   <StartupLoader v-if="showStartupLoader" />
 </template>
