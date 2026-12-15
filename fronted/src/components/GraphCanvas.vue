@@ -165,13 +165,26 @@ function textWidth(text: string, size: number, weight: number) {
   }
   return textWidths.get(key)!
 }
+// Two qualifiers for the same species share a line on screen. Keep that
+// distinction readable on the species itself, even when edge labels collide.
+const countryNotes = computed(() => {
+  const notes = new Map<string, string>()
+  const center = props.graph.centerId
+  if (!center || props.exploring) return notes
+  for (const edge of props.graph.edges) {
+    if (edge.target !== center || edge.type !== 'REPORTED_IN') continue
+    const note = edge.presenceQualifier === 'uncertain' ? '不确定分布' : '报告分布'
+    notes.set(edge.source, notes.has(edge.source) ? '报告及不确定分布' : note)
+  }
+  return notes
+})
 const labels = computed(() => {
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
     const focused = picked.value.has(node.id) || node.id === hovered.value || node.id === selected.value ||
       (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
-    const hub = node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||
+    const hub = node.id === props.graph.centerId || node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||
       (node.type === 'Continent' && props.viewKey !== 'taxonomy') || (node.type === 'Species' && node.radius > 20)
     // Unlock finer ranks progressively, then let screen-space collision checks
     // decide which labels fit near their nodes. Hidden labels still block text
@@ -180,21 +193,24 @@ const labels = computed(() => {
       ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
       ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
     const size = node.type === 'Family' ? 16 : (node.type === 'Subfamily' || hub) ? 15 : 12
+    const note = countryNotes.value.get(node.id)
+    const text = note && note !== '报告分布' ? `${node.label}（${note}）` : node.label
     return {
-      id: node.id, text: node.label, type: node.type,
+      id: node.id, text, type: node.type,
       x, y,
       radius: screenRadius,
       labelVisible,
       preferSide: !!pathLayout.value && node.type !== 'Species',
       maxOffset: labelMode.value === 'all' || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
-      fontSize: size, width: textWidth(node.label, size, size >= 15 ? 600 : 500),
+      fontSize: size, width: textWidth(text, size, size >= 15 ? 600 : 500),
       priority: node.id === active.value ? 100 : focused ? 90 : connected.value.has(node.id) ? 50 :
         node.type === 'Family' ? 40 : node.type === 'Subfamily' || hub ? 30 : node.type === 'Genus' ? 20 : 10,
     }
   })
   const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
-  const screenEdges = scene.value.edges.flatMap(({ link, source, target, active }, index) => {
+  const countryFocused = countryNotes.value.size > 0 && active.value === props.graph.centerId
+  const screenEdges = countryFocused ? [] : scene.value.edges.flatMap(({ link, source, target, active }, index) => {
     if (pathLayout.value && (!active || labelMode.value !== 'all' || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
     if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
     const text = link.uncertain ? '分布待确认' : edgeLabels[link.kind]
@@ -348,9 +364,10 @@ function layout() {
   if (initial || switched) {
     leaveNode()
     rig.fit(nodes.value, !initial)
+    // Frame the final country layout before animation restores the old coordinates.
+    if (props.graph.centerId) focusNode(props.graph.centerId)
     if (!initial) transitionNodes(previous, next.nodes)
   }
-  if (initial && props.graph.centerId) focusNode(props.graph.centerId)
 }
 function zoomBy(factor: number, x?: number, y?: number) {
   const anchor = x === undefined || y === undefined ? undefined :
@@ -607,7 +624,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          :aria-description="picked.has(node.id) ? '已多选' : undefined"
+          :aria-description="picked.has(node.id) ? '已多选' : countryNotes.get(node.id)"
           @keydown.enter.prevent="$event.shiftKey ? togglePick(node.id) : toggleNodeSelection(node.id); emit('interact')"
           @keydown.space.prevent="toggleNodeSelection(node.id); emit('interact')"
         >

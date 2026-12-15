@@ -46,16 +46,29 @@ export async function searchPages<T>(path: string, params: Record<string, string
   }
 }
 
+export interface RegionSpeciesGroup {
+  presence: 'reported' | 'uncertain'
+  members: Species[]
+}
+
+export async function loadRegionSpeciesGroups(id: string, signal: AbortSignal): Promise<RegionSpeciesGroup[]> {
+  // The combined list omits the qualifier. A species can occur in both groups.
+  return Promise.all((['reported', 'uncertain'] as const).map(async presence => {
+    const items = await searchPages<Species>(`/regions/${idPath(id)}/species`, { presence, includeDomestic: 'true' }, signal)
+    return { presence, members: [...new Map(items.map(item => [item.id, item])).values()] }
+  }))
+}
+
+export function regionEdges(id: string, groups: RegionSpeciesGroup[]): GraphEdge[] {
+  return groups.flatMap(({ presence, members }) => members.map((member): GraphEdge => ({
+    source: member.id, target: id, type: 'REPORTED_IN', presenceQualifier: presence,
+  })))
+}
+
 export async function loadRegionEdges(id: string, nodes: GraphNode[], signal: AbortSignal) {
   const species = new Set(nodes.filter(n => n.type === 'Species').map(n => n.id))
-  // The combined list omits the qualifier, so fetch the two kinds separately.
-  const groups = await Promise.all((['reported', 'uncertain'] as const).map(async presence => {
-    const members = await searchPages<Species>(`/regions/${idPath(id)}/species`, { presence, includeDomestic: 'true' }, signal)
-    return members.filter(m => species.has(m.id)).map((member): GraphEdge => ({
-      source: member.id, target: id, type: 'REPORTED_IN', presenceQualifier: presence,
-    }))
-  }))
-  return groups.flat()
+  const groups = await loadRegionSpeciesGroups(id, signal)
+  return regionEdges(id, groups).filter(edge => species.has(edge.source))
 }
 
 const historyKey = 'felidae-recent-searches'

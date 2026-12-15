@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue'
 import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
+import { openGlobeKey, type GlobeSubject } from './lib/distributionGlobe'
 import GraphModeMenu from './components/GraphModeMenu.vue'
 import LoadingSpinner from './components/LoadingSpinner.vue'
-import { loadGraphView, modeLabels, type GraphMode, type GraphView } from './lib/graphModes'
+import { countryView, loadGraphView, modeLabels, type GraphMode, type GraphView } from './lib/graphModes'
 import comparisonIcon from './assets/icons/rectangle.split.3x1.fill.svg'
 import SpeciesComparison from './components/SpeciesComparison.vue'
 import pathIcon from './assets/icons/point.3.filled.connected.trianglepath.dotted.svg'
@@ -13,16 +14,18 @@ import RelationshipExplorer from './components/RelationshipExplorer.vue'
 import { classificationPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
-import { isRegion, loadRegionEdges, type SearchItem } from './lib/search'
+import { isRegion, loadRegionEdges, type RegionSpeciesGroup, type SearchItem } from './lib/search'
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
 import SpeciesSidebar from './components/SpeciesSidebar.vue'
 import logo from './assets/icons/logo.svg'
 import sunIcon from './assets/icons/sun.max.fill.svg'
 import moonIcon from './assets/icons/moon.fill.svg'
-import { api, taxonomyGraph, type Graph, type GraphEdge, type TaxonomyNode } from './lib/api'
+import { api, taxonomyGraph, type Graph, type GraphEdge, type Region, type Species, type TaxonomyNode } from './lib/api'
 import './style.css'
 
+const DistributionGlobe = defineAsyncComponent(() => import('./components/DistributionGlobe.vue'))
+const globe = shallowRef<GlobeSubject>()
 const GraphCanvas = defineAsyncComponent(() => import('./components/GraphCanvas.vue'))
 const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
@@ -43,9 +46,16 @@ function cancelSwitch() {
   pending.value = undefined
   failed.value = undefined
 }
+function applyView(result: GraphView) {
+  pickedIds.value = []
+  region.value = undefined
+  graphCanvas.value?.clearSelection()
+  view.value = result.mode === 'taxonomy' ? undefined : result
+  void graphCanvas.value?.playModeToggleSound()
+}
 async function switchGraph(next: GraphMode, speciesId?: string) {
   cancelSwitch()
-  if (next === dimension.value && speciesId === view.value?.speciesId) return
+  if (!view.value?.country && next === dimension.value && speciesId === view.value?.speciesId) return
   const request = viewRequest = new AbortController()
   pending.value = next
   try {
@@ -56,11 +66,7 @@ async function switchGraph(next: GraphMode, speciesId?: string) {
       await nextTick()
       if (request.signal.aborted) return
     }
-    pickedIds.value = []
-    region.value = undefined
-    graphCanvas.value?.clearSelection()
-    view.value = next === 'taxonomy' ? undefined : result
-    void graphCanvas.value?.playModeToggleSound()
+    applyView(result)
   } catch {
     if (!request.signal.aborted) failed.value = { mode: next, speciesId }
   } finally {
@@ -75,10 +81,40 @@ function changeSubject(event: Event) {
   void switchGraph(dimension.value, id || undefined)
 }
 function chooseMode(next: GraphMode) {
-  if (next === dimension.value) return cancelSwitch()
+  if (next === dimension.value && !view.value?.country) return cancelSwitch()
   const subject = sidebarSpeciesId.value ?? selectedSpeciesId.value ?? view.value?.speciesId
   void switchGraph(next, next === 'evidence' ? subject : undefined)
 }
+function openGlobe(subject: GlobeSubject) {
+  cancelSwitch()
+  globe.value = subject
+  void graphCanvas.value?.playButtonClickSound()
+}
+provide(openGlobeKey, openGlobe)
+function openOverview() {
+  const family = taxonomy.value.nodes.find(node => node.type === 'Family')
+  if (family) openGlobe({ entityId: family.id, label: family.label, overview: true })
+}
+function closeGlobe() {
+  globe.value = undefined
+  void graphCanvas.value?.playButtonClickSound()
+}
+async function showCountry(country: Region, groups: RegionSpeciesGroup[], member?: Species) {
+  closeGlobe()
+  if (exploring.value) closeExplorer()
+  // Wait until the modal releases focus and any explorer restores its camera.
+  await nextTick()
+  if (member) {
+    pickedIds.value = []
+    if (!base.value.nodes.some(node => node.id === member.id)) await switchGraph('taxonomy')
+    region.value = undefined
+    await nextTick()
+    graphCanvas.value?.focusNode(member.id, true)
+  } else {
+    applyView(countryView(country, groups))
+  }
+}
+
 const graph = computed<Graph>(() => {
   const { nodes, edges } = base.value
   const regions = [region.value, previewRegion.value].filter((item, index, items) =>
@@ -178,7 +214,7 @@ async function previewResult(item?: SearchItem) {
   }
   const request = previewRequest = new AbortController()
   const visible = base.value.nodes.some(n => n.id === item.id)
-  if (!visible && (!isRegion(item) || view.value?.speciesId)) {
+  if (!visible && (!isRegion(item) || view.value?.speciesId || view.value?.country)) {
     previewRegion.value = undefined
     graphCanvas.value?.previewNode()
     return
@@ -207,7 +243,7 @@ async function locateResult(item: SearchItem, edges: GraphEdge[]) {
   if (!base.value.nodes.some(n => n.id === item.id)) {
     if (item.type === 'Species' && view.value?.speciesId) {
       await switchGraph(dimension.value, item.id)
-    } else if (!isRegion(item) || view.value?.speciesId) {
+    } else if (!isRegion(item) || view.value?.speciesId || view.value?.country) {
       await switchGraph('taxonomy')
     }
   }
@@ -306,7 +342,7 @@ onBeforeUnmount(() => {
 <template>
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? '')" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring && !pending"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && !searchOpen && !exploring && !pending && !globe"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
@@ -320,7 +356,11 @@ onBeforeUnmount(() => {
     </div>
     <div v-if="view && !exploring && !pickedIds.length && (view.note || dimension === 'geography' || dimension === 'evidence')"
       class="mode-context mode-glass" :class="{ 'mode-capsule': dimension === 'geography' }">
-      <label v-if="dimension === 'geography' || dimension === 'evidence'">
+      <div v-if="view.country" class="country-filter">
+        <span>{{ view.country.displayName }} · {{ view.graph.nodes.length - 1 }} 种</span>
+        <button type="button" aria-label="清除地区筛选" @click="switchGraph('geography')">×</button>
+      </div>
+      <label v-else-if="dimension === 'geography' || dimension === 'evidence'">
         {{ dimension === 'geography' ? '选择物种' : '证据物种' }}
         <select :value="view.speciesId ?? ''" @change="changeSubject">
           <option v-if="dimension === 'geography'" value="">全部</option>
@@ -364,7 +404,7 @@ onBeforeUnmount(() => {
     >
       <Transition name="titlebar">
         <header v-show="showHeader" class="titlebar" :class="{ 'has-content-behind': headerOverlapsGraph }">
-          <GraphModeMenu v-model:open="menuOpen" :current="dimension" @select="chooseMode"
+          <GraphModeMenu v-model:open="menuOpen" :current="dimension" @select="chooseMode" @globe="openOverview"
             @interact="graphCanvas?.playButtonClickSound()" />
           <div class="titlebar-brand">
             <span class="titlebar-logo" aria-hidden="true" :style="{ '--brand-logo': `url(${JSON.stringify(logo)})` }" />
@@ -391,6 +431,7 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
+    <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry" />
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
       @preview="previewResult"
       @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />

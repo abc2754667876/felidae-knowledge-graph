@@ -1,7 +1,7 @@
-import { idPath, loadAllTaxonMembers, predicates, statusLabels, type Evidence, type Graph, type GraphEdge,
-  type GraphNode, type TaxonMember } from './api'
+import { asGraphNode, idPath, loadAllTaxonMembers, predicates, statusLabels, type Evidence, type Graph, type GraphEdge,
+  type GraphNode, type Region, type TaxonMember } from './api'
 import { loadGlobeDistribution, type GlobeDistribution } from './distributionGlobe'
-import { searchPages } from './search'
+import { regionEdges, searchPages, type RegionSpeciesGroup } from './search'
 
 export const modeLabels = {
   taxonomy: '分类图谱', geography: '地理图谱', conservation: '保护图谱', association: '关联图谱', evidence: '证据图谱',
@@ -11,6 +11,7 @@ export interface GraphView {
   mode: GraphMode
   graph: Graph
   speciesId?: string
+  country?: Region
   details?: Map<string, string>
   note?: string
 }
@@ -48,6 +49,15 @@ function overview(mode: 'geography' | 'association' | 'conservation', taxonomy: 
     }
   }
   return { mode, graph: { nodes: [...nodes.values()], edges } }
+}
+
+export function countryView(country: Region, groups: RegionSpeciesGroup[]): GraphView {
+  const species = new Map(groups.flatMap(group => group.members).map(item => [item.id, asGraphNode(item)]))
+  const hub: GraphNode = { id: country.id, type: 'Country', label: country.displayName, nameEn: country.nameEn }
+  return {
+    mode: 'geography', country,
+    graph: { nodes: [hub, ...species.values()], edges: regionEdges(country.id, groups), centerId: country.id },
+  }
 }
 
 function countries(species: GraphNode, regions: GlobeDistribution[]): GraphView {

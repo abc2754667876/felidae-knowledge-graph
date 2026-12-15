@@ -182,7 +182,7 @@ if (props.nodeType === 'Genus') void loadMembers()
   </section>
   <section aria-label="分布汇总">
     <SidebarDisclosure id="taxon-regions" :title="`分布汇总${regions.data ? `（${regions.data.page.total}）` : ''}`" :open="regionsOpen" :loading="regions.loading" @toggle="toggleRegions">
-      <template #actions><DistributionGlobeButton :entity-id="taxonId" :label="detail.data?.displayName || '当前分类'" @toggle="emit('toggle')" /></template>
+      <template #actions><DistributionGlobeButton :entity-id="taxonId" :label="detail.data?.displayName || '当前分类'" /></template>
       <div class="region-list">
         <span v-for="item in regions.data?.items" :key="item.region.id" class="region-chip" tabindex="0"
           :aria-describedby="tip?.distribution?.region.id === item.region.id ? tooltipId : undefined"

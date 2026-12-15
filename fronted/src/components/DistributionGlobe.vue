@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import type { Region, Species } from '../lib/api'
+import type { RegionSpeciesGroup } from '../lib/search'
+import RegionSpeciesPanel from './RegionSpeciesPanel.vue'
 import SpeciesTooltip from './SpeciesTooltip.vue'
 import DistributionTooltip from './DistributionTooltip.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
@@ -10,10 +13,12 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { createGlobeZoomInertia } from '../lib/globeZoomInertia'
 import { createGlobeIdleRotation } from '../lib/globeIdleRotation'
 import { invalidateEarthTexture, waitForEarthTexture, type EarthTextureImage } from '../lib/earthTextureCache'
-import { type DistributionComparison, type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
+import { distributionColor, reportScale, type DistributionComparison, type GlobeDistribution, joinDistributionCountries, loadGlobeDistribution, type CountryFeature, type DistributionCountry } from '../lib/distributionGlobe'
 
-const props = defineProps<{ entityId?: string; label: string; species?: boolean; comparison?: DistributionComparison }>()
-const emit = defineEmits<{ close: [] }>()
+const props = defineProps<{ entityId?: string; label: string; species?: boolean; overview?: boolean; comparison?: DistributionComparison }>()
+const emit = defineEmits<{ close: []; explore: [region: Region, groups: RegionSpeciesGroup[], member?: Species] }>()
+const areas = shallowRef<GlobeDistribution[]>([])
+const selected = shallowRef<Region>()
 const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
 const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
 const hovered = shallowRef<GlobeDistribution>()
@@ -35,6 +40,28 @@ let removeControls: (() => void) | undefined
 const listeners = new AbortController()
 
 function close() { dialog.value?.close() }
+function selectCountry(region?: Region) {
+  if (disposed || props.comparison || loading.value) return
+  selected.value = region
+  idleRotation?.activity()
+  pointer.value = undefined
+}
+function pickCountry(event: Event) {
+  const id = (event.target as HTMLSelectElement).value
+  const region = areas.value.find(item => item.region.id === id)?.region
+  selectCountry(region)
+  const feature = world?.polygonsData().find((item): item is DistributionCountry =>
+    (item as DistributionCountry).distribution?.region.id === id)
+  if (feature) {
+    zoomInertia?.cancel()
+    const { lat, lng } = feature.properties
+    world?.pointOfView({ lat, lng }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480)
+  }
+}
+function dismissCountry() {
+  selectCountry()
+  surface.value?.focus({ preventScroll: true })
+}
 function disposeScene() {
   hovered.value = undefined
   pointer.value = undefined
@@ -96,7 +123,7 @@ function visibilityChanged() {
   else world?.resumeAnimation()
 }
 function keyboard(event: KeyboardEvent) {
-  if (!world || event.target instanceof HTMLButtonElement) return
+  if (!world || event.target !== surface.value) return
   const position = world.pointOfView()
   const direction = { ArrowLeft: -8, ArrowRight: 8, ArrowUp: 8, ArrowDown: -8 }[event.key]
   if (direction) {
@@ -161,9 +188,11 @@ async function load() {
     ])
     if (disposed || current.signal.aborted || !surface.value) return
     const { countries, unmapped } = joinDistributionCountries(boundaries.features, distributions)
+    areas.value = distributions.filter(item => item.region.kind === 'country')
+      .sort((a, b) => a.region.displayName.localeCompare(b.region.displayName, 'zh-CN'))
     const highlighted = countries.filter(country => country.distribution)
     summary.value = `已标记 ${new Set(highlighted.map(item => item.distribution!.region.id)).size} 个国家／地区。` +
-      (props.comparison ? '只显示报告分布。' : '青绿色为报告分布，琥珀色为不确定分布；两者并存时以琥珀色描边。')
+      (props.comparison ? '只显示报告分布。' : '点击标记的地区查看当地全部猫科物种。琥珀色描边表示有不确定分布。')
     if (unmapped.length) notice.value = `以下地区暂无可用边界：${unmapped.map(item => item.region.displayName).join('、')}`
     if (!highlighted.length) notice.value = distributions.length ? '暂无可标记的国家级分布；大洲记录不展开为国家分布。' : '暂无公开分布记录。'
     sideMaterial = new MeshBasicMaterial({ visible: false })
@@ -177,6 +206,7 @@ async function load() {
         const data = (item as DistributionCountry).distribution
         const color = data && props.comparison?.byRegion.get(data.region.id)?.color
         if (color) return `#${new Color(color).getHexString()}99`
+        if (data && !props.species) return distributionColor(data.reported)
         return data ? data.reported ? 'rgba(75,225,180,0.46)' : 'rgba(255,186,86,0.48)' : 'rgba(0,0,0,0)'
       })
       .polygonSideMaterial(sideMaterial)
@@ -188,6 +218,9 @@ async function load() {
       .polygonsTransitionDuration(0)
       .polygonLabel(() => '')
       .onPolygonHover(item => { hovered.value = (item as DistributionCountry | null)?.distribution })
+    if (!props.comparison) {
+      world.onPolygonClick(item => selectCountry((item as DistributionCountry).distribution?.region))
+    }
     world.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2))
     const controls = world.controls()
     controls.enablePan = false; controls.minDistance = 145; controls.maxDistance = 1000
@@ -220,7 +253,7 @@ async function load() {
     await applyTexture(preview.image, sceneWorld, current.signal)
     if (disposed || current.signal.aborted || world !== sceneWorld) return
     loading.value = false
-    idleRotation = createGlobeIdleRotation(sceneWorld, () => pointers.size > 0 || interacting || !!zoomInertia?.active)
+    idleRotation = createGlobeIdleRotation(sceneWorld, () => !!selected.value || pointers.size > 0 || interacting || !!zoomInertia?.active)
     if (preview.quality !== '22k') void upgradeTexture(sceneWorld, current.signal)
     if (document.hidden) world?.pauseAnimation()
   } catch (cause) {
@@ -246,7 +279,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="distribution-globe" :aria-label="`${label}的分布地球`" aria-describedby="distribution-globe-description" @cancel.prevent="close" @close="emit('close')" @keydown.stop="keyboard">
+    <dialog ref="dialog" class="distribution-globe" :aria-label="`${label}的分布地球`" aria-describedby="distribution-globe-description" @cancel.prevent="selected ? dismissCountry() : close()" @close="emit('close')" @keydown.stop="keyboard">
       <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
       <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
         @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerleave="pointer = undefined" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
@@ -261,10 +294,32 @@ onBeforeUnmount(() => {
           {{ comparison.byRegion.get(hovered.region.id)?.names.join('、') }}
         </SpeciesTooltip>
       </template>
-      <DistributionTooltip v-else :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
+      <template v-else-if="!loading && !error && areas.length">
+        <div class="globe-picker">
+          <select aria-label="选择国家或地区" :value="selected?.id ?? ''" @change="pickCountry">
+            <option value="">点击地球或选择地区</option>
+            <option v-for="area in areas" :key="area.region.id" :value="area.region.id">{{ area.region.displayName }}</option>
+          </select>
+          <div v-if="!species" class="globe-scale" aria-label="报告分布物种数量图例">
+            <span>{{ label }} · 报告分布（种）</span>
+            <div>
+              <span v-for="grade in reportScale" :key="grade.label"><i :style="{ background: grade.color }" />{{ grade.label }}</span>
+            </div>
+            <span><i class="uncertain-key" />含不确定分布</span>
+          </div>
+        </div>
+        <RegionSpeciesPanel v-if="selected" :key="selected.id" :region="selected" @close="dismissCountry"
+          @explore="(groups, member) => emit('explore', selected!, groups, member)" />
+        <SpeciesTooltip v-if="overview && hovered && pointer && !selected" :pointer="pointer">
+          <strong>{{ hovered.region.displayName }}</strong>
+          <div v-if="hovered.reported">报告分布 {{ hovered.reported }} 种</div>
+          <div v-if="hovered.uncertain">不确定分布 {{ hovered.uncertain }} 种</div>
+        </SpeciesTooltip>
+        <DistributionTooltip v-else-if="!overview && !selected" :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
+      </template>
       <LoadingSpinner v-if="loading" />
       <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
-      <p v-else-if="notice" class="distribution-globe-notice" role="status">{{ notice }}</p>
+      <p v-else-if="notice && !selected" class="distribution-globe-notice" role="status">{{ notice }}</p>
       <button type="button" class="photo-viewer-close" aria-label="关闭分布地球" autofocus @click="close">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
       </button>
@@ -273,6 +328,23 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.globe-picker {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); left: 20px;
+  max-width: calc(100% - 96px); display: grid; gap: 12px; padding: 10px; border-radius: 18px;
+  background: rgb(15 23 28 / .68); backdrop-filter: blur(18px); font-size: 13px;
+}
+.globe-picker select {
+  width: 100%; min-width: 0; background: rgb(255 255 255 / .11); border: 0;
+  border-radius: 10px; color: white; padding: 8px; font: inherit; cursor: pointer;
+}
+.globe-picker option { background: #161d23; }
+.globe-scale { display: grid; gap: 8px; padding: 0 6px 4px; font-size: 12px; }
+.globe-scale div, .globe-scale span { display: flex; gap: 5px; align-items: center; }
+.globe-scale div { gap: 12px; flex-wrap: wrap; }
+.globe-scale i { width: 12px; height: 12px; border-radius: 4px; }
+.uncertain-key { border: 1px solid #ffd18b; }
+@media (max-height: 480px) { .globe-scale { display: none; } }
+
 .comparison-legend {
   position: absolute; top: 20px; left: 20px; max-width: calc(100% - 96px); max-height: 24dvh;
   display: flex; gap: 8px 16px; flex-wrap: wrap; overflow: auto; padding: 10px 14px;

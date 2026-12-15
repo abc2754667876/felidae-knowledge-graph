@@ -176,7 +176,7 @@ function factValue(item: Evidence) {
         </template>
       </section>
       <section v-if="regionGroups.length || regions.loading || regions.error" aria-label="报告分布" :aria-busy="regions.loading">
-        <div class="distribution-heading"><h2>报告分布<template v-if="regions.data">（{{ regions.data.page.total }}）</template></h2><DistributionGlobeButton :key="activeId" :entity-id="activeId" :label="title" species @toggle="emit('viewer-toggle')" /></div>
+        <div class="distribution-heading"><h2>报告分布<template v-if="regions.data">（{{ regions.data.page.total }}）</template></h2><DistributionGlobeButton :key="activeId" :entity-id="activeId" :label="title" species /></div>
         <div v-for="group in regionGroups" :key="group.qualifier" class="region-group" role="group" :aria-label="group.label">
           <h3>{{ group.label }}</h3>
           <div class="region-list">

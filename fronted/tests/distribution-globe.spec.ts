@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Route } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
+import { distributionColor } from '../src/lib/distributionGlobe'
 import { prepareAudioGraph } from './helpers/graphAudio'
 
 const family = { id: 'family:felidae', rank: 'family', displayName: '猫科', scientificName: 'Felidae' }
@@ -11,7 +12,7 @@ const pageData = (items: unknown[], total = items.length, number = 1) => ({ item
 const fixture = (high: boolean) => fileURLToPath(new URL(`./fixtures/earth-${high ? '22k' : '4k'}.jpg`, import.meta.url))
 const fulfillTexture = (route: Route) => route.fulfill({ path: fixture(route.request().url().includes('22k')), contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' } })
 declare global { interface Window { earthUploads: number[]; earthView: { lat: number; lng: number; distance: number }; earthZoomFrames: { distance: number; time: number }[] } }
-async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true) {
+async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup = true, members = [species]) {
   await prepareAudioGraph(page)
   const calls: string[] = [], errors: string[] = [], earthRequests: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -19,7 +20,7 @@ async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup =
     const url = new URL(route.request().url()), path = decodeURIComponent(url.pathname)
     calls.push(path + url.search)
     let data: unknown
-    if (path.endsWith('/taxonomy')) data = { items: [{ ...family, children: [{ ...subfamily, children: [{ ...genus, children: [{ ...species, children: [] }] }] }] }] }
+    if (path.endsWith('/taxonomy')) data = { items: [{ ...family, children: [{ ...subfamily, children: [{ ...genus, children: members.map(item => ({ ...item, children: [] })) }] }] }] }
     else if (path.endsWith('/stats')) data = { counts: { species: 1, genera: 1, subfamilies: 1, wildSpecies: 1, domesticSpecies: 0 }, reportedStatusCounts: [], missingReportedStatusCount: 1 }
     else if (path.endsWith('/regions')) {
       const more = url.searchParams.get('page') === '2'
@@ -29,7 +30,7 @@ async function setup(page: Page, textureRoute = fulfillTexture, waitForStartup =
     } else if (path.endsWith('/reported-status')) data = { reportedStatus: null }
     else if (path.endsWith('/evidence') || path.endsWith('/species')) data = pageData([])
     else {
-      const entity = [family, subfamily, genus, species].find(item => path.endsWith(item.id))
+      const entity = [family, subfamily, genus, ...members].find(item => path.endsWith(item.id))
       if (!entity) return route.abort()
       data = { ...entity, taxonomyPath: [], children: [], aliases: [], taxonomyVersion: 'MDD-2.5' }
     }
@@ -507,4 +508,119 @@ test('OSS 无 CORS 时回退固定代理，存储不可用仍可展示并适配�
   expect(earthRequests).toHaveLength(4)
   await dialog.getByRole('button', { name: '关闭分布地球' }).click()
   expect(errors).toEqual([])
+})
+
+test('报告分布按四档着色，仅有不确定分布使用独立颜色', () => {
+  expect(new Set([0, 1, 3, 6, 10].map(distributionColor)).size).toBe(5)
+  for (const [lower, upper] of [[1, 2], [3, 5], [6, 9], [10, 18]] as const) {
+    expect(distributionColor(lower)).toBe(distributionColor(upper))
+  }
+})
+
+const leopard = { ...species, id: 'mdd:1006024', displayName: '雪豹', scientificName: 'Panthera uncia' }
+const other = { ...species, id: 'other', displayName: '狮', scientificName: 'Panthera leo' }
+async function openOverview(page: Page) {
+  await page.getByRole('button', { name: /^切换图谱/ }).click()
+  await page.getByRole('menuitem', { name: '地球反向探索' }).click()
+  const dialog = page.getByRole('dialog', { name: '猫科的分布地球' })
+  await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+  return dialog
+}
+
+test('地球反向探索按国家反查两类分布，翻页后将去重物种和限定同步到地理图谱', async ({ page }) => {
+  const { errors } = await setup(page, fulfillTexture, true, [species, leopard, other])
+  await page.route('**/taxa/**/regions?**', route => route.fulfill({ json: { data: pageData([
+    { region: { ...region('CN', '中国'), nameEn: 'China' }, reportedSpeciesCount: 2, uncertainSpeciesCount: 1 },
+    { region: { id: 'asia', kind: 'continent', displayName: '亚洲' }, reportedSpeciesCount: 3, uncertainSpeciesCount: 0 },
+  ]) } }))
+  const calls: string[] = []
+  await page.route('**/regions/**/species?**', route => {
+    const url = new URL(route.request().url())
+    const query = url.searchParams
+    const number = Number(query.get('page'))
+    calls.push([url.pathname, query.get('presence'), query.get('includeDomestic'), number].join(' '))
+    const data = query.get('presence') === 'reported' ? pageData([number === 1 ? species : leopard], 2, number) : pageData([leopard])
+    return route.fulfill({ json: { data } })
+  })
+  await page.route('**/taxa/**/species?**', route => route.fulfill({ json: { data: pageData(
+    [species, leopard, other].map(item => ({ ...item, regionsSummary: { continents: [] } })),
+  ) } }))
+  const dialog = await openOverview(page)
+  await expect(dialog.locator('.globe-scale i')).toHaveCount(5)
+  await expect(dialog.locator('option')).toHaveText(['点击地球或选择地区', '中国'])
+  await dialog.locator('canvas').hover()
+  await expect(dialog.getByRole('tooltip')).toContainText('中国报告分布 2 种不确定分布 1 种')
+  expect(calls).toEqual([])
+  await dialog.locator('canvas').click()
+  const panel = dialog.getByRole('region', { name: '中国' })
+  await expect(panel.getByText('China')).toBeVisible()
+  await expect(panel.locator('h3')).toHaveText(['报告分布物种2 种', '不确定分布物种1 种'])
+  await expect(panel.locator('.reported button')).toHaveCount(2)
+  await expect(panel.locator('.uncertain button')).toHaveCount(1)
+  await expect(panel.locator('.uncertain img')).toHaveAttribute('src', /1006024\/1.jpg.*resize/)
+  await page.screenshot({ path: 'test-results/reverse-globe.png' })
+  await panel.getByRole('button', { name: '在知识图谱中查看全部' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'geography')
+  await expect(page.locator('.country-filter')).toContainText('中国 · 2 种')
+  await expect(page.getByLabel('中国，国家')).toHaveClass(/is-center/)
+  await expect(page.getByLabel('雪豹，物种')).toHaveAccessibleDescription('报告及不确定分布')
+  await expect(page.getByLabel('虎，物种')).toHaveAccessibleDescription('报告分布')
+  await expect(page.locator('.graph-node.node-species')).toHaveCount(2)
+  await expect(page.locator('.edge-uncertain')).toHaveCount(1)
+  await expect(page.locator('[data-relation="REPORTED_IN"]')).toHaveCount(3)
+  expect(calls.sort()).toEqual(['reported true 1', 'reported true 2', 'uncertain true 1']
+    .map(query => '/api/v1/regions/iso3166%3ACN/species ' + query))
+  await page.getByRole('button', { name: '清除地区筛选' }).click()
+  await expect(page.locator('.country-filter')).toHaveCount(0)
+  await expect(page.locator('.graph-node.node-species')).toHaveCount(3)
+  expect(errors).toEqual([])
+})
+
+test('物种地球也能反查其他物种，窄屏下可重试并打开侧栏', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { errors } = await setup(page, fulfillTexture, true, [species, leopard])
+  const { dialog } = await open(page)
+  let fail = true
+  await page.route('**/regions/**/species?**', route => {
+    if (fail) return route.fulfill({ status: 503 })
+    const reported = new URL(route.request().url()).searchParams.get('presence') === 'reported'
+    return route.fulfill({ json: { data: pageData(reported ? [] : [leopard]) } })
+  })
+  const picker = dialog.getByRole('combobox')
+  await picker.selectOption('iso3166:US')
+  await expect(dialog.getByRole('alert')).toContainText('地区物种加载失败')
+  fail = false
+  await dialog.getByRole('button', { name: '重试' }).click()
+  await expect(dialog.locator('h3')).toHaveText(['不确定分布物种1 种'])
+  await page.screenshot({ path: 'test-results/reverse-globe-mobile.png' })
+  await dialog.getByRole('button', { name: /雪豹/ }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByRole('complementary', { name: '雪豹' })).toBeVisible()
+  await expect(page.getByLabel('雪豹，物种')).toHaveClass(/node-active/)
+  expect(errors).toEqual([])
+})
+
+test('反查中切换国家丢弃旧请求，空名单不允许跳转，Esc 逐层关闭', async ({ page }) => {
+  await setup(page)
+  const dialog = await openOverview(page)
+  let release!: () => void
+  const hold = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/regions/**/species?**', async route => {
+    const china = route.request().url().includes('CN')
+    if (china) await hold
+    await route.fulfill({ json: { data: pageData(china ? [species] : []) } }).catch(() => {})
+  })
+  const picker = dialog.getByRole('combobox')
+  await picker.selectOption('iso3166:CN')
+  await expect(dialog.getByLabel('正在加载地区物种')).toBeVisible()
+  await picker.selectOption('iso3166:US')
+  release()
+  await expect(dialog.getByRole('status')).toContainText('暂无猫科动物分布记录')
+  await expect(dialog.locator('.region-all')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(dialog.locator('.region-panel')).toHaveCount(0)
+  await expect(dialog.getByLabel('交互地球')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
 })

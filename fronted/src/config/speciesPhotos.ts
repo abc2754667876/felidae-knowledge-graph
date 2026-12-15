@@ -58,3 +58,8 @@ export function getSpeciesPhotoUrls(speciesId: string): string[] {
   return Array.from({ length: count }, (_, index) =>
     `${SPECIES_PHOTO_BASE_URL}/${folder}/${index + 1}.jpg`)
 }
+
+export function getSpeciesThumbnail(speciesId: string) {
+  const photo = getSpeciesPhotoUrls(speciesId)[0]
+  return photo && `${photo}?x-oss-process=image/resize,m_fill,w_120,h_120`
+}

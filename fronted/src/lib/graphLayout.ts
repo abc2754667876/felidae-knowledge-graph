@@ -55,8 +55,9 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
   function radius(node: GraphNode) {
     const variation = (noise(node.id, 'radius') - .5) * (node.type === 'Species' ? 3 : 2)
     const size = node.type === 'Genus' || node.type === 'Subfamily' ? Math.sqrt(weight(node.id)) * .7 : 0
+    if (node.type === 'Country' && node.id === graph.centerId) return 23
     if (themed && node.type === 'Continent') return 21 + variation
-    if (themed && node.type === 'Species' && singleSpecies) return 23
+    if (themed && node.type === 'Species' && singleSpecies && !graph.centerId) return 23
     return radii[node.type] + variation + size
   }
   function length(link: PositionedLink) {
@@ -111,7 +112,7 @@ export function createLayout(graph: Graph, previous: PositionedNode[] = [], prev
 
   // Spread the hubs in the overview. Shared species are pulled toward every
   // connected hub, while evidence follows the sequence from fact to source.
-  const hubs = input.filter(n => n.type === 'ConservationStatus' || n.type === 'Continent')
+  const hubs = input.filter(n => n.type === 'ConservationStatus' || n.type === 'Continent' || (n.type === 'Country' && n.id === graph.centerId))
   if (themed) hubs.forEach((node, i) => {
     const angle = i * 2 * Math.PI / hubs.length
     const radius = hubs.length > 1 ? 245 : 0
