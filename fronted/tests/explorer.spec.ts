@@ -666,7 +666,7 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     await expect(toggle).toHaveAttribute('aria-pressed', 'true')
     const shownIcon = await icon.getAttribute('style')
     expect(shownIcon).toContain('data:image/svg+xml')
-    const box = await page.locator('.graph-controls').boundingBox()
+    const box = await page.locator('.graph-controls-dock').boundingBox()
     expect(box!.x).toBeLessThan(30)
     expect(viewport.height - box!.y - box!.height).toBeLessThan(30)
     const positions = await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))

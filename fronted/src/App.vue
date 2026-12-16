@@ -17,6 +17,7 @@ import { classificationPath, regionPath, type Relationship } from './lib/relatio
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
 import sparkleIcon from './assets/icons/sparkles.svg'
+import Orb from './components/Orb.vue'
 import type { AgentEntityRef, AgentUIAction } from './lib/agent'
 import { isRegion, loadRegionEdges, loadRegionSpeciesGroups, type RegionSpeciesGroup, type SearchItem } from './lib/search'
 import StartupLoader from './components/StartupLoader.vue'
@@ -526,9 +527,28 @@ onBeforeUnmount(() => {
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe"
+      :agent-control-visible="guideCompleted && !agentOpen && !selectedTaxonId && !exploring"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
-      @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
+      @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged">
+      <template #controls-end>
+        <Transition name="agent-fab">
+          <button v-show="guideCompleted && !agentOpen && !selectedTaxonId && !exploring" type="button"
+            class="graph-control agent-fab" aria-label="图谱智能体"
+            :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
+            title="图谱智能体 (⌘ I / Ctrl I)"
+            @pointerenter="$event.pointerType === 'mouse' && graphCanvas?.playNodeMouseEnterSound()"
+            @click="toggleAgent">
+            <Orb class="agent-fab-orb" :colors="['#7cff67', '#4cc2e9', '#0c4a3a']"
+              :background-color="theme === 'dark' ? '#080808' : '#ffffff'"
+              :size="0.82" :glow="0.85" :bleed="0.55" :speed="0.75" :intro="false" />
+            <span class="graph-control-icon" aria-hidden="true"
+              :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
+            <span class="agent-fab-tip" aria-hidden="true">图谱智能体 <kbd>Ctrl I</kbd></span>
+          </button>
+        </Transition>
+      </template>
+    </GraphCanvas>
     <div v-if="pending" class="mode-loading">
       <LoadingSpinner aria-label="正在加载图谱" />
     </div>
@@ -612,20 +632,8 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
-    <Transition name="agent-fab">
-      <button v-show="guideCompleted && !agentOpen && !selectedTaxonId && !exploring" type="button"
-        class="graph-control agent-fab" aria-label="图谱向导"
-        :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
-        title="图谱向导 (⌘ I / Ctrl I)"
-        @pointerenter="$event.pointerType === 'mouse' && graphCanvas?.playNodeMouseEnterSound()"
-        @click="toggleAgent">
-        <span class="graph-control-icon" aria-hidden="true"
-          :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
-        <span class="agent-fab-tip" aria-hidden="true">图谱向导 <kbd>Ctrl I</kbd></span>
-      </button>
-    </Transition>
     <Transition name="agent-panel">
-      <AgentPanel v-if="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme" :sidebar-open="!!selectedTaxonId"
+      <AgentPanel v-if="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme"
         @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
         @preview-entity="graphCanvas?.previewNode($event)"
         @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />

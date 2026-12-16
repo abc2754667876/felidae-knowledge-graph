@@ -202,10 +202,17 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-labels .node-active .node-label:not(.label-inside), .graph-labels .label-active { fill: var(--active-label); }
 .label-leader { stroke: var(--leader); stroke-width: .7; opacity: .5; }
 
-.graph-controls {
+.graph-controls-dock {
   position: absolute;
   left: 24px;
-  bottom: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.graph-controls {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -273,7 +280,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-control:hover .control-tooltip,
 .graph-control:focus-visible .control-tooltip { visibility: visible; opacity: 1; }
 @media (max-width: 600px) {
-  .graph-controls { left: 16px; bottom: 16px; }
+  .graph-controls-dock { left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
   .titlebar-actions { right: 16px; }
   .titlebar-brand { gap: 10px; }
   .titlebar-logo { width: 28px; height: 32px; }
@@ -462,9 +469,10 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 @media (max-width: 380px) {
   .selection-actions { left: calc(50% + 32px); }
 }
-.graph-controls.horizontal {
-  flex-direction: row; top: 80px; bottom: auto; left: 50%; transform: translateX(-50%);
+.graph-controls-dock.horizontal {
+  top: 80px; bottom: auto; left: 50%; transform: translateX(-50%);
 }
+.graph-controls.horizontal { flex-direction: row; }
 .graph-controls.horizontal .control-tooltip {
   top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
 }
@@ -511,60 +519,59 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 
 .agent-fab {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 12;
+  position: relative;
+  z-index: 1;
   width: 48px;
   height: 48px;
   flex: none;
   border-radius: 50%;
-  border: 1px solid var(--tooltip-border);
-  background: var(--controls-background);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  backdrop-filter: blur(22px) saturate(135%);
-  box-shadow: var(--controls-shadow), inset 0 1px 0 rgb(255 255 255 / .14);
+  isolation: isolate;
   overflow: visible;
-  transition: transform 240ms cubic-bezier(.22, 1.35, .36, 1), background 160ms ease, border-color 180ms ease, box-shadow 220ms ease;
+  transition: transform 220ms cubic-bezier(.22, 1.35, .36, 1);
 }
 .agent-fab::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: 2px;
   border-radius: 50%;
-  border: 1px solid var(--foreground);
-  opacity: .14;
+  background: var(--background);
+  box-shadow: 0 0 12px rgb(76 194 233 / .12);
   pointer-events: none;
-  animation: agent-aura 4s ease-in-out infinite;
+}
+.agent-fab > .agent-fab-orb {
+  position: absolute;
+  inset: -12px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
 }
 .agent-fab .graph-control-icon {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(120deg, #7cff67 10%, #4cc2e9 35%, #d3b7ff 55%, #4cc2e9 75%, #7cff67 95%);
+  background-size: 300% 300%;
+  filter: drop-shadow(0 0 4px rgb(76 194 233 / .35));
+  animation: agent-color-flow 6s ease-in-out infinite;
   transition: transform 280ms cubic-bezier(.22, 1.35, .36, 1);
 }
-.agent-fab:hover {
-  transform: translateY(-3px) scale(1.07);
-  background: var(--control-hover);
-  border-color: rgb(255 255 255 / .28);
-  box-shadow: 0 12px 30px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .22);
+[data-theme='light'] .agent-fab .graph-control-icon {
+  background-image: linear-gradient(120deg, #208537 10%, #087da2 35%, #8256bf 55%, #087da2 75%, #208537 95%);
+  filter: none;
 }
-[data-theme='light'] .agent-fab:hover {
-  border-color: rgb(0 0 0 / .22);
-  box-shadow: 0 10px 26px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .7);
-}
+.agent-fab:hover { background: transparent; transform: scale(1.07); }
 .agent-fab:hover .graph-control-icon,
-.agent-fab:focus-visible .graph-control-icon {
-  transform: rotate(14deg) scale(1.12);
-}
-.agent-fab:active {
-  transform: translateY(0) scale(.91);
-  transition-duration: 90ms;
-}
-.agent-fab:active .graph-control-icon {
-  transform: rotate(8deg) scale(.88);
+.agent-fab:focus-visible .graph-control-icon { transform: rotate(10deg) scale(1.08); }
+.agent-fab:active { transform: scale(.94); }
+@keyframes agent-color-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 .agent-fab-tip {
   position: absolute;
   top: 50%;
-  right: calc(100% + 12px);
+  left: calc(100% + 18px);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -579,7 +586,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transform: translate(6px, -50%);
+  transform: translate(-6px, -50%);
   box-shadow: 0 8px 24px rgb(0 0 0 / .22);
   transition: opacity 160ms ease, transform 200ms cubic-bezier(.16, 1, .3, 1), visibility 160ms ease;
 }
@@ -609,20 +616,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   opacity: 0;
   transform: scale(.72);
 }
-.agent-panel {
-  transform-origin: bottom right;
-}
-.agent-panel.sidebar-open {
-  transform-origin: bottom left;
-}
-@media (min-width: 960px) {
-  .graph-page:has(.agent-panel) .relationship-panel,
-  .graph-page:has(.agent-panel) .comparison-panel {
-    left: calc(50% - 212px);
-    max-width: calc(100% - 460px);
-    transition: left 240ms cubic-bezier(.22, 1, .36, 1), max-width 240ms cubic-bezier(.22, 1, .36, 1);
-  }
-}
+.agent-panel { transform-origin: bottom left; }
 .agent-panel-enter-active {
   transition: opacity 280ms ease, transform 320ms cubic-bezier(.16, 1, .3, 1);
 }
@@ -638,19 +632,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   opacity: 0;
   transform: translateY(12px) scale(.96);
 }
-@keyframes agent-aura {
-  0%, 100% { transform: scale(1); opacity: .16; }
-  50% { transform: scale(1.16); opacity: .03; }
-}
 @media (max-width: 600px) {
-  .agent-fab {
-    top: 76px;
-    right: 16px;
-    bottom: auto;
-  }
-  .agent-panel {
-    transform-origin: top right;
-  }
   .agent-fab-tip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

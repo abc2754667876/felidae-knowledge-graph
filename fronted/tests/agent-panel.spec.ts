@@ -136,14 +136,14 @@ function sseBody(frames: Array<{ event: string; data: unknown }>): string {
   return frames.map(f => `event: ${f.event}\ndata: ${JSON.stringify(f.data)}\n\n`).join('')
 }
 
-test.describe('猫科图谱向导智能体', () => {
+test.describe('猫科图谱智能体', () => {
   test('支持按钮、Ctrl/⌘+I 打开及 Esc 关闭', async ({ page }) => {
     await setupRoutes(page, true)
     await waitForReady(page)
 
-    const toggle = page.getByRole('button', { name: '图谱向导' })
+    const toggle = page.getByRole('button', { name: '图谱智能体' })
     await toggle.click()
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await expect(panel).toBeVisible()
 
     await page.keyboard.press('Escape')
@@ -152,7 +152,7 @@ test.describe('猫科图谱向导智能体', () => {
     await page.keyboard.press('Control+i')
     await expect(panel).toBeVisible()
 
-    await panel.getByRole('button', { name: '关闭向导' }).click()
+    await panel.getByRole('button', { name: '关闭智能体' }).click()
     await expect(panel).toHaveCount(0)
   })
 
@@ -181,9 +181,9 @@ test.describe('猫科图谱向导智能体', () => {
     })
 
     await waitForReady(page)
-    await page.getByRole('button', { name: '图谱向导' }).click()
+    await page.getByRole('button', { name: '图谱智能体' }).click()
 
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await panel.locator('.agent-starter').first().click()
 
     await expect(panel.locator('.agent-markdown strong').first()).toHaveText('虎')
@@ -210,8 +210,8 @@ test.describe('猫科图谱向导智能体', () => {
     })
 
     await waitForReady(page)
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const input = page.getByLabel('向猫科图谱向导提问')
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const input = page.getByLabel('向猫科图谱智能体提问')
     await input.fill('在地球上展示猫科全球分布')
     await input.press('Enter')
 
@@ -257,8 +257,8 @@ test.describe('猫科图谱向导智能体', () => {
     })
 
     await waitForReady(page)
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const input = page.getByLabel('向猫科图谱向导提问')
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const input = page.getByLabel('向猫科图谱智能体提问')
 
     await input.fill('看看保护图谱')
     await input.press('Enter')
@@ -279,10 +279,10 @@ test.describe('猫科图谱向导智能体', () => {
     await setupRoutes(page, false)
     await waitForReady(page)
 
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await expect(panel.getByRole('status')).toContainText('智能问答暂未开放')
-    await expect(panel.getByLabel('向猫科图谱向导提问')).toBeDisabled()
+    await expect(panel.getByLabel('向猫科图谱智能体提问')).toBeDisabled()
 
     await page.route('**/api/v1/agent/status', route => route.fulfill({ json: { data: { enabled: true } } }))
     await page.route('**/api/v1/agent/chat', route => {
@@ -292,9 +292,9 @@ test.describe('猫科图谱向导智能体', () => {
       })
     })
 
-    await panel.getByRole('button', { name: '关闭向导' }).click()
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const input = page.getByLabel('向猫科图谱向导提问')
+    await panel.getByRole('button', { name: '关闭智能体' }).click()
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const input = page.getByLabel('向猫科图谱智能体提问')
     await expect(input).toBeEnabled()
     await input.fill('测试限流')
     await input.press('Enter')
@@ -309,33 +309,33 @@ test.describe('猫科图谱向导智能体', () => {
       body: sseBody([{ event: 'delta', data: { content: '雪豹属于豹属。' } }]),
     }))
     await waitForReady(page)
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await panel.locator('.agent-starter').first().click()
     await expect(panel.locator('.agent-markdown')).toContainText('雪豹属于豹属。')
     await expect(panel.getByRole('alert')).toHaveText('回答连接中断，请重试')
-    await expect(panel.getByLabel('向猫科图谱向导提问')).toBeEnabled()
+    await expect(panel.getByLabel('向猫科图谱智能体提问')).toBeEnabled()
   })
 
   test('探活失败与未配置分开提示并支持重新连接', async ({ page }) => {
     await setupRoutes(page, true)
     await page.route('**/api/v1/agent/status', route => route.fulfill({ status: 503, json: {} }))
     await waitForReady(page)
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await expect(panel.getByRole('status')).toContainText('暂时无法连接')
     await page.route('**/api/v1/agent/status', route => route.fulfill({ json: { data: { enabled: true } } }))
     await panel.getByRole('button', { name: '重新连接' }).click()
     await expect(panel.getByRole('status')).toHaveCount(0)
-    await expect(panel.getByLabel('向猫科图谱向导提问')).toBeEnabled()
+    await expect(panel.getByLabel('向猫科图谱智能体提问')).toBeEnabled()
   })
 
   test('预设问题随场景动态变化并支持换一批', async ({ page }) => {
     await setupRoutes(page, true)
     await waitForReady(page)
 
-    await page.getByRole('button', { name: '图谱向导' }).click()
-    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     const starters = panel.locator('.agent-starter')
     await expect(starters).toHaveCount(4)
 
@@ -345,7 +345,7 @@ test.describe('猫科图谱向导智能体', () => {
     const refreshedTexts = await starters.allInnerTexts()
     expect(refreshedTexts).not.toEqual(initialTexts)
 
-    await panel.getByRole('button', { name: '关闭向导' }).click()
+    await panel.getByRole('button', { name: '关闭智能体' }).click()
     await page.locator('.graph-node', { hasText: '雪豹' }).click()
     await expect(page.locator('.species-sidebar h1')).toHaveText('雪豹')
 
@@ -356,23 +356,29 @@ test.describe('猫科图谱向导智能体', () => {
     expect(contextualTexts.some(text => text.includes('雪豹'))).toBe(true)
   })
 
-  test('移动端图谱向导按钮不遮挡底部物种对比按钮', async ({ page }) => {
+  test('移动端图谱智能体按钮不遮挡底部物种对比按钮', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
     await setupRoutes(page, true)
     await waitForReady(page)
 
-    const fab = page.getByRole('button', { name: '图谱向导' })
+    const fab = page.getByRole('button', { name: '图谱智能体' })
     await expect(fab).toBeVisible()
     const fabBox = (await fab.boundingBox())!
-    expect(fabBox.y).toBeLessThan(150)
+    const controlsBox = (await page.locator('.graph-controls').boundingBox())!
+    expect(Math.abs(fabBox.x + fabBox.width / 2 - (controlsBox.x + controlsBox.width / 2))).toBeLessThan(1)
+    expect(fabBox.y).toBeGreaterThanOrEqual(controlsBox.y + controlsBox.height + 12)
+    expect(await fab.evaluate(element => element.closest('.graph-controls') === null)).toBe(true)
+    expect(fabBox.y + fabBox.height).toBeLessThanOrEqual(667 - 16)
 
     await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').click({ button: 'right' })
     await page.getByLabel('雪豹，物种', { exact: true }).locator('.node-dot').click({ button: 'right' })
 
     const compare = page.getByRole('button', { name: '物种对比', exact: true })
     await expect(compare).toBeVisible()
-    const actionsBox = (await page.locator('.selection-actions').boundingBox())!
-    expect(fabBox.y + fabBox.height).toBeLessThan(actionsBox.y)
+    const actionsBox = (await compare.boundingBox())!
+    const overlaps = fabBox.x < actionsBox.x + actionsBox.width && fabBox.x + fabBox.width > actionsBox.x &&
+      fabBox.y < actionsBox.y + actionsBox.height && fabBox.y + fabBox.height > actionsBox.y
+    expect(overlaps).toBe(false)
 
     await compare.click()
     await expect(page.getByRole('region', { name: '物种对比' })).toBeVisible()

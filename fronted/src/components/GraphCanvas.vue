@@ -22,7 +22,7 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ agentControlVisible?: boolean; graph: Graph; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ pick: [id?: string]; interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
@@ -233,7 +233,7 @@ const labels = computed(() => {
       { x: width.value / 2 - 94, y: 74, width: 188, height: 62 },
     ])
   }
-  const controlWidth = 50, controlHeight = 176
+  const controlWidth = 50, controlHeight = props.agentControlVisible ? 238 : 176
   const reserved = [{
     x: controlMargin - 6, y: height.value - controlMargin - controlHeight - 6,
     width: controlWidth + 12, height: controlHeight + 12,
@@ -683,45 +683,49 @@ defineExpose({ focusSurface, focusNode, highlightNodes, startSearchPreview, prev
         >{{ label.text }}</text>
       </g>
     </svg>
-    <div
-      class="graph-controls" :class="{ horizontal: horizontalControls }"
-      role="group"
-      aria-label="知识图谱视图控制"
-      @click.capture="emit('interact')"
-      @pointerdown.stop
-      @pointerup.stop
-      @pointermove.stop
-      @wheel.stop
-      @keydown.stop
-    >
-      <button type="button" class="graph-control" aria-label="放大视图"
-        aria-describedby="zoom-in-tip" @click.stop="zoomBy(1.2)">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(plusIcon)" />
-        <span id="zoom-in-tip" class="control-tooltip" role="tooltip">放大视图</span>
-      </button>
-      <button type="button" class="graph-control" aria-label="缩小视图"
-        aria-describedby="zoom-out-tip" @click.stop="zoomBy(1 / 1.2)">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(minusIcon)" />
-        <span id="zoom-out-tip" class="control-tooltip" role="tooltip">缩小视图</span>
-      </button>
-      <button type="button" class="graph-control" aria-label="适应屏幕"
-        aria-describedby="fit-tip" @click.stop="fit">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
-        <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
-      </button>
-      <button
-        type="button"
-        class="graph-control label-mode-toggle"
-        :aria-label="labelMode === 'all' ? '隐藏标签' : '显示标签'"
-        :aria-pressed="labelMode === 'all'"
-        aria-describedby="label-mode-tip"
-        @click.stop="toggleLabelMode"
+    <div class="graph-controls-dock" :class="{ horizontal: horizontalControls }"
+      @pointerdown.stop @pointerup.stop @pointermove.stop @wheel.stop @keydown.stop>
+      <div
+        class="graph-controls" :class="{ horizontal: horizontalControls }"
+        role="group"
+        aria-label="知识图谱视图控制"
+        @click.capture="emit('interact')"
+        @pointerdown.stop
+        @pointerup.stop
+        @pointermove.stop
+        @wheel.stop
+        @keydown.stop
       >
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelMode === 'all' ? tagIcon : tagSlashIcon)" />
-        <span id="label-mode-tip" class="control-tooltip" role="tooltip">
-          {{ labelMode === 'all' ? '隐藏标签' : '显示标签' }}
-        </span>
-      </button>
+        <button type="button" class="graph-control" aria-label="放大视图"
+          aria-describedby="zoom-in-tip" @click.stop="zoomBy(1.2)">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(plusIcon)" />
+          <span id="zoom-in-tip" class="control-tooltip" role="tooltip">放大视图</span>
+        </button>
+        <button type="button" class="graph-control" aria-label="缩小视图"
+          aria-describedby="zoom-out-tip" @click.stop="zoomBy(1 / 1.2)">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(minusIcon)" />
+          <span id="zoom-out-tip" class="control-tooltip" role="tooltip">缩小视图</span>
+        </button>
+        <button type="button" class="graph-control" aria-label="适应屏幕"
+          aria-describedby="fit-tip" @click.stop="fit">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
+          <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
+        </button>
+        <button
+          type="button"
+          class="graph-control label-mode-toggle"
+          :aria-label="labelMode === 'all' ? '隐藏标签' : '显示标签'"
+          :aria-pressed="labelMode === 'all'"
+          aria-describedby="label-mode-tip"
+          @click.stop="toggleLabelMode"
+        >
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelMode === 'all' ? tagIcon : tagSlashIcon)" />
+          <span id="label-mode-tip" class="control-tooltip" role="tooltip">
+            {{ labelMode === 'all' ? '隐藏标签' : '显示标签' }}
+          </span>
+        </button>
+      </div>
+      <slot name="controls-end" />
     </div>
   </div>
 </template>

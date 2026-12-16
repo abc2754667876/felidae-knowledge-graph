@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import closeIcon from '../assets/icons/xmark.svg'
+import refreshIcon from '../assets/icons/arrow.trianglehead.2.clockwise.rotate.90.svg'
 import sparkleIcon from '../assets/icons/sparkles.svg'
 import LoadingSpinner from './LoadingSpinner.vue'
 import {
@@ -26,7 +27,6 @@ const props = defineProps<{
   selectedNodeId?: string
   graphMode?: string
   theme: 'dark' | 'light'
-  sidebarOpen?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -150,7 +150,7 @@ async function sendPrompt(text?: string) {
   const targetIndex = messages.value.length - 1
 
   streaming.value = true
-  statusLabel.value = '正在连接图谱向导…'
+  statusLabel.value = '正在连接图谱智能体…'
   const controller = activeController = new AbortController()
 
   try {
@@ -217,15 +217,14 @@ function selectEntity(entity: AgentEntityRef) {
 <template>
   <aside
     class="agent-panel"
-    :class="{ 'sidebar-open': sidebarOpen }"
     role="region"
-    aria-label="猫科图谱向导"
+    aria-label="猫科图谱智能体"
     @keydown.esc.stop="closePanel"
   >
     <header class="agent-header">
       <div class="agent-title">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
-        <h2>猫科图谱向导</h2>
+        <h2>猫科图谱智能体</h2>
       </div>
       <div class="agent-header-actions">
         <button
@@ -240,7 +239,7 @@ function selectEntity(entity: AgentEntityRef) {
         <button
           type="button"
           class="agent-close-btn"
-          aria-label="关闭向导"
+          aria-label="关闭智能体"
           @click="closePanel"
         >
           <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
@@ -255,9 +254,6 @@ function selectEntity(entity: AgentEntityRef) {
       </div>
 
       <div v-else-if="!messages.length" class="agent-empty">
-        <p class="agent-intro">
-          基于真实 MDD v2.5 分类与地区分布数据回答问题，并同步高亮、定位 3D 图谱或打开分布地球。
-        </p>
         <div class="agent-starters-header">
           <span class="agent-starters-title">
             {{ selectedNodeLabel ? `围绕「${selectedNodeLabel}」提问` : '试试这样问' }}
@@ -266,9 +262,11 @@ function selectEntity(entity: AgentEntityRef) {
             type="button"
             class="agent-refresh-btn"
             aria-label="换一批推荐问题"
+            title="换一批推荐问题"
             @click="refreshPrompts(true, true)"
           >
-            换一批
+            <span class="graph-control-icon" aria-hidden="true"
+              :style="{ '--control-icon': `url(${JSON.stringify(refreshIcon)})` }" />
           </button>
         </div>
         <div class="agent-starters" aria-label="推荐问题">
@@ -345,7 +343,7 @@ function selectEntity(entity: AgentEntityRef) {
         rows="2"
         maxlength="2000"
         :disabled="enabled === false"
-        aria-label="向猫科图谱向导提问"
+        aria-label="向猫科图谱智能体提问"
         placeholder="提问物种分类、地区分布或亲缘关系…（Enter 发送）"
         @keydown="handleKeydown"
       />
@@ -374,11 +372,11 @@ function selectEntity(entity: AgentEntityRef) {
 <style scoped>
 .agent-panel {
   position: fixed;
-  right: 24px;
-  top: 92px;
-  bottom: 24px;
+  left: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
   width: min(400px, calc(100vw - 32px));
-  z-index: 18;
+  height: min(560px, calc(100dvh - 112px));
+  z-index: 40;
   display: flex;
   flex-direction: column;
   border-radius: 22px;
@@ -389,12 +387,6 @@ function selectEntity(entity: AgentEntityRef) {
   -webkit-backdrop-filter: blur(32px) saturate(140%);
   backdrop-filter: blur(32px) saturate(140%);
   overflow: hidden;
-  transition: right 260ms cubic-bezier(.22, 1, .36, 1);
-}
-.agent-panel.sidebar-open {
-  right: auto;
-  left: 24px;
-  bottom: 216px;
 }
 .agent-header {
   display: flex;
@@ -441,16 +433,15 @@ function selectEntity(entity: AgentEntityRef) {
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--control-hover);
+  background: transparent;
   color: var(--foreground);
   cursor: pointer;
   transition: background 140ms ease, transform 180ms cubic-bezier(.22, 1.35, .36, 1);
 }
-.agent-close-btn:hover { background: var(--control-active); transform: scale(1.08); }
+.agent-close-btn:hover { transform: scale(1.08); }
 .agent-close-btn:active { transform: scale(.9); }
 .agent-close-btn .graph-control-icon { width: 11px; height: 11px; }
 
@@ -468,12 +459,6 @@ function selectEntity(entity: AgentEntityRef) {
   font-size: 13px;
   line-height: 1.6;
 }
-.agent-intro {
-  margin: 0 0 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--label);
-}
 .agent-starters-header {
   display: flex;
   align-items: center;
@@ -487,18 +472,23 @@ function selectEntity(entity: AgentEntityRef) {
   color: var(--label);
 }
 .agent-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   border: 0;
-  border-radius: 8px;
-  padding: 4px 8px;
-  background: var(--control-hover);
-  color: var(--text);
-  font: inherit;
-  font-size: 12px;
+  padding: 0;
+  background: transparent;
+  color: var(--label);
   cursor: pointer;
-  transition: background 140ms ease, transform 120ms ease;
+  transition: color 140ms ease, transform 120ms ease;
 }
-.agent-refresh-btn:hover { background: var(--control-active); }
+.agent-refresh-btn .graph-control-icon { width: 16px; height: 16px; }
+.agent-refresh-btn:hover { color: var(--foreground); }
 .agent-refresh-btn:active { transform: scale(.94); }
+.agent-refresh-btn:focus-visible,
+.agent-close-btn:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 .agent-starters {
   display: flex;
   flex-direction: column;
@@ -511,7 +501,7 @@ function selectEntity(entity: AgentEntityRef) {
   gap: 10px;
   text-align: left;
   padding: 10px 12px;
-  border: 1px solid var(--tooltip-border);
+  border: 0;
   border-radius: 12px;
   background: var(--control-hover);
   color: var(--foreground);
@@ -521,7 +511,7 @@ function selectEntity(entity: AgentEntityRef) {
   cursor: pointer;
   opacity: 0;
   animation: agent-item-in 260ms cubic-bezier(.16, 1, .3, 1) forwards;
-  transition: background 150ms ease, border-color 160ms ease, transform 180ms cubic-bezier(.22, 1.35, .36, 1);
+  transition: background 150ms ease, transform 180ms cubic-bezier(.22, 1.35, .36, 1);
 }
 .agent-starter:nth-child(1) { animation-delay: 40ms; }
 .agent-starter:nth-child(2) { animation-delay: 80ms; }
@@ -536,11 +526,7 @@ function selectEntity(entity: AgentEntityRef) {
 }
 .agent-starter:hover {
   background: var(--control-active);
-  border-color: rgb(255 255 255 / .22);
   transform: translateY(-1px);
-}
-[data-theme='light'] .agent-starter:hover {
-  border-color: rgb(0 0 0 / .18);
 }
 .agent-starter:hover .agent-starter-arrow,
 .agent-starter:focus-visible .agent-starter-arrow {
@@ -780,13 +766,12 @@ function selectEntity(entity: AgentEntityRef) {
 }
 
 @media (max-width: 600px) {
-  .agent-panel,
-  .agent-panel.sidebar-open {
+  .agent-panel {
     left: 12px;
     right: 12px;
-    top: 84px;
-    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
+    height: min(560px, calc(100dvh - 100px));
   }
 }
 </style>
