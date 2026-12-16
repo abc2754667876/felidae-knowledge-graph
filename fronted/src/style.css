@@ -333,6 +333,18 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .species-sidebar-header h1 { min-width: 0; margin: 0; font-size: 32px; font-weight: 550; letter-spacing: .04em; overflow-wrap: anywhere; }
 .species-sidebar button, .species-sidebar select { font: inherit; color: inherit; }
 .species-sidebar button { cursor: pointer; }
+.species-sidebar .local-entry {
+  display: flex; align-items: center; gap: 5px; flex: none; margin-left: auto; padding: 7px 11px;
+  font-size: 13px; border-radius: 20px; border: 0; background: var(--control-hover);
+}
+.species-sidebar .local-entry:hover { background: var(--control-active); }
+.species-sidebar-header:has(.local-entry) { gap: 8px; }
+.graph-page[data-graph-mode="local"] { padding-bottom: min(120px, 28dvh); }
+.graph-page[data-graph-mode="local"] .graph-node { cursor: pointer; }
+@media (max-width: 600px) {
+  .species-sidebar-header:has(.local-entry) h1 { font-size: 24px; }
+  .species-sidebar-header:has(.sidebar-back) .local-entry svg { display: none; }
+}
 .sidebar-close, .gallery-actions button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; line-height: 1; }
 .sidebar-close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--control-hover); }
 .sidebar-close .graph-control-icon { width: 12px; height: 12px; }

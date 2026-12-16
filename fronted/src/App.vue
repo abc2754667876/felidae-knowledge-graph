@@ -14,6 +14,8 @@ import { countryView, loadGraphView, modeLabels, type GraphMode, type GraphView 
 import comparisonIcon from './assets/icons/rectangle.split.3x1.fill.svg'
 import SpeciesComparison from './components/SpeciesComparison.vue'
 import pathIcon from './assets/icons/point.3.filled.connected.trianglepath.dotted.svg'
+import LocalExplorer from './components/LocalExplorer.vue'
+import { createLocalGraph, type LocalGraph } from './lib/localGraph'
 import RelationshipExplorer from './components/RelationshipExplorer.vue'
 import { classificationPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
@@ -44,6 +46,21 @@ const view = shallowRef<GraphView>()
 const dimension = computed(() => view.value?.mode ?? 'taxonomy')
 const base = computed(() => view.value?.graph ?? taxonomy.value)
 const subjects = computed(() => taxonomy.value.nodes.filter(n => n.type === 'Species'))
+const local = shallowRef<LocalGraph>()
+function openLocal(id: string) {
+  const center = subjects.value.find(node => node.id === id)
+  if (!center) return
+  cancelSwitch()
+  menuOpen.value = filtersOpen.value = false
+  applyView({ mode: 'taxonomy', graph: taxonomy.value })
+  local.value = createLocalGraph(center, taxonomy.value)
+}
+function closeLocal() {
+  local.value?.dispose()
+  local.value = undefined
+  graphCanvas.value?.focusSurface()
+  void graphCanvas.value?.playModeToggleSound()
+}
 const pending = ref<GraphMode>()
 const failed = ref<{ mode: GraphMode; subject?: string | Region }>()
 let viewRequest: AbortController | undefined
@@ -187,6 +204,10 @@ async function openSearch() {
   menuOpen.value = false
   filtersOpen.value = false
   cancelSwitch()
+  if (local.value) {
+    closeLocal()
+    await nextTick()
+  }
   if (exploring.value) {
     closeExplorer()
     await nextTick()
@@ -200,6 +221,11 @@ async function openSearch() {
 function handleShortcut(event: KeyboardEvent) {
   if (event.key === 'Escape' && (menuOpen.value || filtersOpen.value)) return
   if (event.target instanceof Element && event.target.closest('dialog[open]')) return
+  if (event.key === 'Escape' && !event.isComposing && local.value) {
+    event.stopPropagation()
+    closeLocal()
+    return
+  }
   if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length)) {
     event.stopPropagation()
     if (exploring.value) closeExplorer()
@@ -351,6 +377,7 @@ onMounted(() => {
   window.addEventListener('online', loadGraph)
 })
 onBeforeUnmount(() => {
+  local.value?.dispose()
   previewRequest?.abort()
   cancelSwitch()
   controller.abort()
@@ -364,13 +391,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
+  <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="local ? 'local' : dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
-      :highlighted="exploring || searchOpen ? undefined : highlighted"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="local?.graph ?? graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && !showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
+      :highlighted="local || exploring || searchOpen ? undefined : highlighted"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
+    <LocalExplorer v-if="local" :session="local" @close="closeLocal" />
     <div v-if="pending" class="mode-loading">
       <LoadingSpinner aria-label="正在加载图谱" />
     </div>
@@ -409,7 +437,7 @@ onBeforeUnmount(() => {
       </button>
     </TransitionGroup>
     <Transition name="species-sidebar">
-      <SpeciesSidebar ref="sidebar" v-if="selectedTaxonId" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
+      <SpeciesSidebar ref="sidebar" v-if="selectedTaxonId && !local" @explore="openLocal" :species-id="selectedTaxonId" :node-type="selectedTaxon?.type"
         :label="selectedTaxon?.label"
         @photo-change="graphCanvas?.playButtonClickSound()"
         @viewer-toggle="graphCanvas?.playButtonClickSound()"
@@ -419,7 +447,7 @@ onBeforeUnmount(() => {
         @close="graphCanvas?.clearSelection()" />
     </Transition>
     <div
-      class="titlebar-reveal"
+      v-show="!local" class="titlebar-reveal"
       :class="{ 'is-visible': showHeader }"
       @pointerenter="hoveringHeader = $event.pointerType === 'mouse'"
       @pointerleave="hoveringHeader = false"
