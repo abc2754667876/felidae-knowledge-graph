@@ -210,7 +210,7 @@ const searchOpen = ref(false)
 let previewRequest: AbortController | undefined
 const previewEdges = new Map<string, GraphEdge[]>()
 async function openSearch() {
-  if (showStartupLoader.value || !guideCompleted.value || searchOpen.value) return
+  if (!startupDismissed.value || !guideCompleted.value || searchOpen.value) return
   menuOpen.value = false
   filtersOpen.value = false
   cancelSwitch()
@@ -319,6 +319,7 @@ function toggleTheme() {
 const hoveringHeader = ref(false)
 const headerOverlapsGraph = ref(false)
 const showHeader = computed(() => menuOpen.value || filtersOpen.value || !headerOverlapsGraph.value || hoveringHeader.value)
+const startupDismissed = ref(false)
 const initialLoadSettled = ref(false)
 const resourcesSettled = ref(false)
 const canvasResourcesSettled = ref(false)
@@ -397,9 +398,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="local ? 'local' : dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
+  <main class="graph-page" :class="{ exploring, 'startup-pending': showStartupLoader }" :data-theme="theme" :data-graph-mode="local ? 'local' : dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || !startupDismissed || !!pending" :inert="!startupDismissed">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && !showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && startupDismissed && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
       :highlighted="local || exploring || searchOpen ? undefined : highlighted"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
@@ -496,8 +497,10 @@ onBeforeUnmount(() => {
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
       @preview="previewResult"
       @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
-    <ExplorationGuide v-if="!showStartupLoader && !guideCompleted" @complete="completeGuide"
+    <ExplorationGuide v-if="startupDismissed && !guideCompleted" @complete="completeGuide"
       @interact="graphCanvas?.playButtonClickSound()" />
   </main>
-  <StartupLoader v-if="showStartupLoader" />
+  <Transition name="startup" @after-leave="startupDismissed = true">
+    <StartupLoader v-if="showStartupLoader" />
+  </Transition>
 </template>

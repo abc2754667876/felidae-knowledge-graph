@@ -336,6 +336,7 @@ test('闲置满五秒才自西向东自转，极轴及缩放稳定，交互、�
   await page.clock.runFor(600)
   expect(angleDifference((await earthView(page)).lng, blurred.lng)).toBeLessThan(-.2)
   await page.getByRole('button', { name: '关闭分布地球' }).click()
+  await page.clock.runFor(450)
   await expect(dialog).toHaveCount(0)
 })
 
@@ -680,3 +681,25 @@ test('图谱菜单逐项悬停和地球地区详情开关分别播放指定音�
   await page.keyboard.press('Escape')
   await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear', 'menu_disappear', 'menu_appear', 'menu_disappear'])
 })
+
+for (const reducedMotion of [false, true]) {
+  test(`关闭地球${reducedMotion ? '适配减少动态效果' : '保留场景直到过渡结束'}并恢复焦点`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: reducedMotion ? 'reduce' : 'no-preference' })
+    const { errors } = await setup(page)
+    const { dialog, button } = await open(page)
+    await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+    await page.clock.install()
+    await page.clock.pauseAt(new Date())
+    await dialog.getByRole('button', { name: '关闭分布地球' }).click()
+    if (!reducedMotion) {
+      await expect(dialog).toHaveClass(/globe-view-leave-active/)
+      await expect(dialog).toHaveAttribute('open', '')
+      await expect(dialog).toHaveAttribute('inert', '')
+      await expect(dialog.locator('canvas')).toHaveCount(1)
+    }
+    await page.clock.runFor(450)
+    await expect(dialog).toHaveCount(0)
+    await expect(button).toBeFocused()
+    expect(errors).toEqual([])
+  })
+}

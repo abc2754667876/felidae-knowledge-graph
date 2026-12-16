@@ -96,7 +96,15 @@ import logoUrl from '../assets/icons/logo.svg'
   42% { opacity: .16; }
 }
 
+.startup-leave-active { transition: opacity 600ms ease; }
+.startup-leave-active .startup-logo {
+  transition: opacity 300ms ease, transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+.startup-leave-to { opacity: 0; }
+.startup-leave-to .startup-logo { opacity: 0; transform: scale(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
+  .startup-leave-active, .startup-leave-active .startup-logo { transition: none; }
   /* 系统开启“减少动态效果”时，隐藏扫光、关闭动画，只保留静态 Logo。 */
   .startup-logo-face, .startup-logo-glow { animation: none; }
   .startup-logo-face::after { display: none; }

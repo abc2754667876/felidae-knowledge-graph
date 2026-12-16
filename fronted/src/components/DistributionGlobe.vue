@@ -20,6 +20,8 @@ const emit = defineEmits<{ close: []; regionToggle: [open: boolean]; explore: [r
 const areas = shallowRef<GlobeDistribution[]>([])
 const selected = shallowRef<Region>()
 const dialog = ref<HTMLDialogElement>(), surface = ref<HTMLDivElement>()
+const visible = ref(true)
+let pendingExplore: { region: Region; groups: RegionSpeciesGroup[]; member?: Species } | undefined
 const loading = ref(true), error = ref(''), notice = ref(''), summary = ref('')
 const hovered = shallowRef<GlobeDistribution>()
 const pointer = shallowRef<{ x: number; y: number }>()
@@ -39,7 +41,22 @@ const pointers = new Set<number>()
 let removeControls: (() => void) | undefined
 const listeners = new AbortController()
 
-function close() { dialog.value?.close() }
+function close() {
+  if (!visible.value) return
+  cancelAudio()
+  visible.value = false
+}
+function exploreCountry(groups: RegionSpeciesGroup[], member?: Species) {
+  if (!visible.value || !selected.value) return
+  pendingExplore = { region: selected.value, groups, member }
+  close()
+}
+function finishClose() {
+  // Keep the native modal and WebGL scene alive until the fade completes.
+  dialog.value?.close()
+  if (pendingExplore) emit('explore', pendingExplore.region, pendingExplore.groups, pendingExplore.member)
+  else emit('close')
+}
 function selectCountry(region?: Region) {
   if (disposed || props.comparison || loading.value) return
   if (selected.value?.id !== region?.id) emit('regionToggle', !!region)
@@ -281,46 +298,60 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="distribution-globe" :aria-label="`${label}的分布地球`" aria-describedby="distribution-globe-description" @cancel.prevent="selected ? dismissCountry() : close()" @close="emit('close')" @keydown.stop="keyboard">
-      <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
-      <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
-        @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerleave="pointer = undefined" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
-      <template v-if="comparison">
-        <div v-if="!loading && !error" class="comparison-legend" aria-label="报告分布图例">
-          <span v-for="entry in comparison.legend" :key="entry.color">
-            <i :style="{ background: entry.color }" />{{ entry.label }}
-          </span>
-        </div>
-        <SpeciesTooltip v-if="hovered && pointer" :pointer="pointer">
-          <strong>{{ hovered.region.displayName }}</strong>
-          {{ comparison.byRegion.get(hovered.region.id)?.names.join('、') }}
-        </SpeciesTooltip>
-      </template>
-      <template v-else-if="!loading && !error && areas.length">
-        <select class="keyboard-country" aria-label="选择国家或地区" :value="selected?.id ?? ''" @change="pickCountry">
-          <option value="">选择国家或地区</option>
-          <option v-for="area in areas" :key="area.region.id" :value="area.region.id">{{ area.region.displayName }}</option>
-        </select>
-        <RegionSpeciesPanel v-if="selected" :key="selected.id" :region="selected" @close="dismissCountry"
-          @explore="(groups, member) => emit('explore', selected!, groups, member)" />
-        <SpeciesTooltip v-if="overview && hovered && pointer && !selected" :pointer="pointer">
-          <strong>{{ hovered.region.displayName }}</strong>
-          <div v-if="hovered.reported">报告分布 {{ hovered.reported }} 种</div>
-          <div v-if="hovered.uncertain">不确定分布 {{ hovered.uncertain }} 种</div>
-        </SpeciesTooltip>
-        <DistributionTooltip v-else-if="!overview && !selected" :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
-      </template>
-      <LoadingSpinner v-if="loading" />
-      <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
-      <p v-else-if="notice && !selected" class="distribution-globe-notice" role="status">{{ notice }}</p>
-      <button type="button" class="photo-viewer-close" aria-label="关闭分布地球" autofocus @click="close">
-        <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
-      </button>
-    </dialog>
+    <Transition name="globe-view" @after-leave="finishClose">
+      <dialog v-show="visible" :inert="!visible" ref="dialog" class="distribution-globe" :aria-label="`${label}的分布地球`" aria-describedby="distribution-globe-description" @cancel.prevent="selected ? dismissCountry() : close()" @keydown.stop="keyboard">
+        <p id="distribution-globe-description" class="visually-hidden">国家／地区级报告分布，不代表精确栖息范围。拖动旋转地球，滚轮或双指缩放；也可聚焦地球后用方向键旋转、加减键缩放。{{ summary }}</p>
+        <div ref="surface" class="distribution-globe-surface" tabindex="0" aria-label="交互地球" :aria-busy="loading"
+          @pointerdown.capture="pointerInput" @pointermove.capture="pointerInput" @pointerleave="pointer = undefined" @pointerup.capture="pointers.delete($event.pointerId)" @pointercancel.capture="cancelAudio" @lostpointercapture="pointers.delete($event.pointerId)" @wheel.capture="wheelInput" />
+        <template v-if="comparison">
+          <div v-if="!loading && !error" class="comparison-legend" aria-label="报告分布图例">
+            <span v-for="entry in comparison.legend" :key="entry.color">
+              <i :style="{ background: entry.color }" />{{ entry.label }}
+            </span>
+          </div>
+          <SpeciesTooltip v-if="hovered && pointer" :pointer="pointer">
+            <strong>{{ hovered.region.displayName }}</strong>
+            {{ comparison.byRegion.get(hovered.region.id)?.names.join('、') }}
+          </SpeciesTooltip>
+        </template>
+        <template v-else-if="!loading && !error && areas.length">
+          <select class="keyboard-country" aria-label="选择国家或地区" :value="selected?.id ?? ''" @change="pickCountry">
+            <option value="">选择国家或地区</option>
+            <option v-for="area in areas" :key="area.region.id" :value="area.region.id">{{ area.region.displayName }}</option>
+          </select>
+          <RegionSpeciesPanel v-if="selected" :key="selected.id" :region="selected" @close="dismissCountry"
+            @explore="exploreCountry" />
+          <SpeciesTooltip v-if="overview && hovered && pointer && !selected" :pointer="pointer">
+            <strong>{{ hovered.region.displayName }}</strong>
+            <div v-if="hovered.reported">报告分布 {{ hovered.reported }} 种</div>
+            <div v-if="hovered.uncertain">不确定分布 {{ hovered.uncertain }} 种</div>
+          </SpeciesTooltip>
+          <DistributionTooltip v-else-if="!overview && !selected" :distribution="hovered" :pointer="pointer" :taxon-id="species ? undefined : entityId" />
+        </template>
+        <LoadingSpinner v-if="loading" />
+        <p v-else-if="error" class="distribution-globe-message" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
+        <p v-else-if="notice && !selected" class="distribution-globe-notice" role="status">{{ notice }}</p>
+        <button type="button" class="photo-viewer-close" aria-label="关闭分布地球" autofocus @click="close">
+          <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
+        </button>
+      </dialog>
+    </Transition>
   </Teleport>
 </template>
 
 <style scoped>
+.globe-view-leave-active,
+.globe-view-leave-active::backdrop { transition: opacity 360ms ease; }
+.globe-view-leave-active .distribution-globe-surface {
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+}
+.globe-view-leave-to, .globe-view-leave-to::backdrop { opacity: 0; }
+.globe-view-leave-to .distribution-globe-surface { transform: translateY(12px) scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .globe-view-leave-active, .globe-view-leave-active::backdrop,
+  .globe-view-leave-active .distribution-globe-surface { transition: none; }
+}
+
 .keyboard-country {
   position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1;
   padding: 8px 12px; border-radius: 10px; font: inherit;
