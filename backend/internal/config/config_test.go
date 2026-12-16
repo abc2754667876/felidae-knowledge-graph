@@ -151,6 +151,9 @@ func unsetAllConfigEnv(t *testing.T) {
 		"AGENT_MAX_TOOL_ROUNDS",
 		"AGENT_RATE_LIMIT_PER_MIN",
 		"ENV_FILE",
+		"APP_ENV", "LLM_THINKING", "LLM_MAX_TOKENS", "LLM_MAX_RETRIES",
+		"AGENT_USAGE_FILE", "AGENT_MAX_CONCURRENT", "AGENT_MAX_TOOL_CALLS",
+		"AGENT_MAX_TOOLS_PER_ROUND", "AGENT_DAILY_MODEL_CALL_LIMIT",
 	)
 }
 
@@ -305,5 +308,60 @@ func TestLoadGeminiFallbackFromDotEnv(t *testing.T) {
 		cfg.LLMBaseURL != "https://generativelanguage.googleapis.com/v1beta/openai" ||
 		cfg.LLMModel != "gemini-2.5-pro" {
 		t.Fatalf("unexpected Gemini fallback config from .env: %+v", cfg)
+	}
+}
+
+func TestProductionGuards(t *testing.T) {
+	t.Setenv("APP_ENV", "production")
+	t.Setenv("NEO4J_PASSWORD", "secret")
+	t.Setenv("REMOTE_CATALOG_URL", "https://catalog.example.test")
+	if _, err := Load(); err == nil || !strings.Contains(err.Error(), "REMOTE_CATALOG_URL") {
+		t.Fatalf("missing production guard: %v", err)
+	}
+	t.Setenv("REMOTE_CATALOG_URL", "")
+	t.Setenv("LLM_API_KEY", "secret")
+	t.Setenv("LLM_BASE_URL", "http://provider.example.test/v1")
+	if _, err := Load(); err == nil {
+		t.Fatal("production must require HTTPS")
+	}
+	t.Setenv("LLM_BASE_URL", "https://provider.example.test/v1?key=private")
+	if _, err := Load(); err == nil || strings.Contains(err.Error(), "private") {
+		t.Fatalf("unsafe URL validation: %v", err)
+	}
+	t.Setenv("LLM_BASE_URL", "https://provider.example.test/v1")
+	for _, key := range []string{"LLM_MAX_TOKENS", "AGENT_MAX_CONCURRENT", "AGENT_MAX_TOOL_CALLS", "AGENT_MAX_TOOLS_PER_ROUND", "AGENT_DAILY_MODEL_CALL_LIMIT"} {
+		t.Setenv(key, "0")
+		if _, err := Load(); err == nil || !strings.Contains(err.Error(), key) {
+			t.Fatalf("missing %s validation: %v", key, err)
+		}
+		t.Setenv(key, "")
+	}
+}
+
+func TestProductionSettingsFromDotEnv(t *testing.T) {
+	unsetAllConfigEnv(t)
+	t.Chdir(t.TempDir())
+	writeTestFile(t, ".env", "APP_ENV=production\nNEO4J_PASSWORD=test\nLLM_API_KEY=test\nLLM_BASE_URL=https://provider.example.test/v1\nLLM_MAX_TOKENS=1024\nLLM_MAX_RETRIES=1\nLLM_THINKING=disabled\nAGENT_MAX_CONCURRENT=2\nAGENT_MAX_TOOL_CALLS=6\nAGENT_MAX_TOOLS_PER_ROUND=3\nAGENT_DAILY_MODEL_CALL_LIMIT=100\nAGENT_USAGE_FILE=/tmp/agent-usage.json\n")
+	cfg, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.AppEnv != "production" || cfg.LLMMaxTokens != 1024 || cfg.LLMMaxRetries != 1 || cfg.LLMThinking != "disabled" || cfg.AgentMaxConcurrent != 2 || cfg.AgentMaxToolCalls != 6 || cfg.AgentMaxToolsPerRound != 3 || cfg.AgentDailyModelCallLimit != 100 || cfg.AgentUsageFile != "/tmp/agent-usage.json" {
+		t.Fatal("production settings were not loaded from dotenv")
+	}
+}
+
+func TestSystemdEnvironmentSkipsLocalFiles(t *testing.T) {
+	unsetAllConfigEnv(t)
+	t.Chdir(t.TempDir())
+	writeTestFile(t, ".env", "invalid local file")
+	t.Setenv("ENV_FILE", "/dev/null")
+	t.Setenv("APP_ENV", "production")
+	t.Setenv("NEO4J_PASSWORD", "test")
+	t.Setenv("LLM_API_KEY", "test")
+	t.Setenv("LLM_BASE_URL", "https://provider.example.test/v1")
+	cfg, err := Load()
+	if err != nil || cfg.AppEnv != "production" {
+		t.Fatalf("systemd environment must be sufficient: %v", err)
 	}
 }

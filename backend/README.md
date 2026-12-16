@@ -6,7 +6,8 @@
 
 ```sh
 cp .env.example .env
-# 编辑 .env 填入 NEO4J_PASSWORD、LLM_API_KEY 等本地配置后直接启动：
+# 在 .env 填入 LLM_API_KEY；在 .env.local 设置 APP_ENV=development、
+# NEO4J_PASSWORD 和 AGENT_USAGE_FILE=，然后启动：
 go run ./cmd/server
 ```
 
@@ -53,6 +54,52 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、物种详情、猫科分类树、高阶分类详情、地区和分布双向查询、保护状态快照、公开证据与来源发布目录、物种子图及首页统计，接口契约见 [docs/api.md](docs/api.md)。业务接口使用 `/api/v1/` 前缀，成功响应统一为 `{"data":...}`；健康与就绪检查维持上述运维接口格式。项目结构见 [docs/structure.md](docs/structure.md)，后续接口设计见 [docs/api-design.md](docs/api-design.md)。
 
 ## 服务器部署
+
+### Agent 生产配置
+
+首次配置先将 [`backend/.env.example`](.env.example) 复制为 `backend/.env`，设置文件权限 `600`，填写 `LLM_API_KEY`。`.env` 已被 Git 忽略，禁止提交真实密钥。文件使用简单的 `KEY=value` 格式，不加 `export`，不使用引号、空格、变量展开或命令替换。
+
+示例使用智谱开放平台的通用模型 API：`LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4`、`LLM_MODEL=glm-4.7`、`LLM_THINKING=disabled`。使用具有模型 API 权限的 Key；聊天产品登录凭据和 Coding 套餐专用 Key 不应填入此通用端点。模型可按账户权限修改，参考[官方接入说明](https://docs.bigmodel.cn/cn/api/introduction)和[模型说明](https://docs.bigmodel.cn/cn/guide/models/text/glm-4.7)。换用其他兼容供应商时，将 `LLM_THINKING` 留空。
+
+| 配置 | 示例值 | 含义 |
+| --- | --- | --- |
+| `APP_ENV` | `production` | 生产环境禁止启用 `REMOTE_CATALOG_URL`，防止普通图谱接口被关闭 |
+| `LLM_MAX_TOKENS` | `2048` | 每次模型调用的最大输出 Token 数 |
+| `LLM_MAX_RETRIES` | `2` | 仅对明确的临时限流最多重试两次，等待 2、4 秒；每次尝试均占用每日调用额度 |
+| `AGENT_TIMEOUT_SECONDS` | `90` | 一次问答总超时，允许 5～300 秒 |
+| `AGENT_MAX_CONCURRENT` | `1` | 同时处理的问答上限，超限在开启 SSE 前返回 503 |
+| `AGENT_MAX_TOOL_ROUNDS` | `4` | 工具调用轮数上限，另有最终整理与必要的兜底生成 |
+| `AGENT_MAX_TOOLS_PER_ROUND` | `4` | 单次模型回复允许的工具调用数量 |
+| `AGENT_MAX_TOOL_CALLS` | `12` | 一次问答的工具执行总数，包含自动补充查询 |
+| `AGENT_RATE_LIMIT_PER_MIN` | `10` | 单 IP 每分钟问答上限 |
+| `AGENT_DAILY_MODEL_CALL_LIMIT` | `500` | UTC 每日模型调用硬上限，失败调用也占用额度 |
+| `AGENT_USAGE_FILE` | `/var/lib/felidae-backend/agent-usage.json` | 模型调用额度持久化文件，发布和重启保留 |
+
+从仓库根目录执行 `./backend/deploy/deploy.sh`。脚本先校验 `.env`，构建并上传到服务器的独立发布目录；服务器上的 `.env` 为 `root:root`、`600`，由 systemd 的 `EnvironmentFile` 注入服务环境。部署不依赖 SSH 登录 shell 的环境，不执行 `.env`，不打印密钥；Neo4j 凭据继续由服务器既有的 systemd credential 提供。本地 `go run` 会自动加载当前目录的 `.env` 与 `.env.local`；生产服务固定 `ENV_FILE=/dev/null`，仅读取 systemd 注入的进程环境，避免以服务用户重新读取 root 私有文件。
+
+脚本会同时安装前端域名与 API 域名的 Nginx 配置，检查配置后重载。两个域名入口均为同源 `/api/v1/agent/*` 代理；前端 `.env` 和 Vite 开发代理不参与生产调用。前端静态文件另运行 `./fronted/deploy/deploy.sh` 发布，建议先后端再前端。
+
+发布验收包含数据库就绪、三个正式域名的图谱与 Agent 状态，以及一次通过前端域名的真实模型问答，要求工具查询、正文、画布动作、实体来源和完成事件全部存在。验收会消耗模型调用额度；失败自动恢复上一版本程序和 `.env`，并恢复 systemd 与两个 Nginx 配置。
+
+SSE 每 15 秒发送心跳；Go 按单轮超时设置写期限，Nginx 代理超时为 330 秒，浏览器空闲超时为 45 秒、总超时为 330 秒。模型异常 EOF、输出截断以及前端缺少 `done` 均提示失败，取消请求会向上游传播。服务停止时会等待正在进行的请求，最长 315 秒。
+
+日志记录模型调用耗时、成功状态和供应商返回的 Token 用量，不记录问答正文、Key 或供应商错误正文。未返回用量时显示 0，不应视为零费用；每日调用达到 80% 时输出额度告警。额度文件面向单后端进程，扩容时需改用 Redis 或数据库统一计数；人民币费用上限仍应在供应商控制台配置。
+
+本地验证：
+
+```sh
+(cd backend && go test -race ./... && go vet ./...)
+python3 backend/deploy/test-prepare-env.py
+python3 backend/deploy/test-deploy.py
+(cd fronted && npm run build && npx playwright test tests/agent-panel.spec.ts)
+```
+
+只读探活或真实链路验收：
+
+```sh
+python3 backend/deploy/test-agent.py https://felidae.zhuanzhugk.com --status-only
+python3 backend/deploy/test-agent.py https://felidae.zhuanzhugk.com
+```
 
 前端图片缓存的跨域回退使用 `GET /api/v1/images/{数字物种目录}/{正整数}.jpg`，例如 `/api/v1/images/1006022/2.jpg`。接口仅从固定 OSS `images/` 路径读取图片，不访问数据库，拒绝其他路径格式和查询参数，图片返回 `image/jpeg` 和一天的 HTTP 缓存头。发布悬停背景功能时需同时部署此接口。
 

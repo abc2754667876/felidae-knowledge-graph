@@ -109,4 +109,12 @@ type LLMRequest struct {
 type LLMResponse struct {
 	Content   string
 	ToolCalls []LLMToolCall
+	Usage     TokenUsage
+}
+
+// TokenUsage is reported by providers that include usage in streaming responses.
+type TokenUsage struct {
+	PromptTokens     int `json:"prompt_tokens"`
+	CompletionTokens int `json:"completion_tokens"`
+	TotalTokens      int `json:"total_tokens"`
 }

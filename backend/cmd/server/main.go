@@ -79,7 +79,7 @@ func run() error {
 		}
 		return err
 	case <-stopCtx.Done():
-		shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 10*time.Second)
+		shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), cfg.AgentTimeout+15*time.Second)
 		defer shutdownCancel()
 		return server.Shutdown(shutdownCtx)
 	}

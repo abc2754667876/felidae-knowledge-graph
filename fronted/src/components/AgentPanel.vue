@@ -43,6 +43,7 @@ const thread = ref<HTMLElement>()
 const draft = ref('')
 const messages = ref<ThreadMessage[]>([])
 const enabled = ref<boolean | null>(null)
+const statusError = ref(false)
 const streaming = ref(false)
 const statusLabel = ref('')
 const starterPrompts = ref<string[]>([])
@@ -89,10 +90,16 @@ watch(
 
 onMounted(async () => {
   statusController = new AbortController()
-  enabled.value = await checkAgentStatus(statusController.signal)
+  await refreshAgentStatus()
   await nextTick()
   input.value?.focus()
 })
+
+async function refreshAgentStatus() {
+  statusError.value = false
+  try { enabled.value = await checkAgentStatus(statusController?.signal) }
+  catch { enabled.value = false; statusError.value = true }
+}
 
 onBeforeUnmount(() => {
   statusController?.abort()
@@ -243,7 +250,8 @@ function selectEntity(entity: AgentEntityRef) {
 
     <div ref="thread" class="agent-thread">
       <div v-if="enabled === false" class="agent-notice" role="status">
-        当前环境尚未配置大模型凭据（<code>LLM_API_KEY</code>），智能体问答已自动禁用，图谱探索功能不受影响。
+        {{ statusError ? '暂时无法连接智能问答服务，请稍后重试。' : '智能问答暂未开放，请稍后再来。' }}
+        <button type="button" class="agent-text-btn" @click="refreshAgentStatus">重新连接</button>
       </div>
 
       <div v-else-if="!messages.length" class="agent-empty">

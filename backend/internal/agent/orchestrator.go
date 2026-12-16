@@ -22,23 +22,31 @@ var (
 
 // Service orchestrates multi-round LLM tool calling over the Felidae catalog.
 type Service struct {
-	catalog       Catalog
-	client        LLMClient
-	limiter       *RateLimiter
-	timeout       time.Duration
-	maxToolRounds int
-	rosterMu      sync.Mutex
-	roster        string
-	taxa          []model.Taxon
-	descendants   map[string][]model.Taxon
-	regions       []model.Region
+	catalog          Catalog
+	client           LLMClient
+	limiter          *RateLimiter
+	timeout          time.Duration
+	maxToolRounds    int
+	maxToolCalls     int
+	maxToolsPerRound int
+	admission        *admission
+	rosterMu         sync.Mutex
+	roster           string
+	taxa             []model.Taxon
+	descendants      map[string][]model.Taxon
+	regions          []model.Region
 }
 
 // NewService creates an agent service. When client is nil and cfg.LLMAPIKey is empty,
 // the service reports Enabled() == false while keeping the rest of the API functional.
 func NewService(cfg config.Config, catalog Catalog, client LLMClient) *Service {
 	if client == nil && strings.TrimSpace(cfg.LLMAPIKey) != "" {
-		client = newOpenAIClient(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.AgentTimeout)
+		c := newOpenAIClient(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.AgentTimeout)
+		c.thinking = cfg.LLMThinking
+		if cfg.LLMMaxTokens > 0 {
+			c.maxTokens = cfg.LLMMaxTokens
+		}
+		client = c
 	}
 	timeout := cfg.AgentTimeout
 	if timeout <= 0 {
@@ -52,12 +60,31 @@ func NewService(cfg config.Config, catalog Catalog, client LLMClient) *Service {
 	if rateLimit <= 0 {
 		rateLimit = 10
 	}
+	if cfg.AgentMaxConcurrent <= 0 {
+		cfg.AgentMaxConcurrent = 4
+	}
+	if cfg.AgentMaxToolCalls <= 0 {
+		cfg.AgentMaxToolCalls = 12
+	}
+	if cfg.AgentMaxToolsPerRound <= 0 {
+		cfg.AgentMaxToolsPerRound = 4
+	}
+	if cfg.AgentDailyModelCallLimit <= 0 {
+		cfg.AgentDailyModelCallLimit = 500
+	}
+	gate := newAdmission(cfg.AgentMaxConcurrent, cfg.AgentDailyModelCallLimit, cfg.AgentUsageFile)
+	if client != nil {
+		client = &meteredClient{client: client, gate: gate, retries: cfg.LLMMaxRetries}
+	}
 	return &Service{
-		catalog:       catalog,
-		client:        client,
-		limiter:       NewRateLimiter(rateLimit, time.Minute),
-		timeout:       timeout,
-		maxToolRounds: maxRounds,
+		catalog:          catalog,
+		client:           client,
+		limiter:          NewRateLimiter(rateLimit, time.Minute),
+		timeout:          timeout,
+		maxToolRounds:    maxRounds,
+		maxToolCalls:     cfg.AgentMaxToolCalls,
+		maxToolsPerRound: cfg.AgentMaxToolsPerRound,
+		admission:        gate,
 	}
 }
 
@@ -209,6 +236,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 
 	turnCtx, cancel := context.WithTimeout(ctx, s.Timeout())
 	defer cancel()
+	turnCtx = context.WithValue(turnCtx, toolBudgetKey{}, &toolBudget{remaining: s.maxToolCalls})
 
 	roster := s.getTaxonomyRoster(turnCtx)
 	messages := make([]LLMMessage, 0, 1+len(req.Messages))
@@ -301,6 +329,9 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 			break
 		}
 
+		if len(resp.ToolCalls) > s.maxToolsPerRound {
+			return ErrToolLimit
+		}
 		allDuplicate := true
 		for _, tc := range resp.ToolCalls {
 			key := tc.Function.Name + ":" + strings.TrimSpace(tc.Function.Arguments)
@@ -336,6 +367,9 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 			toolCtx, toolCancel := context.WithTimeout(turnCtx, 5*time.Second)
 			output := s.executeTool(toolCtx, tracker, tc.Function.Name, tc.Function.Arguments)
 			toolCancel()
+			if turnCtx.Value(toolBudgetKey{}).(*toolBudget).exhausted {
+				return ErrToolLimit
+			}
 
 			executedTools = append(executedTools, toolRecord{name: tc.Function.Name, output: output})
 			messages = append(messages, LLMMessage{
@@ -378,6 +412,9 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 
 	if err := s.emitAutoCanvasAction(turnCtx, lastUser, tracker, emit); err != nil {
 		return err
+	}
+	if turnCtx.Value(toolBudgetKey{}).(*toolBudget).exhausted {
+		return ErrToolLimit
 	}
 	return emit(StreamEvent{
 		Event: "done",

@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/abc2754667876/felidae-knowledge-graph/backend/internal/agent"
@@ -72,6 +73,22 @@ func registerAgent(mux *http.ServeMux, svc AgentService) {
 			return
 		}
 
+		if gate, ok := svc.(interface{ Acquire() (func(), error) }); ok {
+			release, err := gate.Acquire()
+			if err != nil {
+				code, message := agentError(err)
+				w.Header().Set("Retry-After", "30")
+				status := http.StatusServiceUnavailable
+				if errors.Is(err, agent.ErrBudget) {
+					status = http.StatusTooManyRequests
+				}
+				WriteError(w, status, code, message)
+				return
+			}
+			defer release()
+		}
+		start := time.Now()
+		defer func() { log.Printf("agent turn: duration_ms=%d", time.Since(start).Milliseconds()) }()
 		flusher, ok := w.(http.Flusher)
 		if !ok {
 			WriteError(w, http.StatusInternalServerError, "streaming_unsupported", "Streaming is not supported")
@@ -87,25 +104,48 @@ func registerAgent(mux *http.ServeMux, svc AgentService) {
 		w.WriteHeader(http.StatusOK)
 		flusher.Flush()
 
+		ctx, cancel := context.WithTimeout(r.Context(), svc.Timeout())
+		defer cancel()
+		var writeMu sync.Mutex
 		emit := func(ev agent.StreamEvent) error {
+			writeMu.Lock()
+			defer writeMu.Unlock()
 			return writeSSEEvent(w, flusher, ev.Event, ev.Data)
 		}
-
-		if err := svc.Chat(r.Context(), req, emit); err != nil {
+		heartbeatDone := make(chan struct{})
+		go func() {
+			defer close(heartbeatDone)
+			ticker := time.NewTicker(15 * time.Second)
+			defer ticker.Stop()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-ticker.C:
+					writeMu.Lock()
+					_, err := io.WriteString(w, ": heartbeat\n\n")
+					if err == nil {
+						flusher.Flush()
+					}
+					writeMu.Unlock()
+					if err != nil {
+						cancel()
+						return
+					}
+				}
+			}
+		}()
+		defer func() { cancel(); <-heartbeatDone }()
+		if err := svc.Chat(ctx, req, emit); err != nil {
 			if r.Context().Err() != nil {
 				return
 			}
 			log.Printf("agent chat failed: %v", err)
-			code := "agent_error"
-			msg := "智能体暂时不可用，请稍后重试"
-			if errors.Is(err, context.DeadlineExceeded) {
-				code = "timeout"
-				msg = "响应超时，请稍后重试"
-			}
-			_ = writeSSEEvent(w, flusher, "error", map[string]string{
+			code, msg := agentError(err)
+			_ = emit(agent.StreamEvent{Event: "error", Data: map[string]string{
 				"code":    code,
 				"message": msg,
-			})
+			}})
 		}
 	})
 }
@@ -122,19 +162,39 @@ func writeSSEEvent(w io.Writer, flusher http.Flusher, event string, data any) er
 	return nil
 }
 
-func clientIP(r *http.Request) string {
-	if realIP := strings.TrimSpace(r.Header.Get("X-Real-IP")); realIP != "" {
-		return realIP
+func agentError(err error) (string, string) {
+	var providerErr *agent.ProviderError
+	if errors.As(err, &providerErr) && providerErr.Retryable() {
+		return "provider_rate_limited", "模型服务繁忙，请稍后重试"
 	}
-	if forwarded := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); forwarded != "" {
-		first, _, _ := strings.Cut(forwarded, ",")
-		if trimmed := strings.TrimSpace(first); trimmed != "" {
-			return trimmed
+
+	switch {
+	case errors.Is(err, agent.ErrBusy):
+		return "agent_busy", "当前咨询人数较多，请稍后重试"
+	case errors.Is(err, agent.ErrBudget):
+		return "budget_exhausted", "今日智能问答额度已用完，请明日再试"
+	case errors.Is(err, agent.ErrToolLimit):
+		return "tool_limit", "查询过于复杂，请缩小问题范围后重试"
+	case errors.Is(err, context.DeadlineExceeded):
+		return "timeout", "响应超时，请稍后重试"
+	case errors.Is(err, io.ErrUnexpectedEOF):
+		return "stream_interrupted", "回答连接中断，请重试"
+	default:
+		return "agent_error", "智能体暂时不可用，请稍后重试"
+	}
+}
+
+func clientIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr))
+	if err != nil {
+		host = strings.TrimSpace(r.RemoteAddr)
+	}
+	// Only the local Nginx may assert the client IP. Ignore user-supplied
+	// forwarding headers on direct connections to the backend.
+	if peer := net.ParseIP(host); peer != nil && peer.IsLoopback() {
+		if realIP := net.ParseIP(strings.TrimSpace(r.Header.Get("X-Real-IP"))); realIP != nil {
+			return realIP.String()
 		}
 	}
-	host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr))
-	if err == nil && host != "" {
-		return host
-	}
-	return strings.TrimSpace(r.RemoteAddr)
+	return host
 }

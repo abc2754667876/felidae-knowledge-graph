@@ -281,7 +281,7 @@ test.describe('猫科图谱向导智能体', () => {
 
     await page.getByRole('button', { name: '图谱向导' }).click()
     const panel = page.getByRole('region', { name: '猫科图谱向导' })
-    await expect(panel.getByRole('status')).toContainText('LLM_API_KEY')
+    await expect(panel.getByRole('status')).toContainText('智能问答暂未开放')
     await expect(panel.getByLabel('向猫科图谱向导提问')).toBeDisabled()
 
     await page.route('**/api/v1/agent/status', route => route.fulfill({ json: { data: { enabled: true } } }))
@@ -300,6 +300,34 @@ test.describe('猫科图谱向导智能体', () => {
     await input.press('Enter')
     await expect(panel.getByRole('alert')).toHaveText('请求过于频繁，请稍后再试')
     await expect(page.locator('.graph-node')).toHaveCount(5)
+  })
+
+  test('流提前结束时保留已有文字并提示重试', async ({ page }) => {
+    await setupRoutes(page, true)
+    await page.route('**/api/v1/agent/chat', route => route.fulfill({
+      contentType: 'text/event-stream',
+      body: sseBody([{ event: 'delta', data: { content: '雪豹属于豹属。' } }]),
+    }))
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱向导' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await panel.locator('.agent-starter').first().click()
+    await expect(panel.locator('.agent-markdown')).toContainText('雪豹属于豹属。')
+    await expect(panel.getByRole('alert')).toHaveText('回答连接中断，请重试')
+    await expect(panel.getByLabel('向猫科图谱向导提问')).toBeEnabled()
+  })
+
+  test('探活失败与未配置分开提示并支持重新连接', async ({ page }) => {
+    await setupRoutes(page, true)
+    await page.route('**/api/v1/agent/status', route => route.fulfill({ status: 503, json: {} }))
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱向导' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    await expect(panel.getByRole('status')).toContainText('暂时无法连接')
+    await page.route('**/api/v1/agent/status', route => route.fulfill({ json: { data: { enabled: true } } }))
+    await panel.getByRole('button', { name: '重新连接' }).click()
+    await expect(panel.getByRole('status')).toHaveCount(0)
+    await expect(panel.getByLabel('向猫科图谱向导提问')).toBeEnabled()
   })
 
   test('预设问题随场景动态变化并支持换一批', async ({ page }) => {

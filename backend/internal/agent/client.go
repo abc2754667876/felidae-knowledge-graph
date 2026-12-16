@@ -20,17 +20,20 @@ type LLMClient interface {
 }
 
 type openAIClient struct {
+	thinking   string
 	baseURL    string
 	apiKey     string
 	model      string
+	maxTokens  int
 	httpClient *http.Client
 }
 
 func newOpenAIClient(baseURL, apiKey, model string, timeout time.Duration) *openAIClient {
 	return &openAIClient{
-		baseURL: strings.TrimRight(baseURL, "/"),
-		apiKey:  apiKey,
-		model:   model,
+		maxTokens: 2048,
+		baseURL:   strings.TrimRight(baseURL, "/"),
+		apiKey:    apiKey,
+		model:     model,
 		httpClient: &http.Client{
 			Timeout: timeout,
 		},
@@ -38,11 +41,14 @@ func newOpenAIClient(baseURL, apiKey, model string, timeout time.Duration) *open
 }
 
 type openAIRequest struct {
-	Model      string              `json:"model"`
-	Messages   []LLMMessage        `json:"messages"`
-	Tools      []LLMToolDefinition `json:"tools,omitempty"`
-	ToolChoice string              `json:"tool_choice,omitempty"`
-	Stream     bool                `json:"stream"`
+	Thinking      map[string]string   `json:"thinking,omitempty"`
+	Model         string              `json:"model"`
+	Messages      []LLMMessage        `json:"messages"`
+	Tools         []LLMToolDefinition `json:"tools,omitempty"`
+	ToolChoice    string              `json:"tool_choice,omitempty"`
+	MaxTokens     int                 `json:"max_tokens"`
+	StreamOptions map[string]bool     `json:"stream_options"`
+	Stream        bool                `json:"stream"`
 }
 
 type openAIStreamDelta struct {
@@ -59,6 +65,7 @@ type openAIStreamDelta struct {
 }
 
 type openAIStreamChunk struct {
+	Usage   TokenUsage `json:"usage"`
 	Choices []struct {
 		Delta        json.RawMessage `json:"delta"`
 		FinishReason string          `json:"finish_reason"`
@@ -71,9 +78,14 @@ type openAIStreamChunk struct {
 
 func (c *openAIClient) ChatStream(ctx context.Context, req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
 	payload := openAIRequest{
-		Model:    c.model,
-		Messages: req.Messages,
-		Stream:   true,
+		Model:         c.model,
+		Messages:      req.Messages,
+		Stream:        true,
+		MaxTokens:     c.maxTokens,
+		StreamOptions: map[string]bool{"include_usage": true},
+	}
+	if c.thinking != "" {
+		payload.Thinking = map[string]string{"type": c.thinking}
 	}
 	if len(req.Tools) > 0 {
 		payload.Tools = req.Tools
@@ -99,24 +111,47 @@ func (c *openAIClient) ChatStream(ctx context.Context, req LLMRequest, onDelta f
 	defer resp.Body.Close()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		snippet, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
-		return LLMResponse{}, fmt.Errorf("llm returned HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(snippet)))
+		var payload struct {
+			Error struct {
+				Code json.RawMessage `json:"code"`
+			} `json:"error"`
+		}
+		data, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
+		_ = json.Unmarshal(data, &payload)
+		var code string
+		if json.Unmarshal(payload.Error.Code, &code) != nil {
+			code = string(payload.Error.Code)
+		}
+		if len(code) > 64 {
+			code = ""
+		}
+		for _, r := range code {
+			if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '_' || r == '-') {
+				code = ""
+				break
+			}
+		}
+		return LLMResponse{}, &ProviderError{Status: resp.StatusCode, Code: code}
 	}
 
 	var result LLMResponse
 	var contentBuf strings.Builder
 	toolCalls := make(map[int]*LLMToolCall)
 
-	reader := bufio.NewReaderSize(resp.Body, 64*1024)
-	for {
-		line, err := reader.ReadString('\n')
-		if err != nil && !errors.Is(err, io.EOF) {
-			return LLMResponse{}, fmt.Errorf("read llm stream: %w", err)
+	finished := false
+	streamBytes := 0
+	reader := bufio.NewScanner(resp.Body)
+	reader.Buffer(make([]byte, 64*1024), 256*1024)
+	for reader.Scan() {
+		streamBytes += len(reader.Bytes())
+		if streamBytes > 2<<20 {
+			return LLMResponse{}, errors.New("llm stream exceeds size limit")
 		}
-		trimmed := strings.TrimSpace(line)
+		trimmed := strings.TrimSpace(reader.Text())
 		if strings.HasPrefix(trimmed, "data:") {
 			data := strings.TrimSpace(strings.TrimPrefix(trimmed, "data:"))
 			if data == "[DONE]" {
+				finished = true
 				break
 			}
 			if data != "" {
@@ -125,9 +160,19 @@ func (c *openAIClient) ChatStream(ctx context.Context, req LLMRequest, onDelta f
 					return LLMResponse{}, fmt.Errorf("decode llm chunk: %w", unmarshalErr)
 				}
 				if chunk.Error != nil && chunk.Error.Message != "" {
-					return LLMResponse{}, fmt.Errorf("llm stream error: %s", chunk.Error.Message)
+					return LLMResponse{}, errors.New("llm stream error")
+				}
+				if chunk.Usage.TotalTokens > 0 {
+					result.Usage = chunk.Usage
 				}
 				for _, choice := range chunk.Choices {
+					switch choice.FinishReason {
+					case "stop", "tool_calls":
+						finished = true
+					case "":
+					default:
+						return LLMResponse{}, fmt.Errorf("llm generation incomplete: %s", choice.FinishReason)
+					}
 					rawDelta := bytes.TrimSpace(choice.Delta)
 					if len(rawDelta) == 0 || rawDelta[0] != '{' {
 						continue
@@ -166,11 +211,14 @@ func (c *openAIClient) ChatStream(ctx context.Context, req LLMRequest, onDelta f
 				}
 			}
 		}
-		if errors.Is(err, io.EOF) {
-			break
-		}
 	}
 
+	if err := reader.Err(); err != nil {
+		return LLMResponse{}, fmt.Errorf("read llm stream: %w", err)
+	}
+	if !finished {
+		return LLMResponse{}, io.ErrUnexpectedEOF
+	}
 	result.Content = contentBuf.String()
 	if len(toolCalls) > 0 {
 		indices := make([]int, 0, len(toolCalls))
@@ -188,4 +236,19 @@ func (c *openAIClient) ChatStream(ctx context.Context, req LLMRequest, onDelta f
 		}
 	}
 	return result, nil
+}
+
+// ProviderError contains only a status and a bounded identifier, never the raw body.
+type ProviderError struct {
+	Status int
+	Code   string
+}
+
+func (e *ProviderError) Error() string {
+	return fmt.Sprintf("llm returned HTTP %d (code=%s)", e.Status, e.Code)
+}
+func (e *ProviderError) Retryable() bool {
+	// Retry only HTTP rejections before streaming starts. Quota/auth errors and
+	// broken streams are never replayed automatically.
+	return e.Status == 429 && (e.Code == "1302" || e.Code == "1303" || e.Code == "1305" || e.Code == "rate_limit_exceeded")
 }

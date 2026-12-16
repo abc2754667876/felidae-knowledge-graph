@@ -49,12 +49,8 @@ export interface AgentStreamHandlers {
 }
 
 export async function checkAgentStatus(signal?: AbortSignal): Promise<boolean> {
-  try {
-    const data = await api<{ enabled: boolean }>('/agent/status', signal, 5000)
-    return !!data?.enabled
-  } catch {
-    return false
-  }
+  const data = await api<{ enabled: boolean }>('/agent/status', signal, 5000)
+  return !!data?.enabled
 }
 
 export async function streamAgentChat(
@@ -63,51 +59,67 @@ export async function streamAgentChat(
   handlers: AgentStreamHandlers,
   signal?: AbortSignal,
 ): Promise<void> {
-  const response = await fetch('/api/v1/agent/chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ messages, context }),
-    signal,
-  })
+  const controller = new AbortController()
+  const abort = () => controller.abort()
+  signal?.addEventListener('abort', abort, { once: true })
+  if (signal?.aborted) controller.abort()
+  let timedOut = false
+  const timeout = () => { timedOut = true; controller.abort() }
+  const totalTimer = setTimeout(timeout, 330_000)
+  let idleTimer = setTimeout(timeout, 45_000)
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
+  let terminal = false
+  try {
+    const response = await fetch('/api/v1/agent/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      body: JSON.stringify({ messages, context }),
+      signal: controller.signal,
+    })
 
-  if (!response.ok) {
-    let code = `http_${response.status}`
-    let message = '智能体服务暂不可用，请稍后重试'
-    try {
-      const errJson = (await response.json()) as { error?: { code?: string; message?: string } }
-      if (errJson?.error?.code) code = errJson.error.code
-      if (errJson?.error?.message) message = errJson.error.message
-    } catch {
-      // Ignore non-JSON error payloads.
-    }
-    handlers.onError?.(code, message)
-    return
-  }
-
-  if (!response.body) {
-    handlers.onError?.('stream_unavailable', '浏览器未收到流式响应')
-    return
-  }
-
-  const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ''
-
-  const dispatchFrame = (frame: string) => {
-    const lines = frame.split(/\r?\n/)
-    let eventName = 'message'
-    const dataLines: string[] = []
-    for (const line of lines) {
-      if (line.startsWith('event:')) {
-        eventName = line.slice(6).trim()
-      } else if (line.startsWith('data:')) {
-        dataLines.push(line.slice(5).trimStart())
+    if (!response.ok) {
+      let code = `http_${response.status}`
+      let message = '智能体服务暂不可用，请稍后重试'
+      try {
+        const errJson = (await response.json()) as { error?: { code?: string; message?: string } }
+        if (errJson?.error?.code) code = errJson.error.code
+        if (errJson?.error?.message) message = errJson.error.message
+      } catch {
+        // Ignore non-JSON error payloads.
       }
+      handlers.onError?.(code, message)
+      return
     }
-    if (!dataLines.length) return
-    const rawData = dataLines.join('\n')
-    try {
-      const parsed = JSON.parse(rawData)
+
+    if (!response.headers.get('content-type')?.includes('text/event-stream')) {
+      handlers.onError?.('invalid_stream', '服务返回了异常响应，请重试')
+      return
+    }
+    if (!response.body) {
+      handlers.onError?.('stream_unavailable', '浏览器未收到流式响应')
+      return
+    }
+
+    reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+
+    const dispatchFrame = (frame: string) => {
+      const lines = frame.split(/\r?\n/)
+      let eventName = 'message'
+      const dataLines: string[] = []
+      for (const line of lines) {
+        if (line.startsWith('event:')) {
+          eventName = line.slice(6).trim()
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(5).trimStart())
+        }
+      }
+      if (!dataLines.length) return
+      const rawData = dataLines.join('\n')
+      let parsed: any
+      try { parsed = JSON.parse(rawData) } catch { throw new Error('回答数据异常，请重试') }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('回答数据异常，请重试')
       switch (eventName) {
         case 'status':
           handlers.onStatus?.(parsed as AgentStatusEvent)
@@ -119,35 +131,48 @@ export async function streamAgentChat(
           handlers.onAction?.(parsed as AgentUIAction)
           break
         case 'done':
+          terminal = true
           handlers.onDone?.({
             entities: Array.isArray(parsed?.entities) ? parsed.entities : [],
             sources: Array.isArray(parsed?.sources) ? parsed.sources : [],
           })
           break
         case 'error':
+          terminal = true
           handlers.onError?.(parsed?.code ?? 'agent_error', parsed?.message ?? '智能体处理失败')
           break
       }
-    } catch {
-      // Ignore malformed chunk JSON to keep stream resilient.
     }
-  }
 
-  while (true) {
-    const { done, value } = await reader.read()
-    if (done) break
-    buffer += decoder.decode(value, { stream: true })
-    let boundary = buffer.search(/\r?\n\r?\n/)
-    while (boundary !== -1) {
-      const frame = buffer.slice(0, boundary)
-      const sepMatch = buffer.slice(boundary).match(/^\r?\n\r?\n/)
-      buffer = buffer.slice(boundary + (sepMatch?.[0].length ?? 2))
-      if (frame.trim()) dispatchFrame(frame)
-      boundary = buffer.search(/\r?\n\r?\n/)
+    while (!terminal) {
+      const { done, value } = await reader.read()
+      if (controller.signal.aborted) throw new DOMException('Aborted', 'AbortError')
+      if (done) break
+      clearTimeout(idleTimer)
+      idleTimer = setTimeout(timeout, 45_000)
+      buffer += decoder.decode(value, { stream: true })
+      if (buffer.length > 1_048_576) throw new Error('回答数据过大，请重试')
+      let boundary = buffer.search(/\r?\n\r?\n/)
+      while (boundary !== -1 && !terminal) {
+        const frame = buffer.slice(0, boundary)
+        const sepMatch = buffer.slice(boundary).match(/^\r?\n\r?\n/)
+        buffer = buffer.slice(boundary + (sepMatch?.[0].length ?? 2))
+        if (frame.trim()) dispatchFrame(frame)
+        boundary = buffer.search(/\r?\n\r?\n/)
+      }
     }
+    const trailing = buffer + decoder.decode()
+    if (!terminal && trailing.trim()) dispatchFrame(trailing)
+    if (!terminal) handlers.onError?.('stream_interrupted', '回答连接中断，请重试')
+  } catch (err) {
+    if (timedOut) throw new Error('响应超时，请稍后重试')
+    throw err
+  } finally {
+    clearTimeout(totalTimer)
+    clearTimeout(idleTimer)
+    signal?.removeEventListener('abort', abort)
+    if (reader) { await reader.cancel().catch(() => {}); reader.releaseLock() }
   }
-  const trailing = buffer + decoder.decode()
-  if (trailing.trim()) dispatchFrame(trailing)
 }
 
 function escapeHtml(text: string): string {

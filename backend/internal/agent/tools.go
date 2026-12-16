@@ -177,6 +177,13 @@ func toolStatusLabel(name string) string {
 }
 
 func (s *Service) executeTool(ctx context.Context, tracker *turnTracker, name, rawArgs string) string {
+	if budget, ok := ctx.Value(toolBudgetKey{}).(*toolBudget); ok {
+		if budget.remaining <= 0 {
+			budget.exhausted = true
+			return `{"error":"tool call limit exceeded"}`
+		}
+		budget.remaining--
+	}
 	result, err := s.runTool(ctx, tracker, name, rawArgs)
 	if err != nil {
 		b, _ := json.Marshal(map[string]string{"error": err.Error()})
