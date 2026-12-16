@@ -644,8 +644,12 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 @media (max-width: 600px) {
   .agent-fab {
+    top: 76px;
     right: 16px;
-    bottom: 16px;
+    bottom: auto;
+  }
+  .agent-panel {
+    transform-origin: top right;
   }
   .agent-fab-tip { display: none; }
 }

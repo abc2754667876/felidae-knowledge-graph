@@ -2,6 +2,7 @@ package agent
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"sort"
@@ -29,6 +30,8 @@ type Service struct {
 	rosterMu      sync.Mutex
 	roster        string
 	taxa          []model.Taxon
+	descendants   map[string][]model.Taxon
+	regions       []model.Region
 }
 
 // NewService creates an agent service. When client is nil and cfg.LLMAPIKey is empty,
@@ -233,6 +236,7 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 	var streamedText bool
 	var executedTools []toolRecord
 	seenCalls := make(map[string]bool)
+	lastUser := req.Messages[len(req.Messages)-1].Content
 
 	for round := 0; round <= s.maxToolRounds; round++ {
 		roundTools := tools
@@ -241,22 +245,51 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 			roundTools = nil
 		}
 
-		resp, err := s.client.ChatStream(turnCtx, LLMRequest{
-			Messages: messages,
-			Tools:    roundTools,
-		}, func(delta string) error {
+		// Buffer deltas during tool-capable rounds so prelude phrases ("我来查查")
+		// or premature greetings accompanying a tool_call are never shown twice.
+		var roundBuf strings.Builder
+		onDelta := func(delta string) error {
+			if len(roundTools) > 0 {
+				roundBuf.WriteString(delta)
+				return nil
+			}
 			streamedText = true
 			return emit(StreamEvent{
 				Event: "delta",
 				Data:  deltaPayload{Content: delta},
 			})
-		})
+		}
+
+		resp, err := s.client.ChatStream(turnCtx, LLMRequest{
+			Messages: messages,
+			Tools:    roundTools,
+		}, onDelta)
 		if err != nil {
 			return err
 		}
 
 		if len(resp.ToolCalls) == 0 {
-			if !streamedText && strings.TrimSpace(resp.Content) != "" {
+			if len(roundTools) > 0 {
+				roundText := roundBuf.String()
+				if strings.TrimSpace(roundText) == "" {
+					roundText = resp.Content
+				}
+				if strings.TrimSpace(roundText) != "" {
+					if len(executedTools) == 0 && isDeferredLookupPromise(roundText) {
+						if autoRecords := s.autoFetchForQuery(turnCtx, lastUser, tracker, emit); len(autoRecords) > 0 {
+							executedTools = append(executedTools, autoRecords...)
+							break
+						}
+					}
+					streamedText = true
+					if err := emit(StreamEvent{
+						Event: "delta",
+						Data:  deltaPayload{Content: roundText},
+					}); err != nil {
+						return err
+					}
+				}
+			} else if !streamedText && strings.TrimSpace(resp.Content) != "" {
 				streamedText = true
 				if err := emit(StreamEvent{
 					Event: "delta",
@@ -314,6 +347,9 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 	}
 
 	if !streamedText && len(executedTools) > 0 {
+		if err := s.enrichRegionTools(turnCtx, tracker, &executedTools, emit); err != nil {
+			return err
+		}
 		// Some OpenAI-compatible proxies ignore role:"tool" messages on follow-up turns.
 		// Retry once with a plain user summary of tool outputs so the model can synthesize.
 		ok, err := s.synthesizeFromTools(turnCtx, messages[0], req.Messages, executedTools, emit)
@@ -340,7 +376,6 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 		}
 	}
 
-	lastUser := req.Messages[len(req.Messages)-1].Content
 	if err := s.emitAutoCanvasAction(turnCtx, lastUser, tracker, emit); err != nil {
 		return err
 	}
@@ -485,10 +520,40 @@ func (s *Service) emitAutoCanvasAction(ctx context.Context, userQuery string, tr
 		})
 	}
 
-	// 5. Default fallback: highlight matched taxa or show region links
+	// 5. Default fallback: highlight matched taxa (expanding higher taxa to descendants) or show region links
 	if len(taxonIDs) > 0 {
-		if len(taxonIDs) > 20 {
-			taxonIDs = taxonIDs[:20]
+		if len(speciesIDs) == 0 {
+			var genusIDs, subfamilyIDs []string
+			for _, ent := range tracker.entityList() {
+				switch ent.Type {
+				case "Genus":
+					genusIDs = append(genusIDs, ent.ID)
+				case "Subfamily":
+					subfamilyIDs = append(subfamilyIDs, ent.ID)
+				}
+			}
+			expandIDs := genusIDs
+			if len(expandIDs) == 0 {
+				expandIDs = subfamilyIDs
+			}
+			if len(expandIDs) > 0 {
+				seen := make(map[string]struct{}, len(taxonIDs))
+				for _, id := range taxonIDs {
+					seen[id] = struct{}{}
+				}
+				for _, parentID := range expandIDs {
+					for _, desc := range s.getDescendantTaxa(ctx, parentID) {
+						tracker.addTaxon(desc)
+						if _, ok := seen[desc.ID]; !ok {
+							seen[desc.ID] = struct{}{}
+							taxonIDs = append(taxonIDs, desc.ID)
+						}
+					}
+				}
+			}
+		}
+		if len(taxonIDs) > 64 {
+			taxonIDs = taxonIDs[:64]
 		}
 		return emit(StreamEvent{
 			Event: "action",
@@ -511,8 +576,13 @@ func (s *Service) emitAutoCanvasAction(ctx context.Context, userQuery string, tr
 }
 
 func matchTaxaInQuery(query string, taxa []model.Taxon) []model.Taxon {
+	matched, _ := matchTaxaWithRemainder(query, taxa)
+	return matched
+}
+
+func matchTaxaWithRemainder(query string, taxa []model.Taxon) ([]model.Taxon, string) {
 	if strings.TrimSpace(query) == "" || len(taxa) == 0 {
-		return nil
+		return nil, query
 	}
 	type candidate struct {
 		taxon model.Taxon
@@ -570,5 +640,251 @@ func matchTaxaInQuery(query string, taxa []model.Taxon) []model.Taxon {
 		}
 		matched = filtered
 	}
+	return matched, remaining
+}
+
+func isDeferredLookupPromise(text string) bool {
+	trimmed := strings.TrimSpace(text)
+	if trimmed == "" || utf8.RuneCountInString(trimmed) > 140 {
+		return false
+	}
+	for _, marker := range []string{"\n- ", "\n* ", "\n1.", "|"} {
+		if strings.Contains(trimmed, marker) {
+			return false
+		}
+	}
+	for _, cue := range []string{
+		"我来查", "为您查", "帮你查", "帮您查", "查一下", "查查",
+		"正在查询", "请稍等", "稍等一下", "让我查", "我去查",
+	} {
+		if strings.Contains(trimmed, cue) {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *Service) enrichRegionTools(ctx context.Context, tracker *turnTracker, records *[]toolRecord, emit func(StreamEvent) error) error {
+	for _, tr := range *records {
+		if tr.name == "get_region_species" || tr.name == "intersect_regions" {
+			return nil
+		}
+	}
+	var regionIDs []string
+	seen := make(map[string]bool)
+	for _, ent := range tracker.entityList() {
+		if (ent.Type == "Country" || ent.Type == "Continent") && !seen[ent.ID] {
+			seen[ent.ID] = true
+			regionIDs = append(regionIDs, ent.ID)
+		}
+	}
+	if len(regionIDs) == 1 {
+		if err := emit(StreamEvent{
+			Event: "status",
+			Data:  statusPayload{Phase: "tool_call", Tool: "get_region_species", Label: toolStatusLabel("get_region_species")},
+		}); err != nil {
+			return err
+		}
+		args, _ := json.Marshal(map[string]any{
+			"regionId":        regionIDs[0],
+			"presence":        "all",
+			"includeDomestic": true,
+		})
+		toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+		out := s.executeTool(toolCtx, tracker, "get_region_species", string(args))
+		cancel()
+		*records = append(*records, toolRecord{name: "get_region_species", output: out})
+	} else if len(regionIDs) >= 2 && len(regionIDs) <= 5 {
+		if err := emit(StreamEvent{
+			Event: "status",
+			Data:  statusPayload{Phase: "tool_call", Tool: "intersect_regions", Label: toolStatusLabel("intersect_regions")},
+		}); err != nil {
+			return err
+		}
+		args, _ := json.Marshal(map[string]any{
+			"regionIds": regionIDs,
+			"presence":  "all",
+		})
+		toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+		out := s.executeTool(toolCtx, tracker, "intersect_regions", string(args))
+		cancel()
+		*records = append(*records, toolRecord{name: "intersect_regions", output: out})
+	}
+	return nil
+}
+
+func (s *Service) getRegions(ctx context.Context) []model.Region {
+	s.rosterMu.Lock()
+	cached := s.regions
+	s.rosterMu.Unlock()
+	if len(cached) > 0 {
+		return cached
+	}
+	if s.catalog == nil {
+		return nil
+	}
+	var all []model.Region
+	seen := make(map[string]bool)
+	for page := 1; page <= 5; page++ {
+		listCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
+		list, err := s.catalog.ListRegions(listCtx, model.RegionFilter{Page: page, PageSize: 100})
+		cancel()
+		if err != nil || len(list.Items) == 0 {
+			break
+		}
+		for _, r := range list.Items {
+			if !seen[r.ID] {
+				seen[r.ID] = true
+				all = append(all, r)
+			}
+		}
+		if list.Page.Total > 0 && int64(len(all)) >= list.Page.Total {
+			break
+		}
+		if list.Page.Total == 0 && len(list.Items) < 100 {
+			break
+		}
+	}
+	if len(all) > 0 {
+		s.rosterMu.Lock()
+		s.regions = all
+		s.rosterMu.Unlock()
+	}
+	return all
+}
+
+func (s *Service) matchRegionsInQuery(ctx context.Context, query string) []model.Region {
+	if strings.TrimSpace(query) == "" {
+		return nil
+	}
+	items := s.getRegions(ctx)
+	if len(items) == 0 {
+		return nil
+	}
+	type candidate struct {
+		region model.Region
+		term   string
+	}
+	var candidates []candidate
+	for _, r := range items {
+		terms := []string{r.DisplayName}
+		if r.NameZh != nil {
+			terms = append(terms, *r.NameZh)
+		}
+		if r.NameEn != nil {
+			terms = append(terms, *r.NameEn)
+		}
+		seenTerm := map[string]bool{}
+		for _, raw := range terms {
+			norm := strings.ToLower(strings.TrimSpace(raw))
+			if norm == "" || seenTerm[norm] || utf8.RuneCountInString(norm) < 2 {
+				continue
+			}
+			// Avoid short ASCII fragments false-matching inside unrelated English words.
+			if len(norm) == utf8.RuneCountInString(norm) && len(norm) < 4 {
+				continue
+			}
+			seenTerm[norm] = true
+			candidates = append(candidates, candidate{region: r, term: norm})
+		}
+	}
+	sort.Slice(candidates, func(i, j int) bool {
+		if len(candidates[i].term) != len(candidates[j].term) {
+			return len(candidates[i].term) > len(candidates[j].term)
+		}
+		return candidates[i].region.ID < candidates[j].region.ID
+	})
+
+	remaining := strings.ToLower(query)
+	var matched []model.Region
+	seenID := map[string]bool{}
+	for _, c := range candidates {
+		if seenID[c.region.ID] {
+			continue
+		}
+		if idx := strings.Index(remaining, c.term); idx >= 0 {
+			seenID[c.region.ID] = true
+			matched = append(matched, c.region)
+			mask := strings.Repeat(" ", len(c.term))
+			remaining = remaining[:idx] + mask + remaining[idx+len(c.term):]
+		}
+	}
 	return matched
+}
+
+func (s *Service) fetchTaxonRecord(ctx context.Context, tracker *turnTracker, t model.Taxon, emit func(StreamEvent) error) toolRecord {
+	if t.Rank == "species" {
+		_ = emit(StreamEvent{
+			Event: "status",
+			Data:  statusPayload{Phase: "tool_call", Tool: "get_species_detail", Label: toolStatusLabel("get_species_detail")},
+		})
+		args, _ := json.Marshal(map[string]any{"speciesId": t.ID})
+		toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+		out := s.executeTool(toolCtx, tracker, "get_species_detail", string(args))
+		cancel()
+		return toolRecord{name: "get_species_detail", output: out}
+	}
+	_ = emit(StreamEvent{
+		Event: "status",
+		Data:  statusPayload{Phase: "tool_call", Tool: "get_taxon_detail", Label: toolStatusLabel("get_taxon_detail")},
+	})
+	args, _ := json.Marshal(map[string]any{"taxonId": t.ID, "includeMembers": true})
+	toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	out := s.executeTool(toolCtx, tracker, "get_taxon_detail", string(args))
+	cancel()
+	return toolRecord{name: "get_taxon_detail", output: out}
+}
+
+func (s *Service) autoFetchForQuery(ctx context.Context, query string, tracker *turnTracker, emit func(StreamEvent) error) []toolRecord {
+	var records []toolRecord
+	taxa, remaining := matchTaxaWithRemainder(query, s.getTaxonomyNodes(ctx))
+
+	if regions := s.matchRegionsInQuery(ctx, remaining); len(regions) > 0 {
+		if len(regions) == 1 {
+			_ = emit(StreamEvent{
+				Event: "status",
+				Data:  statusPayload{Phase: "tool_call", Tool: "get_region_species", Label: toolStatusLabel("get_region_species")},
+			})
+			args, _ := json.Marshal(map[string]any{
+				"regionId":        regions[0].ID,
+				"presence":        "all",
+				"includeDomestic": true,
+			})
+			toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+			out := s.executeTool(toolCtx, tracker, "get_region_species", string(args))
+			cancel()
+			records = append(records, toolRecord{name: "get_region_species", output: out})
+		} else if len(regions) <= 5 {
+			ids := make([]string, 0, len(regions))
+			for _, r := range regions {
+				ids = append(ids, r.ID)
+			}
+			_ = emit(StreamEvent{
+				Event: "status",
+				Data:  statusPayload{Phase: "tool_call", Tool: "intersect_regions", Label: toolStatusLabel("intersect_regions")},
+			})
+			args, _ := json.Marshal(map[string]any{
+				"regionIds": ids,
+				"presence":  "all",
+			})
+			toolCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+			out := s.executeTool(toolCtx, tracker, "intersect_regions", string(args))
+			cancel()
+			records = append(records, toolRecord{name: "intersect_regions", output: out})
+		}
+		if len(records) > 0 {
+			if len(taxa) > 0 {
+				records = append(records, s.fetchTaxonRecord(ctx, tracker, taxa[0], emit))
+			}
+			return records
+		}
+	}
+
+	for i, t := range taxa {
+		if i >= 2 {
+			break
+		}
+		records = append(records, s.fetchTaxonRecord(ctx, tracker, t, emit))
+	}
+	return records
 }

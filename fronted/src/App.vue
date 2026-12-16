@@ -625,7 +625,7 @@ onBeforeUnmount(() => {
       </button>
     </Transition>
     <Transition name="agent-panel">
-      <AgentPanel v-if="agentOpen" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme" :sidebar-open="!!selectedTaxonId"
+      <AgentPanel v-if="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme" :sidebar-open="!!selectedTaxonId"
         @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
         @preview-entity="graphCanvas?.previewNode($event)"
         @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />

@@ -26,8 +26,10 @@ const baseSystemPrompt = `你是“猫科动物知识图谱”的智能向导（
      - open_comparison：当横向对比 2～4 个物种时，直接打开物种对比浮层（nodeIds 传 2～4 个物种 ID）。
      - open_globe：当用户想看地理分布或地球展示时，打开 3D 分布地球（nodeId 传物种/属/亚科 ID，不传或传猫科 ID 则看全球总览）。
      - highlight_nodes / focus_node / show_region / open_sidebar：高亮多个节点、聚焦单节点、加载地区连线或展开侧栏。
-5. **表达风格**：
-   - 使用简洁、结构化的简体中文回答，合理使用项目符号或小标题，优先写实体中文名与学名（如“雪豹（Panthera uncia）”）。`
+5. **表达风格与工具调用纪律**：
+   - 使用简洁、结构化的简体中文回答，合理使用项目符号或小标题，优先写实体中文名与学名（如“雪豹（Panthera uncia）”）。
+   - 仅打招呼或闲聊（如“你好”、“你是谁”）时，直接用简短友好的中文自我介绍并举例可提问的方向，**不要调用任何工具**。
+   - 需要调用工具时直接发起工具调用，**不要先输出“我来查查”“请稍等”等过渡语**，更不要只说“我来查询”而不实际调用工具。`
 
 func buildSystemPrompt(roster string, ctx ChatContext) string {
 	var b strings.Builder
@@ -49,57 +51,79 @@ func buildSystemPrompt(roster string, ctx ChatContext) string {
 	return b.String()
 }
 
-func collectTaxonomyNodes(tax model.Taxonomy) (string, []model.Taxon) {
+func collectTaxonomyNodes(tax model.Taxonomy) (string, []model.Taxon, map[string][]model.Taxon) {
 	var lines []string
 	var taxa []model.Taxon
-	var walk func(nodes []*model.TaxonomyNode)
-	walk = func(nodes []*model.TaxonomyNode) {
-		for _, n := range nodes {
-			if n == nil {
+	descendants := make(map[string][]model.Taxon)
+
+	var collectSubtree func(n *model.TaxonomyNode) []model.Taxon
+	collectSubtree = func(n *model.TaxonomyNode) []model.Taxon {
+		if n == nil {
+			return nil
+		}
+		taxa = append(taxa, n.Taxon)
+		lines = append(lines, fmt.Sprintf("%s | %s | %s | %s", n.ID, n.DisplayName, n.ScientificName, n.Rank))
+		var childDescendants []model.Taxon
+		for _, child := range n.Children {
+			if child == nil {
 				continue
 			}
-			taxa = append(taxa, n.Taxon)
-			lines = append(lines, fmt.Sprintf("%s | %s | %s | %s", n.ID, n.DisplayName, n.ScientificName, n.Rank))
-			if len(n.Children) > 0 {
-				walk(n.Children)
-			}
+			childDescendants = append(childDescendants, child.Taxon)
+			childDescendants = append(childDescendants, collectSubtree(child)...)
 		}
+		if len(childDescendants) > 0 {
+			descendants[n.ID] = childDescendants
+		}
+		return childDescendants
 	}
-	walk(tax.Items)
-	return strings.Join(lines, "\n"), taxa
+
+	for _, root := range tax.Items {
+		collectSubtree(root)
+	}
+	return strings.Join(lines, "\n"), taxa, descendants
 }
 
-func (s *Service) ensureTaxonomyCache(ctx context.Context) (string, []model.Taxon) {
+func (s *Service) ensureTaxonomyCache(ctx context.Context) (string, []model.Taxon, map[string][]model.Taxon) {
 	s.rosterMu.Lock()
 	cachedRoster := s.roster
 	cachedTaxa := s.taxa
+	cachedDescendants := s.descendants
 	s.rosterMu.Unlock()
-	if cachedRoster != "" {
-		return cachedRoster, cachedTaxa
+	if len(cachedTaxa) > 0 || cachedRoster != "" {
+		return cachedRoster, cachedTaxa, cachedDescendants
 	}
 	if s.catalog == nil {
-		return "", nil
+		return "", nil, nil
 	}
 	tax, err := s.catalog.Taxonomy(ctx)
 	if err != nil {
-		return "", nil
+		return "", nil, nil
 	}
-	roster, taxa := collectTaxonomyNodes(tax)
+	roster, taxa, descendants := collectTaxonomyNodes(tax)
 	if roster != "" {
 		s.rosterMu.Lock()
 		s.roster = roster
 		s.taxa = taxa
+		s.descendants = descendants
 		s.rosterMu.Unlock()
 	}
-	return roster, taxa
+	return roster, taxa, descendants
 }
 
 func (s *Service) getTaxonomyRoster(ctx context.Context) string {
-	roster, _ := s.ensureTaxonomyCache(ctx)
+	roster, _, _ := s.ensureTaxonomyCache(ctx)
 	return roster
 }
 
 func (s *Service) getTaxonomyNodes(ctx context.Context) []model.Taxon {
-	_, taxa := s.ensureTaxonomyCache(ctx)
+	_, taxa, _ := s.ensureTaxonomyCache(ctx)
 	return taxa
+}
+
+func (s *Service) getDescendantTaxa(ctx context.Context, id string) []model.Taxon {
+	_, _, descendants := s.ensureTaxonomyCache(ctx)
+	if descendants == nil {
+		return nil
+	}
+	return descendants[id]
 }

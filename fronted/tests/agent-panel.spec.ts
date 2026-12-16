@@ -184,7 +184,7 @@ test.describe('猫科图谱向导智能体', () => {
     await page.getByRole('button', { name: '图谱向导' }).click()
 
     const panel = page.getByRole('region', { name: '猫科图谱向导' })
-    await panel.getByRole('button', { name: '对比一下雪豹、虎和豹的分布与保护状态' }).click()
+    await panel.locator('.agent-starter').first().click()
 
     await expect(panel.locator('.agent-markdown strong').first()).toHaveText('虎')
     await expect(panel.getByText('数据依据：MDD-2.5')).toBeVisible()
@@ -300,5 +300,53 @@ test.describe('猫科图谱向导智能体', () => {
     await input.press('Enter')
     await expect(panel.getByRole('alert')).toHaveText('请求过于频繁，请稍后再试')
     await expect(page.locator('.graph-node')).toHaveCount(5)
+  })
+
+  test('预设问题随场景动态变化并支持换一批', async ({ page }) => {
+    await setupRoutes(page, true)
+    await waitForReady(page)
+
+    await page.getByRole('button', { name: '图谱向导' }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱向导' })
+    const starters = panel.locator('.agent-starter')
+    await expect(starters).toHaveCount(4)
+
+    const initialTexts = await starters.allInnerTexts()
+    await panel.getByRole('button', { name: '换一批推荐问题' }).click()
+    await expect(starters).toHaveCount(4)
+    const refreshedTexts = await starters.allInnerTexts()
+    expect(refreshedTexts).not.toEqual(initialTexts)
+
+    await panel.getByRole('button', { name: '关闭向导' }).click()
+    await page.locator('.graph-node', { hasText: '雪豹' }).click()
+    await expect(page.locator('.species-sidebar h1')).toHaveText('雪豹')
+
+    await page.keyboard.press('Control+i')
+    await expect(panel).toBeVisible()
+    await expect(panel.locator('.agent-starters-title')).toContainText('雪豹')
+    const contextualTexts = await starters.allInnerTexts()
+    expect(contextualTexts.some(text => text.includes('雪豹'))).toBe(true)
+  })
+
+  test('移动端图谱向导按钮不遮挡底部物种对比按钮', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 })
+    await setupRoutes(page, true)
+    await waitForReady(page)
+
+    const fab = page.getByRole('button', { name: '图谱向导' })
+    await expect(fab).toBeVisible()
+    const fabBox = (await fab.boundingBox())!
+    expect(fabBox.y).toBeLessThan(150)
+
+    await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').click({ button: 'right' })
+    await page.getByLabel('雪豹，物种', { exact: true }).locator('.node-dot').click({ button: 'right' })
+
+    const compare = page.getByRole('button', { name: '物种对比', exact: true })
+    await expect(compare).toBeVisible()
+    const actionsBox = (await page.locator('.selection-actions').boundingBox())!
+    expect(fabBox.y + fabBox.height).toBeLessThan(actionsBox.y)
+
+    await compare.click()
+    await expect(page.getByRole('region', { name: '物种对比' })).toBeVisible()
   })
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import closeIcon from '../assets/icons/xmark.svg'
 import sparkleIcon from '../assets/icons/sparkles.svg'
 import LoadingSpinner from './LoadingSpinner.vue'
@@ -11,6 +11,8 @@ import {
   type AgentEntityRef,
   type AgentUIAction,
 } from '../lib/agent'
+import { buildDynamicPrompts } from '../lib/agentPrompts'
+import type { GraphNode } from '../lib/api'
 
 interface ThreadMessage extends AgentChatMessage {
   id: number
@@ -19,14 +21,8 @@ interface ThreadMessage extends AgentChatMessage {
   error?: string
 }
 
-const starterPrompts = [
-  '名字里带“豹”的猫科动物都在豹属吗？',
-  '中国和印度有哪些共同分布的猫科动物？',
-  '雪豹和家猫在分类上是什么亲戚关系？',
-  '对比一下雪豹、虎和豹的分布与保护状态',
-]
-
 const props = defineProps<{
+  nodes?: GraphNode[]
   selectedNodeId?: string
   graphMode?: string
   theme: 'dark' | 'light'
@@ -49,9 +45,37 @@ const messages = ref<ThreadMessage[]>([])
 const enabled = ref<boolean | null>(null)
 const streaming = ref(false)
 const statusLabel = ref('')
+const starterPrompts = ref<string[]>([])
+const promptBatchKey = ref(0)
 let nextId = 1
 let activeController: AbortController | undefined
 let statusController: AbortController | undefined
+
+const selectedNodeLabel = computed(() =>
+  props.nodes?.find(n => n.id === props.selectedNodeId)?.label ?? '',
+)
+
+function refreshPrompts(avoidCurrent = true, playSound = false) {
+  starterPrompts.value = buildDynamicPrompts(
+    {
+      nodes: props.nodes,
+      selectedNodeId: props.selectedNodeId,
+      graphMode: props.graphMode,
+    },
+    avoidCurrent ? starterPrompts.value : [],
+  )
+  promptBatchKey.value++
+  if (playSound) emit('click-sound')
+}
+
+refreshPrompts(false)
+
+watch(
+  () => [props.selectedNodeId, props.graphMode, props.nodes?.length],
+  () => {
+    if (messages.value.length === 0) refreshPrompts(false)
+  },
+)
 
 async function scrollToBottom() {
   await nextTick()
@@ -86,6 +110,7 @@ function stopStreaming() {
 function clearConversation() {
   stopStreaming()
   messages.value = []
+  refreshPrompts(true)
   emit('click-sound')
   input.value?.focus()
 }
@@ -225,10 +250,23 @@ function selectEntity(entity: AgentEntityRef) {
         <p class="agent-intro">
           基于真实 MDD v2.5 分类与地区分布数据回答问题，并同步高亮、定位 3D 图谱或打开分布地球。
         </p>
+        <div class="agent-starters-header">
+          <span class="agent-starters-title">
+            {{ selectedNodeLabel ? `围绕「${selectedNodeLabel}」提问` : '试试这样问' }}
+          </span>
+          <button
+            type="button"
+            class="agent-refresh-btn"
+            aria-label="换一批推荐问题"
+            @click="refreshPrompts(true, true)"
+          >
+            换一批
+          </button>
+        </div>
         <div class="agent-starters" aria-label="推荐问题">
           <button
             v-for="prompt in starterPrompts"
-            :key="prompt"
+            :key="`${promptBatchKey}-${prompt}`"
             type="button"
             class="agent-starter"
             @click="sendPrompt(prompt)"
@@ -423,11 +461,36 @@ function selectEntity(entity: AgentEntityRef) {
   line-height: 1.6;
 }
 .agent-intro {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 13px;
   line-height: 1.6;
   color: var(--label);
 }
+.agent-starters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.agent-starters-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label);
+}
+.agent-refresh-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: var(--control-hover);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 140ms ease, transform 120ms ease;
+}
+.agent-refresh-btn:hover { background: var(--control-active); }
+.agent-refresh-btn:active { transform: scale(.94); }
 .agent-starters {
   display: flex;
   flex-direction: column;

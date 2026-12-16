@@ -106,11 +106,25 @@ func (f *fakeCatalog) TaxonSpecies(context.Context, string, model.SidebarFilter)
 func (f *fakeCatalog) TaxonRegions(context.Context, string, model.SidebarFilter) (model.TaxonRegionList, error) {
 	return model.TaxonRegionList{}, nil
 }
-func (f *fakeCatalog) ListRegions(context.Context, model.RegionFilter) (model.RegionList, error) {
-	return model.RegionList{Items: []model.Region{
+func (f *fakeCatalog) ListRegions(_ context.Context, filter model.RegionFilter) (model.RegionList, error) {
+	all := []model.Region{
 		{ID: "region:country:CN", Kind: "country", DisplayName: "中国", NameZh: strPtr("中国"), NameEn: strPtr("China"), ISO2: strPtr("CN")},
 		{ID: "region:country:IN", Kind: "country", DisplayName: "印度", NameZh: strPtr("印度"), NameEn: strPtr("India"), ISO2: strPtr("IN")},
-	}}, nil
+	}
+	q := strings.ToLower(strings.TrimSpace(filter.Q))
+	if q == "" {
+		return model.RegionList{Items: all}, nil
+	}
+	var out []model.Region
+	for _, r := range all {
+		if strings.Contains(strings.ToLower(r.DisplayName), q) ||
+			(r.NameZh != nil && strings.Contains(strings.ToLower(*r.NameZh), q)) ||
+			(r.NameEn != nil && strings.Contains(strings.ToLower(*r.NameEn), q)) ||
+			(r.ISO2 != nil && strings.ToLower(*r.ISO2) == q) {
+			out = append(out, r)
+		}
+	}
+	return model.RegionList{Items: out}, nil
 }
 func (f *fakeCatalog) Region(_ context.Context, id string) (model.Region, error) {
 	switch id {
@@ -490,6 +504,19 @@ func TestAutoHighlightFallbackFromQuestion(t *testing.T) {
 	if len(actions) != 1 || actions[0].Type != "highlight_nodes" || len(actions[0].NodeIDs) != 2 {
 		t.Fatalf("expected highlight_nodes with 2 species, got %+v", actions)
 	}
+
+	// 7. Higher-taxon query -> highlight_nodes expands to descendants
+	actions, done = runTurn("豹属有哪些物种？")
+	if len(actions) != 1 || actions[0].Type != "highlight_nodes" {
+		t.Fatalf("expected highlight_nodes for genus query, got %+v", actions)
+	}
+	genusIDs := strings.Join(actions[0].NodeIDs, ",")
+	if !strings.Contains(genusIDs, "taxon:genus:panthera") || !strings.Contains(genusIDs, "mdd:1006024") || !strings.Contains(genusIDs, "mdd:1006023") {
+		t.Fatalf("expected genus and descendant species IDs in %v", actions[0].NodeIDs)
+	}
+	if len(done.Entities) != 3 {
+		t.Fatalf("expected 3 entity chips in done, got %+v", done.Entities)
+	}
 }
 
 func TestDuplicateToolCallBreaksLoopAndSynthesizes(t *testing.T) {
@@ -548,5 +575,289 @@ func TestDuplicateToolCallBreaksLoopAndSynthesizes(t *testing.T) {
 	}
 	if sawError || !sawDone || text.String() != "雪豹主要分布于中国等地。" {
 		t.Fatalf("expected clean synthesis after duplicate break, got err=%v done=%v text=%q", sawError, sawDone, text.String())
+	}
+}
+
+func TestToolCallRoundDiscardsPreludeAndPreventsDuplicateReply(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				_ = onDelta("你好！我是猫科知识图谱向导，正在为你查看图谱概览。")
+				return LLMResponse{
+					Content: "你好！我是猫科知识图谱向导，正在为你查看图谱概览。",
+					ToolCalls: []LLMToolCall{
+						{
+							ID:   "call_stats",
+							Type: "function",
+							Function: struct {
+								Name      string `json:"name"`
+								Arguments string `json:"arguments"`
+							}{Name: "get_catalog_stats", Arguments: `{}`},
+						},
+					},
+				}, nil
+			},
+			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				_ = onDelta("你好！我是猫科知识图谱向导，可以帮你查询物种分类与分布。")
+				return LLMResponse{Content: "你好！我是猫科知识图谱向导，可以帮你查询物种分类与分布。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	var text strings.Builder
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "你好"}},
+	}, func(ev StreamEvent) error {
+		if ev.Event == "delta" {
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	want := "你好！我是猫科知识图谱向导，可以帮你查询物种分类与分布。"
+	if text.String() != want {
+		t.Fatalf("expected single clean greeting %q, got %q", want, text.String())
+	}
+}
+
+func TestRegionSearchStallAutoEnrichesAndSynthesizes(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				_ = onDelta("好的，我来查查中国有哪些物种分布…")
+				return LLMResponse{
+					Content: "好的，我来查查中国有哪些物种分布…",
+					ToolCalls: []LLMToolCall{
+						{
+							ID:   "call_search_cn",
+							Type: "function",
+							Function: struct {
+								Name      string `json:"name"`
+								Arguments string `json:"arguments"`
+							}{Name: "search_entities", Arguments: `{"query":"中国","kind":"region"}`},
+						},
+					},
+				}, nil
+			},
+			func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+				return LLMResponse{}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				last := req.Messages[len(req.Messages)-1].Content
+				if !strings.Contains(last, "get_region_species") || !strings.Contains(last, "雪豹") {
+					t.Fatalf("expected enriched get_region_species output in synthesis prompt, got %s", last)
+				}
+				_ = onDelta("中国确定的猫科物种包括雪豹、虎和家猫。")
+				return LLMResponse{Content: "中国确定的猫科物种包括雪豹、虎和家猫。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	var text strings.Builder
+	var actions []UIAction
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "中国有什么物种分布"}},
+	}, func(ev StreamEvent) error {
+		switch ev.Event {
+		case "delta":
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		case "action":
+			actions = append(actions, ev.Data.(UIAction))
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	want := "中国确定的猫科物种包括雪豹、虎和家猫。"
+	if text.String() != want {
+		t.Fatalf("expected %q without prelude, got %q", want, text.String())
+	}
+	if len(actions) == 0 {
+		t.Fatalf("expected canvas action to be emitted")
+	}
+}
+
+func TestDeferredLookupPromiseWithoutToolCallAutoFetchesRegion(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				_ = onDelta("好的，我来帮您查一下中国有哪些猫科物种分布，请稍等。")
+				return LLMResponse{Content: "好的，我来帮您查一下中国有哪些猫科物种分布，请稍等。"}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				last := req.Messages[len(req.Messages)-1].Content
+				if !strings.Contains(last, "get_region_species") || !strings.Contains(last, "雪豹") {
+					t.Fatalf("expected auto-fetched get_region_species output, got %s", last)
+				}
+				_ = onDelta("中国分布有雪豹、虎和家猫。")
+				return LLMResponse{Content: "中国分布有雪豹、虎和家猫。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	var text strings.Builder
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "中国有什么物种分布"}},
+	}, func(ev StreamEvent) error {
+		if ev.Event == "delta" {
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	if text.String() != "中国分布有雪豹、虎和家猫。" {
+		t.Fatalf("expected recovered synthesis without stalled prelude, got %q", text.String())
+	}
+}
+
+type embeddedRegionCatalog struct {
+	fakeCatalog
+}
+
+func (c *embeddedRegionCatalog) Taxonomy(context.Context) (model.Taxonomy, error) {
+	base, err := c.fakeCatalog.Taxonomy(context.Background())
+	if err != nil {
+		return model.Taxonomy{}, err
+	}
+	lynx := &model.TaxonomyNode{
+		Taxon: model.Taxon{
+			ID:             "mdd:1006050",
+			Rank:           "species",
+			ScientificName: "Lynx canadensis",
+			NameZh:         strPtr("加拿大猞猁"),
+			DisplayName:    "加拿大猞猁",
+		},
+	}
+	base.Items[0].Children[1].Children = append(base.Items[0].Children[1].Children, &model.TaxonomyNode{
+		Taxon:    model.Taxon{ID: "taxon:genus:lynx", Rank: "genus", ScientificName: "Lynx", NameZh: strPtr("猞猁属"), DisplayName: "猞猁属"},
+		Children: []*model.TaxonomyNode{lynx},
+	})
+	return base, nil
+}
+
+func (c *embeddedRegionCatalog) Species(ctx context.Context, id string) (model.SpeciesDetail, error) {
+	if id == "mdd:1006050" {
+		return model.SpeciesDetail{
+			Species:         model.Species{Taxon: model.Taxon{ID: id, Rank: "species", ScientificName: "Lynx canadensis", NameZh: strPtr("加拿大猞猁"), DisplayName: "加拿大猞猁"}, IsDomestic: boolPtr(false)},
+			TaxonomyVersion: model.TaxonomyVersion,
+			TaxonomyPath: []model.Taxon{
+				{ID: "taxon:family:felidae", Rank: "family", ScientificName: "Felidae", DisplayName: "猫科"},
+				{ID: "taxon:subfamily:felinae", Rank: "subfamily", ScientificName: "Felinae", DisplayName: "猫亚科"},
+				{ID: "taxon:genus:lynx", Rank: "genus", ScientificName: "Lynx", DisplayName: "猞猁属"},
+			},
+		}, nil
+	}
+	return c.fakeCatalog.Species(ctx, id)
+}
+
+func (c *embeddedRegionCatalog) ListRegions(_ context.Context, filter model.RegionFilter) (model.RegionList, error) {
+	all := []model.Region{
+		{ID: "region:country:CN", Kind: "country", DisplayName: "中国", NameZh: strPtr("中国"), NameEn: strPtr("China"), ISO2: strPtr("CN")},
+		{ID: "region:country:CA", Kind: "country", DisplayName: "加拿大", NameZh: strPtr("加拿大"), NameEn: strPtr("Canada"), ISO2: strPtr("CA")},
+	}
+	if strings.TrimSpace(filter.Q) == "" {
+		return model.RegionList{Items: all, Page: model.Page{Number: 1, Size: 100, Total: int64(len(all))}}, nil
+	}
+	return model.RegionList{Items: all[:1]}, nil
+}
+
+func TestAutoFetchPrefersSpeciesOverEmbeddedRegionName(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				_ = onDelta("好的，我来为您查询加拿大猞猁的资料，请稍等。")
+				return LLMResponse{Content: "好的，我来为您查询加拿大猞猁的资料，请稍等。"}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				last := req.Messages[len(req.Messages)-1].Content
+				if !strings.Contains(last, "get_species_detail") || !strings.Contains(last, "Lynx canadensis") {
+					t.Fatalf("expected get_species_detail for Lynx canadensis, got %s", last)
+				}
+				if strings.Contains(last, "get_region_species") {
+					t.Fatalf("expected Canada region query NOT to be triggered for Lynx canadensis, got %s", last)
+				}
+				_ = onDelta("加拿大猞猁（Lynx canadensis）属于猫亚科猞猁属。")
+				return LLMResponse{Content: "加拿大猞猁（Lynx canadensis）属于猫亚科猞猁属。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &embeddedRegionCatalog{}, llm)
+	var text strings.Builder
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "介绍一下加拿大猞猁"}},
+	}, func(ev StreamEvent) error {
+		if ev.Event == "delta" {
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	if text.String() != "加拿大猞猁（Lynx canadensis）属于猫亚科猞猁属。" {
+		t.Fatalf("unexpected response: %q", text.String())
+	}
+}
+
+type pagedRegionsCatalog struct {
+	fakeCatalog
+}
+
+func (c *pagedRegionsCatalog) ListRegions(_ context.Context, filter model.RegionFilter) (model.RegionList, error) {
+	all := make([]model.Region, 0, 157)
+	for i := 0; i < 156; i++ {
+		name := "地区" + string(rune('A'+i%26)) + string(rune('0'+i/26))
+		all = append(all, model.Region{
+			ID:          "region:country:" + name,
+			Kind:        "country",
+			DisplayName: name,
+			NameZh:      &name,
+		})
+	}
+	all = append(all, model.Region{
+		ID:          "region:country:CL",
+		Kind:        "country",
+		DisplayName: "智利",
+		NameZh:      strPtr("智利"),
+		NameEn:      strPtr("Chile"),
+		ISO2:        strPtr("CL"),
+	})
+
+	page := filter.Page
+	if page <= 0 {
+		page = 1
+	}
+	size := filter.PageSize
+	if size <= 0 || size > 100 {
+		size = 100
+	}
+	start := (page - 1) * size
+	if start >= len(all) {
+		return model.RegionList{Page: model.Page{Number: page, Size: size, Total: int64(len(all))}}, nil
+	}
+	end := start + size
+	if end > len(all) {
+		end = len(all)
+	}
+	return model.RegionList{
+		Items: all[start:end],
+		Page:  model.Page{Number: page, Size: size, Total: int64(len(all))},
+	}, nil
+}
+
+func TestMatchRegionsPaginatesBeyond100(t *testing.T) {
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &pagedRegionsCatalog{}, &mockLLM{})
+	matched := svc.matchRegionsInQuery(context.Background(), "智利有哪些猫科动物？")
+	if len(matched) != 1 || matched[0].ID != "region:country:CL" {
+		t.Fatalf("expected region:country:CL from page 2, got %+v", matched)
 	}
 }
