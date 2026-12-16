@@ -107,8 +107,9 @@ test.describe('图谱交互音效', () => {
       }
     })
     await ready(page)
-    await page.clock.install()
-    await page.clock.pauseAt(new Date())
+    const now = Date.now()
+    await page.clock.install({ time: new Date(now) })
+    await page.clock.pauseAt(new Date(now + 1000))
   })
 
   const events = (page: Page) => page.evaluate(() => window.graphSoundEvents)
@@ -147,10 +148,17 @@ test.describe('图谱交互音效', () => {
     await familyNode.dispatchEvent('keydown', { key: 'Enter' })
     await page.clock.runFor(1000)
     expect(await depths()).toEqual(paused)
+    // Hover and opening/closing the sidebar each play a one-shot sound.
+    const beforeResume = await events(page)
+    expect(beforeResume.slice(beforeOrbit.length)).toMatchObject([
+      { action: 'play', loop: false },
+      { action: 'play', loop: false },
+      { action: 'play', loop: false },
+    ])
     await familyNode.dispatchEvent('mouseleave')
     await page.clock.runFor(64)
     expect(await depths()).not.toEqual(paused)
-    expect(await events(page)).toEqual(beforeOrbit)
+    expect(await events(page)).toEqual(beforeResume)
 
     // Real pointer selection pauses too, and Escape resumes in the next frame.
     await familyNode.locator('.node-dot').click({ force: true })
@@ -162,7 +170,14 @@ test.describe('图谱交互音效', () => {
     await page.clock.runFor(64)
     expect(await depths()).not.toEqual(selected)
 
+    // The browser delivers media changes independently of the mocked clock.
+    const motion = await page.evaluateHandle(() => ({
+      changed: new Promise<void>(resolve =>
+        matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => resolve(), { once: true })),
+    }))
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await motion.evaluate(state => state.changed)
+    await motion.dispose()
     await page.clock.runFor(50)
     const reduced = await depths()
     await page.clock.runFor(6000)
@@ -201,6 +216,10 @@ test.describe('图谱交互音效', () => {
         { x: node!.x + node!.width / 2, y: node!.y + node!.height / 2 }
       await page.evaluate(() => { window.graphSoundEvents = [] })
       await page.mouse.move(start.x, start.y)
+      if (target === 'node') {
+        await expect.poll(() => events(page)).toMatchObject([{ action: 'play', loop: false }])
+        await page.evaluate(() => { window.graphSoundEvents = [] })
+      }
       await page.mouse.down()
       expect(await events(page)).toEqual([])
       await page.mouse.move(start.x + 20, start.y + 20, { steps: 5 })
@@ -614,7 +633,9 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
     await ready(page)
     const controls = page.locator('.graph-controls')
     await expect(controls.getByRole('button')).toHaveCount(3)
-    const box = await controls.boundingBox()
+    const dock = page.locator('.graph-controls-dock')
+    await expect(dock.getByRole('button', { name: '图谱智能体' })).toBeVisible()
+    const box = await dock.boundingBox()
     expect(box!.x).toBeLessThan(30)
     expect(viewport.height - box!.y - box!.height).toBeLessThan(30)
     await expect(page.locator('.node-label')).toHaveCount(5)
@@ -1016,22 +1037,33 @@ test.describe('全局搜索', () => {
       await dialog.evaluate(async element => {
         await Promise.all(element.getAnimations().map(animation => animation.finished))
       })
-      const samples = dialog.evaluate(async element => {
+      // Sample fixed progress points even if the browser skips the last painted frame.
+      const samples = await dialog.evaluateHandle(element => {
         const frames: { opacity: number; y: number }[] = []
-        const started = performance.now()
-        while (element.isConnected && performance.now() - started < 1500) {
-          await new Promise(requestAnimationFrame)
-          if (!element.isConnected || !element.classList.contains('is-closing')) continue
-          const style = getComputedStyle(element)
-          frames.push({ opacity: Number(style.opacity), y: new DOMMatrix(style.transform).m42 })
-        }
+        const observer = new MutationObserver(() => {
+          if (!element.classList.contains('is-closing')) return
+          observer.disconnect()
+          const animation = element.getAnimations().find(a =>
+            a.effect instanceof KeyframeEffect && !a.effect.pseudoElement)
+          if (!animation?.effect) return
+          const duration = Number(animation.effect.getComputedTiming().duration)
+          const original = animation.currentTime
+          for (const progress of [.6, .95]) {
+            animation.currentTime = duration * progress
+            const style = getComputedStyle(element)
+            frames.push({ opacity: Number(style.opacity), y: new DOMMatrix(style.transform).m42 })
+          }
+          animation.currentTime = original
+        })
+        observer.observe(element, { attributes: true, attributeFilter: ['class'] })
         return frames
       })
       await trigger()
-      const frames = await samples
+      await expect(dialog).toHaveCount(0)
+      const frames = await samples.jsonValue()
+      await samples.dispose()
       expect(frames.some(frame => frame.opacity > .2 && frame.opacity < .8 && frame.y < 0)).toBe(true)
       expect(frames.at(-1)!.opacity).toBeLessThan(.2)
-      await expect(dialog).toHaveCount(0)
     }
     await input.fill('Panthera')
     await checkExit(() => input.press('Escape'))

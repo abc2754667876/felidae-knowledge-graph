@@ -23,7 +23,7 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; local?: LocalGraph; highlighted?: Set<string>; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ agentControlVisible?: boolean; graph: Graph; local?: LocalGraph; highlighted?: Set<string>; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ pick: [id?: string]; interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
@@ -51,6 +51,7 @@ const dragging = ref(false)
 const selected = ref<string>()
 const activeLocal = computed(() => props.exploring ? undefined : props.local)
 const picked = computed(() => new Set(props.pickedIds))
+const agentHighlights = shallowRef(new Set<string>())
 const previewed = ref<string>()
 let restoreSearchView: (() => void) | undefined
 const pointerActive = ref(false)
@@ -106,12 +107,21 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 })
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
-const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value)
+const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? multiHighlighted.value?.values().next().value)
+const multiHighlighted = computed(() =>
+  agentHighlights.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
+    ? agentHighlights.value
+    : undefined
+)
+// Keep all agent targets visible without changing the user's applied filters.
+const filterIds = computed(() => props.highlighted && multiHighlighted.value
+  ? new Set([...props.highlighted, ...multiHighlighted.value])
+  : props.highlighted)
 const scene = computed(() => {
   void revision.value
   const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
   return projectScene(rig, frame?.nodes ?? nodes.value, frame?.links ?? links.value,
-    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity, props.highlighted)
+    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity, filterIds.value, multiHighlighted.value)
 })
 const camera = computed(() => scene.value.plane)
 const markedPoints = computed(() => scene.value.points.filter(({ node }) =>
@@ -121,6 +131,7 @@ const connected = computed(() => {
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
   if (singleSelection.value && props.viewKey === 'taxonomy') return new Set([singleSelection.value])
+  if (multiHighlighted.value) return new Set([...picked.value, ...multiHighlighted.value])
   return connectedIds(active.value)
 })
 function connectedIds(id?: string) {
@@ -137,7 +148,7 @@ function connectedIds(id?: string) {
 }
 watchEffect(() => {
   renderer.value?.draw(width.value, height.value, scene.value.points, scene.value.edges,
-    active.value, connected.value, rig.focus, scene.value.blurScale)
+    active.value, connected.value, rig.focus, scene.value.blurScale, multiHighlighted.value)
 })
 watch(() => props.theme, () => {
   renderer.value?.palette()
@@ -145,7 +156,7 @@ watch(() => props.theme, () => {
 }, { flush: 'post' })
 watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === (previewed.value ?? selected.value))))
 function filtered(id: string) {
-  return !!props.highlighted && !props.highlighted.has(id) && active.value !== id
+  return !!filterIds.value && !filterIds.value.has(id) && active.value !== id
 }
 function labelStyle(id: string) {
   const point = scene.value.byId.get(id)!
@@ -187,7 +198,8 @@ const countryNotes = computed(() => {
 const labels = computed(() => {
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
-    const focused = picked.value.has(node.id) || activeLocal.value?.selectedId === node.id || node.id === hovered.value || node.id === selected.value ||
+    const focused = picked.value.has(node.id) || activeLocal.value?.selectedId === node.id ||
+      !!multiHighlighted.value?.has(node.id) || node.id === hovered.value || node.id === selected.value ||
       (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
     const hub = node.id === props.graph.centerId || node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||
@@ -220,7 +232,7 @@ const labels = computed(() => {
       text, width: textWidth(text, 10, 400), active }]
   })
   const controlMargin = width.value <= 600 ? 16 : 24
-  const controlWidth = 50, controlHeight = 134
+  const controlWidth = 50, controlHeight = 134 + (props.agentControlVisible ? 62 : 0)
   if (horizontalControls.value) {
     return placeLabels(screenNodes, screenEdges, width.value, height.value, [
       { x: (width.value - controlHeight) / 2 - 6, y: 74, width: controlHeight + 12, height: controlWidth + 12 },
@@ -468,6 +480,7 @@ function toggleNodeSelection(id?: string) {
     return
   }
   if (picked.value.size) emit('pick')
+  agentHighlights.value = new Set()
   selected.value = id === selected.value ? undefined : id
   if (id === 'mdd:1006024') void playSnowLeopardSound()
 }
@@ -585,11 +598,19 @@ onBeforeUnmount(() => {
 function focusSurface() {
   surface.value?.focus({ preventScroll: true })
 }
+function highlightNodes(ids?: string[], focusId?: string) {
+  agentHighlights.value = new Set(ids)
+  if (focusId) {
+    const node = nodes.value.find(n => n.id === focusId)
+    if (node) rig.locate(node, [])
+  }
+}
 function clearSelection() {
+  agentHighlights.value = new Set()
   selected.value = undefined
   focusSurface()
 }
-defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
@@ -651,7 +672,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           :class="[
             `node-${node.type.toLowerCase()}`,
             {
-              'node-active': active === node.id,
+              'node-active': active === node.id || multiHighlighted?.has(node.id),
               'node-pinned': activeLocal?.pinned.has(node.id),
               'node-expanded': activeLocal?.expanded.has(node.id),
               'node-picked': picked.has(node.id),
@@ -684,7 +705,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           <title>{{ node.label }} · {{ typeLabels[node.type] }}</title>
           <circle class="node-hit" :r="Math.max(node.radius + 5 / scale, 10 / scale)" />
           <circle
-            v-if="node.type !== 'Species' || active === node.id"
+            v-if="node.type !== 'Species' || active === node.id || multiHighlighted?.has(node.id)"
             class="node-halo"
             :r="node.radius + 7"
           />
@@ -701,7 +722,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
         <g v-for="label in labels.nodes" :key="label.id" :style="labelStyle(label.id)"
           :class="[`node-${label.node!.type.toLowerCase()}`, {
             'node-muted': active && !connected.has(label.id),
-            'node-active': active === label.id,
+            'node-active': active === label.id || multiHighlighted?.has(label.id),
           }]">
           <line v-if="Math.hypot(label.centerX - label.node!.x, label.centerY - label.node!.y) > label.node!.radius + label.height + 12"
             class="label-leader" :x1="leaderStart(label).x" :y1="leaderStart(label).y"
@@ -718,32 +739,36 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
         >{{ label.text }}</text>
       </g>
     </svg>
-    <div
-      class="graph-controls" :class="{ horizontal: horizontalControls }"
-      role="group"
-      aria-label="知识图谱视图控制"
-      @click.capture="emit('interact')"
-      @pointerdown.stop
-      @pointerup.stop
-      @pointermove.stop
-      @wheel.stop
-      @keydown.stop
-    >
-      <button type="button" class="graph-control" aria-label="放大视图"
-        aria-describedby="zoom-in-tip" @click.stop="zoomBy(1.2)">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(plusIcon)" />
-        <span id="zoom-in-tip" class="control-tooltip" role="tooltip">放大视图</span>
-      </button>
-      <button type="button" class="graph-control" aria-label="缩小视图"
-        aria-describedby="zoom-out-tip" @click.stop="zoomBy(1 / 1.2)">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(minusIcon)" />
-        <span id="zoom-out-tip" class="control-tooltip" role="tooltip">缩小视图</span>
-      </button>
-      <button type="button" class="graph-control" aria-label="适应屏幕"
-        aria-describedby="fit-tip" @click.stop="fit">
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
-        <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
-      </button>
+    <div class="graph-controls-dock" :class="{ horizontal: horizontalControls }"
+      @pointerdown.stop @pointerup.stop @pointermove.stop @wheel.stop @keydown.stop>
+      <div
+        class="graph-controls" :class="{ horizontal: horizontalControls }"
+        role="group"
+        aria-label="知识图谱视图控制"
+        @click.capture="emit('interact')"
+        @pointerdown.stop
+        @pointerup.stop
+        @pointermove.stop
+        @wheel.stop
+        @keydown.stop
+      >
+        <button type="button" class="graph-control" aria-label="放大视图"
+          aria-describedby="zoom-in-tip" @click.stop="zoomBy(1.2)">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(plusIcon)" />
+          <span id="zoom-in-tip" class="control-tooltip" role="tooltip">放大视图</span>
+        </button>
+        <button type="button" class="graph-control" aria-label="缩小视图"
+          aria-describedby="zoom-out-tip" @click.stop="zoomBy(1 / 1.2)">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(minusIcon)" />
+          <span id="zoom-out-tip" class="control-tooltip" role="tooltip">缩小视图</span>
+        </button>
+        <button type="button" class="graph-control" aria-label="适应屏幕"
+          aria-describedby="fit-tip" @click.stop="fit">
+          <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
+          <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
+        </button>
+      </div>
+      <slot name="controls-end" />
     </div>
   </div>
 </template>

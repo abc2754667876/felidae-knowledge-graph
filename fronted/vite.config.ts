@@ -43,6 +43,12 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           rewrite: () => '/sounds/bgm1.mp3',
         },
+        ...(env.AGENT_PROXY_TARGET ? {
+          '/api/v1/agent': {
+            target: env.AGENT_PROXY_TARGET,
+            changeOrigin: true,
+          },
+        } : {}),
         '/api': {
           target: env.API_PROXY_TARGET || 'https://felidae-api.zhuanzhugk.com',
           changeOrigin: true,

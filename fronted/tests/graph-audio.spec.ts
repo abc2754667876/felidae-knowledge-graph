@@ -62,8 +62,16 @@ for (const input of ['button', 'keyboard'] as const) {
     await page.goto('/')
     await expect.poll(async () => (await snapshot(cdp)).ready).toBe(true)
     expect((await snapshot(cdp)).activated).toBe(false)
-    if (input === 'button') await page.mouse.click(49, 545)
-    else {
+    if (input === 'button') {
+      // Locate the button without granting activation before the real click.
+      const { result } = await cdp.send('Runtime.evaluate', {
+        expression: `document.querySelector('.graph-controls [aria-label="放大视图"]').getBoundingClientRect().toJSON()`,
+        returnByValue: true,
+        userGesture: false,
+      })
+      const { x, y, width, height } = result.value
+      await page.mouse.click(x + width / 2, y + height / 2)
+    } else {
       await page.keyboard.press('Tab')
       await page.keyboard.press('+')
     }

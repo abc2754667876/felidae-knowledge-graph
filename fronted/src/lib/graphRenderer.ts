@@ -162,7 +162,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
   let slowFrames = 0, last = 0
   let cap = 2
   function draw(width: number, height: number, points: Point[], edges: Segment[],
-    active: string | undefined, connected: Set<string>, focus: number, blurScale: number) {
+    active: string | undefined, connected: Set<string>, focus: number, blurScale: number, litIds?: Set<string>) {
     const now = performance.now()
     const dt = now - last
     last = now
@@ -190,7 +190,7 @@ export function createRenderer(canvas: HTMLCanvasElement) {
     const quality = cap === 1 ? .72 : 1
     for (const { node, x, y, depth, scale, blur, nodeOpacity } of points) {
       if (!nodeOpacity) continue
-      const lit = active === node.id, related = connected.has(node.id)
+      const lit = active === node.id || !!litIds?.has(node.id), related = connected.has(node.id)
       const type = node.type.toLowerCase()
       const base = colors.has(type + '-border') ? type : 'node'
       const fill = lit ? 'active-node' : type === 'country' || type === 'continent' ? 'node' : 'taxon'

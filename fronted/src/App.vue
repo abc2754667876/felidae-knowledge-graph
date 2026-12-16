@@ -20,6 +20,9 @@ import RelationshipExplorer from './components/RelationshipExplorer.vue'
 import { classificationPath, localPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
+import sparkleIcon from './assets/icons/sparkles.svg'
+import Orb from './components/Orb.vue'
+import type { AgentEntityRef, AgentUIAction } from './lib/agent'
 import { isRegion, loadRegionEdges, loadRegionSpeciesGroups, type RegionSpeciesGroup, type SearchItem } from './lib/search'
 import StartupLoader from './components/StartupLoader.vue'
 import SpeciesBackground from './components/SpeciesBackground.vue'
@@ -32,6 +35,9 @@ import './style.css'
 
 const DistributionGlobe = defineAsyncComponent(() => import('./components/DistributionGlobe.vue'))
 const globe = shallowRef<GlobeSubject>()
+const AgentPanel = defineAsyncComponent(() => import('./components/AgentPanel.vue'))
+const agentOpen = ref(false)
+const agentMounted = ref(false)
 const GraphCanvas = defineAsyncComponent(() => import('./components/GraphCanvas.vue'))
 const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
@@ -129,7 +135,7 @@ function closeGlobe() {
 }
 async function showCountry(country: Region, groups: RegionSpeciesGroup[], member?: Species) {
   closeGlobe()
-  if (exploring.value) closeExplorer()
+  await leaveExploration()
   // Wait until the modal releases focus and any explorer restores its camera.
   await nextTick()
   if (member) {
@@ -209,11 +215,7 @@ function closeExplorer() {
 const searchOpen = ref(false)
 let previewRequest: AbortController | undefined
 const previewEdges = new Map<string, GraphEdge[]>()
-async function openSearch() {
-  if (!startupDismissed.value || !guideCompleted.value || searchOpen.value) return
-  menuOpen.value = false
-  filtersOpen.value = false
-  cancelSwitch()
+async function leaveExploration() {
   if (exploring.value) {
     closeExplorer()
     await nextTick()
@@ -222,15 +224,171 @@ async function openSearch() {
     closeLocal()
     await nextTick()
   }
+}
+async function openSearch() {
+  if (!startupDismissed.value || !guideCompleted.value || searchOpen.value) return
+  menuOpen.value = false
+  filtersOpen.value = false
+  cancelSwitch()
+  await leaveExploration()
   pickedIds.value = []
   searchOpen.value = true
   graphCanvas.value?.startSearchPreview()
   previewEdges.clear()
   void graphCanvas.value?.playSidebarSound(true)
 }
+const agentControlVisible = computed(() => guideCompleted.value && !agentOpen.value && !selectedTaxonId.value && !exploring.value)
+function toggleAgent() {
+  if (!startupDismissed.value || !guideCompleted.value) return
+  if (agentOpen.value) { closeAgent(); return }
+  agentMounted.value = true
+  agentOpen.value = true
+  void graphCanvas.value?.playSidebarSound(true)
+}
+function closeAgent() {
+  if (!agentOpen.value) return
+  agentOpen.value = false
+  graphCanvas.value?.previewNode()
+  void graphCanvas.value?.playSidebarSound(false)
+}
+async function ensureTaxonomyMode() {
+  await leaveExploration()
+  if (dimension.value !== 'taxonomy' || view.value?.country) {
+    await switchGraph('taxonomy')
+  }
+}
+async function locateAgentEntity(entity: AgentEntityRef) {
+  await ensureTaxonomyMode()
+  if (entity.type === 'Country' || entity.type === 'Continent') {
+    try {
+      const edges = await loadRegionEdges(entity.id, taxonomy.value.nodes, controller.signal)
+      await locateResult({ id: entity.id, type: entity.type, label: entity.label }, edges)
+    } catch {
+      // Keep the panel responsive if a region edge request fails.
+    }
+    return
+  }
+  const node = taxonomy.value.nodes.find(n => n.id === entity.id)
+  await locateResult(node ?? { id: entity.id, type: entity.type, label: entity.label }, [])
+}
+async function handleAgentAction(action: AgentUIAction) {
+  switch (action.type) {
+    case 'focus_node':
+    case 'open_sidebar': {
+      if (!action.nodeId) return
+      await ensureTaxonomyMode()
+      region.value = undefined
+      graphCanvas.value?.highlightNodes()
+      await nextTick()
+      graphCanvas.value?.focusNode(action.nodeId, true)
+      break
+    }
+    case 'highlight_nodes': {
+      await ensureTaxonomyMode()
+      region.value = undefined
+      graphCanvas.value?.clearSelection()
+      await nextTick()
+      graphCanvas.value?.highlightNodes(action.nodeIds, action.focusNodeId)
+      break
+    }
+    case 'show_region': {
+      if (!action.regionId) return
+      await ensureTaxonomyMode()
+      try {
+        const reg = await api<Region>(`/regions/${encodeURIComponent(action.regionId)}`, controller.signal)
+        const edges = await loadRegionEdges(reg.id, taxonomy.value.nodes, controller.signal)
+        const node: SearchItem = {
+          id: reg.id,
+          type: reg.kind === 'continent' ? 'Continent' : 'Country',
+          label: reg.displayName,
+          nameEn: reg.nameEn,
+          iso2: reg.iso2,
+        }
+        region.value = { node, edges }
+        await nextTick()
+        graphCanvas.value?.focusNode(reg.id, true)
+      } catch {
+        // Ignore unavailable region errors.
+      }
+      break
+    }
+    case 'open_globe': {
+      const target = (action.nodeId && taxonomy.value.nodes.find(n => n.id === action.nodeId))
+        ?? taxonomy.value.nodes.find(n => n.type === 'Family')
+      if (target) {
+        openGlobe({
+          entityId: target.id,
+          label: target.label,
+          species: target.type === 'Species',
+          overview: target.type === 'Family',
+        })
+      }
+      break
+    }
+    case 'switch_graph': {
+      if (globe.value) closeGlobe()
+      await leaveExploration()
+      const targetMode = action.graphMode ?? 'taxonomy'
+      if (targetMode === 'geography' && action.regionId) {
+        try {
+          const reg = await api<Region>(`/regions/${encodeURIComponent(action.regionId)}`, controller.signal)
+          await switchGraph('geography', reg)
+        } catch {
+          return
+        }
+      } else if (targetMode === 'geography' && action.nodeId) {
+        await switchGraph('geography', action.nodeId)
+      } else {
+        await switchGraph(targetMode)
+      }
+      if (action.nodeIds?.length) {
+        await nextTick()
+        graphCanvas.value?.highlightNodes(action.nodeIds)
+      }
+      break
+    }
+    case 'open_path': {
+      if (globe.value) closeGlobe()
+      await ensureTaxonomyMode()
+      const validIds = [...new Set(action.nodeIds ?? [])].filter(id => taxonomy.value.nodes.some(n => n.id === id))
+      if (validIds.length < 2) return
+      graphCanvas.value?.clearSelection()
+      pickedIds.value = validIds
+      await nextTick()
+      openExplorer('path')
+      break
+    }
+    case 'open_comparison': {
+      if (globe.value) closeGlobe()
+      await ensureTaxonomyMode()
+      const validSpeciesIds = [...new Set(action.nodeIds ?? [])]
+        .filter(id => taxonomy.value.nodes.some(n => n.id === id && n.type === 'Species'))
+        .slice(0, 4)
+      if (validSpeciesIds.length < 2) return
+      graphCanvas.value?.clearSelection()
+      pickedIds.value = validSpeciesIds
+      await nextTick()
+      openExplorer('comparison')
+      break
+    }
+  }
+}
 function handleShortcut(event: KeyboardEvent) {
+  if (!event.isComposing && !event.altKey && !event.shiftKey && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'i') {
+    event.preventDefault()
+    event.stopPropagation()
+    toggleAgent()
+    return
+  }
   if (event.key === 'Escape' && (menuOpen.value || filtersOpen.value)) return
-  if (event.target instanceof Element && event.target.closest('dialog[open]')) return
+  const inAgent = event.target instanceof Element && !!event.target.closest('.agent-panel')
+  if (event.target instanceof Element && event.target.closest('dialog[open]') && !inAgent) return
+  if (event.key === 'Escape' && !event.isComposing && agentOpen.value && inAgent) {
+    event.preventDefault()
+    event.stopPropagation()
+    closeAgent()
+    return
+  }
   if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length || local.value)) {
     event.stopPropagation()
     if (exploring.value) closeExplorer()
@@ -238,9 +396,12 @@ function handleShortcut(event: KeyboardEvent) {
     else closeLocal()
     return
   }
-  if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return
-  event.preventDefault()
-  openSearch()
+  if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey)) return
+  const key = event.key.toLowerCase()
+  if (key === 'k') {
+    event.preventDefault()
+    void openSearch()
+  }
 }
 function closeSearch() {
   previewRequest?.abort()
@@ -402,9 +563,28 @@ onBeforeUnmount(() => {
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
     <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && startupDismissed && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
       :highlighted="local || exploring || searchOpen ? undefined : highlighted"
+      :agent-control-visible="agentControlVisible"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
-      @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
+      @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged">
+      <template #controls-end>
+        <Transition name="agent-fab">
+          <button v-show="agentControlVisible" type="button"
+            class="graph-control agent-fab" aria-label="图谱智能体"
+            :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
+            title="图谱智能体 (⌘ I / Ctrl I)"
+            @pointerenter="$event.pointerType === 'mouse' && graphCanvas?.playNodeMouseEnterSound()"
+            @click="toggleAgent">
+            <Orb class="agent-fab-orb" :colors="['#7cff67', '#4cc2e9', '#0c4a3a']"
+              :background-color="theme === 'dark' ? '#080808' : '#ffffff'"
+              :size="0.82" :glow="0.85" :bleed="0.55" :speed="0.75" :intro="false" :rotate-on-hover="false" />
+            <span class="graph-control-icon" aria-hidden="true"
+              :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
+            <span class="agent-fab-tip" aria-hidden="true">图谱智能体 <kbd>Ctrl I</kbd></span>
+          </button>
+        </Transition>
+      </template>
+    </GraphCanvas>
     <LocalExplorer v-if="local && !exploring" :session="local" @close="closeLocal" />
     <div v-if="pending" class="mode-loading">
       <LoadingSpinner aria-label="正在加载图谱" />
@@ -492,6 +672,10 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
+    <AgentPanel v-if="agentMounted" :open="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme"
+      @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
+      @preview-entity="graphCanvas?.previewNode($event)"
+      @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
     <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry"
       @region-toggle="graphCanvas?.playSidebarSound($event)" />
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"
