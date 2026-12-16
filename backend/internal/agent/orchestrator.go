@@ -464,6 +464,15 @@ func (s *Service) emitAutoCanvasAction(ctx context.Context, userQuery string, tr
 			act.RegionID = regionIDs[0]
 		}
 		return emit(StreamEvent{Event: "action", Data: act})
+	case len(speciesIDs) == 1 && containsAny("分布", "在哪里", "哪儿", "哪些国家", "哪些地区", "栖息地"):
+		return emit(StreamEvent{
+			Event: "action",
+			Data: UIAction{
+				Type:      "switch_graph",
+				GraphMode: "geography",
+				NodeID:    speciesIDs[0],
+			},
+		})
 	case containsAny("关联图谱"):
 		return emit(StreamEvent{
 			Event: "action",

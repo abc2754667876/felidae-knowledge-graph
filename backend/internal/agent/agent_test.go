@@ -479,7 +479,13 @@ func TestAutoHighlightFallbackFromQuestion(t *testing.T) {
 		t.Fatalf("expected switch_graph conservation, got %+v", actions)
 	}
 
-	// 5. Plain taxon query -> highlight_nodes
+	// 5. Single species distribution query -> switch_graph geography star graph
+	actions, _ = runTurn("雪豹在哪里有分布？")
+	if len(actions) != 1 || actions[0].Type != "switch_graph" || actions[0].GraphMode != "geography" || actions[0].NodeID != "mdd:1006024" {
+		t.Fatalf("expected switch_graph geography for snow leopard, got %+v", actions)
+	}
+
+	// 6. Plain taxon query -> highlight_nodes
 	actions, _ = runTurn("介绍一下雪豹和虎")
 	if len(actions) != 1 || actions[0].Type != "highlight_nodes" || len(actions[0].NodeIDs) != 2 {
 		t.Fatalf("expected highlight_nodes with 2 species, got %+v", actions)

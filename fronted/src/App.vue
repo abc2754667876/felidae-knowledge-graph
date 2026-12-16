@@ -196,7 +196,7 @@ async function openSearch() {
   void graphCanvas.value?.playSidebarSound(true)
 }
 async function toggleAgent() {
-  if (showStartupLoader.value) return
+  if (showStartupLoader.value || !guideCompleted.value) return
   if (agentOpen.value) {
     closeAgent()
     return
@@ -613,7 +613,7 @@ onBeforeUnmount(() => {
       </Transition>
     </div>
     <Transition name="agent-fab">
-      <button v-show="!agentOpen && !selectedTaxonId && !exploring" type="button"
+      <button v-show="guideCompleted && !agentOpen && !selectedTaxonId && !exploring" type="button"
         class="graph-control agent-fab" aria-label="图谱向导"
         :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
         title="图谱向导 (⌘ I / Ctrl I)"
