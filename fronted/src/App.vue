@@ -541,7 +541,7 @@ onBeforeUnmount(() => {
             @click="toggleAgent">
             <Orb class="agent-fab-orb" :colors="['#7cff67', '#4cc2e9', '#0c4a3a']"
               :background-color="theme === 'dark' ? '#080808' : '#ffffff'"
-              :size="0.82" :glow="0.85" :bleed="0.55" :speed="0.75" :intro="false" />
+              :size="0.82" :glow="0.85" :bleed="0.55" :speed="0.75" :intro="false" :rotate-on-hover="false" />
             <span class="graph-control-icon" aria-hidden="true"
               :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
             <span class="agent-fab-tip" aria-hidden="true">图谱智能体 <kbd>Ctrl I</kbd></span>
