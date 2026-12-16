@@ -77,6 +77,8 @@
 * { box-sizing: border-box; }
 html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .graph-page { width: 100%; height: 100%; height: 100dvh; background: var(--background); color: var(--text); position: relative; isolation: isolate; }
+/* Blur the page beneath the top-layer dialog even when WebKit skips backdrop filters. */
+.graph-page:has(.guide[open]) { filter: blur(5px); }
 .species-background { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; --photo-mask-rgb: 0 0 0; }
 [data-theme="light"] .species-background { --photo-mask-rgb: 255 255 255; }
 .species-photo { position: absolute; inset: 0; }
