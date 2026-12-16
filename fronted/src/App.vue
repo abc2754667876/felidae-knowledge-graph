@@ -33,6 +33,7 @@ const DistributionGlobe = defineAsyncComponent(() => import('./components/Distri
 const globe = shallowRef<GlobeSubject>()
 const AgentPanel = defineAsyncComponent(() => import('./components/AgentPanel.vue'))
 const agentOpen = ref(false)
+const agentMounted = ref(false)
 const GraphCanvas = defineAsyncComponent(() => import('./components/GraphCanvas.vue'))
 const graphCanvas = ref<InstanceType<typeof GraphCanvas>>()
 
@@ -184,7 +185,6 @@ const previewEdges = new Map<string, GraphEdge[]>()
 async function openSearch() {
   if (showStartupLoader.value || !guideCompleted.value || searchOpen.value) return
   menuOpen.value = false
-  if (agentOpen.value) agentOpen.value = false
   cancelSwitch()
   if (exploring.value) {
     closeExplorer()
@@ -196,19 +196,10 @@ async function openSearch() {
   previewEdges.clear()
   void graphCanvas.value?.playSidebarSound(true)
 }
-async function toggleAgent() {
+function toggleAgent() {
   if (showStartupLoader.value || !guideCompleted.value) return
-  if (agentOpen.value) {
-    closeAgent()
-    return
-  }
-  menuOpen.value = false
-  cancelSwitch()
-  if (searchOpen.value) closeSearch()
-  if (exploring.value) {
-    closeExplorer()
-    await nextTick()
-  }
+  if (agentOpen.value) { closeAgent(); return }
+  agentMounted.value = true
   agentOpen.value = true
   void graphCanvas.value?.playSidebarSound(true)
 }
@@ -347,9 +338,17 @@ async function handleAgentAction(action: AgentUIAction) {
   }
 }
 function handleShortcut(event: KeyboardEvent) {
+  if (!event.isComposing && !event.altKey && !event.shiftKey && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'i') {
+    event.preventDefault()
+    event.stopPropagation()
+    toggleAgent()
+    return
+  }
   if (event.key === 'Escape' && menuOpen.value) return
-  if (event.target instanceof Element && event.target.closest('dialog[open]')) return
-  if (event.key === 'Escape' && !event.isComposing && agentOpen.value) {
+  const inAgent = event.target instanceof Element && !!event.target.closest('.agent-panel')
+  if (event.target instanceof Element && event.target.closest('dialog[open]') && !inAgent) return
+  if (event.key === 'Escape' && !event.isComposing && agentOpen.value && inAgent) {
+    event.preventDefault()
     event.stopPropagation()
     closeAgent()
     return
@@ -365,9 +364,6 @@ function handleShortcut(event: KeyboardEvent) {
   if (key === 'k') {
     event.preventDefault()
     void openSearch()
-  } else if (key === 'i') {
-    event.preventDefault()
-    void toggleAgent()
   }
 }
 function closeSearch() {
@@ -632,12 +628,10 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
-    <Transition name="agent-panel">
-      <AgentPanel v-if="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme"
-        @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
-        @preview-entity="graphCanvas?.previewNode($event)"
-        @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
-    </Transition>
+    <AgentPanel v-if="agentMounted" :open="agentOpen" :nodes="taxonomy.nodes" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme"
+      @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
+      @preview-entity="graphCanvas?.previewNode($event)"
+      @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
     <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry"
       @region-toggle="graphCanvas?.playSidebarSound($event)" />
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"

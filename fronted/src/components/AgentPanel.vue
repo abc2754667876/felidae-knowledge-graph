@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import closeIcon from '../assets/icons/xmark.svg'
+import pencilIcon from '../assets/icons/pencil.line.svg'
+import { useFloatingWindow, type WindowCorner } from '../lib/useFloatingWindow'
+import { useFloatingLayer } from '../lib/useFloatingLayer'
 import refreshIcon from '../assets/icons/arrow.trianglehead.2.clockwise.rotate.90.svg'
 import sparkleIcon from '../assets/icons/sparkles.svg'
 import LoadingSpinner from './LoadingSpinner.vue'
@@ -23,6 +26,7 @@ interface ThreadMessage extends AgentChatMessage {
 }
 
 const props = defineProps<{
+  open: boolean
   nodes?: GraphNode[]
   selectedNodeId?: string
   graphMode?: string
@@ -38,6 +42,15 @@ const emit = defineEmits<{
   'click-sound': []
 }>()
 
+const panel = ref<HTMLElement>()
+const { windowStyle, gesture, start: startWindowGesture, move: moveWindow, finish: finishWindowGesture, keyboard: windowKeyboard } = useFloatingWindow()
+const { host, sync: syncLayer } = useFloatingLayer(panel, () => props.open)
+const corners: { corner: WindowCorner; label: string }[] = [
+  { corner: 'nw', label: '左上' }, { corner: 'ne', label: '右上' },
+  { corner: 'sw', label: '左下' }, { corner: 'se', label: '右下' },
+]
+let savedScrollTop = 0
+let followLatest = true
 const input = ref<HTMLTextAreaElement>()
 const thread = ref<HTMLElement>()
 const draft = ref('')
@@ -79,9 +92,21 @@ watch(
 )
 
 async function scrollToBottom() {
+  if (!props.open) return
   await nextTick()
   if (thread.value) thread.value.scrollTop = thread.value.scrollHeight
 }
+
+async function resizeComposer() {
+  if (!props.open) return
+  await nextTick()
+  const element = input.value
+  if (!element || !props.open) return
+  element.style.height = '0px'
+  element.style.height = `${Math.min(element.scrollHeight, 120)}px`
+}
+
+watch([draft, () => windowStyle.value.width], () => { void resizeComposer() }, { flush: 'post' })
 
 watch(
   () => [messages.value.length, messages.value[messages.value.length - 1]?.content, statusLabel.value],
@@ -90,9 +115,25 @@ watch(
 
 onMounted(async () => {
   statusController = new AbortController()
-  await refreshAgentStatus()
-  await nextTick()
-  input.value?.focus()
+  void refreshAgentStatus()
+  await syncLayer()
+  if (props.open) { await resizeComposer(); input.value?.focus({ preventScroll: true }) }
+})
+
+watch(() => props.open, async open => {
+  if (!open) {
+    savedScrollTop = thread.value?.scrollTop ?? 0
+    followLatest = !!thread.value && thread.value.scrollHeight - thread.value.clientHeight - savedScrollTop < 24
+    finishWindowGesture()
+    emit('preview-entity')
+    return
+  }
+  await syncLayer()
+  if (!props.open) return
+  await resizeComposer()
+  if (thread.value) thread.value.scrollTop = followLatest ? thread.value.scrollHeight : savedScrollTop
+  input.value?.focus({ preventScroll: true })
+  if (enabled.value === false) void refreshAgentStatus()
 })
 
 async function refreshAgentStatus() {
@@ -117,13 +158,16 @@ function stopStreaming() {
 function clearConversation() {
   stopStreaming()
   messages.value = []
+  draft.value = ''
+  savedScrollTop = 0
+  followLatest = true
   refreshPrompts(true)
   emit('click-sound')
   input.value?.focus()
 }
 
 function closePanel() {
-  stopStreaming()
+  finishWindowGesture()
   emit('preview-entity')
   emit('close')
 }
@@ -199,6 +243,10 @@ async function sendPrompt(text?: string) {
   }
 }
 
+function handlePanelKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); closePanel() }
+}
+
 function handleKeydown(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229) return
   if (event.key === 'Enter' && !event.shiftKey) {
@@ -215,167 +263,193 @@ function selectEntity(entity: AgentEntityRef) {
 </script>
 
 <template>
-  <aside
-    class="agent-panel"
-    role="region"
-    aria-label="猫科图谱智能体"
-    @keydown.esc.stop="closePanel"
-  >
-    <header class="agent-header">
-      <div class="agent-title">
-        <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
-        <h2>猫科图谱智能体</h2>
-      </div>
-      <div class="agent-header-actions">
-        <button
-          v-if="messages.length"
-          type="button"
-          class="agent-text-btn"
-          aria-label="清空对话"
-          @click="clearConversation"
-        >
-          清空
-        </button>
-        <button
-          type="button"
-          class="agent-close-btn"
-          aria-label="关闭智能体"
-          @click="closePanel"
-        >
-          <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
-        </button>
-      </div>
-    </header>
-
-    <div ref="thread" class="agent-thread">
-      <div v-if="enabled === false" class="agent-notice" role="status">
-        {{ statusError ? '暂时无法连接智能问答服务，请稍后重试。' : '智能问答暂未开放，请稍后再来。' }}
-        <button type="button" class="agent-text-btn" @click="refreshAgentStatus">重新连接</button>
-      </div>
-
-      <div v-else-if="!messages.length" class="agent-empty">
-        <div class="agent-starters-header">
-          <span class="agent-starters-title">
-            {{ selectedNodeLabel ? `围绕「${selectedNodeLabel}」提问` : '试试这样问' }}
-          </span>
-          <button
-            type="button"
-            class="agent-refresh-btn"
-            aria-label="换一批推荐问题"
-            title="换一批推荐问题"
-            @click="refreshPrompts(true, true)"
-          >
-            <span class="graph-control-icon" aria-hidden="true"
-              :style="{ '--control-icon': `url(${JSON.stringify(refreshIcon)})` }" />
-          </button>
-        </div>
-        <div class="agent-starters" aria-label="推荐问题">
-          <button
-            v-for="prompt in starterPrompts"
-            :key="`${promptBatchKey}-${prompt}`"
-            type="button"
-            class="agent-starter"
-            @click="sendPrompt(prompt)"
-          >
-            <span>{{ prompt }}</span>
-            <span class="agent-starter-arrow" aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-
-      <div v-else class="agent-messages">
-        <article
-          v-for="(msg, idx) in messages"
-          :key="msg.id"
-          class="agent-message"
-          :class="`is-${msg.role}`"
-        >
-          <div v-if="msg.role === 'user'" class="agent-user-bubble">
-            {{ msg.content }}
+  <Teleport :to="host">
+    <Transition name="agent-panel">
+      <aside
+        v-show="open"
+        id="felidae-agent-panel"
+        ref="panel"
+        popover="manual"
+        class="agent-panel"
+        :class="{ 'is-moving': gesture?.kind === 'move', 'is-resizing': gesture && gesture.kind !== 'move' }"
+        :style="windowStyle"
+        role="region"
+        aria-label="猫科图谱智能体"
+        @keydown.stop="handlePanelKeydown"
+        @pointerdown.stop
+        @pointermove.stop="moveWindow"
+        @pointerup.stop="finishWindowGesture"
+        @pointercancel="finishWindowGesture"
+        @lostpointercapture="finishWindowGesture"
+        @wheel.stop
+        @click.stop
+      >
+        <header class="agent-header" tabindex="0" aria-label="拖动标题栏移动智能体窗口"
+          @pointerdown="startWindowGesture($event, 'move')" @keydown="windowKeyboard($event, 'move')">
+          <div class="agent-title">
+            <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
+            <h2>猫科图谱智能体</h2>
           </div>
-          <div v-else class="agent-assistant-body">
-            <div
-              v-if="streaming && idx === messages.length - 1 && statusLabel"
-              class="agent-status-pill"
-              role="status"
+          <div class="agent-header-actions">
+            <button
+              v-if="messages.length"
+              type="button"
+              class="agent-close-btn agent-new-chat-btn"
+              aria-label="清空对话"
+              title="新对话"
+              @click="clearConversation"
             >
-              <LoadingSpinner />
-              <span>{{ statusLabel }}</span>
-            </div>
+              <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(pencilIcon)})` }" />
+            </button>
+            <button
+              type="button"
+              class="agent-close-btn"
+              aria-label="关闭智能体"
+              @click="closePanel"
+            >
+              <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />
+            </button>
+          </div>
+        </header>
 
-            <div
-              v-if="msg.content"
-              class="agent-markdown"
-              v-html="renderAgentMarkdown(msg.content)"
-            />
+        <div ref="thread" class="agent-thread">
+          <div v-if="enabled === false" class="agent-notice" role="status">
+            {{ statusError ? '暂时无法连接智能问答服务，请稍后重试。' : '智能问答暂未开放，请稍后再来。' }}
+            <button type="button" class="agent-text-btn" @click="refreshAgentStatus">重新连接</button>
+          </div>
 
-            <div v-if="msg.error" class="agent-error" role="alert">
-              {{ msg.error }}
-            </div>
-
-            <div v-if="msg.entities?.length" class="agent-entities" aria-label="涉及实体">
+          <div v-else-if="!messages.length" class="agent-empty">
+            <div class="agent-starters-header">
+              <span class="agent-starters-title">
+                {{ selectedNodeLabel ? `围绕「${selectedNodeLabel}」提问` : '试试这样问' }}
+              </span>
               <button
-                v-for="entity in msg.entities"
-                :key="entity.id"
                 type="button"
-                class="agent-entity-chip"
-                @pointerenter="$event.pointerType === 'mouse' && (emit('navigate'), emit('preview-entity', entity.id))"
-                @pointerleave="emit('preview-entity')"
-                @click="selectEntity(entity)"
+                class="agent-refresh-btn"
+                aria-label="换一批推荐问题"
+                title="换一批推荐问题"
+                @click="refreshPrompts(true, true)"
               >
-                <span>{{ entity.label }}</span>
-                <span v-if="entity.scientificName" class="agent-entity-sci">{{ entity.scientificName }}</span>
+                <span class="graph-control-icon" aria-hidden="true"
+                  :style="{ '--control-icon': `url(${JSON.stringify(refreshIcon)})` }" />
               </button>
             </div>
-
-            <div v-if="msg.sources?.length" class="agent-sources">
-              数据依据：{{ msg.sources.join(' · ') }}
+            <div class="agent-starters" aria-label="推荐问题">
+              <button
+                v-for="prompt in starterPrompts"
+                :key="`${promptBatchKey}-${prompt}`"
+                type="button"
+                class="agent-starter"
+                @click="sendPrompt(prompt)"
+              >
+                <span>{{ prompt }}</span>
+                <span class="agent-starter-arrow" aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
-        </article>
-      </div>
-    </div>
 
-    <form class="agent-composer" @submit.prevent="sendPrompt()">
-      <textarea
-        ref="input"
-        v-model="draft"
-        rows="2"
-        maxlength="2000"
-        :disabled="enabled === false"
-        aria-label="向猫科图谱智能体提问"
-        placeholder="提问物种分类、地区分布或亲缘关系…（Enter 发送）"
-        @keydown="handleKeydown"
-      />
-      <div class="agent-composer-actions">
-        <button
-          v-if="streaming"
-          type="button"
-          class="agent-send-btn is-stop"
-          @click="stopStreaming"
-        >
-          停止
+          <div v-else class="agent-messages">
+            <article
+              v-for="(msg, idx) in messages"
+              :key="msg.id"
+              class="agent-message"
+              :class="`is-${msg.role}`"
+            >
+              <div v-if="msg.role === 'user'" class="agent-user-bubble">
+                {{ msg.content }}
+              </div>
+              <div v-else class="agent-assistant-body">
+                <div
+                  v-if="streaming && idx === messages.length - 1 && statusLabel"
+                  class="agent-status-pill"
+                  role="status"
+                >
+                  <LoadingSpinner />
+                  <span>{{ statusLabel }}</span>
+                </div>
+
+                <div
+                  v-if="msg.content"
+                  class="agent-markdown"
+                  v-html="renderAgentMarkdown(msg.content)"
+                />
+
+                <div v-if="msg.error" class="agent-error" role="alert">
+                  {{ msg.error }}
+                </div>
+
+                <div v-if="msg.entities?.length" class="agent-entities" aria-label="涉及实体">
+                  <button
+                    v-for="entity in msg.entities"
+                    :key="entity.id"
+                    type="button"
+                    class="agent-entity-chip"
+                    @pointerenter="$event.pointerType === 'mouse' && (emit('navigate'), emit('preview-entity', entity.id))"
+                    @pointerleave="emit('preview-entity')"
+                    @click="selectEntity(entity)"
+                  >
+                    <span>{{ entity.label }}</span>
+                    <span v-if="entity.scientificName" class="agent-entity-sci">{{ entity.scientificName }}</span>
+                  </button>
+                </div>
+
+                <div v-if="msg.sources?.length" class="agent-sources">
+                  数据依据：{{ msg.sources.join(' · ') }}
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <form class="agent-composer" @submit.prevent="sendPrompt()">
+          <textarea
+            ref="input"
+            v-model="draft"
+            rows="1"
+            maxlength="2000"
+            :disabled="enabled === false"
+            aria-label="向猫科图谱智能体提问"
+            placeholder="提问猫科动物问题..."
+            @keydown="handleKeydown"
+          />
+          <div class="agent-composer-actions">
+            <button
+              v-if="streaming"
+              type="button"
+              class="agent-send-btn is-stop"
+              @click="stopStreaming"
+            >
+              停止
+            </button>
+            <button
+              v-else
+              type="submit"
+              class="agent-send-btn"
+              :disabled="!draft.trim() || enabled === false"
+            >
+              发送
+            </button>
+          </div>
+        </form>
+        <button v-for="item in corners" :key="item.corner" type="button"
+          class="agent-resize-handle" :class="`corner-${item.corner}`"
+          :aria-label="`从${item.label}角调整智能体窗口大小`" title="拖动调整大小；方向键微调"
+          @pointerdown.stop="startWindowGesture($event, item.corner)"
+          @keydown="windowKeyboard($event, item.corner)">
         </button>
-        <button
-          v-else
-          type="submit"
-          class="agent-send-btn"
-          :disabled="!draft.trim() || enabled === false"
-        >
-          发送
-        </button>
-      </div>
-    </form>
-  </aside>
+      </aside>
+    </Transition>
+  </Teleport>
 </template>
 
 <style scoped>
 .agent-panel {
   position: fixed;
-  left: 24px;
-  bottom: max(24px, env(safe-area-inset-bottom));
-  width: min(400px, calc(100vw - 32px));
-  height: min(560px, calc(100dvh - 112px));
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
   z-index: 40;
   display: flex;
   flex-direction: column;
@@ -389,6 +463,9 @@ function selectEntity(entity: AgentEntityRef) {
   overflow: hidden;
 }
 .agent-header {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -444,6 +521,17 @@ function selectEntity(entity: AgentEntityRef) {
 .agent-close-btn:hover { transform: scale(1.08); }
 .agent-close-btn:active { transform: scale(.9); }
 .agent-close-btn .graph-control-icon { width: 11px; height: 11px; }
+.agent-new-chat-btn .graph-control-icon { width: 16px; height: 16px; }
+.agent-panel.is-moving .agent-header { cursor: grabbing; }
+.agent-panel.is-moving, .agent-panel.is-resizing { user-select: none; }
+.agent-resize-handle {
+  position: absolute; z-index: 5; width: 22px; height: 22px;
+  padding: 0; border: 0; background: transparent; color: var(--label); touch-action: none;
+}
+.corner-nw { top: 0; left: 0; cursor: nwse-resize; }
+.corner-ne { top: 0; right: 0; cursor: nesw-resize; }
+.corner-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.corner-se { bottom: 0; right: 0; cursor: nwse-resize; }
 
 .agent-thread {
   flex: 1;
@@ -654,22 +742,17 @@ function selectEntity(entity: AgentEntityRef) {
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border: 1px solid var(--tooltip-border);
+  border: 0;
   border-radius: 999px;
   background: var(--control-hover);
   color: var(--foreground);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
-  transition: background 140ms ease, border-color 150ms ease, transform 160ms cubic-bezier(.22, 1.35, .36, 1);
+  transition: background 140ms ease, transform 160ms cubic-bezier(.22, 1.35, .36, 1);
 }
 .agent-entity-chip:hover {
   background: var(--control-active);
-  border-color: rgb(255 255 255 / .24);
-  transform: translateY(-1px);
-}
-[data-theme='light'] .agent-entity-chip:hover {
-  border-color: rgb(0 0 0 / .2);
 }
 .agent-entity-chip:active {
   transform: scale(.95);
@@ -686,7 +769,7 @@ function selectEntity(entity: AgentEntityRef) {
 
 .agent-composer {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
   padding: 12px 14px;
   border-top: 1px solid var(--tooltip-border);
@@ -702,6 +785,12 @@ function selectEntity(entity: AgentEntityRef) {
 .agent-composer textarea {
   flex: 1;
   min-width: 0;
+  min-height: 20px;
+  max-height: 120px;
+  padding: 0;
+  margin: 0;
+  display: block;
+  overflow-y: auto;
   resize: none;
   border: 0;
   outline: none;
@@ -712,7 +801,7 @@ function selectEntity(entity: AgentEntityRef) {
   line-height: 1.45;
 }
 .agent-composer textarea::placeholder { color: var(--label); opacity: .8; }
-.agent-composer-actions { display: flex; align-items: center; }
+.agent-composer-actions { display: flex; align-items: center; flex-shrink: 0; }
 .agent-send-btn {
   border: 0;
   border-radius: 10px;
@@ -765,13 +854,4 @@ function selectEntity(entity: AgentEntityRef) {
   }
 }
 
-@media (max-width: 600px) {
-  .agent-panel {
-    left: 12px;
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: auto;
-    height: min(560px, calc(100dvh - 100px));
-  }
-}
 </style>

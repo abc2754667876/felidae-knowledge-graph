@@ -147,13 +147,13 @@ test.describe('猫科图谱智能体', () => {
     await expect(panel).toBeVisible()
 
     await page.keyboard.press('Escape')
-    await expect(panel).toHaveCount(0)
+    await expect(panel).toBeHidden()
 
     await page.keyboard.press('Control+i')
     await expect(panel).toBeVisible()
 
     await panel.getByRole('button', { name: '关闭智能体' }).click()
-    await expect(panel).toHaveCount(0)
+    await expect(panel).toBeHidden()
   })
 
   test('流式展示回答、多节点高亮与点击实体跳转', async ({ page }) => {
@@ -216,6 +216,168 @@ test.describe('猫科图谱智能体', () => {
     await input.press('Enter')
 
     await expect(page.getByRole('dialog', { name: /分布地球/ })).toBeVisible({ timeout: 15000 })
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
+    await expect(panel).toBeVisible()
+    await expect(panel.locator('.agent-markdown')).toContainText('已为你打开')
+    await expect(panel).toHaveJSProperty('isConnected', true)
+    await panel.getByLabel('向猫科图谱智能体提问').fill('继续查看分布')
+  })
+
+  test('关闭重开保留对话、草稿、滚动位置和窗口尺寸，新对话按钮才会清空', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await setupRoutes(page, true)
+    let requests = 0
+    await page.route('**/api/v1/agent/chat', route => {
+      requests++
+      return route.fulfill({ contentType: 'text/event-stream', body: sseBody([
+        { event: 'delta', data: { content: Array.from({ length: 35 }, (_, i) => `第 ${i + 1} 条：雪豹属于豹属。`).join('\n\n') } },
+        { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+      ]) })
+    })
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱智能体', exact: true }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
+    const input = panel.getByLabel('向猫科图谱智能体提问')
+    await input.fill('介绍雪豹')
+    await input.press('Enter')
+    await expect(panel.locator('.agent-markdown')).toContainText('第 35 条')
+    await expect(panel.getByRole('button', { name: '停止', exact: true })).toHaveCount(0)
+    await input.fill('尚未发送的草稿')
+    const header = (await panel.locator('.agent-header').boundingBox())!
+    await page.mouse.move(header.x + 120, header.y + 22)
+    await page.mouse.down()
+    await page.mouse.move(header.x + 360, header.y - 158, { steps: 6 })
+    await page.mouse.up()
+    const handle = (await panel.getByRole('button', { name: '从右下角调整智能体窗口大小' }).boundingBox())!
+    await page.mouse.move(handle.x + 11, handle.y + 11)
+    await page.mouse.down()
+    await page.mouse.move(handle.x + 131, handle.y + 91, { steps: 6 })
+    await page.mouse.up()
+    const frame = (await panel.boundingBox())!
+    await panel.locator('.agent-thread').evaluate(el => { el.scrollTop = 150 })
+    await panel.evaluate(el => el.setAttribute('data-retained-instance', 'yes'))
+    const reset = panel.getByRole('button', { name: '清空对话', exact: true })
+    await expect(reset).toHaveText('')
+    await expect(reset.locator('.graph-control-icon')).toBeVisible()
+    await panel.getByRole('button', { name: '关闭智能体', exact: true }).click()
+    await expect(page.locator('.agent-panel')).toBeHidden()
+    await expect(page.locator('.agent-panel')).toHaveCount(1)
+    await page.keyboard.press('Control+i')
+    await expect(panel).toHaveAttribute('data-retained-instance', 'yes')
+    await expect(input).toHaveValue('尚未发送的草稿')
+    await expect(panel.locator('.agent-markdown')).toContainText('第 35 条')
+    await expect(panel).toHaveCSS('transform', 'none')
+    expect(await panel.boundingBox()).toEqual(frame)
+    await expect.poll(() => panel.locator('.agent-thread').evaluate(el => el.scrollTop)).toBe(150)
+    expect(requests).toBe(1)
+    await reset.click()
+    await expect(panel.locator('.agent-messages')).toHaveCount(0)
+    await expect(input).toHaveValue('')
+    await expect(panel.locator('.agent-starter')).toHaveCount(4)
+    expect(await panel.boundingBox()).toEqual(frame)
+  })
+
+  test('四角均可缩放，标题栏可移动，窗口始终保持在屏幕内', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await setupRoutes(page, true)
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱智能体', exact: true }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
+    const header = (await panel.locator('.agent-header').boundingBox())!
+    await page.mouse.move(header.x + 100, header.y + 24)
+    await page.mouse.down()
+    await page.mouse.move(header.x + 300, header.y - 126, { steps: 6 })
+    await page.mouse.up()
+    for (const [corner, dx, dy] of [['左上', 24, 20], ['右上', 28, -20], ['左下', -24, 28], ['右下', 28, 28]] as const) {
+      const before = (await panel.boundingBox())!
+      const handle = (await panel.getByRole('button', { name: `从${corner}角调整智能体窗口大小` }).boundingBox())!
+      await page.mouse.move(handle.x + 11, handle.y + 11)
+      await page.mouse.down()
+      await page.mouse.move(handle.x + 11 + dx, handle.y + 11 + dy, { steps: 4 })
+      await page.mouse.up()
+      const after = (await panel.boundingBox())!
+      expect(after.width).toBeCloseTo(before.width + (corner.includes('左') ? -dx : dx), 0)
+      expect(after.height).toBeCloseTo(before.height + (corner.includes('上') ? -dy : dy), 0)
+    }
+    const southeast = panel.getByRole('button', { name: '从右下角调整智能体窗口大小' })
+    const beforeKeyboard = (await panel.boundingBox())!
+    await southeast.focus()
+    await southeast.press('ArrowRight')
+    await expect.poll(async () => (await panel.boundingBox())!.width).toBe(beforeKeyboard.width + 16)
+    await page.setViewportSize({ width: 375, height: 667 })
+    await expect.poll(async () => { const box = (await panel.boundingBox())!; return box.x + box.width }).toBeLessThanOrEqual(363)
+    const mobile = (await panel.boundingBox())!
+    expect(mobile.x).toBeGreaterThanOrEqual(12)
+    expect(mobile.y).toBeGreaterThanOrEqual(12)
+    expect(mobile.x + mobile.width).toBeLessThanOrEqual(363)
+    expect(mobile.y + mobile.height).toBeLessThanOrEqual(655)
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await expect.poll(async () => (await panel.boundingBox())!.width).toBe(beforeKeyboard.width + 16)
+  })
+
+  test('关闭窗口不会取消正在进行的回答，重开后继续同一段对话', async ({ page }) => {
+    await setupRoutes(page, true)
+    let finish!: () => void
+    let started!: () => void
+    const released = new Promise<void>(resolve => { finish = resolve })
+    const requested = new Promise<void>(resolve => { started = resolve })
+    let requests = 0
+    await page.route('**/api/v1/agent/chat', async route => {
+      requests++
+      started()
+      await released
+      await route.fulfill({ contentType: 'text/event-stream', body: sseBody([
+        { event: 'delta', data: { content: '雪豹属于豹属，回答已在后台完成。' } },
+        { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+      ]) })
+    })
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱智能体', exact: true }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
+    const input = panel.getByLabel('向猫科图谱智能体提问')
+    await input.fill('请介绍雪豹')
+    await input.press('Enter')
+    await requested
+    await panel.getByRole('button', { name: '关闭智能体', exact: true }).click()
+    await expect(page.locator('.agent-panel')).toBeHidden()
+    finish()
+    await expect(page.locator('.agent-panel .agent-markdown')).toContainText('回答已在后台完成')
+    await page.keyboard.press('Control+i')
+    await expect(panel).toBeVisible()
+    await expect(panel.locator('.agent-user-bubble')).toHaveText('请介绍雪豹')
+    await expect(panel.locator('.agent-markdown')).toContainText('回答已在后台完成')
+    expect(requests).toBe(1)
+  })
+
+  test('操作搜索和图谱不会自动关闭窗口，搜索弹窗上方仍可编辑智能体', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await setupRoutes(page, true)
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱智能体', exact: true }).click()
+    const panel = page.getByRole('region', { name: '猫科图谱智能体' })
+    const input = panel.getByLabel('向猫科图谱智能体提问')
+    await input.fill('保留草稿')
+    await page.keyboard.press('Control+k')
+    const search = page.getByRole('dialog', { name: '全局搜索', exact: true })
+    await expect(search).toBeVisible()
+    await expect(panel).toBeVisible()
+    await expect.poll(() => panel.evaluate(el => el.matches(':popover-open'))).toBe(true)
+    await input.fill('搜索打开时继续编辑')
+    const point = (await panel.boundingBox())!
+    expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x + 40, y + 30)?.closest('.agent-panel'), point)).toBe(true)
+    await search.getByRole('combobox').focus()
+    await page.keyboard.press('Escape')
+    await expect(search).toHaveCount(0)
+    await expect(panel).toBeVisible()
+    await expect(input).toHaveValue('搜索打开时继续编辑')
+    await page.locator('.graph-surface').focus()
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeVisible()
+    await input.focus()
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
   })
 
   test('支持切换保护图谱、打开关系路径探索与物种对比面板', async ({ page }) => {
