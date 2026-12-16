@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import AppIcon from './AppIcon.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 import { api, idPath, predicates, safeSourceUrl, type SpeciesDetail, type Distribution, type Page, type Evidence, statusLabels, type NodeType, type SpeciesReportedStatus } from '../lib/api'
 import SpeciesGallery from './SpeciesGallery.vue'
@@ -143,7 +142,7 @@ function factValue(item: Evidence) {
       <button v-if="drilledMember" ref="backButton" type="button" class="sidebar-back" aria-label="返回上一级分类侧边栏" @click="returnToTaxon"><span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(backIcon)})` }" /></button>
       <h1 id="species-title">{{ title }}</h1>
       <button v-if="isSpecies" type="button" class="local-entry" @click="emit('explore', activeId)">
-        <AppIcon name="graph" :size="16" />关系探索
+        <span class="graph-control-icon" aria-hidden="true" />关系探索
       </button>
       <button type="button" class="sidebar-close" :aria-label="isSpecies ? '关闭物种详情' : '关闭分类详情'" @click="emit('close')">
         <span class="graph-control-icon" aria-hidden="true" :style="{ '--control-icon': `url(${JSON.stringify(closeIcon)})` }" />

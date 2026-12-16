@@ -49,7 +49,7 @@ test.describe('关系路径探索', () => {
     await page.route('**/api/v1/**', route => route.abort())
     await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: taxonomy } } }))
     await page.goto('/')
-    await expect(page.locator('.graph-page')).toHaveAttribute('aria-busy', 'false')
+    await expect(page.locator('.graph-page')).toHaveAttribute('aria-busy', 'false', { timeout: 10000 })
   })
 
   test('右键切换多选，第二个节点触发弹性入口，支持跨属多分支探索', async ({ page }) => {

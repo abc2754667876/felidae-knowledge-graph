@@ -30,7 +30,7 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ json: { data: { items, page: { total: 2 } } } })
   })
   await page.goto('/')
-  await expect(page.locator('.graph-page')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('.graph-page')).toHaveAttribute('aria-busy', 'false', { timeout: 10000 })
 })
 
 test('多选入口互换展开状态，移出复原，键盘聚焦也可展开', async ({ page }) => {

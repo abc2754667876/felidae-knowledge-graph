@@ -1,4 +1,4 @@
-import type { Graph, GraphNode, Region } from './api'
+import type { Graph, GraphEdge, GraphNode, Region } from './api'
 import { loadGlobeDistribution } from './distributionGlobe'
 
 export interface Relationship {
@@ -6,6 +6,40 @@ export interface Relationship {
   branches: GraphNode[][]
   common: GraphNode
   presence?: Map<string, 'reported' | 'uncertain'>
+  localEdges?: Map<string, GraphEdge>
+}
+
+// Multiple regions can connect through intervening taxa or species. Traverse
+// visible edges in either direction, keeping one shortest route per endpoint.
+export function localPath(graph: Graph, selection: GraphNode[]): Relationship {
+  const common = selection[0]!
+  const nodes = new Map(graph.nodes.map(node => [node.id, node]))
+  const neighbors = new Map(graph.nodes.map(node => [node.id, new Map<string, GraphEdge>()]))
+  for (const edge of graph.edges) {
+    for (const [from, to] of [[edge.source, edge.target], [edge.target, edge.source]] as const) {
+      const links = neighbors.get(from)!
+      if (!links.has(to) || edge.presenceQualifier === 'reported') links.set(to, edge)
+    }
+  }
+  const parents = new Map<string, GraphNode>()
+  const localEdges = new Map<string, GraphEdge>()
+  const queue = [common]
+  for (const node of queue) {
+    for (const [id, edge] of neighbors.get(node.id)!) {
+      if (id === common.id || parents.has(id)) continue
+      parents.set(id, node)
+      localEdges.set(id, edge)
+      queue.push(nodes.get(id)!)
+    }
+  }
+  const branches = selection.slice(1).map(node => {
+    // A disconnected pin stays visible without an invented edge to the root.
+    if (!parents.has(node.id)) return [common, node]
+    const branch = [node]
+    for (let parent = parents.get(node.id); parent; parent = parents.get(parent.id)) branch.push(parent)
+    return branch.reverse()
+  })
+  return { common, branches, localEdges }
 }
 
 export function classificationPath(graph: Graph, ids: string[]): Relationship | undefined {

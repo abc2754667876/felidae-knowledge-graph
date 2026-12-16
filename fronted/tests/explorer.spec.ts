@@ -219,30 +219,25 @@ test.describe('图谱交互音效', () => {
     }
   })
 
-  for (const mode of [
-    { name: '标签', selector: '.label-mode-toggle', initiallyPressed: true },
-    { name: '日间夜间', selector: '.theme-toggle', initiallyPressed: false },
-  ]) {
-    test(`${mode.name}模式通过点击、回车和空格切换时各播放一次完整音效`, async ({ page }) => {
-      const toggle = page.locator(mode.selector)
-      expect(await events(page)).toEqual([])
-      for (const [index, trigger] of [
-        () => toggle.click(),
-        () => toggle.press('Enter'),
-        () => toggle.press('Space'),
-      ].entries()) {
-        await trigger()
-        await expect(toggle).toHaveAttribute('aria-pressed', String(index % 2 ? mode.initiallyPressed : !mode.initiallyPressed))
-        await expect.poll(async () => (await events(page)).length).toBe(index + 1)
-        const sound = (await events(page)).at(-1)!
-        expect(sound.action).toBe('play')
-        expect(sound.loop).toBe(false)
-        expect(sound.duration).toBeGreaterThan(0.1)
-        await page.clock.runFor(1000)
-        expect((await events(page)).length).toBe(index + 1)
-      }
-    })
-  }
+  test('日间夜间模式通过点击、回车和空格切换时各播放一次完整音效', async ({ page }) => {
+    const toggle = page.locator('.theme-toggle')
+    expect(await events(page)).toEqual([])
+    for (const [index, trigger] of [
+      () => toggle.click(),
+      () => toggle.press('Enter'),
+      () => toggle.press('Space'),
+    ].entries()) {
+      await trigger()
+      await expect(toggle).toHaveAttribute('aria-pressed', String(index % 2 === 0))
+      await expect.poll(async () => (await events(page)).length).toBe(index + 1)
+      const sound = (await events(page)).at(-1)!
+      expect(sound.action).toBe('play')
+      expect(sound.loop).toBe(false)
+      expect(sound.duration).toBeGreaterThan(0.1)
+      await page.clock.runFor(1000)
+      expect((await events(page)).length).toBe(index + 1)
+    }
+  })
 
   test('全局搜索打开和取消时分别播放一次菜单音效', async ({ page }) => {
     await page.keyboard.press('Control+k')
@@ -264,20 +259,6 @@ test.describe('图谱交互音效', () => {
     await expect(page.locator('.graph-page')).toHaveAttribute('data-theme', 'light')
     await toggle.click()
     await expect(page.locator('.graph-page')).toHaveAttribute('data-theme', 'dark')
-    expect(await events(page)).toEqual([])
-  })
-
-  test('标签切换音效播放失败时仍能切换模式', async ({ page }) => {
-    await page.evaluate(() => {
-      AudioContext.prototype.resume = () => Promise.reject(new Error('Audio blocked'))
-    })
-    const toggle = page.locator('.label-mode-toggle')
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('.node-label')).toHaveCount(2)
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('.node-label')).toHaveCount(5)
     expect(await events(page)).toEqual([])
   })
 
@@ -627,89 +608,27 @@ for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 
 }
 
 
-test('节点名称随缩放逐级显示和隐藏，悬停可查看总览中隐藏的物种名称', async ({ page }) => {
-  await ready(page)
-  await page.getByRole('button', { name: '隐藏标签', exact: true }).click()
-  const genusLabel = page.locator('.node-label[data-node-id="genus:panthera"]')
-  const speciesLabel = page.locator('.node-label[data-node-id="mdd:tiger"]')
-  await expect(genusLabel).toHaveCount(0)
-  await expect(speciesLabel).toHaveCount(0)
-  await page.locator('.graph-surface').focus()
-  await page.keyboard.press('+')
-  await page.keyboard.press('+')
-  await expect(genusLabel).toBeVisible()
-  await expect(speciesLabel).toHaveCount(0)
-  await page.keyboard.press('+')
-  await page.keyboard.press('+')
-  await expect(speciesLabel).toBeVisible()
-  await page.keyboard.press('-')
-  await expect(speciesLabel).toHaveCount(0)
-  await expect(genusLabel).toBeVisible()
-  await page.keyboard.press('-')
-  await page.keyboard.press('-')
-  await expect(genusLabel).toHaveCount(0)
-  await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').hover()
-  await expect(speciesLabel).toBeVisible()
-  await page.mouse.move(5, 5)
-  await expect(speciesLabel).toHaveCount(0)
-  await expect(page.locator('.graph-node')).toHaveCount(5)
-})
-
-
 for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
-  test(`左下角按钮切换标签模式，不影响图谱视角与选择，屏幕 ${viewport.width}`, async ({ page }) => {
+  test(`左下角仅保留三个视图按钮，默认展示节点名称，屏幕 ${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await ready(page)
-    const toggle = page.locator('.label-mode-toggle')
-    const icon = toggle.locator('.graph-control-icon')
-    await expect(toggle).toHaveAttribute('aria-label', '隐藏标签')
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    const shownIcon = await icon.getAttribute('style')
-    expect(shownIcon).toContain('data:image/svg+xml')
-    const box = await page.locator('.graph-controls').boundingBox()
+    const controls = page.locator('.graph-controls')
+    await expect(controls.getByRole('button')).toHaveCount(3)
+    const box = await controls.boundingBox()
     expect(box!.x).toBeLessThan(30)
     expect(viewport.height - box!.y - box!.height).toBeLessThan(30)
-    const positions = await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))
-    const initialCamera = await camera(page).getAttribute('transform')
     await expect(page.locator('.node-label')).toHaveCount(5)
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-label', '显示标签')
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    await expect(icon).not.toHaveAttribute('style', shownIcon!)
-    await expect(page.locator('.node-label')).toHaveCount(2)
-    await expect(camera(page)).toHaveAttribute('transform', initialCamera!)
-    expect(await page.locator('.graph-node').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('transform')))).toEqual(positions)
-    await toggle.press('Enter')
-    await expect(icon).toHaveAttribute('style', shownIcon!)
-    await expect(page.locator('.node-label')).toHaveCount(5)
-    await toggle.press('Space')
-    await expect(page.locator('.node-label')).toHaveCount(2)
-    await toggle.click()
-    await page.getByLabel('虎，物种', { exact: true }).locator('.node-dot').click()
-    await page.mouse.move(5, 5)
-    await expect(page.getByLabel('虎，物种', { exact: true })).toHaveClass(/node-active/)
-    await page.locator('.graph-surface').focus()
-    await page.keyboard.press('-')
-    await waitForCameraIdle(page)
-    const zoomed = await camera(page).getAttribute('transform')
-    await toggle.click()
-    await expect(camera(page)).toHaveAttribute('transform', zoomed!)
-    await expect(page.getByLabel('虎，物种', { exact: true })).toHaveClass(/node-active/)
+    await controls.getByRole('button', { name: '放大视图', exact: true }).click()
     await expect(page.locator('.node-label[data-node-id="mdd:tiger"]')).toBeVisible()
-    await page.reload()
-    await expect(toggle).toHaveAttribute('aria-label', '隐藏标签')
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('.node-label')).toHaveCount(5)
   })
 }
-
 
 test('胶囊工具栏按顺序控制缩放、适应屏幕，并提供白色图标与悬停提示', async ({ page }) => {
   await ready(page)
   const toolbar = page.getByRole('group', { name: '知识图谱视图控制' })
   const controls = toolbar.getByRole('button')
   expect(await controls.evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')))).toEqual([
-    '放大视图', '缩小视图', '适应屏幕', '隐藏标签',
+    '放大视图', '缩小视图', '适应屏幕',
   ])
   const initialCamera = await camera(page).getAttribute('transform')
   await controls.nth(0).click()
@@ -720,11 +639,11 @@ test('胶囊工具栏按顺序控制缩放、适应屏幕，并提供白色图�
   await controls.nth(0).click()
   await controls.nth(2).click()
   await expect(camera(page)).toHaveAttribute('transform', initialCamera!)
-  for (let i = 0; i < 4; i++) {
-    await controls.nth(i).hover()
-    await expect(controls.nth(i).getByRole('tooltip')).toBeVisible()
-    await expect(controls.nth(i).locator('.graph-control-icon')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    const mask = await controls.nth(i).locator('.graph-control-icon').evaluate((el) => getComputedStyle(el).maskImage)
+  for (const control of await controls.all()) {
+    await control.hover()
+    await expect(control.getByRole('tooltip')).toBeVisible()
+    await expect(control.locator('.graph-control-icon')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    const mask = await control.locator('.graph-control-icon').evaluate((el) => getComputedStyle(el).maskImage)
     expect(mask).not.toBe('none')
     expect(mask).toContain('svg')
   }
@@ -818,7 +737,7 @@ test('透视推进产生不同的尺寸变化，旋转后可复位，双击定�
   expect(await snapshot()).toEqual(initial)
   const genus = page.locator('.graph-node.node-genus')
   await genus.locator('.node-dot').dblclick()
-  await page.locator('.label-mode-toggle').hover()
+  await page.getByRole('button', { name: '适应屏幕', exact: true }).hover()
   await expect(genus).toHaveClass(/node-active/)
   const box = await genus.boundingBox()
   expect(box!.x + box!.width / 2).toBeCloseTo(640, 1)
@@ -1129,7 +1048,7 @@ test.describe('全局搜索', () => {
 
   test('远端查询失败时仍可按学名定位分类，支持点击遮罩关闭', async ({ page }) => {
     await page.route('**/api/v1/species?*', route => route.fulfill({ status: 503 }))
-    await page.locator('.label-mode-toggle').press('Control+k')
+    await page.getByRole('button', { name: '适应屏幕', exact: true }).press('Control+k')
     const input = page.getByRole('combobox')
     await input.fill('Panthera')
     await expect(page.getByRole('status')).toContainText('部分结果加载失败')

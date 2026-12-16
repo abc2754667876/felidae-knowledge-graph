@@ -24,29 +24,61 @@ export function localLayout(graph: Graph, previous: PositionedNode[]) {
   }
   const centerId = graph.centerId!
   if (!placed.has(centerId)) place(byId.get(centerId)!, 0, 0, 0)
-  const root = placed.get(centerId)!
   for (const hub of placed.values()) {
-    const children = [...adjacent.get(hub.id)!].filter(id => !placed.has(id))
-    // Distribute the first neighbors evenly. Outer rings have more room, so
-    // increase their capacity to keep large country lists compact.
-    const start = hub.id === root.id ? -Math.PI / 2 : Math.atan2(hub.y - root.y, hub.x - root.x)
-    const firstRadius = Math.max(146, Math.min(20, children.length) * 13)
-    let index = 0
-    for (let ring = 0; index < children.length; ring++) {
-      const distance = firstRadius + ring * 90
-      const slots = ring ? Math.floor(2 * Math.PI * distance / 80) : Math.min(20, children.length)
-      for (let i = 0; i < slots && index < children.length; i++) {
-        const angle = start + 2 * Math.PI * i / slots + ring * .26
-        const x = hub.x + distance * Math.cos(angle)
-        const y = hub.y + distance * Math.sin(angle)
-        if ([...placed.values()].some(n => Math.hypot(n.x - x, n.y - y) < 68)) continue
-        place(byId.get(children[index++]!)!, x, y, 26 * Math.sin(2 * angle + ring))
-      }
-    }
+    const children = [...adjacent.get(hub.id)!].filter(id => !placed.has(id)).sort()
+    const spread = Math.max(180, 56 * Math.sqrt(children.length))
+    children.forEach((id, i) => {
+      const { x, y, z } = neighborPosition(hub, i, spread, placed)
+      place(byId.get(id)!, x, y, z)
+    })
   }
   const links: PositionedLink[] = graph.edges.map(edge => ({
     source: placed.get(edge.source)!, target: placed.get(edge.target)!,
     kind: edge.type, uncertain: edge.presenceQualifier === 'uncertain',
   }))
   return { nodes: [...placed.values()], links }
+}
+
+const goldenTurn = (3 - Math.sqrt(5)) / 2
+const samples = 32
+
+function neighborPosition(hub: PositionedNode, index: number, spread: number, placed: Map<string, PositionedNode>) {
+  // Interleave front and back slices of the volume, even for small branches.
+  // Use the hub's own depth so successive expansions can also travel along Z.
+  const depth = .95 * (2 * ((.25 + index * goldenTurn) % 1) - 1)
+  // Vary the reach independently of the angle so even sparse branches
+  // occupy the interior instead of maximizing every link to the same length.
+  const reach = spread * (.72 + .28 * ((index * Math.SQRT2) % 1))
+  const z = hub.z + reach * depth
+  const slice = reach * Math.sqrt(1 - depth * depth)
+  const eyeDistance = 3.5 * spread - reach * depth
+  let best = { x: hub.x, y: hub.y, z }
+  let bestScore = -1
+  // Sample the cross-section at different radii. Favor both 3D separation
+  // and clear sightlines in the initial view without moving existing nodes.
+  for (let i = 0; i < samples; i++) {
+    const angle = (index + i) * goldenTurn * 2 * Math.PI - Math.PI / 2
+    const distance = slice * Math.sqrt(1 - i / samples)
+    const x = hub.x + distance * Math.cos(angle)
+    const y = hub.y + distance * Math.sin(angle)
+    // Approximate the fitted perspective from the front of this branch.
+    // Compare against the ray at each neighbor's depth, not just its XY point.
+    const slopeX = (x - hub.x) / eyeDistance
+    const slopeY = (y - hub.y) / eyeDistance
+    let score = Infinity
+    for (const other of placed.values()) {
+      const dx = x - other.x, dy = y - other.y, dz = z - other.z
+      const front = (dx + slopeX * dz) ** 2 + (dy + slopeY * dz) ** 2
+      const xy = dx * dx + dy * dy
+      // Keep some clearance when viewed from the side or above, too.
+      const side = Math.min(dx * dx, dy * dy) + dz * dz
+      score = Math.min(score, front * 2, xy * 2, side * 4, xy + dz * dz)
+      if (score <= bestScore) break
+    }
+    if (score > bestScore) {
+      bestScore = score
+      best = { x, y, z }
+    }
+  }
+  return best
 }

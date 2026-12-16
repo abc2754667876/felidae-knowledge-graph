@@ -3,8 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffe
 import plusIcon from '../assets/icons/plus.svg'
 import minusIcon from '../assets/icons/minus.svg'
 import fitIcon from '../assets/icons/viewfinder.svg'
-import tagIcon from '../assets/icons/tag.svg'
-import tagSlashIcon from '../assets/icons/tag.slash.svg'
 import { createGraphAudio } from '../lib/graphAudio'
 import { useIdleOrbit } from '../lib/useIdleOrbit'
 import type { Relationship } from '../lib/relationship'
@@ -51,6 +49,7 @@ const hovered = ref<string>()
 const pointerHoveredId = ref<string>()
 const dragging = ref(false)
 const selected = ref<string>()
+const activeLocal = computed(() => props.exploring ? undefined : props.local)
 const picked = computed(() => new Set(props.pickedIds))
 const previewed = ref<string>()
 let restoreSearchView: (() => void) | undefined
@@ -108,11 +107,6 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
 const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value)
-const labelMode = ref<'progressive' | 'all'>('all')
-function toggleLabelMode() {
-  labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
-  void playModeToggleSound()
-}
 const scene = computed(() => {
   void revision.value
   const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
@@ -121,7 +115,8 @@ const scene = computed(() => {
 })
 const camera = computed(() => scene.value.plane)
 const markedPoints = computed(() => scene.value.points.filter(({ node }) =>
-  picked.value.has(node.id) || props.local?.pinned.has(node.id) || props.local?.selectedId === node.id))
+  picked.value.size ? picked.value.has(node.id)
+    : activeLocal.value?.pinned.has(node.id) || activeLocal.value?.selectedId === node.id))
 const connected = computed(() => {
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
@@ -192,17 +187,13 @@ const countryNotes = computed(() => {
 const labels = computed(() => {
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
-    const focused = picked.value.has(node.id) || props.local?.selectedId === node.id || node.id === hovered.value || node.id === selected.value ||
+    const focused = picked.value.has(node.id) || activeLocal.value?.selectedId === node.id || node.id === hovered.value || node.id === selected.value ||
       (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
     const hub = node.id === props.graph.centerId || node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||
       (node.type === 'Continent' && props.viewKey !== 'taxonomy') || (node.type === 'Species' && node.radius > 20)
-    // Unlock finer ranks progressively, then let screen-space collision checks
-    // decide which labels fit near their nodes. Hidden labels still block text
-    // from covering their circles.
-    const labelVisible = (labelMode.value === 'all' && (screenRadius >= 2 || detailZoom >= 1)) || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ||
-      ((node.type === 'Genus' || node.type === 'Continent') && detailZoom >= 1.3 && screenRadius >= 8) ||
-      ((node.type === 'Species' || node.type === 'Country') && detailZoom >= 1.85 && screenRadius >= 5.5)
+    const labelVisible = screenRadius >= 2 || detailZoom >= 1 || focused || hub ||
+      node.type === 'Family' || node.type === 'Subfamily'
     const size = node.type === 'Family' ? 16 : (node.type === 'Subfamily' || hub) ? 15 : 12
     const note = countryNotes.value.get(node.id)
     const text = note && note !== '报告分布' ? `${node.label}（${note}）` : node.label
@@ -212,8 +203,7 @@ const labels = computed(() => {
       radius: screenRadius,
       labelVisible,
       preferSide: !!pathLayout.value && node.type !== 'Species',
-      maxOffset: labelMode.value === 'all' || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
-        node.type === 'Species' || node.type === 'Country' ? 14 : 30,
+      maxOffset: 76,
       fontSize: size, width: textWidth(text, size, size >= 15 ? 600 : 500),
       priority: node.id === active.value ? 100 : focused ? 90 : props.highlighted?.has(node.id) ? 70 : connected.value.has(node.id) ? 50 :
         node.type === 'Family' ? 40 : node.type === 'Subfamily' || hub ? 30 : node.type === 'Genus' ? 20 : 10,
@@ -223,19 +213,19 @@ const labels = computed(() => {
   const countryFocused = countryNotes.value.size > 0 && active.value === props.graph.centerId
   const screenEdges = countryFocused ? [] : scene.value.edges.flatMap(({ link, source, target, active, filtered }, index) => {
     if (filtered) return []
-    if (pathLayout.value && (!active || labelMode.value !== 'all' || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
+    if (pathLayout.value && (!active || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
     if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
     const text = link.uncertain ? '分布待确认' : edgeLabels[link.kind]
     return [{ id: String(index), source: source.node.id, target: target.node.id,
       text, width: textWidth(text, 10, 400), active }]
   })
   const controlMargin = width.value <= 600 ? 16 : 24
+  const controlWidth = 50, controlHeight = 134
   if (horizontalControls.value) {
     return placeLabels(screenNodes, screenEdges, width.value, height.value, [
-      { x: width.value / 2 - 94, y: 74, width: 188, height: 62 },
+      { x: (width.value - controlHeight) / 2 - 6, y: 74, width: controlHeight + 12, height: controlWidth + 12 },
     ])
   }
-  const controlWidth = 50, controlHeight = 176
   const reserved = [{
     x: controlMargin - 6, y: height.value - controlMargin - controlHeight - 6,
     width: controlWidth + 12, height: controlHeight + 12,
@@ -379,7 +369,7 @@ function layout() {
   if (!nodes.value.some(n => n.id === pointerHoveredId.value)) pointerHoveredId.value = undefined
   if (props.local) {
     if (switched) leaveNode()
-    if (switched || previous.length !== next.nodes.length) rig.fit(next.nodes, !initial)
+    if (!props.exploring && (switched || previous.length !== next.nodes.length)) rig.fit(next.nodes, !initial)
   } else if (initial || switched) {
     leaveNode()
     rig.fit(nodes.value, !initial)
@@ -454,31 +444,29 @@ function pointerMove(event: PointerEvent) {
   playInteractionSound('move')
   if (gesture.rotate) rig.rotate(dx, dy)
   else if (gesture.node) {
-    if (!props.local?.pinned.has(gesture.node.id)) rig.drag(gesture.node, dx, dy)
+    if (!activeLocal.value?.pinned.has(gesture.node.id)) rig.drag(gesture.node, dx, dy)
   } else rig.pan(dx, dy)
   gesture.x = event.clientX
   gesture.y = event.clientY
 }
+function togglePin(node: PositionedNode) {
+  const local = activeLocal.value
+  if (!local) return
+  local.selectedId = node.id
+  local.togglePin(node)
+}
 function togglePick(id: string) {
-  if (props.local) {
-    const node = nodes.value.find(n => n.id === id)
-    if (node) {
-      props.local.selectedId = id
-      props.local.togglePin(node)
-    }
-    return
-  }
   if (props.exploring) return
   if (selectedTaxonId.value) selected.value = undefined
   emit('pick', id)
 }
 function toggleNodeSelection(id?: string) {
-  if (props.local) {
+  if (props.exploring) return
+  if (props.local && id) {
     const node = nodes.value.find(n => n.id === id)
     if (node) props.local.toggle(node)
     return
   }
-  if (props.exploring) return
   if (picked.value.size) emit('pick')
   selected.value = id === selected.value ? undefined : id
   if (id === 'mdd:1006024') void playSnowLeopardSound()
@@ -495,9 +483,9 @@ function clearLocalClicks() {
   for (const id of localClicks.keys()) cancelLocalClick(id)
   tappedId = undefined
 }
-watch(() => props.local, clearLocalClicks)
+watch(activeLocal, clearLocalClicks)
 function clickLocal(event: MouseEvent, node: PositionedNode) {
-  const local = props.local
+  const local = activeLocal.value
   if (!local || tappedId !== node.id || event.detail > 1) return
   cancelLocalClick(node.id)
   localClicks.set(node.id, window.setTimeout(() => {
@@ -511,8 +499,9 @@ function pointerUp(event: PointerEvent) {
   if (event.type !== 'pointerup') rig.interruptMove()
   if (event.type === 'pointerup' && pointers.size === 1 && gesture && !gesture.moved) {
     const longPress = event.pointerType === 'touch' && event.timeStamp - gesture.started >= 450
-    if ((event.button === 2 || longPress) && gesture.node) togglePick(gesture.node.id)
-    else if (props.local && !gesture.rotate) tappedId = gesture.node?.id
+    if (activeLocal.value && event.button === 2 && event.shiftKey && gesture.node) togglePin(gesture.node)
+    else if ((event.button === 2 || longPress) && gesture.node) togglePick(gesture.node.id)
+    else if (activeLocal.value && gesture.node && !gesture.rotate) tappedId = gesture.node.id
     else if (!gesture.rotate) toggleNodeSelection(gesture.node?.id)
   }
   pointers.delete(event.pointerId)
@@ -610,7 +599,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
     :class="{ dragging }"
     tabindex="0"
     role="region"
-    :aria-label="local ? '关系探索，单击或回车展开或收起节点，双击或 F 键定位，右键或 Shift 加回车固定或取消固定，左键拖动节点，右键拖动旋转，Esc 返回完整图谱' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
+    :aria-label="local ? '关系探索，单击或回车展开或收起节点，双击或 F 键定位，右键或 Shift 加回车多选，Shift 加右键或 P 键固定或取消固定，左键拖动节点，右键拖动旋转，Esc 清空多选或返回上一级' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
     @dblclick.self="fit"
     @contextmenu.prevent
     @keydown="keyboard"
@@ -663,8 +652,8 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
             `node-${node.type.toLowerCase()}`,
             {
               'node-active': active === node.id,
-              'node-pinned': local?.pinned.has(node.id),
-              'node-expanded': local?.expanded.has(node.id),
+              'node-pinned': activeLocal?.pinned.has(node.id),
+              'node-expanded': activeLocal?.expanded.has(node.id),
               'node-picked': picked.has(node.id),
               'node-filtered': filtered(node.id),
               'node-connected': active && connected.has(node.id),
@@ -678,6 +667,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           @click="clickLocal($event, node)"
           @dblclick.stop="(!local || tappedId === node.id) && focusNode(node.id)"
           @keydown.f.prevent="focusNode(node.id)"
+          @keydown.p.exact="togglePin(node)"
           role="graphics-symbol"
           tabindex="0"
           :aria-label="`${node.label}，${typeLabels[node.type]}`"
@@ -686,8 +676,8 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           @mouseleave="leaveNode"
           @focus="hovered = node.id"
           @blur="hovered = undefined"
-          :aria-expanded="local?.expanded.has(node.id)"
-          :aria-description="local?.pinned.has(node.id) ? '已固定' : picked.has(node.id) ? '已多选' : countryNotes.get(node.id)"
+          :aria-expanded="activeLocal?.expanded.has(node.id)"
+          :aria-description="picked.has(node.id) ? '已多选' : activeLocal?.pinned.has(node.id) ? '已固定' : countryNotes.get(node.id)"
           @keydown.enter.prevent="$event.shiftKey ? togglePick(node.id) : toggleNodeSelection(node.id); emit('interact')"
           @keydown.space.prevent="toggleNodeSelection(node.id); emit('interact')"
         >
@@ -704,7 +694,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
       </g>
       <g class="path-markers" aria-hidden="true">
         <circle v-for="{ node, x, y, scale } in markedPoints" :key="node.id"
-          :stroke-dasharray="local && !local.pinned.has(node.id) ? '3 4' : undefined"
+          :stroke-dasharray="activeLocal && !picked.size && !activeLocal.pinned.has(node.id) ? '3 4' : undefined"
           :cx="x" :cy="y" :r="node.radius * scale + 6" />
       </g>
       <g class="graph-labels" aria-hidden="true">
@@ -753,19 +743,6 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
         aria-describedby="fit-tip" @click.stop="fit">
         <span class="graph-control-icon" aria-hidden="true" :style="iconMask(fitIcon)" />
         <span id="fit-tip" class="control-tooltip" role="tooltip">适应屏幕</span>
-      </button>
-      <button
-        type="button"
-        class="graph-control label-mode-toggle"
-        :aria-label="labelMode === 'all' ? '隐藏标签' : '显示标签'"
-        :aria-pressed="labelMode === 'all'"
-        aria-describedby="label-mode-tip"
-        @click.stop="toggleLabelMode"
-      >
-        <span class="graph-control-icon" aria-hidden="true" :style="iconMask(labelMode === 'all' ? tagIcon : tagSlashIcon)" />
-        <span id="label-mode-tip" class="control-tooltip" role="tooltip">
-          {{ labelMode === 'all' ? '隐藏标签' : '显示标签' }}
-        </span>
       </button>
     </div>
   </div>

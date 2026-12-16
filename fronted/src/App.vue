@@ -17,7 +17,7 @@ import pathIcon from './assets/icons/point.3.filled.connected.trianglepath.dotte
 import LocalExplorer from './components/LocalExplorer.vue'
 import { createLocalGraph, type LocalGraph } from './lib/localGraph'
 import RelationshipExplorer from './components/RelationshipExplorer.vue'
-import { classificationPath, regionPath, type Relationship } from './lib/relationship'
+import { classificationPath, localPath, regionPath, type Relationship } from './lib/relationship'
 import GlobalSearch from './components/GlobalSearch.vue'
 import searchIcon from './assets/icons/magnifyingglass.svg'
 import { isRegion, loadRegionEdges, loadRegionSpeciesGroups, type RegionSpeciesGroup, type SearchItem } from './lib/search'
@@ -56,6 +56,7 @@ function openLocal(id: string) {
   local.value = createLocalGraph(center, taxonomy.value)
 }
 function closeLocal() {
+  pickedIds.value = []
   local.value?.dispose()
   local.value = undefined
   graphCanvas.value?.focusSurface()
@@ -143,6 +144,7 @@ async function showCountry(country: Region, groups: RegionSpeciesGroup[], member
 }
 
 const graph = computed<Graph>(() => {
+  if (local.value) return local.value.graph
   const { nodes, edges } = base.value
   const regions = [region.value, previewRegion.value].filter((item, index, items) =>
     item && !nodes.some(n => n.id === item.node.id) && !items.slice(index + 1).some(next => next?.node.id === item.node.id))
@@ -160,12 +162,20 @@ const selection = computed(() => {
   const nodes = new Map(graph.value.nodes.map(node => [node.id, node]))
   return pickedIds.value.flatMap(id => nodes.get(id) ?? [])
 })
+// Collapsing a branch or releasing a pin can remove selected nodes.
+watch(() => local.value?.graph, current => {
+  if (current && pickedIds.value.length !== selection.value.length) {
+    pickedIds.value = selection.value.map(node => node.id)
+  }
+})
 const species = computed(() => selection.value.filter(node => node.type === 'Species'))
 const speciesIds = computed(() => species.value.map(node => node.id))
 const selectedPath = computed(() => {
   if (!exploring.value || selection.value.length < 2) return
   if (mode.value === 'comparison') return classificationPath(taxonomy.value, speciesIds.value)
-  const area = selection.value.find(isRegion)
+  const areas = selection.value.filter(isRegion)
+  if (areas.length > 1) return localPath(graph.value, selection.value)
+  const area = areas[0]
   return area ? regionPath(graph.value, selection.value, area) : classificationPath(taxonomy.value, pickedIds.value)
 })
 const distribution = ref<Relationship>()
@@ -177,7 +187,7 @@ function togglePick(id?: string) {
   }
   const node = graph.value.nodes.find(n => n.id === id)
   if (!node || (!isRegion(node) && !taxonomy.value.nodes.some(n => n.id === id))) return
-  if (isRegion(node) && !pickedIds.value.includes(id) && selection.value.some(isRegion)) {
+  if (!local.value && isRegion(node) && !pickedIds.value.includes(id) && selection.value.some(isRegion)) {
     pickedIds.value = selection.value.filter(item => !isRegion(item)).map(item => item.id)
   }
   pickedIds.value = pickedIds.value.includes(id)
@@ -204,12 +214,12 @@ async function openSearch() {
   menuOpen.value = false
   filtersOpen.value = false
   cancelSwitch()
-  if (local.value) {
-    closeLocal()
-    await nextTick()
-  }
   if (exploring.value) {
     closeExplorer()
+    await nextTick()
+  }
+  if (local.value) {
+    closeLocal()
     await nextTick()
   }
   pickedIds.value = []
@@ -221,15 +231,11 @@ async function openSearch() {
 function handleShortcut(event: KeyboardEvent) {
   if (event.key === 'Escape' && (menuOpen.value || filtersOpen.value)) return
   if (event.target instanceof Element && event.target.closest('dialog[open]')) return
-  if (event.key === 'Escape' && !event.isComposing && local.value) {
-    event.stopPropagation()
-    closeLocal()
-    return
-  }
-  if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length)) {
+  if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length || local.value)) {
     event.stopPropagation()
     if (exploring.value) closeExplorer()
-    else togglePick()
+    else if (pickedIds.value.length) togglePick()
+    else closeLocal()
     return
   }
   if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return
@@ -393,12 +399,12 @@ onBeforeUnmount(() => {
 <template>
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="local ? 'local' : dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="local?.graph ?? graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && !showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :local="local" :graph="graph" :view-key="local ? 'local' : dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!local && !showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
       :highlighted="local || exploring || searchOpen ? undefined : highlighted"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
-    <LocalExplorer v-if="local" :session="local" @close="closeLocal" />
+    <LocalExplorer v-if="local && !exploring" :session="local" @close="closeLocal" />
     <div v-if="pending" class="mode-loading">
       <LoadingSpinner aria-label="正在加载图谱" />
     </div>

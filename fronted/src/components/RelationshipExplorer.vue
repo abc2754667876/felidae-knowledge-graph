@@ -50,7 +50,8 @@ watch([() => props.selection, geography, retry], async ([selection, showRegions]
 <template>
   <section class="relationship-panel" aria-label="关系路径探索">
     <div class="path-heading">
-      <strong v-if="selectedPath?.presence">地区分布关系</strong>
+      <strong v-if="selectedPath?.localEdges">局部关系路径</strong>
+      <strong v-else-if="selectedPath?.presence">地区分布关系</strong>
       <div v-else class="modes" role="group" aria-label="关系类型">
         <button type="button" :aria-pressed="!geography" @click="geography = false; emit('interact')">分类路径</button>
         <button type="button" :aria-pressed="geography" @click="geography = true; emit('interact')">共同分布</button>
@@ -59,7 +60,8 @@ watch([() => props.selection, geography, retry], async ([selection, showRegions]
     </div>
     <div class="explanation" aria-live="polite">
       <p class="path-names">{{ names }}</p>
-      <template v-if="selectedPath?.presence">
+      <small v-if="selectedPath?.localEdges">从{{ common?.label }}出发，沿已展开的关系显示最短路径。虚线表示不确定分布，无连线表示当前图中没有路径。</small>
+      <template v-else-if="selectedPath?.presence">
         <small>实线表示报告分布，虚线表示不确定分布。无连线表示暂无记录。<template v-if="hasTaxon">分类节点按成员物种汇总。</template></small>
       </template>
       <template v-else-if="!geography">

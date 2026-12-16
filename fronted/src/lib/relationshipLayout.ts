@@ -8,7 +8,7 @@ export function relationshipLayout(path: Relationship, original: PositionedNode[
   const nodes: PositionedNode[] = []
   const links: PositionedLink[] = []
   const levels = new Map<string, number>()
-  const geographic = path.common.type === 'Country' || path.common.type === 'Continent'
+  const geographic = !!path.localEdges || path.common.type === 'Country' || path.common.type === 'Continent'
   const children = new Map<string, Map<string, GraphNode>>()
   for (const branch of path.branches) {
     for (let i = 1; i < branch.length; i++) {
@@ -29,7 +29,14 @@ export function relationshipLayout(path: Relationship, original: PositionedNode[
     }
     levels.set(node.id, level)
     nodes.push(node)
-    if (parent && (!path.presence || path.presence.has(item.id))) {
+    if (parent && path.localEdges) {
+      const edge = path.localEdges.get(item.id)
+      if (edge) {
+        const forward = edge.source === parent.id
+        links.push({ source: forward ? parent : node, target: forward ? node : parent,
+          kind: edge.type, uncertain: edge.presenceQualifier === 'uncertain' })
+      }
+    } else if (parent && (!path.presence || path.presence.has(item.id))) {
       links.push({ source: node, target: parent, kind: geographic ? 'REPORTED_IN' : 'CHILD_OF',
         uncertain: path.presence?.get(item.id) === 'uncertain' })
     }
