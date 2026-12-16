@@ -126,17 +126,20 @@ const connected = computed(() => {
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
   if (singleSelection.value && props.viewKey === 'taxonomy') return new Set([singleSelection.value])
+  return connectedIds(active.value)
+})
+function connectedIds(id?: string) {
   const set = new Set(picked.value)
-  if (!active.value) return set
-  set.add(active.value)
+  if (!id) return set
+  set.add(id)
   props.graph.edges.forEach((e) => {
-    if (e.source === active.value || e.target === active.value) {
+    if (e.source === id || e.target === id) {
       set.add(e.source)
       set.add(e.target)
     }
   })
   return set
-})
+}
 watchEffect(() => {
   renderer.value?.draw(width.value, height.value, scene.value.points, scene.value.edges,
     active.value, connected.value, rig.focus, scene.value.blurScale)
@@ -297,14 +300,17 @@ function fit() {
   rig.fit(viewNodes.value)
 }
 function focusNode(id: string, focusSurface = false) {
-  if (props.local || props.exploring) return
+  if (props.exploring) return
   const node = nodes.value.find(n => n.id === id)
   if (!node) return
   if (focusSurface) surface.value?.focus({ preventScroll: true })
   leaveNode()
-  selected.value = id
-  const region = node.type === 'Country' || node.type === 'Continent'
-  rig.locate(node, region ? nodes.value.filter(n => connected.value.has(n.id) && n !== node) : [])
+  if (props.local) {
+    cancelLocalClick(id)
+    props.local.selectedId = id
+  } else selected.value = id
+  const neighbors = isRegion(node) ? connectedIds(id) : undefined
+  rig.locate(node, neighbors ? nodes.value.filter(n => neighbors.has(n.id) && n !== node) : [])
 }
 function startSearchPreview() {
   restoreSearchView = rig.captureView()
@@ -477,18 +483,27 @@ function toggleNodeSelection(id?: string) {
   selected.value = id === selected.value ? undefined : id
   if (id === 'mdd:1006024') void playSnowLeopardSound()
 }
-// Use the native click count to avoid toggling a region twice on double-click.
-// Pointer capture also generates clicks after a drag, so require a clean tap.
+// Defer branch changes so the first click of a double-click cannot move
+// the target or start a request. Keep clicks on different nodes independent.
+const localClicks = new Map<string, number>()
 let tappedId: string | undefined
+function cancelLocalClick(id: string) {
+  window.clearTimeout(localClicks.get(id))
+  localClicks.delete(id)
+}
+function clearLocalClicks() {
+  for (const id of localClicks.keys()) cancelLocalClick(id)
+  tappedId = undefined
+}
+watch(() => props.local, clearLocalClicks)
 function clickLocal(event: MouseEvent, node: PositionedNode) {
   const local = props.local
   if (!local || tappedId !== node.id || event.detail > 1) return
-  local.selectedId = node.id
-  if (isRegion(node) || local.expanded.has(node.id) || local.pending.has(node.id)) local.toggle(node)
-}
-function doubleClick(node: PositionedNode) {
-  if (!props.local) return focusNode(node.id)
-  if (!isRegion(node) && !props.local.expanded.has(node.id) && !props.local.pending.has(node.id)) props.local.toggle(node)
+  cancelLocalClick(node.id)
+  localClicks.set(node.id, window.setTimeout(() => {
+    localClicks.delete(node.id)
+    if (nodes.value.includes(node)) local.toggle(node)
+  }, 320))
 }
 function pointerUp(event: PointerEvent) {
   if (!pointers.has(event.pointerId)) return
@@ -519,6 +534,7 @@ function pointerUp(event: PointerEvent) {
 }
 let observer: ResizeObserver | undefined
 function cancelInteraction() {
+  clearLocalClicks()
   rig.cancel()
   stopInteractionSound()
   // Safari can keep reporting running after losing its audio output in the
@@ -564,7 +580,7 @@ onMounted(() => {
 })
 watch([() => props.graph, () => props.viewKey], layout)
 watch(() => props.graph.centerId, id => {
-  if (id && id !== selected.value) focusNode(id)
+  if (!props.local && id && id !== selected.value) focusNode(id)
 })
 onBeforeUnmount(() => {
   endTransition?.()
@@ -594,7 +610,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
     :class="{ dragging }"
     tabindex="0"
     role="region"
-    :aria-label="local ? '关系探索，双击或回车展开节点，单击已展开的节点收起，右键或 Shift 加回车固定，Esc 返回完整图谱' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
+    :aria-label="local ? '关系探索，单击或回车展开或收起节点，双击或 F 键定位，右键或 Shift 加回车固定或取消固定，左键拖动节点，右键拖动旋转，Esc 返回完整图谱' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
     @dblclick.self="fit"
     @contextmenu.prevent
     @keydown="keyboard"
@@ -660,7 +676,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           :data-depth="depth"
           :style="renderer ? undefined : { filter: 'blur(' + blur / scale + 'px)', opacity: nodeOpacity }"
           @click="clickLocal($event, node)"
-          @dblclick.stop="doubleClick(node)"
+          @dblclick.stop="(!local || tappedId === node.id) && focusNode(node.id)"
           @keydown.f.prevent="focusNode(node.id)"
           role="graphics-symbol"
           tabindex="0"
