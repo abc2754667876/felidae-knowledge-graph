@@ -2,7 +2,6 @@ package config
 
 import (
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -27,36 +26,42 @@ type Config struct {
 }
 
 func Load() (Config, error) {
+	fileEnv, err := loadEnvValues()
+	if err != nil {
+		return Config{}, err
+	}
+	env := envSource{fileEnv: fileEnv}
+
 	cfg := Config{
-		Port:                 envOrDefault("PORT", "8080"),
-		ListenHost:           os.Getenv("LISTEN_HOST"),
-		Neo4jURI:             envOrDefault("NEO4J_URI", "bolt://localhost:7687"),
-		Neo4jUsername:        envOrDefault("NEO4J_USERNAME", "neo4j"),
-		Neo4jPassword:        os.Getenv("NEO4J_PASSWORD"),
-		Neo4jDatabase:        envOrDefault("NEO4J_DATABASE", "neo4j"),
+		Port:                 envOrDefault(env, "PORT", "8080"),
+		ListenHost:           env.get("LISTEN_HOST"),
+		Neo4jURI:             envOrDefault(env, "NEO4J_URI", "bolt://localhost:7687"),
+		Neo4jUsername:        envOrDefault(env, "NEO4J_USERNAME", "neo4j"),
+		Neo4jPassword:        env.get("NEO4J_PASSWORD"),
+		Neo4jDatabase:        envOrDefault(env, "NEO4J_DATABASE", "neo4j"),
 		ConnectTimeout:       10 * time.Second,
 		ReadyTimeout:         3 * time.Second,
-		RemoteCatalogURL:     os.Getenv("REMOTE_CATALOG_URL"),
-		LLMAPIKey:            os.Getenv("LLM_API_KEY"),
-		LLMBaseURL:           envOrDefault("LLM_BASE_URL", "https://api.openai.com/v1"),
-		LLMModel:             envOrDefault("LLM_MODEL", "gpt-4o-mini"),
+		RemoteCatalogURL:     env.get("REMOTE_CATALOG_URL"),
+		LLMAPIKey:            env.get("LLM_API_KEY"),
+		LLMBaseURL:           envOrDefault(env, "LLM_BASE_URL", "https://api.openai.com/v1"),
+		LLMModel:             envOrDefault(env, "LLM_MODEL", "gpt-4o-mini"),
 		AgentTimeout:         90 * time.Second,
 		AgentMaxToolRounds:   4,
 		AgentRateLimitPerMin: 10,
 	}
 
 	if cfg.LLMAPIKey == "" {
-		if geminiKey := os.Getenv("GEMINI_API_KEY"); geminiKey != "" {
+		if geminiKey := env.get("GEMINI_API_KEY"); geminiKey != "" {
 			cfg.LLMAPIKey = geminiKey
-			if os.Getenv("LLM_BASE_URL") == "" {
-				geminiURL := strings.TrimRight(envOrDefault("GEMINI_API_URL", "https://generativelanguage.googleapis.com/v1beta"), "/")
+			if env.get("LLM_BASE_URL") == "" {
+				geminiURL := strings.TrimRight(envOrDefault(env, "GEMINI_API_URL", "https://generativelanguage.googleapis.com/v1beta"), "/")
 				if strings.HasSuffix(geminiURL, "/v1beta") {
 					geminiURL += "/openai"
 				}
 				cfg.LLMBaseURL = geminiURL
 			}
-			if os.Getenv("LLM_MODEL") == "" {
-				cfg.LLMModel = envOrDefault("GEMINI_MODEL", "gemini-2.5-flash")
+			if env.get("LLM_MODEL") == "" {
+				cfg.LLMModel = envOrDefault(env, "GEMINI_MODEL", "gemini-2.5-flash")
 			}
 		}
 	}
@@ -68,17 +73,17 @@ func Load() (Config, error) {
 	if cfg.Neo4jPassword == "" && cfg.RemoteCatalogURL == "" {
 		return Config{}, fmt.Errorf("NEO4J_PASSWORD is required")
 	}
-	if secs, err := envInt("AGENT_TIMEOUT_SECONDS", 90, 5, 300); err != nil {
+	if secs, err := envInt(env, "AGENT_TIMEOUT_SECONDS", 90, 5, 300); err != nil {
 		return Config{}, err
 	} else {
 		cfg.AgentTimeout = time.Duration(secs) * time.Second
 	}
-	if rounds, err := envInt("AGENT_MAX_TOOL_ROUNDS", 4, 1, 10); err != nil {
+	if rounds, err := envInt(env, "AGENT_MAX_TOOL_ROUNDS", 4, 1, 10); err != nil {
 		return Config{}, err
 	} else {
 		cfg.AgentMaxToolRounds = rounds
 	}
-	if limit, err := envInt("AGENT_RATE_LIMIT_PER_MIN", 10, 1, 1000); err != nil {
+	if limit, err := envInt(env, "AGENT_RATE_LIMIT_PER_MIN", 10, 1, 1000); err != nil {
 		return Config{}, err
 	} else {
 		cfg.AgentRateLimitPerMin = limit
@@ -86,8 +91,8 @@ func Load() (Config, error) {
 	return cfg, nil
 }
 
-func envInt(key string, fallback, min, max int) (int, error) {
-	raw := os.Getenv(key)
+func envInt(env envSource, key string, fallback, min, max int) (int, error) {
+	raw := env.get(key)
 	if raw == "" {
 		return fallback, nil
 	}
@@ -98,8 +103,8 @@ func envInt(key string, fallback, min, max int) (int, error) {
 	return v, nil
 }
 
-func envOrDefault(key, fallback string) string {
-	if value := os.Getenv(key); value != "" {
+func envOrDefault(env envSource, key, fallback string) string {
+	if value := env.get(key); value != "" {
 		return value
 	}
 	return fallback

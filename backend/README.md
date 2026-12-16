@@ -1,6 +1,16 @@
 # Go 后端
 
-使用 Go 1.26.1 或更高版本，并通过 Neo4j Go 驱动 v6 连接数据库。启动前设置 `NEO4J_PASSWORD`；其余配置有默认值。
+使用 Go 1.26.1 或更高版本，并通过 Neo4j Go 驱动 v6 连接数据库。启动前设置 `NEO4J_PASSWORD`（除非使用 `REMOTE_CATALOG_URL` 远程只读目录模式）；其余配置有默认值。
+
+本地开发支持从当前工作目录自动加载 `.env` 与 `.env.local`（也可通过环境变量 `ENV_FILE` 指定自定义路径），优先级为：**进程环境变量 > `.env.local` > `.env`**。可先复制 [backend/.env.example](.env.example) 为 `backend/.env`：
+
+```sh
+cp .env.example .env
+# 编辑 .env 填入 NEO4J_PASSWORD、LLM_API_KEY 等本地配置后直接启动：
+go run ./cmd/server
+```
+
+也可以通过命令行直接注入环境变量：
 
 ```sh
 NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
@@ -12,8 +22,19 @@ NEO4J_PASSWORD='你的数据库密码' go run ./cmd/server
 | `LISTEN_HOST` | 空（所有网卡） | HTTP 绑定地址；服务器的 systemd 服务固定为 `127.0.0.1`，仅供 Nginx 反代 |
 | `NEO4J_URI` | `bolt://localhost:7687` | Neo4j Bolt 地址；远程部署按实际 TLS 配置使用 `bolt+s://` 等安全地址 |
 | `NEO4J_USERNAME` | `neo4j` | 用户名 |
-| `NEO4J_PASSWORD` | 无，必填 | 密码 |
+| `NEO4J_PASSWORD` | 无，必填（除非设置 `REMOTE_CATALOG_URL`） | 密码 |
 | `NEO4J_DATABASE` | `neo4j` | 数据库名 |
+| `REMOTE_CATALOG_URL` | 空 | 远程公开 API 地址，设置后无需本地 Neo4j 即可联调智能体 |
+| `ENV_FILE` | 空 | 指定自定义 `.env` 文件路径（设置后仅读取该文件，不存在则报错） |
+| `LLM_API_KEY` | 空 | 大模型 API Key（OpenAI 兼容接口）；为空时尝试 `GEMINI_API_KEY`，仍为空则禁用智能体 |
+| `LLM_BASE_URL` | `https://api.openai.com/v1` | 大模型接口 Base URL |
+| `LLM_MODEL` | `gpt-4o-mini` | 模型名称 |
+| `GEMINI_API_KEY` | 空 | `LLM_API_KEY` 为空时的 Gemini 回退凭据 |
+| `GEMINI_API_URL` | `https://generativelanguage.googleapis.com/v1beta` | Gemini 接口地址（`/v1beta` 会自动补全 `/openai`） |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini 回退默认模型名 |
+| `AGENT_TIMEOUT_SECONDS` | `90` | 智能体单轮对话总超时（秒，范围 5–300） |
+| `AGENT_MAX_TOOL_ROUNDS` | `4` | 智能体单轮最大工具调用轮次（范围 1–10） |
+| `AGENT_RATE_LIMIT_PER_MIN` | `10` | 智能体单 IP 每分钟最大请求数（范围 1–1000） |
 
 服务启动时验证数据库连接及指定数据库上的查询；连接失败会退出并输出错误，不会打印密码。退出时关闭 HTTP 服务和驱动连接。
 
