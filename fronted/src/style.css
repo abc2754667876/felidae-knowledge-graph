@@ -339,7 +339,6 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .species-sidebar .local-entry:hover { background: var(--control-active); }
 .species-sidebar-header:has(.local-entry) { gap: 8px; }
-.graph-page[data-graph-mode="local"] { padding-bottom: min(120px, 28dvh); }
 .graph-page[data-graph-mode="local"] .graph-node { cursor: pointer; }
 @media (max-width: 600px) {
   .species-sidebar-header:has(.local-entry) h1 { font-size: 24px; }
