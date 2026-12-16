@@ -107,6 +107,11 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
 const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? highlighted.value[0])
+const multiHighlighted = computed(() =>
+  highlightedSet.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
+    ? highlightedSet.value
+    : undefined
+)
 const labelMode = ref<'progressive' | 'all'>('all')
 function toggleLabelMode() {
   labelMode.value = labelMode.value === 'all' ? 'progressive' : 'all'
@@ -116,7 +121,7 @@ const scene = computed(() => {
   void revision.value
   const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
   return projectScene(rig, frame?.nodes ?? nodes.value, frame?.links ?? links.value,
-    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity)
+    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity, multiHighlighted.value)
 })
 const camera = computed(() => scene.value.plane)
 const markedPoints = computed(() => scene.value.points.filter(point => picked.value.has(point.node.id)))
@@ -140,7 +145,7 @@ const connected = computed(() => {
 })
 watchEffect(() => {
   renderer.value?.draw(width.value, height.value, scene.value.points, scene.value.edges,
-    active.value, connected.value, rig.focus, scene.value.blurScale)
+    active.value, connected.value, rig.focus, scene.value.blurScale, multiHighlighted.value)
 })
 watch(() => props.theme, () => {
   renderer.value?.palette()
@@ -186,7 +191,7 @@ const countryNotes = computed(() => {
 const labels = computed(() => {
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
-    const focused = picked.value.has(node.id) || node.id === hovered.value || node.id === selected.value ||
+    const focused = picked.value.has(node.id) || !!multiHighlighted.value?.has(node.id) || node.id === hovered.value || node.id === selected.value ||
       (pathLayout.value && connected.value.has(node.id) && (node.type === 'Species' || node.id === active.value))
     const screenRadius = node.radius * scale
     const hub = node.id === props.graph.centerId || node.type === 'ConservationStatus' || node.type === 'Source' || node.type === 'DatasetRelease' ||

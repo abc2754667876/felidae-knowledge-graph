@@ -28,10 +28,11 @@ type Catalog interface {
 }
 
 type turnTracker struct {
-	entities map[string]EntityRef
-	order    []string
-	sources  map[string]bool
-	emit     func(StreamEvent) error
+	entities         map[string]EntityRef
+	order            []string
+	sources          map[string]bool
+	emit             func(StreamEvent) error
+	canvasControlled bool
 }
 
 func newTurnTracker(emit func(StreamEvent) error) *turnTracker {
@@ -145,8 +146,8 @@ func toolDefinitions() []LLMToolDefinition {
 			"横向对比 2 到 4 个物种的分类路径、MDD 转引保护状态、共同分布地区及各自独有分布地区。",
 			`{"type":"object","properties":{"speciesIds":{"type":"array","items":{"type":"string"},"minItems":2,"maxItems":4,"description":"物种 ID 列表（2 到 4 个）"}},"required":["speciesIds"]}`),
 		def("control_canvas",
-			"联动控制前端 3D 图谱与交互界面：聚焦节点、多节点同时高亮、加载地区分布连线、打开侧边栏或打开 3D 分布地球。",
-			`{"type":"object","properties":{"action":{"type":"string","enum":["focus_node","highlight_nodes","show_region","open_sidebar","open_globe"]},"nodeId":{"type":"string","description":"单个目标节点 ID（用于 focus_node / open_sidebar / open_globe）"},"nodeIds":{"type":"array","items":{"type":"string"},"description":"需要同时高亮的节点 ID 列表（用于 highlight_nodes）"},"focusNodeId":{"type":"string","description":"可选，高亮后同时定位镜头到该节点"},"regionId":{"type":"string","description":"地区节点 ID（用于 show_region）"}},"required":["action"]}`),
+			"联动控制前端 3D 多维图谱、路径探索、物种对比与 3D 分布地球。",
+			`{"type":"object","properties":{"action":{"type":"string","enum":["focus_node","highlight_nodes","show_region","open_sidebar","open_globe","switch_graph","open_path","open_comparison"]},"graphMode":{"type":"string","enum":["taxonomy","geography","conservation","association"],"description":"目标图谱维度（用于 switch_graph）"},"nodeId":{"type":"string","description":"单个目标节点 ID（用于 focus_node / open_sidebar / open_globe / geography 物种星图）"},"nodeIds":{"type":"array","items":{"type":"string"},"description":"节点 ID 列表（用于 highlight_nodes / open_path / open_comparison）"},"focusNodeId":{"type":"string","description":"可选，高亮后同时定位镜头到该节点"},"regionId":{"type":"string","description":"地区节点 ID（用于 show_region / geography 地区星图）"}},"required":["action"]}`),
 	}
 }
 
@@ -276,6 +277,7 @@ func (s *Service) runTool(ctx context.Context, tracker *turnTracker, name, rawAr
 		var args struct {
 			Action      string   `json:"action"`
 			Type        string   `json:"type"`
+			GraphMode   string   `json:"graphMode"`
 			NodeID      string   `json:"nodeId"`
 			NodeIDs     []string `json:"nodeIds"`
 			FocusNodeID string   `json:"focusNodeId"`
@@ -290,6 +292,7 @@ func (s *Service) runTool(ctx context.Context, tracker *turnTracker, name, rawAr
 		}
 		return s.toolControlCanvas(tracker, UIAction{
 			Type:        actionType,
+			GraphMode:   args.GraphMode,
 			NodeID:      args.NodeID,
 			NodeIDs:     args.NodeIDs,
 			FocusNodeID: args.FocusNodeID,
@@ -438,6 +441,21 @@ func toCompactSpecies(d model.SpeciesDetail) compactSpeciesSummary {
 	}
 }
 
+func (s *Service) allSpeciesRegions(ctx context.Context, speciesID string) ([]model.Distribution, error) {
+	var all []model.Distribution
+	for page := 1; page <= 5; page++ {
+		res, err := s.catalog.SpeciesRegions(ctx, speciesID, model.RegionFilter{Page: page, PageSize: 100})
+		if err != nil {
+			return nil, err
+		}
+		all = append(all, res.Items...)
+		if int64(len(all)) >= res.Page.Total || len(res.Items) == 0 {
+			break
+		}
+	}
+	return all, nil
+}
+
 func (s *Service) toolSpeciesDetail(ctx context.Context, tracker *turnTracker, id string, includeEvidence bool) (any, error) {
 	if strings.TrimSpace(id) == "" {
 		return nil, fmt.Errorf("speciesId is required")
@@ -452,7 +470,7 @@ func (s *Service) toolSpeciesDetail(ctx context.Context, tracker *turnTracker, i
 		tracker.addTaxon(p)
 	}
 
-	regions, err := s.catalog.SpeciesRegions(ctx, id, model.RegionFilter{Page: 1, PageSize: 200})
+	dists, err := s.allSpeciesRegions(ctx, id)
 	if err != nil {
 		return nil, err
 	}
@@ -462,7 +480,7 @@ func (s *Service) toolSpeciesDetail(ctx context.Context, tracker *turnTracker, i
 	}
 
 	var reportedRegions, uncertainRegions []compactRegion
-	for _, dist := range regions.Items {
+	for _, dist := range dists {
 		tracker.addRegion(dist.Region)
 		if dist.PresenceQualifier == "uncertain" {
 			uncertainRegions = append(uncertainRegions, toCompactRegion(dist.Region))
@@ -517,7 +535,7 @@ func (s *Service) toolTaxonDetail(ctx context.Context, tracker *turnTracker, id 
 		return nil, err
 	}
 	regions, err := s.catalog.TaxonRegions(ctx, id, model.SidebarFilter{
-		SpeciesFilter: model.SpeciesFilter{IncludeDomestic: true, Page: 1, PageSize: 200},
+		SpeciesFilter: model.SpeciesFilter{IncludeDomestic: true, Page: 1, PageSize: 100},
 	})
 	if err != nil {
 		return nil, err
@@ -826,13 +844,13 @@ func (s *Service) toolCompareSpecies(ctx context.Context, tracker *turnTracker, 
 		if err != nil {
 			return nil, err
 		}
-		regs, err := s.catalog.SpeciesRegions(ctx, sid, model.RegionFilter{Page: 1, PageSize: 200})
+		dists, err := s.allSpeciesRegions(ctx, sid)
 		if err != nil {
 			return nil, err
 		}
 		var rep, unc []compactRegion
 		repSet := make(map[string]compactRegion)
-		for _, d := range regs.Items {
+		for _, d := range dists {
 			tracker.addRegion(d.Region)
 			cr := toCompactRegion(d.Region)
 			if d.PresenceQualifier == "uncertain" {
@@ -921,6 +939,23 @@ func (s *Service) toolControlCanvas(tracker *turnTracker, action UIAction) (any,
 		if action.RegionID == "" {
 			return nil, fmt.Errorf("regionId is required for show_region")
 		}
+	case "switch_graph":
+		switch action.GraphMode {
+		case "taxonomy", "geography", "conservation", "association":
+		default:
+			return nil, fmt.Errorf("graphMode must be one of taxonomy, geography, conservation, association")
+		}
+	case "open_path":
+		if len(action.NodeIDs) < 2 {
+			return nil, fmt.Errorf("at least 2 nodeIds are required for open_path")
+		}
+	case "open_comparison":
+		if len(action.NodeIDs) < 2 {
+			return nil, fmt.Errorf("at least 2 species nodeIds are required for open_comparison")
+		}
+		if len(action.NodeIDs) > 4 {
+			action.NodeIDs = action.NodeIDs[:4]
+		}
 	default:
 		return nil, fmt.Errorf("unsupported canvas action: %s", action.Type)
 	}
@@ -930,5 +965,6 @@ func (s *Service) toolControlCanvas(tracker *turnTracker, action UIAction) (any,
 			return nil, err
 		}
 	}
+	tracker.canvasControlled = true
 	return map[string]any{"dispatched": true, "action": action}, nil
 }

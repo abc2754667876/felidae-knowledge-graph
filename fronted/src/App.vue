@@ -280,8 +280,66 @@ async function handleAgentAction(action: AgentUIAction) {
       const target = (action.nodeId && taxonomy.value.nodes.find(n => n.id === action.nodeId))
         ?? taxonomy.value.nodes.find(n => n.type === 'Family')
       if (target) {
-        openGlobe({ entityId: target.id, label: target.label, overview: target.type === 'Family' })
+        openGlobe({
+          entityId: target.id,
+          label: target.label,
+          species: target.type === 'Species',
+          overview: target.type === 'Family',
+        })
       }
+      break
+    }
+    case 'switch_graph': {
+      if (globe.value) closeGlobe()
+      const targetMode = action.graphMode ?? 'taxonomy'
+      if (targetMode === 'geography' && action.regionId) {
+        try {
+          const reg = await api<Region>(`/regions/${encodeURIComponent(action.regionId)}`, controller.signal)
+          await switchGraph('geography', reg)
+        } catch {
+          return
+        }
+      } else if (targetMode === 'geography' && action.nodeId) {
+        await switchGraph('geography', action.nodeId)
+      } else {
+        await switchGraph(targetMode)
+      }
+      if (action.nodeIds?.length) {
+        await nextTick()
+        graphCanvas.value?.highlightNodes(action.nodeIds)
+      }
+      break
+    }
+    case 'open_path': {
+      if (globe.value) closeGlobe()
+      await ensureTaxonomyMode()
+      const validIds = [...new Set(action.nodeIds ?? [])].filter(id => taxonomy.value.nodes.some(n => n.id === id))
+      if (validIds.length < 2) return
+      if (exploring.value) {
+        closeExplorer()
+        await nextTick()
+      }
+      graphCanvas.value?.clearSelection()
+      pickedIds.value = validIds
+      await nextTick()
+      openExplorer('path')
+      break
+    }
+    case 'open_comparison': {
+      if (globe.value) closeGlobe()
+      await ensureTaxonomyMode()
+      const validSpeciesIds = [...new Set(action.nodeIds ?? [])]
+        .filter(id => taxonomy.value.nodes.some(n => n.id === id && n.type === 'Species'))
+        .slice(0, 4)
+      if (validSpeciesIds.length < 2) return
+      if (exploring.value) {
+        closeExplorer()
+        await nextTick()
+      }
+      graphCanvas.value?.clearSelection()
+      pickedIds.value = validSpeciesIds
+      await nextTick()
+      openExplorer('comparison')
       break
     }
   }
@@ -541,17 +599,24 @@ onBeforeUnmount(() => {
         </header>
       </Transition>
     </div>
-    <button v-show="!agentOpen && !selectedTaxonId && !exploring" type="button"
-      class="graph-control agent-fab" aria-label="图谱向导"
-      :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
-      title="图谱向导 (⌘ I / Ctrl I)" @click="toggleAgent">
-      <span class="graph-control-icon" aria-hidden="true"
-        :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
-    </button>
-    <AgentPanel v-if="agentOpen" :selected-node-id="selectedTaxonId" :theme="theme" :sidebar-open="!!selectedTaxonId"
-      @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
-      @preview-entity="graphCanvas?.previewNode($event)"
-      @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
+    <Transition name="agent-fab">
+      <button v-show="!agentOpen && !selectedTaxonId && !exploring" type="button"
+        class="graph-control agent-fab" aria-label="图谱向导"
+        :aria-expanded="agentOpen" aria-keyshortcuts="Meta+I Control+I"
+        title="图谱向导 (⌘ I / Ctrl I)"
+        @pointerenter="$event.pointerType === 'mouse' && graphCanvas?.playNodeMouseEnterSound()"
+        @click="toggleAgent">
+        <span class="graph-control-icon" aria-hidden="true"
+          :style="{ '--control-icon': `url(${JSON.stringify(sparkleIcon)})` }" />
+        <span class="agent-fab-tip" aria-hidden="true">图谱向导 <kbd>Ctrl I</kbd></span>
+      </button>
+    </Transition>
+    <Transition name="agent-panel">
+      <AgentPanel v-if="agentOpen" :selected-node-id="selectedTaxonId" :graph-mode="dimension" :theme="theme" :sidebar-open="!!selectedTaxonId"
+        @close="closeAgent" @action="handleAgentAction" @select-entity="locateAgentEntity"
+        @preview-entity="graphCanvas?.previewNode($event)"
+        @navigate="graphCanvas?.playNodeMouseEnterSound()" @click-sound="graphCanvas?.playButtonClickSound()" />
+    </Transition>
     <DistributionGlobe v-if="globe" v-bind="globe" @close="closeGlobe" @explore="showCountry"
       @region-toggle="graphCanvas?.playSidebarSound($event)" />
     <GlobalSearch v-if="searchOpen" :nodes="taxonomy.nodes" @close="closeSearch" @select="locateResult"

@@ -13,7 +13,16 @@ export interface AgentEntityRef {
 }
 
 export interface AgentUIAction {
-  type: 'focus_node' | 'highlight_nodes' | 'show_region' | 'open_sidebar' | 'open_globe'
+  type:
+    | 'focus_node'
+    | 'highlight_nodes'
+    | 'show_region'
+    | 'open_sidebar'
+    | 'open_globe'
+    | 'switch_graph'
+    | 'open_path'
+    | 'open_comparison'
+  graphMode?: 'taxonomy' | 'geography' | 'conservation' | 'association'
   nodeId?: string
   nodeIds?: string[]
   focusNodeId?: string
@@ -50,7 +59,7 @@ export async function checkAgentStatus(signal?: AbortSignal): Promise<boolean> {
 
 export async function streamAgentChat(
   messages: AgentChatMessage[],
-  context: { selectedNodeId?: string; theme?: string },
+  context: { selectedNodeId?: string; graphMode?: string; theme?: string },
   handlers: AgentStreamHandlers,
   signal?: AbortSignal,
 ): Promise<void> {

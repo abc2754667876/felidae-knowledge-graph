@@ -66,6 +66,13 @@ func (r *remoteCatalog) get(ctx context.Context, path string, query url.Values, 
 	return nil
 }
 
+func clampPageSize(n int) int {
+	if n > 100 {
+		return 100
+	}
+	return n
+}
+
 func (r *remoteCatalog) ListSpecies(ctx context.Context, f model.SpeciesFilter) (model.SpeciesList, error) {
 	q := url.Values{}
 	if f.Q != "" {
@@ -96,7 +103,7 @@ func (r *remoteCatalog) ListSpecies(ctx context.Context, f model.SpeciesFilter) 
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.SpeciesList
 	err := r.get(ctx, "/species", q, &out)
@@ -140,7 +147,7 @@ func (r *remoteCatalog) TaxonSpecies(ctx context.Context, id string, f model.Sid
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var includes []string
 	if f.IncludeStatus {
@@ -166,7 +173,7 @@ func (r *remoteCatalog) TaxonRegions(ctx context.Context, id string, f model.Sid
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.TaxonRegionList
 	err := r.get(ctx, "/taxa/"+url.PathEscape(id)+"/regions", q, &out)
@@ -185,7 +192,7 @@ func (r *remoteCatalog) ListRegions(ctx context.Context, f model.RegionFilter) (
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.RegionList
 	err := r.get(ctx, "/regions", q, &out)
@@ -206,14 +213,11 @@ func (r *remoteCatalog) RegionSpecies(ctx context.Context, id string, f model.Sp
 	if f.IncludeDomestic {
 		q.Set("includeDomestic", "true")
 	}
-	if f.Sort != "" {
-		q.Set("sort", f.Sort)
-	}
 	if f.Page > 0 {
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.SpeciesList
 	err := r.get(ctx, "/regions/"+url.PathEscape(id)+"/species", q, &out)
@@ -226,7 +230,7 @@ func (r *remoteCatalog) SpeciesRegions(ctx context.Context, id string, f model.R
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.DistributionList
 	err := r.get(ctx, "/species/"+url.PathEscape(id)+"/regions", q, &out)
@@ -248,7 +252,7 @@ func (r *remoteCatalog) SpeciesEvidence(ctx context.Context, id string, f model.
 		q.Set("page", strconv.Itoa(f.Page))
 	}
 	if f.PageSize > 0 {
-		q.Set("pageSize", strconv.Itoa(f.PageSize))
+		q.Set("pageSize", strconv.Itoa(clampPageSize(f.PageSize)))
 	}
 	var out model.EvidenceList
 	err := r.get(ctx, "/species/"+url.PathEscape(id)+"/evidence", q, &out)

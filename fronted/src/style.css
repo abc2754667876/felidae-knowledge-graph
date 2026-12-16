@@ -513,18 +513,145 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   right: 24px;
   bottom: 24px;
   z-index: 12;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex: none;
   border-radius: 50%;
+  border: 1px solid var(--tooltip-border);
   background: var(--controls-background);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   backdrop-filter: blur(22px) saturate(135%);
-  box-shadow: var(--controls-shadow);
+  box-shadow: var(--controls-shadow), inset 0 1px 0 rgb(255 255 255 / .14);
+  overflow: visible;
+  transition: transform 240ms cubic-bezier(.22, 1.35, .36, 1), background 160ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+.agent-fab::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--foreground);
+  opacity: .14;
+  pointer-events: none;
+  animation: agent-aura 4s ease-in-out infinite;
+}
+.agent-fab .graph-control-icon {
+  transition: transform 280ms cubic-bezier(.22, 1.35, .36, 1);
+}
+.agent-fab:hover {
+  transform: translateY(-3px) scale(1.07);
+  background: var(--control-hover);
+  border-color: rgb(255 255 255 / .28);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .22);
+}
+[data-theme='light'] .agent-fab:hover {
+  border-color: rgb(0 0 0 / .22);
+  box-shadow: 0 10px 26px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .7);
+}
+.agent-fab:hover .graph-control-icon,
+.agent-fab:focus-visible .graph-control-icon {
+  transform: rotate(14deg) scale(1.12);
+}
+.agent-fab:active {
+  transform: translateY(0) scale(.91);
+  transition-duration: 90ms;
+}
+.agent-fab:active .graph-control-icon {
+  transform: rotate(8deg) scale(.88);
+}
+.agent-fab-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 10px;
+  background: var(--tooltip-background);
+  color: var(--tooltip-text);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(6px, -50%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .22);
+  transition: opacity 160ms ease, transform 200ms cubic-bezier(.16, 1, .3, 1), visibility 160ms ease;
+}
+.agent-fab-tip kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--control-hover);
+  font: inherit;
+  font-size: 11px;
+  opacity: .85;
+}
+.agent-fab:hover .agent-fab-tip,
+.agent-fab:focus-visible .agent-fab-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+.agent-fab-enter-active {
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(.16, 1, .3, 1);
+}
+.agent-fab-leave-active {
+  transition: opacity 150ms ease, transform 160ms ease-in;
+  pointer-events: none;
+}
+.agent-fab-enter-from,
+.agent-fab-leave-to {
+  opacity: 0;
+  transform: scale(.72);
+}
+.agent-panel {
+  transform-origin: bottom right;
+}
+.agent-panel.sidebar-open {
+  transform-origin: bottom left;
+}
+@media (min-width: 960px) {
+  .graph-page:has(.agent-panel) .relationship-panel,
+  .graph-page:has(.agent-panel) .comparison-panel {
+    left: calc(50% - 212px);
+    max-width: calc(100% - 460px);
+    transition: left 240ms cubic-bezier(.22, 1, .36, 1), max-width 240ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+.agent-panel-enter-active {
+  transition: opacity 280ms ease, transform 320ms cubic-bezier(.16, 1, .3, 1);
+}
+.agent-panel-leave-active {
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(.4, 0, 1, 1);
+  pointer-events: none;
+}
+.agent-panel-enter-from {
+  opacity: 0;
+  transform: translateY(20px) scale(.93);
+}
+.agent-panel-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(.96);
+}
+@keyframes agent-aura {
+  0%, 100% { transform: scale(1); opacity: .16; }
+  50% { transform: scale(1.16); opacity: .03; }
 }
 @media (max-width: 600px) {
   .agent-fab {
     right: 16px;
     bottom: 16px;
+  }
+  .agent-fab-tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-fab, .agent-fab::before, .agent-fab .graph-control-icon, .agent-fab-tip,
+  .agent-fab-enter-active, .agent-fab-leave-active,
+  .agent-panel-enter-active, .agent-panel-leave-active {
+    animation: none;
+    transition: none;
   }
 }

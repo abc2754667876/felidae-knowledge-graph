@@ -9,7 +9,7 @@ const rankOpacity: Partial<Record<NodeType, number>> = {
 export const selectionDim = .6
 
 export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links: PositionedLink[],
-  active: string | undefined, singleSelection: string | undefined, connected: Set<string>, light: boolean, intensity?: (id: string) => number) {
+  active: string | undefined, singleSelection: string | undefined, connected: Set<string>, light: boolean, intensity?: (id: string) => number, litIds?: Set<string>) {
   const blurScale = (light ? 4 : 4.6) * (1 + .25 * camera.speed)
   const points = nodes.map(node => {
     const view = camera.project(node)
@@ -18,7 +18,7 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
     // Keep rank contrast stable as the camera orbits. Labels and edges retain the full depth fade.
     const rank = rankOpacity[node.type]
     let nodeOpacity = rank === undefined ? opacity : rank * nearFade
-    if (active === node.id) nodeOpacity = nearFade
+    if (active === node.id || litIds?.has(node.id)) nodeOpacity = nearFade
     else if (singleSelection) nodeOpacity *= selectionDim
     else if (active && !connected.has(node.id)) nodeOpacity = opacity * .16
     if (intensity) {
@@ -38,6 +38,7 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
     if (target.depth <= 15) target = clip(camera, target, source)
     edges.push({ link, source, target,
       active: intensity ? connected.has(source.node.id) && connected.has(target.node.id)
+        : litIds?.size ? litIds.has(source.node.id) && litIds.has(target.node.id)
         : source.node.id === active || target.node.id === active,
       backbone: link.kind === 'CHILD_OF' && source.node.type !== 'Species' })
   }

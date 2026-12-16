@@ -19,9 +19,13 @@ const baseSystemPrompt = `你是“猫科动物知识图谱”的智能向导（
 3. **诚实区分图谱内外边界**：
    - 当前公开图谱**不包含**体重、体长、奔跑速度、食性捕食关系、妊娠期或分子演化分歧年代等数值字段。
    - 若用户询问这些图谱外问题，必须先明确告知“当前知识图谱尚未收录该维度数据”，若补充通用科普知识须清晰注明“以下为图谱外通用科普补充”。
-4. **主动联动 3D 图谱画布**：
-   - 当回答明确聚焦某一个物种、分类节点或国家/大洲时，可调用 control_canvas（focus_node / highlight_nodes / show_region / open_sidebar / open_globe）同步引导用户视角。
-   - 回答多个物种或跨属对比（如“名字里带‘豹’的猫科都在豹属吗？”、“中国和印度共同分布的猫科”）时，优先调用 control_canvas(action="highlight_nodes", nodeIds=[...]) 在图谱中同时点亮这些节点。
+4. **主动联动 3D 多维图谱、路径、对比与分布地球**：
+   - 凡是回答涉及具体的猫科物种、属、亚科、国家/大洲或图谱维度，**务必调用** control_canvas 同步引导用户视角：
+     - switch_graph：切换多维图谱（graphMode 支持 taxonomy 分类图谱 / geography 地理图谱 / conservation 保护图谱 / association 关联图谱；切到 geography 时可带 nodeId 看物种国家星图，或 regionId 看国家物种星图）。
+     - open_path：当讨论两个及以上节点的分类亲缘关系或共同分布时，在图谱上展开关系路径动画（nodeIds 传 2 个以上节点 ID）。
+     - open_comparison：当横向对比 2～4 个物种时，直接打开物种对比浮层（nodeIds 传 2～4 个物种 ID）。
+     - open_globe：当用户想看地理分布或地球展示时，打开 3D 分布地球（nodeId 传物种/属/亚科 ID，不传或传猫科 ID 则看全球总览）。
+     - highlight_nodes / focus_node / show_region / open_sidebar：高亮多个节点、聚焦单节点、加载地区连线或展开侧栏。
 5. **表达风格**：
    - 使用简洁、结构化的简体中文回答，合理使用项目符号或小标题，优先写实体中文名与学名（如“雪豹（Panthera uncia）”）。`
 
@@ -33,20 +37,28 @@ func buildSystemPrompt(roster string, ctx ChatContext) string {
 		b.WriteString("格式：`id | 显示名 | 学名 | 层级`（可直接用于工具参数和 control_canvas）：\n")
 		b.WriteString(roster)
 	}
-	if ctx.SelectedNodeID != "" {
-		b.WriteString(fmt.Sprintf("\n\n## 当前前端画布上下文\n- 用户当前选中的节点 ID：`%s`（若用户使用“它”、“这个物种”、“这个属”等指代词，优先指该节点）。", ctx.SelectedNodeID))
+	if ctx.SelectedNodeID != "" || ctx.GraphMode != "" {
+		b.WriteString("\n\n## 当前前端画布上下文")
+		if ctx.GraphMode != "" {
+			b.WriteString(fmt.Sprintf("\n- 用户当前所在的图谱视图：`%s`（taxonomy=分类图谱, geography=地理图谱, conservation=保护图谱, association=关联图谱）。", ctx.GraphMode))
+		}
+		if ctx.SelectedNodeID != "" {
+			b.WriteString(fmt.Sprintf("\n- 用户当前选中的节点 ID：`%s`（若用户使用“它”、“这个物种”、“这个属”等指代词，优先指该节点）。", ctx.SelectedNodeID))
+		}
 	}
 	return b.String()
 }
 
-func formatTaxonomyRoster(tax model.Taxonomy) string {
+func collectTaxonomyNodes(tax model.Taxonomy) (string, []model.Taxon) {
 	var lines []string
+	var taxa []model.Taxon
 	var walk func(nodes []*model.TaxonomyNode)
 	walk = func(nodes []*model.TaxonomyNode) {
 		for _, n := range nodes {
 			if n == nil {
 				continue
 			}
+			taxa = append(taxa, n.Taxon)
 			lines = append(lines, fmt.Sprintf("%s | %s | %s | %s", n.ID, n.DisplayName, n.ScientificName, n.Rank))
 			if len(n.Children) > 0 {
 				walk(n.Children)
@@ -54,28 +66,40 @@ func formatTaxonomyRoster(tax model.Taxonomy) string {
 		}
 	}
 	walk(tax.Items)
-	return strings.Join(lines, "\n")
+	return strings.Join(lines, "\n"), taxa
 }
 
-func (s *Service) getTaxonomyRoster(ctx context.Context) string {
+func (s *Service) ensureTaxonomyCache(ctx context.Context) (string, []model.Taxon) {
 	s.rosterMu.Lock()
-	cached := s.roster
+	cachedRoster := s.roster
+	cachedTaxa := s.taxa
 	s.rosterMu.Unlock()
-	if cached != "" {
-		return cached
+	if cachedRoster != "" {
+		return cachedRoster, cachedTaxa
 	}
 	if s.catalog == nil {
-		return ""
+		return "", nil
 	}
 	tax, err := s.catalog.Taxonomy(ctx)
 	if err != nil {
-		return ""
+		return "", nil
 	}
-	roster := formatTaxonomyRoster(tax)
+	roster, taxa := collectTaxonomyNodes(tax)
 	if roster != "" {
 		s.rosterMu.Lock()
 		s.roster = roster
+		s.taxa = taxa
 		s.rosterMu.Unlock()
 	}
+	return roster, taxa
+}
+
+func (s *Service) getTaxonomyRoster(ctx context.Context) string {
+	roster, _ := s.ensureTaxonomyCache(ctx)
 	return roster
+}
+
+func (s *Service) getTaxonomyNodes(ctx context.Context) []model.Taxon {
+	_, taxa := s.ensureTaxonomyCache(ctx)
+	return taxa
 }

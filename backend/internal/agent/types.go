@@ -11,6 +11,7 @@ type ChatMessage struct {
 // ChatContext carries optional UI state from the frontend canvas.
 type ChatContext struct {
 	SelectedNodeID string `json:"selectedNodeId,omitempty"`
+	GraphMode      string `json:"graphMode,omitempty"`
 	Theme          string `json:"theme,omitempty"`
 }
 
@@ -31,6 +32,7 @@ type EntityRef struct {
 // UIAction instructs the frontend canvas/sidebar/globe to perform a synchronized update.
 type UIAction struct {
 	Type        string   `json:"type"`
+	GraphMode   string   `json:"graphMode,omitempty"`
 	NodeID      string   `json:"nodeId,omitempty"`
 	NodeIDs     []string `json:"nodeIds,omitempty"`
 	FocusNodeID string   `json:"focusNodeId,omitempty"`

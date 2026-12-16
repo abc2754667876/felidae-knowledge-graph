@@ -96,7 +96,20 @@ async function setupRoutes(page: Page, enabled = true) {
         },
       })
     }
-    if (url.endsWith('/species') || url.endsWith('/regions') || url.endsWith('/evidence')) {
+    if (url.includes('/species')) {
+      return route.fulfill({
+        json: {
+          data: {
+            items: [
+              { ...tiger, reportedStatus: { code: 'EN' }, regionsSummary: { continents: [], reportedCountryCount: 1, uncertainCountryCount: 0, countryCount: 1 } },
+              { ...snowLeopard, reportedStatus: { code: 'VU' }, regionsSummary: { continents: [], reportedCountryCount: 1, uncertainCountryCount: 0, countryCount: 1 } },
+            ],
+            page: { number: 1, size: 100, total: 2 },
+          },
+        },
+      })
+    }
+    if (url.endsWith('/regions') || url.endsWith('/evidence')) {
       return route.fulfill({ json: { data: { items: [], page: { number: 1, size: 20, total: 0 } } } })
     }
     return route.fulfill({
@@ -203,6 +216,63 @@ test.describe('猫科图谱向导智能体', () => {
     await input.press('Enter')
 
     await expect(page.getByRole('dialog', { name: /分布地球/ })).toBeVisible({ timeout: 15000 })
+  })
+
+  test('支持切换保护图谱、打开关系路径探索与物种对比面板', async ({ page }) => {
+    await setupRoutes(page, true)
+    let turn = 0
+    await page.route('**/api/v1/agent/chat', route => {
+      turn++
+      if (turn === 1) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'text/event-stream; charset=utf-8',
+          body: sseBody([
+            { event: 'action', data: { type: 'switch_graph', graphMode: 'conservation', nodeIds: ['mdd:tiger'] } },
+            { event: 'delta', data: { content: '已为你切换到保护图谱并高亮虎。' } },
+            { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+          ]),
+        })
+      }
+      if (turn === 2) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'text/event-stream; charset=utf-8',
+          body: sseBody([
+            { event: 'action', data: { type: 'open_path', nodeIds: ['mdd:tiger', 'mdd:leopard'] } },
+            { event: 'delta', data: { content: '已展开虎和雪豹的分类亲缘路径。' } },
+            { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+          ]),
+        })
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'text/event-stream; charset=utf-8',
+        body: sseBody([
+          { event: 'action', data: { type: 'open_comparison', nodeIds: ['mdd:tiger', 'mdd:leopard'] } },
+          { event: 'delta', data: { content: '已打开虎和雪豹的物种对比面板。' } },
+          { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+        ]),
+      })
+    })
+
+    await waitForReady(page)
+    await page.getByRole('button', { name: '图谱向导' }).click()
+    const input = page.getByLabel('向猫科图谱向导提问')
+
+    await input.fill('看看保护图谱')
+    await input.press('Enter')
+    await expect(page.locator('.graph-page')).toHaveAttribute('data-graph-mode', 'conservation')
+    await expect(page.locator('.graph-node.node-active')).toHaveCount(1)
+
+    await input.fill('虎和雪豹是什么亲戚关系？')
+    await input.press('Enter')
+    await expect(page.getByRole('region', { name: '关系路径探索' })).toBeVisible()
+    await page.getByRole('button', { name: '退出关系路径探索' }).click()
+
+    await input.fill('对比虎和雪豹')
+    await input.press('Enter')
+    await expect(page.getByRole('region', { name: '物种对比' })).toBeVisible()
   })
 
   test('未配置模型与接口报错时给出友好提示且不破坏图谱', async ({ page }) => {

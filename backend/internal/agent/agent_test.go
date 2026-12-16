@@ -239,14 +239,15 @@ func TestServiceChatToolLoopAndActions(t *testing.T) {
 		t.Fatalf("Chat failed: %v", err)
 	}
 
-	var sawAction, sawDone bool
+	var actionCount int
+	var sawDone bool
 	var text strings.Builder
 	for _, ev := range events {
 		switch ev.Event {
 		case "delta":
 			text.WriteString(ev.Data.(deltaPayload).Content)
 		case "action":
-			sawAction = true
+			actionCount++
 			act := ev.Data.(UIAction)
 			if act.Type != "highlight_nodes" || len(act.NodeIDs) != 2 {
 				t.Fatalf("unexpected UIAction: %+v", act)
@@ -259,8 +260,8 @@ func TestServiceChatToolLoopAndActions(t *testing.T) {
 			}
 		}
 	}
-	if !sawAction || !sawDone || text.String() != "雪豹和家猫同属猫科。" {
-		t.Fatalf("unexpected stream summary: action=%v done=%v text=%q", sawAction, sawDone, text.String())
+	if actionCount != 1 || !sawDone || text.String() != "雪豹和家猫同属猫科。" {
+		t.Fatalf("unexpected stream summary: actionCount=%d done=%v text=%q", actionCount, sawDone, text.String())
 	}
 }
 
@@ -412,5 +413,134 @@ func TestValidateRequestAssistantAndUserLimits(t *testing.T) {
 		Messages: []ChatMessage{{Role: "user", Content: longUser}},
 	}); !errors.Is(err, ErrInvalidRequest) {
 		t.Fatalf("expected >2000-rune user message to be rejected, got %v", err)
+	}
+}
+
+func TestAutoHighlightFallbackFromQuestion(t *testing.T) {
+	runTurn := func(query string) ([]UIAction, donePayload) {
+		llm := &mockLLM{
+			turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+				func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+					_ = onDelta("测试回答")
+					return LLMResponse{Content: "测试回答"}, nil
+				},
+			},
+		}
+		svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+		var actions []UIAction
+		var done donePayload
+		if err := svc.Chat(context.Background(), ChatRequest{
+			Messages: []ChatMessage{{Role: "user", Content: query}},
+		}, func(ev StreamEvent) error {
+			switch ev.Event {
+			case "action":
+				actions = append(actions, ev.Data.(UIAction))
+			case "done":
+				done = ev.Data.(donePayload)
+			}
+			return nil
+		}); err != nil {
+			t.Fatalf("Chat(%q) failed: %v", query, err)
+		}
+		return actions, done
+	}
+
+	// 1. Relation query -> open_path
+	actions, done := runTurn("雪豹和家猫在分类上是什么亲戚关系？")
+	if len(actions) != 1 || actions[0].Type != "open_path" {
+		t.Fatalf("expected 1 open_path action, got %+v", actions)
+	}
+	gotIDs := strings.Join(actions[0].NodeIDs, ",")
+	if !strings.Contains(gotIDs, "mdd:1006024") || !strings.Contains(gotIDs, "mdd:1006000") {
+		t.Fatalf("expected snow leopard and domestic cat IDs in %v", actions[0].NodeIDs)
+	}
+	if strings.Contains(gotIDs, "taxon:family:felidae") {
+		t.Fatalf("expected root family felidae to be excluded when specific taxa match, got %v", actions[0].NodeIDs)
+	}
+	if len(done.Entities) != 2 {
+		t.Fatalf("expected 2 entity chips in done, got %+v", done.Entities)
+	}
+
+	// 2. Comparison query -> open_comparison
+	actions, _ = runTurn("对比雪豹和虎")
+	if len(actions) != 1 || actions[0].Type != "open_comparison" || len(actions[0].NodeIDs) != 2 {
+		t.Fatalf("expected open_comparison with 2 species, got %+v", actions)
+	}
+
+	// 3. Globe query -> open_globe
+	actions, _ = runTurn("在地球上看看雪豹")
+	if len(actions) != 1 || actions[0].Type != "open_globe" || actions[0].NodeID != "mdd:1006024" {
+		t.Fatalf("expected open_globe for snow leopard, got %+v", actions)
+	}
+
+	// 4. Conservation query -> switch_graph conservation
+	actions, _ = runTurn("哪些猫科动物最濒危？")
+	if len(actions) != 1 || actions[0].Type != "switch_graph" || actions[0].GraphMode != "conservation" {
+		t.Fatalf("expected switch_graph conservation, got %+v", actions)
+	}
+
+	// 5. Plain taxon query -> highlight_nodes
+	actions, _ = runTurn("介绍一下雪豹和虎")
+	if len(actions) != 1 || actions[0].Type != "highlight_nodes" || len(actions[0].NodeIDs) != 2 {
+		t.Fatalf("expected highlight_nodes with 2 species, got %+v", actions)
+	}
+}
+
+func TestDuplicateToolCallBreaksLoopAndSynthesizes(t *testing.T) {
+	llm := &mockLLM{
+		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+			func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+				return LLMResponse{
+					ToolCalls: []LLMToolCall{{
+						ID:       "tc_1",
+						Type:     "function",
+						Function: LLMToolCallFunction{Name: "get_species_detail", Arguments: `{"speciesId":"mdd:1006024"}`},
+					}},
+				}, nil
+			},
+			func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+				// Model repeats exact same tool call instead of answering.
+				return LLMResponse{
+					ToolCalls: []LLMToolCall{{
+						ID:       "tc_2",
+						Type:     "function",
+						Function: LLMToolCallFunction{Name: "get_species_detail", Arguments: `{"speciesId":"mdd:1006024"}`},
+					}},
+				}, nil
+			},
+			func(req LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+				for _, m := range req.Messages {
+					if m.Role == "tool" {
+						t.Fatalf("synthesis turn should not contain role:tool")
+					}
+				}
+				_ = onDelta("雪豹主要分布于中国等地。")
+				return LLMResponse{Content: "雪豹主要分布于中国等地。"}, nil
+			},
+		},
+	}
+
+	svc := NewService(config.Config{AgentTimeout: 10 * time.Second, AgentMaxToolRounds: 4, AgentRateLimitPerMin: 10}, &fakeCatalog{}, llm)
+	var text strings.Builder
+	var sawDone bool
+	var sawError bool
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "在地球上看看雪豹的分布"}},
+	}, func(ev StreamEvent) error {
+		switch ev.Event {
+		case "delta":
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		case "done":
+			sawDone = true
+		case "error":
+			sawError = true
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Chat failed: %v", err)
+	}
+	if sawError || !sawDone || text.String() != "雪豹主要分布于中国等地。" {
+		t.Fatalf("expected clean synthesis after duplicate break, got err=%v done=%v text=%q", sawError, sawDone, text.String())
 	}
 }

@@ -28,6 +28,7 @@ const starterPrompts = [
 
 const props = defineProps<{
   selectedNodeId?: string
+  graphMode?: string
   theme: 'dark' | 'light'
   sidebarOpen?: boolean
 }>()
@@ -123,7 +124,7 @@ async function sendPrompt(text?: string) {
   try {
     await streamAgentChat(
       historyPayload,
-      { selectedNodeId: props.selectedNodeId, theme: props.theme },
+      { selectedNodeId: props.selectedNodeId, graphMode: props.graphMode, theme: props.theme },
       {
         onStatus: (status) => {
           statusLabel.value = status.label
@@ -232,7 +233,8 @@ function selectEntity(entity: AgentEntityRef) {
             class="agent-starter"
             @click="sendPrompt(prompt)"
           >
-            {{ prompt }}
+            <span>{{ prompt }}</span>
+            <span class="agent-starter-arrow" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -337,7 +339,7 @@ function selectEntity(entity: AgentEntityRef) {
   border: 1px solid var(--tooltip-border);
   background: var(--controls-background);
   color: var(--text);
-  box-shadow: 0 18px 56px rgb(0 0 0 / .28);
+  box-shadow: 0 18px 56px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .12);
   -webkit-backdrop-filter: blur(32px) saturate(140%);
   backdrop-filter: blur(32px) saturate(140%);
   overflow: hidden;
@@ -363,6 +365,9 @@ function selectEntity(entity: AgentEntityRef) {
   gap: 8px;
   color: var(--foreground);
 }
+.agent-title .graph-control-icon {
+  animation: agent-sparkle-in 440ms cubic-bezier(.16, 1, .3, 1);
+}
 .agent-title h2 {
   margin: 0;
   font-size: 15px;
@@ -382,8 +387,10 @@ function selectEntity(entity: AgentEntityRef) {
   font: inherit;
   font-size: 12px;
   cursor: pointer;
+  transition: background 140ms ease, transform 120ms ease;
 }
 .agent-text-btn:hover { background: var(--control-active); }
+.agent-text-btn:active { transform: scale(.94); }
 .agent-close-btn {
   width: 28px;
   height: 28px;
@@ -395,8 +402,10 @@ function selectEntity(entity: AgentEntityRef) {
   background: var(--control-hover);
   color: var(--foreground);
   cursor: pointer;
+  transition: background 140ms ease, transform 180ms cubic-bezier(.22, 1.35, .36, 1);
 }
-.agent-close-btn:hover { background: var(--control-active); }
+.agent-close-btn:hover { background: var(--control-active); transform: scale(1.08); }
+.agent-close-btn:active { transform: scale(.9); }
 .agent-close-btn .graph-control-icon { width: 11px; height: 11px; }
 
 .agent-thread {
@@ -425,6 +434,10 @@ function selectEntity(entity: AgentEntityRef) {
   gap: 8px;
 }
 .agent-starter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   text-align: left;
   padding: 10px 12px;
   border: 1px solid var(--tooltip-border);
@@ -435,14 +448,45 @@ function selectEntity(entity: AgentEntityRef) {
   font-size: 13px;
   line-height: 1.4;
   cursor: pointer;
-  transition: background 140ms ease;
+  opacity: 0;
+  animation: agent-item-in 260ms cubic-bezier(.16, 1, .3, 1) forwards;
+  transition: background 150ms ease, border-color 160ms ease, transform 180ms cubic-bezier(.22, 1.35, .36, 1);
 }
-.agent-starter:hover { background: var(--control-active); }
+.agent-starter:nth-child(1) { animation-delay: 40ms; }
+.agent-starter:nth-child(2) { animation-delay: 80ms; }
+.agent-starter:nth-child(3) { animation-delay: 120ms; }
+.agent-starter:nth-child(4) { animation-delay: 160ms; }
+.agent-starter-arrow {
+  flex-shrink: 0;
+  color: var(--label);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(.16, 1, .3, 1);
+}
+.agent-starter:hover {
+  background: var(--control-active);
+  border-color: rgb(255 255 255 / .22);
+  transform: translateY(-1px);
+}
+[data-theme='light'] .agent-starter:hover {
+  border-color: rgb(0 0 0 / .18);
+}
+.agent-starter:hover .agent-starter-arrow,
+.agent-starter:focus-visible .agent-starter-arrow {
+  opacity: .85;
+  transform: translateX(0);
+}
+.agent-starter:active {
+  transform: scale(.985);
+}
 
 .agent-messages {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+.agent-message {
+  animation: agent-msg-in 220ms cubic-bezier(.16, 1, .3, 1);
 }
 .agent-message.is-user {
   display: flex;
@@ -470,10 +514,12 @@ function selectEntity(entity: AgentEntityRef) {
   gap: 8px;
   align-self: flex-start;
   padding: 5px 10px;
+  border: 1px solid var(--tooltip-border);
   border-radius: 999px;
   background: var(--control-hover);
   color: var(--label);
   font-size: 12px;
+  animation: agent-pill-pulse 1.8s ease-in-out infinite;
 }
 .agent-status-pill :deep(.loading-spinner) {
   width: 14px;
@@ -558,8 +604,19 @@ function selectEntity(entity: AgentEntityRef) {
   font: inherit;
   font-size: 12px;
   cursor: pointer;
+  transition: background 140ms ease, border-color 150ms ease, transform 160ms cubic-bezier(.22, 1.35, .36, 1);
 }
-.agent-entity-chip:hover { background: var(--control-active); }
+.agent-entity-chip:hover {
+  background: var(--control-active);
+  border-color: rgb(255 255 255 / .24);
+  transform: translateY(-1px);
+}
+[data-theme='light'] .agent-entity-chip:hover {
+  border-color: rgb(0 0 0 / .2);
+}
+.agent-entity-chip:active {
+  transform: scale(.95);
+}
 .agent-entity-sci {
   font-style: italic;
   color: var(--label);
@@ -577,6 +634,13 @@ function selectEntity(entity: AgentEntityRef) {
   padding: 12px 14px;
   border-top: 1px solid var(--tooltip-border);
   flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.agent-composer:focus-within {
+  background: rgb(255 255 255 / .03);
+}
+[data-theme='light'] .agent-composer:focus-within {
+  background: rgb(0 0 0 / .025);
 }
 .agent-composer textarea {
   flex: 1;
@@ -602,9 +666,47 @@ function selectEntity(entity: AgentEntityRef) {
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: filter 140ms ease, transform 150ms cubic-bezier(.22, 1.35, .36, 1), opacity 140ms ease;
 }
 .agent-send-btn:disabled { opacity: .45; cursor: default; }
-.agent-send-btn:not(:disabled):hover { filter: brightness(1.1); }
+.agent-send-btn:not(:disabled):hover { filter: brightness(1.12); transform: translateY(-1px); }
+.agent-send-btn:not(:disabled):active { transform: scale(.94); }
+
+@keyframes agent-sparkle-in {
+  from { opacity: 0; transform: rotate(-28deg) scale(.7); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+@keyframes agent-item-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes agent-msg-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes agent-pill-pulse {
+  0%, 100% { border-color: var(--tooltip-border); }
+  50% { border-color: rgb(255 255 255 / .28); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-title .graph-control-icon,
+  .agent-starter,
+  .agent-message,
+  .agent-status-pill {
+    animation: none;
+    opacity: 1;
+  }
+  .agent-text-btn,
+  .agent-close-btn,
+  .agent-starter,
+  .agent-starter-arrow,
+  .agent-entity-chip,
+  .agent-composer,
+  .agent-send-btn {
+    transition: none;
+  }
+}
 
 @media (max-width: 600px) {
   .agent-panel,
