@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
 import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
 import { openGlobeKey, type GlobeSubject } from './lib/distributionGlobe'
 import ExplorationGuide from './components/ExplorationGuide.vue'
 import GeographyFilters from './components/GeographyFilters.vue'
+import GraphFilters from './components/GraphFilters.vue'
+import { relatedNodes } from './lib/graphFilters'
 import GraphModeMenu from './components/GraphModeMenu.vue'
 import LoadingSpinner from './components/LoadingSpinner.vue'
 import { countryView, loadGraphView, modeLabels, type GraphMode, type GraphView } from './lib/graphModes'
@@ -35,6 +37,9 @@ const taxonomy = ref<Graph>({ nodes: [], edges: [] })
 const region = ref<{ node: SearchItem; edges: GraphEdge[] }>()
 const previewRegion = ref<{ node: SearchItem; edges: GraphEdge[] }>()
 const menuOpen = ref(false)
+const filtersOpen = ref(false)
+watch(filtersOpen, open => { void graphCanvas.value?.playSidebarSound(open) })
+const matches = shallowRef<Set<string>>()
 const view = shallowRef<GraphView>()
 const dimension = computed(() => view.value?.mode ?? 'taxonomy')
 const base = computed(() => view.value?.graph ?? taxonomy.value)
@@ -130,6 +135,7 @@ const graph = computed<Graph>(() => {
     edges: [...edges, ...regions.flatMap(item => item?.edges ?? [])],
   }
 })
+const highlighted = computed(() => matches.value && relatedNodes(graph.value, matches.value))
 const mode = ref<'path' | 'comparison'>()
 const exploring = computed(() => !!mode.value)
 const pickedIds = ref<string[]>([])
@@ -179,6 +185,7 @@ const previewEdges = new Map<string, GraphEdge[]>()
 async function openSearch() {
   if (showStartupLoader.value || !guideCompleted.value || searchOpen.value) return
   menuOpen.value = false
+  filtersOpen.value = false
   cancelSwitch()
   if (exploring.value) {
     closeExplorer()
@@ -191,7 +198,7 @@ async function openSearch() {
   void graphCanvas.value?.playSidebarSound(true)
 }
 function handleShortcut(event: KeyboardEvent) {
-  if (event.key === 'Escape' && menuOpen.value) return
+  if (event.key === 'Escape' && (menuOpen.value || filtersOpen.value)) return
   if (event.target instanceof Element && event.target.closest('dialog[open]')) return
   if (event.key === 'Escape' && !event.isComposing && (exploring.value || pickedIds.value.length)) {
     event.stopPropagation()
@@ -279,7 +286,7 @@ function toggleTheme() {
 }
 const hoveringHeader = ref(false)
 const headerOverlapsGraph = ref(false)
-const showHeader = computed(() => menuOpen.value || !headerOverlapsGraph.value || hoveringHeader.value)
+const showHeader = computed(() => menuOpen.value || filtersOpen.value || !headerOverlapsGraph.value || hoveringHeader.value)
 const initialLoadSettled = ref(false)
 const resourcesSettled = ref(false)
 const canvasResourcesSettled = ref(false)
@@ -359,7 +366,8 @@ onBeforeUnmount(() => {
 <template>
   <main class="graph-page" :class="{ exploring }" :data-theme="theme" :data-graph-mode="dimension" aria-label="猫科动物知识图谱" :aria-busy="loading || showStartupLoader || !!pending" :inert="showStartupLoader">
     <SpeciesBackground :species-id="sidebarSpeciesId ?? backgroundSpeciesId" :selected-species-id="sidebarSpeciesId ?? selectedSpeciesId" />
-    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe"
+    <GraphCanvas ref="graphCanvas" v-if="initialLoadSettled" @resources-ready="canvasResourcesSettled = true" :graph="graph" :view-key="dimension + (view?.speciesId ?? view?.country?.id ?? '')" :theme="theme" :ready="!showStartupLoader && guideCompleted && !searchOpen && !exploring && !pending && !globe && !filtersOpen"
+      :highlighted="exploring || searchOpen ? undefined : highlighted"
       :exploring="exploring" :relationship="distribution ?? selectedPath" :picked-ids="mode === 'comparison' ? speciesIds : pickedIds" @pick="togglePick" :top-inset="104" :occlusion-height="80"
       @header-overlap="headerOverlapsGraph = $event" @background-species="backgroundSpeciesId = $event"
       @selected-species="selectedSpeciesId = $event" @selected-node="selectionChanged" />
@@ -418,9 +426,12 @@ onBeforeUnmount(() => {
     >
       <Transition name="titlebar">
         <header v-show="showHeader" class="titlebar" :class="{ 'has-content-behind': headerOverlapsGraph }">
-          <GraphModeMenu v-model:open="menuOpen" :current="dimension" @select="chooseMode" @globe="openOverview"
-            @navigate="graphCanvas?.playNodeMouseEnterSound()"
-            @interact="graphCanvas?.playButtonClickSound()" />
+          <div class="titlebar-tools">
+            <GraphModeMenu v-model:open="menuOpen" :current="dimension" @select="chooseMode" @globe="openOverview"
+              @navigate="graphCanvas?.playNodeMouseEnterSound()"
+              @interact="graphCanvas?.playButtonClickSound()" />
+            <GraphFilters v-model:open="filtersOpen" v-model:matches="matches" :taxonomy="taxonomy" :graph="graph" />
+          </div>
           <div class="titlebar-brand">
             <span class="titlebar-logo" aria-hidden="true" :style="{ '--brand-logo': `url(${JSON.stringify(logo)})` }" />
             <span class="titlebar-name">FELIDAE</span>

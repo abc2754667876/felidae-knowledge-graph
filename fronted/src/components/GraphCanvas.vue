@@ -22,7 +22,7 @@ function iconMask(url: string) {
   return { '--control-icon': `url(${JSON.stringify(url)})` }
 }
 
-const props = withDefaults(defineProps<{ graph: Graph; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
+const props = withDefaults(defineProps<{ graph: Graph; highlighted?: Set<string>; viewKey: string; pickedIds: string[]; exploring?: boolean; relationship?: Relationship; theme: string; ready: boolean; topInset?: number; occlusionHeight?: number }>(), {
   topInset: 0, occlusionHeight: 0,
 })
 const emit = defineEmits<{ pick: [id?: string]; interact: []; 'resources-ready': []; 'header-overlap': [overlaps: boolean]; 'background-species': [id: string | undefined]; 'selected-species': [id: string | undefined]; 'selected-node': [id: string | undefined, previousId: string | undefined] }>()
@@ -114,7 +114,7 @@ const scene = computed(() => {
   void revision.value
   const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
   return projectScene(rig, frame?.nodes ?? nodes.value, frame?.links ?? links.value,
-    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity)
+    active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity, props.highlighted)
 })
 const camera = computed(() => scene.value.plane)
 const markedPoints = computed(() => scene.value.points.filter(point => picked.value.has(point.node.id)))
@@ -142,9 +142,13 @@ watch(() => props.theme, () => {
   revision.value++
 }, { flush: 'post' })
 watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === (previewed.value ?? selected.value))))
+function filtered(id: string) {
+  return !!props.highlighted && !props.highlighted.has(id) && active.value !== id
+}
 function labelStyle(id: string) {
   const point = scene.value.byId.get(id)!
   const opacity = Math.min(1, point.opacity * 1.12) * (1 - point.blur * .08)
+  if (filtered(id)) return { opacity: opacity * .12 }
   const muted = active.value && !connected.value.has(id) && selected.value !== id
   return { opacity: muted ? opacity * (singleSelection.value ? selectionDim : .16) : opacity }
 }
@@ -204,13 +208,14 @@ const labels = computed(() => {
       maxOffset: labelMode.value === 'all' || focused || hub || node.type === 'Family' || node.type === 'Subfamily' ? 76 :
         node.type === 'Species' || node.type === 'Country' ? 14 : 30,
       fontSize: size, width: textWidth(text, size, size >= 15 ? 600 : 500),
-      priority: node.id === active.value ? 100 : focused ? 90 : connected.value.has(node.id) ? 50 :
+      priority: node.id === active.value ? 100 : focused ? 90 : props.highlighted?.has(node.id) ? 70 : connected.value.has(node.id) ? 50 :
         node.type === 'Family' ? 40 : node.type === 'Subfamily' || hub ? 30 : node.type === 'Genus' ? 20 : 10,
     }
   })
   const labelCandidates = new Set(screenNodes.filter((node) => node.labelVisible).map((node) => node.id))
   const countryFocused = countryNotes.value.size > 0 && active.value === props.graph.centerId
-  const screenEdges = countryFocused ? [] : scene.value.edges.flatMap(({ link, source, target, active }, index) => {
+  const screenEdges = countryFocused ? [] : scene.value.edges.flatMap(({ link, source, target, active, filtered }, index) => {
+    if (filtered) return []
     if (pathLayout.value && (!active || labelMode.value !== 'all' || (link.kind === 'CHILD_OF' && detailZoom < 1.65))) return []
     if (!active && (detailZoom < 1.65 || !labelCandidates.has(source.node.id) || !labelCandidates.has(target.node.id))) return []
     const text = link.uncertain ? '分布待确认' : edgeLabels[link.kind]
@@ -580,12 +585,12 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
           <g
             v-for="(edge, index) in scene.edges"
             :key="index"
-            v-memo="[renderer, active, edge.link, edge.active, renderer ? null : edge]"
+            v-memo="[renderer, active, edge.link, edge.active, edge.filtered, renderer ? null : edge]"
             class="graph-edge" :data-relation="edge.link.kind"
             :class="{
               'edge-backbone': edge.backbone,
               'edge-active': edge.active,
-              'edge-muted': active && !edge.active,
+              'edge-muted': edge.filtered || (active && !edge.active),
             }"
           >
             <path
@@ -606,6 +611,7 @@ defineExpose({ focusSurface, focusNode, startSearchPreview, previewNode, endSear
             {
               'node-active': active === node.id,
               'node-picked': picked.has(node.id),
+              'node-filtered': filtered(node.id),
               'node-connected': active && connected.has(node.id),
               'is-center': graph.centerId === node.id,
               'node-muted': active && !connected.has(node.id),

@@ -142,7 +142,7 @@ export const typeLabels: Record<NodeType, string> = {
   Subfamily: '亚科',
   Genus: '属',
   Species: '物种',
-  Country: '国家',
+  Country: '国家或地区',
   Continent: '大洲',
   ConservationStatus: '保护状态',
   Statement: '知识事实',

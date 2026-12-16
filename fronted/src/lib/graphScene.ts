@@ -9,7 +9,8 @@ const rankOpacity: Partial<Record<NodeType, number>> = {
 export const selectionDim = .6
 
 export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links: PositionedLink[],
-  active: string | undefined, singleSelection: string | undefined, connected: Set<string>, light: boolean, intensity?: (id: string) => number) {
+  active: string | undefined, singleSelection: string | undefined, connected: Set<string>, light: boolean,
+  intensity?: (id: string) => number, highlighted?: Set<string>) {
   const blurScale = (light ? 4 : 4.6) * (1 + .25 * camera.speed)
   const points = nodes.map(node => {
     const view = camera.project(node)
@@ -25,6 +26,7 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
       const strength = intensity(node.id)
       return { ...view, blur, opacity: opacity * strength, nodeOpacity: (important ? nearFade : nodeOpacity) * strength }
     }
+    if (highlighted && !highlighted.has(node.id) && active !== node.id) nodeOpacity *= .16
     return { ...view, blur, opacity, nodeOpacity }
   }).sort((a, b) => b.depth - a.depth)
   const byId = new Map(points.map(point => [point.node.id, point]))
@@ -36,7 +38,8 @@ export function projectScene(camera: GraphCamera, nodes: PositionedNode[], links
     // Clip a crossing segment in world space before perspective division.
     if (source.depth <= 15) source = clip(camera, source, target)
     if (target.depth <= 15) target = clip(camera, target, source)
-    edges.push({ link, source, target,
+    const filtered = !!highlighted && (!highlighted.has(source.node.id) || !highlighted.has(target.node.id))
+    edges.push({ link, source, target, filtered,
       active: intensity ? connected.has(source.node.id) && connected.has(target.node.id)
         : source.node.id === active || target.node.id === active,
       backbone: link.kind === 'CHILD_OF' && source.node.type !== 'Species' })

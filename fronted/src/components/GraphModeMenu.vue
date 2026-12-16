@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, ref } from 'vue'
+import { useMenuDismiss } from '../lib/useMenuDismiss'
 import cat from '../assets/icons/cat.fill.svg'
 import geography from '../assets/icons/globe.fill.svg'
 import globe from '../assets/icons/globe.europe.africa.fill.svg'
@@ -48,17 +49,7 @@ function navigate(event: KeyboardEvent) {
   }
   event.preventDefault()
 }
-function outside(event: Event) {
-  if (open.value && !root.value?.contains(event.target as Node)) open.value = false
-}
-onMounted(() => {
-  document.addEventListener('pointerdown', outside, true)
-  document.addEventListener('focusin', outside)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', outside, true)
-  document.removeEventListener('focusin', outside)
-})
+useMenuDismiss(root, open)
 </script>
 
 <template>
@@ -70,7 +61,7 @@ onBeforeUnmount(() => {
       <span aria-hidden="true" class="graph-control-icon chevron" :style="mask(chevron)" />
     </button>
     <Transition name="dropdown">
-      <div v-if="open" ref="menu" id="graph-modes" role="menu" aria-label="切换图谱" @keydown="navigate">
+      <div v-if="open" ref="menu" class="titlebar-menu" id="graph-modes" role="menu" aria-label="切换图谱" @keydown="navigate">
         <button v-for="mode in modes" :key="mode" type="button" role="menuitemradio" tabindex="-1" @pointerenter="hoverItem"
           :aria-checked="mode === current" @click="close(); emit('select', mode)">
           <span aria-hidden="true" class="graph-control-icon" :style="mask(icons[mode])" />
@@ -87,20 +78,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.mode-switch { position: absolute; left: 24px; top: 21px; color: var(--foreground); }
+.mode-switch { position: relative; }
 .mode-trigger { gap: 9px; width: 64px; border-radius: 19px; }
 .mode-icon { width: 23px; height: 23px; }
 .chevron { width: 11px; height: 11px; transition: transform 180ms ease; }
 .mode-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-[role="menu"] {
-  position: absolute; left: 0; top: calc(100% + 10px); width: 164px;
-  display: grid; gap: 4px;
-  padding: 6px; border: 0; border-radius: 18px; overflow-y: auto; max-height: calc(100dvh - 82px);
-  background: linear-gradient(135deg, rgb(255 255 255 / .08), transparent 70%), var(--menu-glass);
-  box-shadow: 0 10px 38px rgb(0 0 0 / .16), inset 0 0 0 1px rgb(255 255 255 / .12);
-  -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
-  transform-origin: top left;
-}
+[role="menu"] { width: 164px; display: grid; gap: 4px; padding: 6px; }
 [role="menuitem"], [role="menuitemradio"] {
   display: flex; width: 100%; align-items: center; gap: 12px; padding: 0 12px; min-height: 41px;
   font: inherit; font-size: 14px; color: inherit; background: transparent; border: 0; border-radius: 12px; cursor: pointer;
@@ -111,10 +94,9 @@ onBeforeUnmount(() => {
   content: ''; width: 5px; height: 10px; transform: rotate(45deg) translateY(-2px);
   border: solid currentColor; border-width: 0 1.6px 1.6px 0; margin-left: auto;
 }
-.dropdown-enter-active, .dropdown-leave-active { transition: transform 160ms ease, opacity 160ms ease; }
-.dropdown-enter-from, .dropdown-leave-to { opacity: 0; transform: translateY(-4px) scale(.96); }
-@media (max-width: 600px) { .mode-switch { left: 16px; } }
-@media (prefers-reduced-motion: reduce) {
-  .dropdown-enter-active, .dropdown-leave-active, .chevron { transition: none; }
+@media (max-width: 380px) {
+  .mode-trigger { width: 48px; gap: 5px; }
+  .mode-icon { width: 20px; height: 20px; }
 }
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
 </style>

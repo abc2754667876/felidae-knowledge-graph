@@ -3,7 +3,7 @@ import type { Projection } from './graphCamera'
 import type { PositionedLink } from './graphLayout'
 
 export type Point = Projection & { opacity: number; nodeOpacity: number; blur: number }
-export type Segment = { source: Point; target: Point; link: PositionedLink; active: boolean; backbone: boolean }
+export type Segment = { source: Point; target: Point; link: PositionedLink; active: boolean; backbone: boolean; filtered: boolean }
 
 // Use the same reciprocal-depth tolerance for billboards and line fragments.
 // At rest, depths from about 0.88 to 1.16 times the focus distance stay sharp.
@@ -207,10 +207,10 @@ export function createRenderer(canvas: HTMLCanvasElement) {
     // otherwise a faint foreground link punches a gap in a disk behind it.
     submit(offset)
     offset = 0
-    for (const { source: a, target: b, link, active: lit, backbone } of edges) {
+    for (const { source: a, target: b, link, active: lit, backbone, filtered } of edges) {
       const start = (a.node.radius + 3) * a.scale, end = (b.node.radius + 5) * b.scale
       if (Math.hypot(a.x - b.x, a.y - b.y) <= start + end) continue
-      const alpha = lit ? .95 : active ? .08 : backbone ? .65 : .48
+      const alpha = filtered ? .08 : lit ? .95 : active ? .08 : backbone ? .65 : .48
       data.set([a.x, a.y, a.depth, start, b.x, b.y, b.depth, end,
         ...colors.get(lit ? 'edge-active' : 'edge')!, alpha, 0, 0, 0, 0,
         0, lit ? 1.8 : backbone ? 1.4 : 1, 0, Number(link.uncertain),

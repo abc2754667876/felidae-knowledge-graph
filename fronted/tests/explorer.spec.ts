@@ -1005,10 +1005,12 @@ test.describe('全局搜索', () => {
   test('地区定位保留两类分布关系，切换地区和取消选择时清理临时节点', async ({ page }) => {
     const input = page.getByRole('combobox')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    for (const [label, selector] of [['中国', '.node-country'], ['亚洲', '.node-continent']] as const) {
+    for (const [label, selector, type] of [['中国', '.node-country', '国家或地区'], ['亚洲', '.node-continent', '大洲']] as const) {
       await page.keyboard.press('Control+k')
       await input.fill(label)
-      await page.getByRole('option', { name: new RegExp(label) }).click()
+      const option = page.getByRole('option', { name: new RegExp(label) })
+      await expect(option.locator('.item-type')).toHaveText(type)
+      await option.click()
       await expect(page.locator('.graph-node' + selector + '.node-active')).toHaveCount(1)
       await expect(page.locator('.graph-node.node-country, .graph-node.node-continent')).toHaveCount(1)
       await expect(page.locator('.edge-active')).toHaveCount(2)
