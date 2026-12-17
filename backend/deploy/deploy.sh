@@ -5,7 +5,8 @@ umask 077
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 backend_dir=$(cd -- "$script_dir/.." && pwd)
 repo_dir=$(cd -- "$backend_dir/.." && pwd)
-target=${DEPLOY_TARGET:-root@39.102.208.5}
+source "$repo_dir/deploy/config.sh"
+load_deploy_config "$repo_dir/.env.deploy" backend
 base=/opt/felidae-backend
 release="$(date -u +%Y%m%dT%H%M%SZ)-$(git -C "$repo_dir" rev-parse --short HEAD)-$$"
 build_dir=$(mktemp -d)
@@ -19,22 +20,33 @@ echo "构建 Linux amd64 后端：$release"
   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o "$build_dir/server" ./cmd/server
 )
 
-echo "上传程序、私有环境配置和 Nginx 配置到 $target"
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$target" "install -d -m 0700 '$base/releases/$release'"
+# 只替换部署域名，保留 Nginx 的 $host、$request_uri 等变量。
+sed "s/__API_DOMAIN__/$DEPLOY_API_DOMAIN/g" \
+  "$script_dir/nginx-felidae-api.conf" > "$build_dir/nginx-felidae-api.conf"
+sed -e "s/__WEB_DOMAINS__/$DEPLOY_WEB_DOMAIN${DEPLOY_WEB_ALIAS:+ $DEPLOY_WEB_ALIAS}/g" \
+    -e "s/__WEB_DOMAIN__/$DEPLOY_WEB_DOMAIN/g" \
+  "$repo_dir/fronted/deploy/nginx-felidae.conf" > "$build_dir/nginx-felidae.conf"
+
+echo "上传程序、私有环境配置和 Nginx 配置"
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$DEPLOY_TARGET" "install -d -m 0700 '$base/releases/$release'"
 scp -q -o BatchMode=yes "$build_dir/server" "$build_dir/.env" \
   "$script_dir/run-server.sh" "$script_dir/felidae-backend.service" \
-  "$script_dir/test-agent.py" "$script_dir/nginx-felidae-api.conf" \
-  "$repo_dir/fronted/deploy/nginx-felidae.conf" "$target:$base/releases/$release/"
+  "$script_dir/test-agent.py" "$build_dir/nginx-felidae-api.conf" \
+  "$build_dir/nginx-felidae.conf" "$DEPLOY_TARGET:$base/releases/$release/"
 
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$target" "bash -s -- '$release'" <<'REMOTE'
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$DEPLOY_TARGET" \
+  "bash -s -- '$release' '$DEPLOY_API_DOMAIN' '$DEPLOY_WEB_DOMAIN' '$DEPLOY_WEB_ALIAS'" <<'REMOTE'
 set -euo pipefail
 umask 077
 release=$1
+api_domain=$2
+web_domain=$3
+web_alias=$4
 base=/opt/felidae-backend
 release_dir="$base/releases/$release"
 unit=/etc/systemd/system/felidae-backend.service
-api_conf=/etc/nginx/sites-available/felidae-api.zhuanzhugk.com
-web_conf=/etc/nginx/sites-available/felidae.zhuanzhugk.com
+api_conf=/etc/nginx/sites-available/$api_domain
+web_conf=/etc/nginx/sites-available/$web_domain
 
 exec 9>"$base/.deploy.lock"
 flock -w 30 9
@@ -43,8 +55,8 @@ test -r /opt/neo4j/neo4j_auth.txt
 test -f "$unit"
 test -f "$api_conf"
 test -f "$web_conf"
-test -L /etc/nginx/sites-enabled/felidae-api.zhuanzhugk.com
-test -L /etc/nginx/sites-enabled/felidae.zhuanzhugk.com
+test -L /etc/nginx/sites-enabled/$api_domain
+test -L /etc/nginx/sites-enabled/$web_domain
 if ! id -u felidae-backend >/dev/null 2>&1; then
   useradd --system --user-group --no-create-home --shell /usr/sbin/nologin felidae-backend
 fi
@@ -100,13 +112,14 @@ done
 test "$ready" = true
 python3 "$release_dir/test-agent.py" http://127.0.0.1:8080 --status-only
 systemctl reload nginx
-for domain in felidae-api.zhuanzhugk.com fel.zhuanzhugk.com felidae.zhuanzhugk.com; do
+for domain in "$api_domain" "$web_domain" "$web_alias"; do
+  [[ -n "$domain" ]] || continue
   curl --noproxy '*' --resolve "$domain:443:127.0.0.1" -fsS --max-time 10 \
     "https://$domain/api/v1/taxonomy" | grep -q '"taxonomyVersion"'
   python3 "$release_dir/test-agent.py" "https://$domain" --status-only
 done
 # This makes real model calls and consumes the configured daily budget.
-python3 "$release_dir/test-agent.py" https://felidae.zhuanzhugk.com
+python3 "$release_dir/test-agent.py" "https://$web_domain"
 trap - EXIT
 echo "部署及 Agent 真实链路验收成功：$release"
 systemctl is-active felidae-backend.service

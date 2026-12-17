@@ -9,8 +9,7 @@ npm run dev
 ```
 
 打开终端输出的地址，默认是 `http://localhost:5173`。
-开发服务器默认将 `/api` 请求代理到线上后端 `https://felidae-api.zhuanzhugk.com`，无需本机启动 Go 服务。
-如需连接本地后端，复制 `.env.example` 为 `.env.local`，将 `API_PROXY_TARGET` 改成 `http://localhost:8080`，然后重启开发服务器。
+开发服务器默认将普通 `/api` 请求代理到 `http://localhost:8080`。如需远程联调，复制 `.env.example` 为 `.env.local`，将 `API_PROXY_TARGET` 改成自己的后端地址并重启开发服务器。图片、地球贴图和背景音乐使用单独的公开 OSS 代理。
 
 ```sh
 npm run type-check
@@ -24,22 +23,22 @@ npm run test:e2e
 
 ## 生产部署
 
-[fel.zhuanzhugk.com](https://fel.zhuanzhugk.com) 和 [felidae.zhuanzhugk.com](https://felidae.zhuanzhugk.com) 共用一份前端。首次部署或锁文件变更后，在 `fronted/` 执行 `npm ci`。日常发布从仓库根目录运行：
+先按[仓库部署说明](../README.md#服务器部署)设置 `DEPLOY_TARGET`、`DEPLOY_WEB_DOMAIN` 和可选的 `DEPLOY_WEB_ALIAS`。准备好服务器上的证书、Nginx 和后端服务。本机需有 Git、Bash、rsync 和免交互 SSH 登录权限，目标账号需可写 `/var/www/felidae/`。首次部署或锁文件变更后，在 `fronted/` 执行 `npm ci`。日常发布从仓库根目录运行：
 
 ```sh
 cd fronted
 npm run deploy
 ```
 
-[部署脚本](deploy/deploy.sh) 使用当前工作区代码做类型检查和生产构建，通过 SSH 和 rsync 将 `dist/` 中的非隐藏文件上传到 `root@39.102.208.5`。本机需有 Git、Bash、rsync 和免交互 SSH 登录权限。可用 `DEPLOY_TARGET` 覆盖 SSH 目标，目标机需有相同的域名、证书、Nginx 配置和后端服务。
+[部署脚本](deploy/deploy.sh) 使用当前工作区代码做类型检查和生产构建，通过 SSH 和 rsync 上传 `dist/` 中的非隐藏文件。
 
-每次发布在 `/var/www/felidae/releases/` 新建目录，上传完成后原子切换 `current` 软链接。脚本在服务器上通过 HTTPS 分别核对两个域名的首页内容、`/api/ready` 和 `/api/v1/taxonomy`，任一检查失败就恢复原链接。历史版本保留在服务器上。日常发布不会修改 Nginx、证书或后端。
+每次发布在 `/var/www/felidae/releases/` 新建目录，上传完成后原子切换 `current` 软链接。脚本在服务器上通过 HTTPS 核对所有已配置前端域名的首页内容、`/api/ready` 和 `/api/v1/taxonomy`，任一检查失败就恢复原链接。历史版本保留在服务器上。日常发布不会修改 Nginx、证书或后端。
 
-[Nginx 配置](deploy/nginx-felidae.conf) 对应服务器的 `/etc/nginx/sites-available/felidae.zhuanzhugk.com`。HTTP 跳转到同域名的 HTTPS，Certbot 验证目录使用 `/var/www/letsencrypt`。两域名共用名为 `felidae.zhuanzhugk.com` 的 Let's Encrypt 证书，由 `snap.certbot.renew.timer` 续期，成功后通过已有钩子检查并重载 Nginx。可在服务器上运行以下命令验证：
+[Nginx 模板](deploy/nginx-felidae.conf) 由后端部署脚本渲染，站点文件和 Let's Encrypt 证书均以前端主域名命名。可选别名须包含在同一张证书中。HTTP 跳转到同域名的 HTTPS，Certbot 验证目录使用 `/var/www/letsencrypt`。在服务器上验证续期时，将示例域名换成前端主域名。
 
 ```sh
 nginx -t
-certbot renew --cert-name felidae.zhuanzhugk.com --dry-run
+certbot renew --cert-name www.example.com --dry-run
 ```
 
 `/api/` 转发到 `127.0.0.1:8080`。线上 Go 服务尚未提供地球贴图接口，Nginx 单独将两张白名单贴图代理到项目 OSS，使用服务器的 `127.0.0.53` 解析域名。后续若改由 Go 提供贴图，先确认两个尺寸都能从后端读取，再移除该代理规则。

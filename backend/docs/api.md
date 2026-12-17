@@ -1,6 +1,6 @@
 # 猫科动物知识图谱 API
 
-本文对应 `api-design.md` 的 3.1 至 3.4，十八个业务接口均已实现（含侧边栏扩展）。基础地址：`https://felidae-api.zhuanzhugk.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
+本文对应 `api-design.md` 的 3.1 至 3.4，十八个业务接口均已实现（含侧边栏扩展）。部署地址示例：`https://api.example.com`；本地默认为 `http://localhost:8080`。模式为 REST / HTTP GET，响应类型为 `application/json; charset=utf-8`，无需认证。
 
 所有查询使用当前发布的 `MDD-2.5` 猫科分类投影及获准公开的声明。ID 是字符串业务 ID，不是 Neo4j 内部 ID；路径参数应 URL 编码（例如 `mdd%3A1005979`）。响应字段采用白名单，不返回原始记录、受限评估、观测点或数据库内部属性。
 
@@ -839,7 +839,7 @@ presence 先筛选再聚合，因此 presence=reported 时 uncertainSpeciesCount
 只读验收（从项目根目录执行，依据 public CSV 对照全部高阶分类及物种）：
 
 ```sh
-python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-sidebar.py https://api.example.com
 ```
 
 ## 查询边界
@@ -855,7 +855,7 @@ python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
 部署后的只读验证：
 
 ```sh
-python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-evidence.py https://api.example.com
 ```
 
 脚本覆盖全部公开物种的状态与证据、旧学名限定、NE、分布目标一致性、来源链、受限来源排除、分页、参数错误、404、405 与 HEAD。
@@ -863,7 +863,7 @@ python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
 图谱与统计的公网只读验证（逐个物种核对分类路径、分布、关系方向和统计分组）：
 
 ```sh
-python3 backend/deploy/test-graph-stats.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-graph-stats.py https://api.example.com
 ```
 
 ## 地球颜色贴图资源

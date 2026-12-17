@@ -8,7 +8,7 @@
 
 ## 2. 通用约定
 
-- 公共业务接口前缀：`/api/v1`；线上基础地址：`https://felidae-api.zhuanzhugk.com`。
+- 公共业务接口前缀：`/api/v1`；部署地址示例：`https://api.example.com`。
 - 第一阶段全部使用 `GET`。路径中的 `{id}` 是图数据的字符串业务 ID，例如 `mdd:1005979`、`iso3166:CN`，不是 Neo4j 内部 ID。前端应对路径参数做 URL 编码。
 - 单项成功响应采用 `{"data":{...}}`；列表采用 `{"data":{"items":[...],"page":{"number":1,"size":20,"total":46}}}`。列表参数为 `page`（从 1 开始）和 `pageSize`（默认 20、最大 100）。
 - 错误响应采用 `{"error":{"code":"not_found","message":"..."}}`。参数错误返回 400，资源不存在返回 404，数据库不可用返回 503；内部错误不向客户端暴露 Cypher 或数据库凭据。

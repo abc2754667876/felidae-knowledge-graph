@@ -71,8 +71,8 @@ func TestLoadRejectsInvalidPortAndMissingPassword(t *testing.T) {
 	if _, err := Load(); err == nil || !strings.Contains(err.Error(), "NEO4J_PASSWORD") {
 		t.Fatalf("expected password error, got %v", err)
 	}
-	t.Setenv("REMOTE_CATALOG_URL", "https://felidae-api.zhuanzhugk.com")
-	if cfg, err := Load(); err != nil || cfg.RemoteCatalogURL != "https://felidae-api.zhuanzhugk.com" {
+	t.Setenv("REMOTE_CATALOG_URL", "https://api.example.com")
+	if cfg, err := Load(); err != nil || cfg.RemoteCatalogURL != "https://api.example.com" {
 		t.Fatalf("expected REMOTE_CATALOG_URL to bypass NEO4J_PASSWORD requirement, got cfg=%+v err=%v", cfg, err)
 	}
 }

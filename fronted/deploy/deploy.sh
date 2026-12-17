@@ -2,22 +2,23 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-target=${DEPLOY_TARGET:-root@39.102.208.5}
+source ../deploy/config.sh
+load_deploy_config ../.env.deploy fronted
 base=/var/www/felidae
 release="$(date -u +%Y%m%dT%H%M%SZ)-$(git rev-parse --short HEAD)-$$"
-remote=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$target")
+remote=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$DEPLOY_TARGET")
 
 echo "构建前端 $release"
 npm run build
 test -s dist/index.html
 test -d dist/assets
 
-echo "上传至 $target:$base/releases/$release"
+echo "上传前端静态文件"
 "${remote[@]}" "install -d -m 0755 '$base/releases' && mkdir '$base/releases/$release'"
 rsync -rz --exclude='.*' -e 'ssh -o BatchMode=yes -o ConnectTimeout=10' \
-  dist/ "$target:$base/releases/$release/"
+  dist/ "$DEPLOY_TARGET:$base/releases/$release/"
 
-"${remote[@]}" "bash -s -- '$base' '$release'" <<'REMOTE'
+"${remote[@]}" "bash -s -- '$base' '$release' '$DEPLOY_WEB_DOMAIN' '$DEPLOY_WEB_ALIAS'" <<'REMOTE'
 set -euo pipefail
 cd "$1"
 release="releases/$2"
@@ -43,7 +44,8 @@ rollback() {
 
 activate "$release"
 trap rollback EXIT
-for domain in fel.zhuanzhugk.com felidae.zhuanzhugk.com; do
+for domain in "$3" "$4"; do
+  [[ -n "$domain" ]] || continue
   echo "检查 https://$domain"
   check=(curl --noproxy '*' --resolve "$domain:443:127.0.0.1" -fsS --max-time 15)
   "${check[@]}" "https://$domain/" | cmp - "$release/index.html"

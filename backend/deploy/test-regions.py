@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://felidae-api.zhuanzhugk.com").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080").rstrip("/")
 checks = 0
 
 

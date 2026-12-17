@@ -55,6 +55,10 @@ API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、�
 
 ## 服务器部署
 
+先按[仓库部署说明](../README.md#服务器部署)配置 `.env.deploy` 或同名环境变量。部署账号需有安装服务、修改 Nginx 配置和管理 systemd 的权限。本机需要 Bash、Git、Python 3、Go、SSH 和 SCP，服务器需要 systemd、Nginx、Python 3、curl 和 flock。
+
+脚本用于更新已初始化的服务器。首次运行前请准备好 Neo4j 凭据、`felidae-backend.service` 单元、前端与 API 的证书和对应的 Nginx 站点。站点文件位于 `/etc/nginx/sites-available/`，分别以前端主域名和 API 域名命名，并在 `sites-enabled/` 建立同名软链接。脚本在本地用实际域名渲染两份 Nginx 模板，再上传生成的配置。
+
 ### Agent 生产配置
 
 首次配置先将 [`backend/.env.example`](.env.example) 复制为 `backend/.env`，设置文件权限 `600`，填写 `LLM_API_KEY`。`.env` 已被 Git 忽略，禁止提交真实密钥。文件使用简单的 `KEY=value` 格式，不加 `export`，不使用引号、空格、变量展开或命令替换。
@@ -79,7 +83,7 @@ API 不存在时也返回相同的 JSON 错误结构。已实现物种列表、�
 
 脚本会同时安装前端域名与 API 域名的 Nginx 配置，检查配置后重载。两个域名入口均为同源 `/api/v1/agent/*` 代理；前端 `.env` 和 Vite 开发代理不参与生产调用。前端静态文件另运行 `./fronted/deploy/deploy.sh` 发布，建议先后端再前端。
 
-发布验收包含数据库就绪、三个正式域名的图谱与 Agent 状态，以及一次通过前端域名的真实模型问答，要求工具查询、正文、画布动作、实体来源和完成事件全部存在。验收会消耗模型调用额度；失败自动恢复上一版本程序和 `.env`，并恢复 systemd 与两个 Nginx 配置。
+发布验收包含数据库就绪、所有已配置域名的图谱与 Agent 状态，以及一次通过前端域名的真实模型问答，要求工具查询、正文、画布动作、实体来源和完成事件全部存在。验收会消耗模型调用额度；失败自动恢复上一版本程序和 `.env`，并恢复 systemd 与两个 Nginx 配置。
 
 正文通过 SSE 的 `delta` 事件增量返回。如果模型在输出部分文字后又转向工具调用，`reset` 事件通知客户端清空本轮临时正文，后续 `delta` 从头追加。
 
@@ -96,16 +100,16 @@ python3 backend/deploy/test-deploy.py
 (cd fronted && npm run build && npx playwright test tests/agent-panel.spec.ts)
 ```
 
-只读探活或真实链路验收：
+以下示例中的域名请替换为自己的域名。第一条命令只读探活，第二条调用真实模型。
 
 ```sh
-python3 backend/deploy/test-agent.py https://felidae.zhuanzhugk.com --status-only
-python3 backend/deploy/test-agent.py https://felidae.zhuanzhugk.com
+python3 backend/deploy/test-agent.py https://www.example.com --status-only
+python3 backend/deploy/test-agent.py https://www.example.com
 ```
 
 前端图片缓存的跨域回退使用 `GET /api/v1/images/{数字物种目录}/{正整数}.jpg`，例如 `/api/v1/images/1006022/2.jpg`。接口仅从固定 OSS `images/` 路径读取图片，不访问数据库，拒绝其他路径格式和查询参数，图片返回 `image/jpeg` 和一天的 HTTP 缓存头。发布悬停背景功能时需同时部署此接口。
 
-后端日常运行在 `39.102.208.5`，本机只负责构建和发布。首次部署及后续更新均从仓库运行：
+从仓库根目录发布后端：
 
 ```sh
 ./backend/deploy/deploy.sh
@@ -113,16 +117,14 @@ python3 backend/deploy/test-agent.py https://felidae.zhuanzhugk.com
 
 脚本使用本机 Go 交叉编译 Linux x86_64 程序，通过 SSH 上传到 `/opt/felidae-backend/releases/`，再由 systemd 以 `felidae-backend` 用户运行。Neo4j 位于同一台服务器，服务通过 `bolt://127.0.0.1:7687` 访问。systemd 从服务器已有的 `/opt/neo4j/neo4j_auth.txt` 加载凭据；部署时不传输或打印密码。部署脚本会检查服务器本机的 `/api/ready`；失败时恢复上一版本。
 
-部署后可用以下命令检查：
+部署后使用配置中的 SSH 目标检查服务。以下示例假设已在 `~/.ssh/config` 设置别名 `felidae-server`。
 
 ```sh
-ssh root@39.102.208.5 'systemctl status felidae-backend --no-pager'
-ssh root@39.102.208.5 'curl -fsS http://127.0.0.1:8080/api/ready'
+ssh felidae-server 'systemctl status felidae-backend --no-pager'
+ssh felidae-server 'curl -fsS http://127.0.0.1:8080/api/ready'
 ```
 
-可用 `DEPLOY_TARGET` 指定其他 SSH 目标。脚本需要本机 Go、SSH、SCP，以及目标服务器上的 systemd、curl 和现有 Neo4j 凭据文件。部署脚本在服务器本机验证就绪状态。
-
-公网 API 入口为 `https://felidae-api.zhuanzhugk.com`。Nginx 在服务器上将 HTTP 跳转到 HTTPS，再代理至 `127.0.0.1:8080`；证书由 Certbot 自动续期并在续期后重载 Nginx。
+Nginx 将 API 域名的 HTTP 请求跳转到 HTTPS，再代理至 `127.0.0.1:8080`。请配置 Certbot 自动续期和续期后的 Nginx 重载。
 
 检查与构建：
 
@@ -155,10 +157,10 @@ NEO4J_INTEGRATION=1 NEO4J_PASSWORD='你的数据库密码' go test ./internal/re
 
 地区接口支持国家/大洲检索、地区详情及分布双向查询。地区反查物种默认只包含 reported 分布，物种分布列表同时返回 reported 和 uncertain，并携带公开证据引用。
 
-部署后运行公网只读测试（Python 3 标准库，可传入其他基础 URL）：
+部署后运行公网只读测试（Python 3 标准库，省略 URL 时使用 `http://localhost:8080`）：
 
 ```sh
-python3 backend/deploy/test-regions.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-regions.py https://api.example.com
 ```
 
 脚本从项目根目录执行，验证四个地区/分布接口、全部公开物种的分布与证据字段、双向查询一致性、搜索与分页，以及 400/404/405 响应。
@@ -177,7 +179,7 @@ GET /api/v1/releases
 部署后的全部物种与来源链只读测试：
 
 ```sh
-python3 backend/deploy/test-evidence.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-evidence.py https://api.example.com
 ```
 
 ## 图谱与统计接口
@@ -190,7 +192,7 @@ GET /api/v1/stats
 子图最多 200 个节点、256 条边，保留分布限定并显式标记截断；统计从当前公开数据计算，包含家猫并区分家养、野生及未知标记。两个接口共用 5 秒查询超时，完整契约见 [API 文档](docs/api.md)。
 
 ```sh
-python3 backend/deploy/test-graph-stats.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-graph-stats.py https://api.example.com
 ```
 
 ## 节点侧边栏接口
@@ -205,7 +207,7 @@ GET /api/v1/taxa/{id}/evidence
 科、亚科、属共用四个入口。成员与统计默认包含家猫；成员支持 `include=reportedStatus,regionsSummary` 批量摘要，分布汇总保留确定／不确定限定。高阶详情新增完整分类路径及下级物种数量；物种详情新增别名、分类备注、亚种原文和模式产地坐标。所有字段沿用公开事实证据检查，受限数据不因此公开。完整契约见 [API 文档](docs/api.md)。图片继续使用前端已有配置与图片代理。
 
 ```sh
-python3 backend/deploy/test-sidebar.py https://felidae-api.zhuanzhugk.com
+python3 backend/deploy/test-sidebar.py https://api.example.com
 ```
 
 真实数据库只读集成测试增加 `TestSidebarIntegration`，与 `TestCatalogIntegration` 使用相同 NEO4J_* 和 NEO4J_INTEGRATION 配置。
