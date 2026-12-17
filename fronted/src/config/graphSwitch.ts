@@ -36,7 +36,7 @@ export const graphSwitch = {
   },
 
   // 音效音量为原始音量的倍数，0 静音，1 原音量。
-  zoomVolume: 0.12, // 两次硬切的缩放音效。
-  moveVolume: 0.16, // 平移音效，平移开始时播放。
+  zoomVolume: 0.88, // 两次硬切的缩放音效。
+  moveVolume: 0.32, // 平移音效，平移开始时播放。
   fadeOutMs: 90, // 到达目标或中断切换时，上一段音效淡出所需的时间。
 } as const
