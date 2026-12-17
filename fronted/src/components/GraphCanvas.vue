@@ -526,7 +526,6 @@ function toggleNodeSelection(id?: string) {
   if (picked.value.size) emit('pick')
   agentHighlights.value = new Set()
   selected.value = id === selected.value ? undefined : id
-  if (id === 'mdd:1006024') void playSnowLeopardSound()
 }
 // Defer branch changes so the first click of a double-click cannot move
 // the target or start a request. Keep clicks on different nodes independent.
@@ -657,7 +656,7 @@ function clearSelection() {
   selected.value = undefined
   focusSurface()
 }
-defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playSnowLeopardSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
