@@ -1,5 +1,6 @@
 import { graphSwitch } from '../config/graphSwitch'
 import snowLeopardSoundUrl from '../assets/sound_effects/zhe_shi_xue_bao.mp3'
+import snowLeopardCloseSoundUrl from '../assets/sound_effects/xue_bao_bi_zui.mp3'
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
 import switchZoom from '../assets/sound_effects/graph_switch_zoom.mp3'
@@ -14,18 +15,20 @@ import nodeMouseEnterSoundUrl from '../assets/sound_effects/node_mouse_enter.ogg
 export function createGraphAudio() {
   type InteractionSound = 'zoom' | 'move'
   type SwitchSound = 'switchZoom' | 'switchMove'
-  type SingleSound = SwitchSound | 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'buttonClick' | 'linkClick' | 'nodeMouseEnter'
+  type SingleSound = SwitchSound | 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'snowLeopardClose' | 'buttonClick' | 'linkClick' | 'nodeMouseEnter'
   type SoundKind = InteractionSound | SingleSound
   const soundUrls: Record<SoundKind, string> = {
     switchZoom, switchMove, zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl,
-    menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl,
+    menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl,
+    snowLeopard: snowLeopardSoundUrl, snowLeopardClose: snowLeopardCloseSoundUrl,
     buttonClick: buttonClickSoundUrl, linkClick: linkClickSoundUrl, nodeMouseEnter: nodeMouseEnterSoundUrl,
   }
   // 音效音量：0 为静音，1 为原始音量。
   const soundVolume: Record<SoundKind, number> = {
     switchZoom: graphSwitch.zoomVolume, switchMove: graphSwitch.moveVolume,
     zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16,
-    menuDisappear: 0.16, snowLeopard: 0.16, buttonClick: 0.16, linkClick: 0.16, nodeMouseEnter: 0.16,
+    menuDisappear: 0.16, snowLeopard: 0.16, snowLeopardClose: 0.16,
+    buttonClick: 0.16, linkClick: 0.16, nodeMouseEnter: 0.16,
   }
   // 每次重复的周期，单位为秒；短音效会补静音到该长度。
   const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
@@ -239,7 +242,7 @@ export function createGraphAudio() {
       if (!audioUnlocked || audioContext?.state !== 'running') return
       return playSingleSound('nodeMouseEnter')
     },
-    playSnowLeopardSound: () => playSingleSound('snowLeopard'),
+    playSnowLeopardSound: (open: boolean) => playSingleSound(open ? 'snowLeopard' : 'snowLeopardClose'),
     playModeToggleSound: () => playSingleSound('modeToggle'),
     playSidebarSound: (open: boolean) => playSingleSound(open ? 'menuAppear' : 'menuDisappear'),
     playInteractionSound, stopInteractionSound,

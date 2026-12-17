@@ -493,8 +493,10 @@ const sidebarSpeciesId = ref<string>()
 const selectedTaxonId = ref<string>()
 const selectedTaxon = computed(() => graph.value.nodes.find(node => node.id === selectedTaxonId.value))
 const activeSidebarId = computed(() => local.value ? undefined : sidebarSpeciesId.value ?? selectedTaxonId.value)
-watch(activeSidebarId, id => {
-  if (id === 'mdd:1006024') void graphCanvas.value?.playSnowLeopardSound()
+const snowLeopardId = 'mdd:1006024'
+watch(activeSidebarId, (id, previousId) => {
+  if (id === snowLeopardId) void graphCanvas.value?.playSnowLeopardSound(true)
+  else if (!id && previousId === snowLeopardId) void graphCanvas.value?.playSnowLeopardSound(false)
 })
 const theme = ref<'dark' | 'light'>('dark')
 const themeAction = computed(() => theme.value === 'dark' ? '切换为日间模式' : '切换为夜间模式')

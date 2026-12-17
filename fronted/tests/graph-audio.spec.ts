@@ -119,7 +119,7 @@ test('侧栏打开和关闭分别播放一次音效，切换物种不重复播�
   await expect(page.getByRole('complementary')).toHaveCount(0)
 })
 
-test('侧栏打开或切换到雪豹时播放专属音效，切走或取消选中时不播放', async ({ page }) => {
+test('侧栏打开、切换到雪豹及关闭雪豹时播放专属音效，切走时不播放', async ({ page }) => {
   await page.route('**/api/v1/taxonomy', route => route.fulfill({ json: { data: { items: [{
     id: 'family:felidae', rank: 'family', displayName: '猫科', children: [
       { id: 'mdd:1006024', rank: 'species', displayName: '雪豹', children: [] },
@@ -143,10 +143,10 @@ test('侧栏打开或切换到雪豹时播放专属音效，切走或取消选�
   await expect.poll(starts).toBe(3)
   await snowLeopard.press('Enter')
   await expect(page.getByRole('complementary')).toHaveCount(0)
-  expect(await starts()).toBe(4)
+  expect(await starts()).toBe(5)
 })
 
-test('从分类侧栏的物种名录进入雪豹详情时叠加专属音效', async ({ page }) => {
+test('从分类名录进入雪豹详情和关闭侧栏时均叠加专属音效', async ({ page }) => {
   await page.route('**/api/v1/taxa/**', route => route.fulfill({ status: 503 }))
   await page.route('**/api/v1/taxa/*/species?*', route => route.fulfill({ json: { data: {
     items: [{ id: 'mdd:1006024', displayName: '雪豹' }], page: { number: 1, total: 1 },
@@ -161,6 +161,9 @@ test('从分类侧栏的物种名录进入雪豹详情时叠加专属音效', as
   await page.getByRole('button', { name: '查看雪豹的物种详情' }).click()
   await expect(page.getByRole('heading', { name: '雪豹', exact: true })).toBeVisible()
   await expect.poll(starts).toBe(4)
+  await page.getByRole('button', { name: '关闭物种详情' }).click()
+  await expect(page.getByRole('complementary')).toHaveCount(0)
+  expect(await starts()).toBe(6)
 })
 
 test('节点悬停音效不重复触发，点击科节点播放侧栏音效', async ({ page }) => {
