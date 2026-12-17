@@ -670,7 +670,7 @@ defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, star
     :class="{ dragging }"
     tabindex="0"
     role="region"
-    :aria-label="local ? '关系探索，单击或回车展开或收起节点，双击或 F 键定位，右键或 Shift 加回车多选，Shift 加右键或 P 键固定或取消固定，左键拖动节点，右键拖动旋转，Esc 清空多选或返回上一级' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键或 Shift 拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
+    :aria-label="local ? '关系探索，单击或回车展开或收起节点，双击或 F 键定位，右键或 Shift 加回车多选，Shift 加右键或 P 键固定或取消固定，左键拖动节点，右键拖动或按住 Shift 用左键拖动旋转，Esc 清空多选或返回上一级' : '交互图谱，滚轮或双指缩放，拖动平移，右键单击或 Shift 加回车多选节点，右键拖动或按住 Shift 用左键拖动旋转，双击节点定位；加减键缩放，方向键平移，0 键复位'"
     @dblclick.self="fit"
     @contextmenu.prevent
     @keydown="keyboard"

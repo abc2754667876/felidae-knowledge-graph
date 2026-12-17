@@ -164,7 +164,7 @@ test('双击只定位镜头，不展开地区、不收起已展开的分类', as
   await expect(page.getByLabel('虎，物种')).toBeVisible()
 })
 
-test('左键拖动节点、右键拖动旋转均不切换分支，Shift 加右键切换固定', async ({ page }) => {
+test('左键拖动节点，右键或 Shift 加左键拖动旋转，均不切换分支，Shift 加右键切换固定', async ({ page }) => {
   await enter(page)
   const genus = page.getByLabel('豹属，属')
   const center = page.getByLabel('雪豹，物种')
@@ -183,8 +183,13 @@ test('左键拖动节点、右键拖动旋转均不切换分支，Shift 加右�
   await expect(center).toHaveAttribute('transform', other!)
   const depth = await genus.getAttribute('data-depth')
   await drag('right')
-  await expect(page.locator('.node-picked')).toHaveCount(0)
   await expect(genus).not.toHaveAttribute('data-depth', depth!)
+  const rotatedDepth = await genus.getAttribute('data-depth')
+  await page.keyboard.down('Shift')
+  await drag('left')
+  await page.keyboard.up('Shift')
+  await expect(genus).not.toHaveAttribute('data-depth', rotatedDepth!)
+  await expect(page.locator('.node-picked')).toHaveCount(0)
   await expect(genus).not.toHaveClass(/node-pinned/)
   await genus.click({ button: 'right', modifiers: ['Shift'] })
   await expect(genus).toHaveClass(/node-pinned/)

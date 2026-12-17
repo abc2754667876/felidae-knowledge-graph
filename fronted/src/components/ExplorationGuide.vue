@@ -8,7 +8,7 @@ import closeIcon from '../assets/icons/xmark.svg'
 const emit = defineEmits<{ complete: []; interact: [] }>()
 const steps = [
   { icon: dragIcon, title: '长按鼠标左键并拖动', description: '移动知识图谱' },
-  { icon: dragIcon, title: '长按鼠标右键并拖动', description: '旋转知识图谱' },
+  { icon: dragIcon, title: '右键拖动或 Shift + 左键拖动', description: '旋转知识图谱' },
   { icon: mouseIcon, title: '滚动鼠标滚轮', description: '缩放知识图谱' },
   { icon: clickIcon, title: '鼠标左键点击节点', description: '查看节点信息' },
   { icon: clickIcon, title: '鼠标右键点击节点', description: '选中节点' },
