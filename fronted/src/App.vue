@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
+import { graphSwitch } from './config/graphSwitch'
 import { createBackgroundMusic } from './lib/backgroundMusic'
 import { preloadEarthTextures } from './lib/earthTextureCache'
 
@@ -68,8 +69,8 @@ function closeLocal() {
   graphCanvas.value?.focusSurface()
   void graphCanvas.value?.playModeToggleSound()
 }
-const pending = ref<GraphMode>()
-const failed = ref<{ mode: GraphMode; subject?: string | Region }>()
+const pending = ref<'switching' | 'loading'>()
+const failed = ref<{ mode: GraphMode; subject?: string | Region; fromMenu: boolean }>()
 let viewRequest: AbortController | undefined
 
 function cancelSwitch() {
@@ -77,32 +78,46 @@ function cancelSwitch() {
   pending.value = undefined
   failed.value = undefined
 }
-function applyView(result: GraphView) {
+function applyView(result: GraphView, playToggle = true) {
   pickedIds.value = []
   region.value = undefined
   graphCanvas.value?.clearSelection()
   view.value = result.mode === 'taxonomy' ? undefined : result
-  void graphCanvas.value?.playModeToggleSound()
+  if (playToggle) void graphCanvas.value?.playModeToggleSound()
 }
-async function switchGraph(next: GraphMode, subject?: string | Region) {
+async function switchGraph(next: GraphMode, subject?: string | Region, fromMenu = false) {
   cancelSwitch()
   const subjectId = typeof subject === 'object' ? subject.id : subject
   if (next === dimension.value && subjectId === (view.value?.country?.id ?? view.value?.speciesId)) return
   const request = viewRequest = new AbortController()
-  pending.value = next
+  const menuSwitch = fromMenu && next !== dimension.value
+  const earliestCut = performance.now() + graphSwitch.minLoadingMs
+  pending.value = 'loading'
   try {
     const result = typeof subject === 'object'
       ? countryView(subject, await loadRegionSpeciesGroups(subject.id, request.signal))
       : await loadGraphView(next, taxonomy.value, request.signal, subject)
     if (request.signal.aborted) return
+    // 加载和布局已用掉的时间从最短等待时间中扣除。
+    const flyTo = menuSwitch && graphCanvas.value?.prepareGraphSwitch(result.graph, request.signal)
+    const remaining = earliestCut - performance.now()
+    if (menuSwitch && remaining > 0) {
+      await new Promise(resolve => window.setTimeout(resolve, remaining))
+      if (request.signal.aborted) return
+    }
+    pending.value = 'switching'
     if (exploring.value) {
       closeExplorer()
       await nextTick()
       if (request.signal.aborted) return
     }
-    applyView(result)
+    if (flyTo) await flyTo(() => applyView(result, false))
+    else applyView(result)
   } catch {
-    if (!request.signal.aborted) failed.value = { mode: next, subject }
+    if (!request.signal.aborted) {
+      cancelSwitch()
+      failed.value = { mode: next, subject, fromMenu }
+    }
   } finally {
     if (!request.signal.aborted) pending.value = undefined
   }
@@ -117,7 +132,7 @@ function changeSubject(event: Event) {
 function chooseMode(next: GraphMode) {
   if (next === dimension.value && !view.value?.country) return cancelSwitch()
   const subject = sidebarSpeciesId.value ?? selectedSpeciesId.value ?? view.value?.speciesId
-  void switchGraph(next, next === 'evidence' ? subject : undefined)
+  void switchGraph(next, next === 'evidence' ? subject : undefined, true)
 }
 function openGlobe(subject: GlobeSubject) {
   cancelSwitch()
@@ -202,6 +217,7 @@ function togglePick(id?: string) {
 }
 function openExplorer(next: 'path' | 'comparison') {
   if (selection.value.length < 2 || (next === 'comparison' && species.value.length < 2)) return
+  cancelSwitch()
   mode.value = next
   void graphCanvas.value?.playSidebarSound(true)
 }
@@ -479,7 +495,7 @@ function toggleTheme() {
 }
 const hoveringHeader = ref(false)
 const headerOverlapsGraph = ref(false)
-const showHeader = computed(() => menuOpen.value || filtersOpen.value || !headerOverlapsGraph.value || hoveringHeader.value)
+const showHeader = computed(() => !!pending.value || menuOpen.value || filtersOpen.value || !headerOverlapsGraph.value || hoveringHeader.value)
 const startupDismissed = ref(false)
 const initialLoadSettled = ref(false)
 const resourcesSettled = ref(false)
@@ -586,12 +602,12 @@ onBeforeUnmount(() => {
       </template>
     </GraphCanvas>
     <LocalExplorer v-if="local && !exploring" :session="local" @close="closeLocal" />
-    <div v-if="pending" class="mode-loading">
+    <div v-if="pending === 'loading'" class="mode-loading">
       <LoadingSpinner aria-label="正在加载图谱" />
     </div>
     <div v-else-if="failed" class="mode-feedback mode-glass">
       <span role="alert">{{ modeLabels[failed.mode] }}加载失败</span>
-      <button type="button" @click="switchGraph(failed.mode, failed.subject)">重试</button>
+      <button type="button" @click="switchGraph(failed.mode, failed.subject, failed.fromMenu)">重试</button>
       <button type="button" aria-label="关闭提示" @click="failed = undefined">×</button>
     </div>
     <GeographyFilters v-if="view?.mode === 'geography'" v-show="!exploring && !pickedIds.length"

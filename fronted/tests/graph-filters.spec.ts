@@ -91,6 +91,7 @@ test('全局不确定分布覆盖大洲和国家，地区限定只匹配本地�
   await expect(results(page)).toHaveAccessibleName('野猫，物种')
   await page.locator('.mode-trigger').click()
   await page.getByRole('menuitemradio', { name: '保护图谱' }).click()
+  await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'conservation', { timeout: 8000 })
   await expect(page.getByLabel('无危 LC，保护状态')).not.toHaveClass(/node-filtered/)
   await expect(page.getByLabel('濒危 EN，保护状态')).toHaveClass(/node-filtered/)
   await trigger(page).click()

@@ -1,4 +1,7 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect as baseExpect, test, type Page } from '@playwright/test'
+
+// A complete menu switch takes six seconds, including the loading phase.
+const expect = baseExpect.configure({ timeout: 8000 })
 
 const species = ['虎', '雪豹'].map((displayName, i) => ({ displayName, id: 's' + i, rank: 'species', children: [] }))
 const family = { id: 'family', rank: 'family', displayName: '猫科', children: [
@@ -36,6 +39,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('四种图谱切换，区分地区、保护状态和共同关系', async ({ page }) => {
+  test.setTimeout(45000)
   const button = trigger(page)
   await expect(button).toHaveAccessibleName('切换图谱，当前为分类图谱')
   await expect(button).toHaveText('')
@@ -81,6 +85,86 @@ test('四种图谱切换，区分地区、保护状态和共同关系', async ({
   await expect(page.locator('.graph-edge')).toHaveCount(3)
 })
 
+test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头顺序播放', async ({ page }) => {
+  const recording = await page.evaluateHandle(async () => {
+    const decoder = new OfflineAudioContext(1, 1, 48000)
+    const names = ['zoom', 'move']
+    const lengths = await Promise.all(names.map(async name => {
+      const response = await fetch(`/src/assets/sound_effects/graph_switch_${name}.mp3`)
+      return (await decoder.decodeAudioData(await response.arrayBuffer())).length
+    }))
+    const camera = document.querySelector<SVGGElement>('.graph-camera')!
+    const read = () => {
+      const matrix = camera.getCTM()!
+      return { x: matrix.e, y: matrix.f, scale: matrix.a }
+    }
+    const audio: string[] = []
+    const times: number[] = []
+    document.addEventListener('click', event => {
+      if ((event.target as Element).closest('[role="menuitemradio"]')) times.push(performance.now())
+    }, true)
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const effect = names[lengths.indexOf(this.buffer?.length ?? 0)]
+      if (effect) {
+        audio.push(effect)
+        times.push(performance.now())
+      }
+      start.apply(this, args)
+    }
+    const frames = [] as Array<ReturnType<typeof read> & { cue: number }>
+    const before = read()
+    function sample() {
+      frames.push({ ...read(), cue: audio.length })
+      if (!audio.length || document.querySelector('main')!.ariaBusy === 'true') requestAnimationFrame(sample)
+      else times.push(performance.now())
+    }
+    requestAnimationFrame(sample)
+    return { before, audio, frames, times }
+  })
+  await select(page, '地理图谱')
+  await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'geography')
+  await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
+  await expect.poll(() => recording.evaluate(data => data.times.length)).toBe(5)
+  const { before, audio, frames, times } = await recording.jsonValue()
+  expect(audio).toEqual(['zoom', 'move', 'zoom'])
+  // 以下断言校验默认节奏和远景比例，修改 src/config/graphSwitch.ts 的默认值时一并核对。
+  expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(790)
+  expect(times[2]! - times[1]!).toBeGreaterThanOrEqual(900)
+  expect(times[3]! - times[2]!).toBeGreaterThanOrEqual(3000)
+  expect(times[4]! - times[3]!).toBeGreaterThanOrEqual(900)
+  expect(frames.filter(f => f.cue === 0).every(f => f.scale === before.scale)).toBe(true)
+  const out = frames.filter(f => f.cue === 1)
+  const pan = frames.filter(f => f.cue === 2)
+  const into = frames.filter(f => f.cue === 3)
+  expect(out[0]!.scale).toBeLessThan(before.scale * .6)
+  expect(out.at(-1)!.scale).toBeLessThan(out[0]!.scale)
+  expect(pan[0]!.scale / before.scale).toBeCloseTo(.5, 2)
+  const viewport = page.viewportSize()!
+  const header = await page.locator('.titlebar').boundingBox()
+  const dx = Math.abs(pan.at(-1)!.x - pan[0]!.x)
+  const dy = Math.abs(pan.at(-1)!.y - pan[0]!.y)
+  expect(Math.max(dx / viewport.width, dy / (viewport.height - header!.height))).toBeGreaterThan(1)
+  expect(pan.at(-1)!.scale).toBeCloseTo(pan[0]!.scale)
+  expect(into[0]!.scale).toBeGreaterThan(pan[0]!.scale * 1.5)
+  expect(into.at(-1)!.scale).toBeGreaterThan(into[0]!.scale)
+})
+
+test('平移中重新选择原图谱会还原视角，减少动态效果时直接切换', async ({ page }) => {
+  const camera = page.locator('.graph-camera')
+  const original = await camera.getAttribute('transform')
+  await select(page, '地理图谱')
+  await expect(page.locator('.node-continent')).toHaveCount(1)
+  await select(page, '分类图谱')
+  await expect(camera).toHaveAttribute('transform', original!)
+  await expect(page.locator('.node-continent')).toHaveCount(0)
+  await expect(page.locator('.graph-surface')).not.toHaveAttribute('inert')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await select(page, '保护图谱')
+  await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'conservation', { timeout: 1500 })
+  await expect(page.locator('.node-family, .node-continent')).toHaveCount(0)
+})
+
 test('窄屏下菜单可关闭，加载失败保留当前图谱并可重试', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 690 })
   const button = trigger(page)
@@ -107,9 +191,14 @@ test('切换取消尚未完成的请求，搜索可定位当前图谱以外的�
     await held
     await route.fulfill(list(members))
   })
+  const camera = page.locator('.graph-camera')
+  const original = await camera.getAttribute('transform')
   await select(page, '地理图谱')
   const spinner = page.getByRole('status', { name: '正在加载图谱' })
   await expect(spinner).toBeVisible()
+  // Hold the request beyond the minimum load time. No cut until data is ready.
+  await page.waitForTimeout(1000)
+  await expect(camera).toHaveAttribute('transform', original!)
   await expect(spinner).toHaveText('')
   const bounds = await spinner.boundingBox()
   const viewport = page.viewportSize()!

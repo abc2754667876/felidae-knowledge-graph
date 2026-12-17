@@ -1,6 +1,9 @@
+import { graphSwitch } from '../config/graphSwitch'
 import snowLeopardSoundUrl from '../assets/sound_effects/zhe_shi_xue_bao.mp3'
 import zoomSoundUrl from '../assets/sound_effects/graph_zoom.ogg'
 import moveSoundUrl from '../assets/sound_effects/graph_move.ogg'
+import switchZoom from '../assets/sound_effects/graph_switch_zoom.mp3'
+import switchMove from '../assets/sound_effects/graph_switch_move.mp3'
 import modeToggleSoundUrl from '../assets/sound_effects/mode_toggle.wav'
 import menuAppearSoundUrl from '../assets/sound_effects/menu_appear.ogg'
 import menuDisappearSoundUrl from '../assets/sound_effects/menu_disappear.ogg'
@@ -10,11 +13,20 @@ import nodeMouseEnterSoundUrl from '../assets/sound_effects/node_mouse_enter.ogg
 
 export function createGraphAudio() {
   type InteractionSound = 'zoom' | 'move'
-  type SingleSound = 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'buttonClick' | 'linkClick' | 'nodeMouseEnter'
+  type SwitchSound = 'switchZoom' | 'switchMove'
+  type SingleSound = SwitchSound | 'modeToggle' | 'menuAppear' | 'menuDisappear' | 'snowLeopard' | 'buttonClick' | 'linkClick' | 'nodeMouseEnter'
   type SoundKind = InteractionSound | SingleSound
-  const soundUrls: Record<SoundKind, string> = { zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl, menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl, buttonClick: buttonClickSoundUrl, linkClick: linkClickSoundUrl, nodeMouseEnter: nodeMouseEnterSoundUrl }
+  const soundUrls: Record<SoundKind, string> = {
+    switchZoom, switchMove, zoom: zoomSoundUrl, move: moveSoundUrl, modeToggle: modeToggleSoundUrl,
+    menuAppear: menuAppearSoundUrl, menuDisappear: menuDisappearSoundUrl, snowLeopard: snowLeopardSoundUrl,
+    buttonClick: buttonClickSoundUrl, linkClick: linkClickSoundUrl, nodeMouseEnter: nodeMouseEnterSoundUrl,
+  }
   // 音效音量：0 为静音，1 为原始音量。
-  const soundVolume: Record<SoundKind, number> = { zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16, menuDisappear: 0.16, snowLeopard: 0.16, buttonClick: 0.16, linkClick: 0.16, nodeMouseEnter: 0.16 }
+  const soundVolume: Record<SoundKind, number> = {
+    switchZoom: graphSwitch.zoomVolume, switchMove: graphSwitch.moveVolume,
+    zoom: 0.16, move: 0.12, modeToggle: 0.16, menuAppear: 0.16,
+    menuDisappear: 0.16, snowLeopard: 0.16, buttonClick: 0.16, linkClick: 0.16, nodeMouseEnter: 0.16,
+  }
   // 每次重复的周期，单位为秒；短音效会补静音到该长度。
   const soundRepeatInterval: Record<InteractionSound, number> = { zoom: 0.1, move: 0.08 }
   const sounds: Partial<Record<SoundKind, Promise<AudioBuffer>>> = {}
@@ -144,24 +156,46 @@ export function createGraphAudio() {
     soundTimer = setTimeout(stopInteractionSound, 160)
   }
 
-  async function playSingleSound(kind: SingleSound) {
+  async function playSingleSound(kind: SingleSound, signal?: AbortSignal) {
     try {
       const context = getAudioContext()
       const [buffer] = await Promise.all([loadSound(kind), context.resume()])
-      if (context !== audioContext || document.hidden) return
+      if (context !== audioContext || document.hidden || signal?.aborted) return
       const source = context.createBufferSource()
       source.buffer = buffer
       const gain = context.createGain()
       gain.gain.value = soundVolume[kind]
       source.connect(gain)
       gain.connect(context.destination)
+      const fadeOut = () => {
+        const now = context.currentTime
+        const end = now + graphSwitch.fadeOutMs / 1000 // Web Audio 的时间单位是秒。
+        gain.gain.setValueAtTime(gain.gain.value, now)
+        gain.gain.linearRampToValueAtTime(0, end)
+        source.stop(end)
+      }
+      signal?.addEventListener('abort', fadeOut, { once: true })
       source.onended = () => {
+        signal?.removeEventListener('abort', fadeOut)
         source.disconnect()
         gain.disconnect()
       }
       source.start()
     } catch {
       // 音效加载或播放失败不影响界面操作。
+    }
+  }
+  let switchSound: AbortController | undefined
+  function playSwitchSound(kind?: SwitchSound) {
+    // The move clip swells gradually under the first zoom. Fade both at the
+    // next cut instead of letting the long movement tail play over arrival.
+    if (kind !== 'switchMove') {
+      switchSound?.abort()
+      switchSound = undefined
+    }
+    if (kind) {
+      switchSound ??= new AbortController()
+      void playSingleSound(kind, switchSound.signal)
     }
   }
   function playLinkClickSound() {
@@ -196,7 +230,8 @@ export function createGraphAudio() {
     } catch { /* Optional audio must not interfere with link navigation. */ }
   }
   return {
-    loadSound, unlockInteractionAudio, closeAudioOutput,
+    preloadSounds: () => Promise.allSettled((Object.keys(soundUrls) as SoundKind[]).map(async kind => loadSound(kind))),
+    loadSound, playSwitchSound, unlockInteractionAudio, closeAudioOutput,
     playButtonClickSound: () => playSingleSound('buttonClick'),
     playLinkClickSound,
     playNodeMouseEnterSound() {

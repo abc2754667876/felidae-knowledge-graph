@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffect } from 'vue'
 import plusIcon from '../assets/icons/plus.svg'
 import minusIcon from '../assets/icons/minus.svg'
 import fitIcon from '../assets/icons/viewfinder.svg'
@@ -7,6 +7,7 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { useIdleOrbit } from '../lib/useIdleOrbit'
 import type { Relationship } from '../lib/relationship'
 import { animatePath, pathFrame, relationshipLayout } from '../lib/relationshipLayout'
+import { beginGraphSwitch } from '../lib/graphSwitch'
 import { GraphCamera } from '../lib/graphCamera'
 import { createRenderer } from '../lib/graphRenderer'
 import { projectScene, edgePath, selectionDim } from '../lib/graphScene'
@@ -32,7 +33,7 @@ const width = ref(800),
   height = ref(700)
 const horizontalControls = computed(() => props.exploring && width.value <= 600 && height.value >= 350)
 const nodes = shallowRef<PositionedNode[]>([]), links = shallowRef<Link[]>([])
-const { loadSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound, playSnowLeopardSound,
+const { preloadSounds, playSwitchSound, unlockInteractionAudio, closeAudioOutput, playModeToggleSound, playSidebarSound, playSnowLeopardSound,
   playButtonClickSound, playLinkClickSound, playNodeMouseEnterSound, playInteractionSound, stopInteractionSound, stopMove } = createGraphAudio()
 const canvas = ref<HTMLCanvasElement>()
 const renderer = shallowRef<ReturnType<typeof createRenderer>>()
@@ -107,9 +108,10 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 })
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
-const active = computed(() => props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? multiHighlighted.value?.values().next().value)
+const panorama = shallowRef<ReturnType<typeof createLayout>>()
+const active = computed(() => panorama.value ? undefined : props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? multiHighlighted.value?.values().next().value)
 const multiHighlighted = computed(() =>
-  agentHighlights.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
+  !panorama.value && agentHighlights.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
     ? agentHighlights.value
     : undefined
 )
@@ -119,6 +121,9 @@ const filterIds = computed(() => props.highlighted && multiHighlighted.value
   : props.highlighted)
 const scene = computed(() => {
   void revision.value
+  if (panorama.value) {
+    return projectScene(rig, panorama.value.nodes, panorama.value.links, undefined, undefined, connected.value, props.theme === 'light')
+  }
   const frame = pathLayout.value && pathFrame(pathLayout.value, links.value, elapsed.value)
   return projectScene(rig, frame?.nodes ?? nodes.value, frame?.links ?? links.value,
     active.value, singleSelection.value, connected.value, props.theme === 'light', frame?.intensity, filterIds.value, multiHighlighted.value)
@@ -128,6 +133,7 @@ const markedPoints = computed(() => scene.value.points.filter(({ node }) =>
   picked.value.size ? picked.value.has(node.id)
     : activeLocal.value?.pinned.has(node.id) || activeLocal.value?.selectedId === node.id))
 const connected = computed(() => {
+  if (panorama.value) return new Set<string>()
   if (pathLayout.value) return new Set(pathLayout.value.levels.keys())
   // Keep the selected node's incident edges lit without lighting their other endpoints.
   if (singleSelection.value && props.viewKey === 'taxonomy') return new Set([singleSelection.value])
@@ -156,7 +162,7 @@ watch(() => props.theme, () => {
 }, { flush: 'post' })
 watch([selected, nodes], () => rig.focusOn(nodes.value.find(node => node.id === (previewed.value ?? selected.value))))
 function filtered(id: string) {
-  return !!filterIds.value && !filterIds.value.has(id) && active.value !== id
+  return !panorama.value && !!filterIds.value && !filterIds.value.has(id) && active.value !== id
 }
 function labelStyle(id: string) {
   const point = scene.value.byId.get(id)!
@@ -196,6 +202,7 @@ const countryNotes = computed(() => {
   return notes
 })
 const labels = computed(() => {
+  if (panorama.value) return { nodes: [], edges: [] }
   const detailZoom = scene.value.zoom
   const screenNodes = scene.value.points.map(({ node, x, y, scale }) => {
     const focused = picked.value.has(node.id) || activeLocal.value?.selectedId === node.id ||
@@ -364,14 +371,47 @@ function transitionNodes(before: PositionedNode[], after: PositionedNode[]) {
     update(startTime + 420)
   }
 }
+let prepared: ReturnType<typeof createLayout> | undefined
+let stopFlight: AbortController | undefined
+function prepareGraphSwitch(graph: Graph, signal: AbortSignal) {
+  if (!nodes.value.length || !graph.nodes.length || props.local || props.exploring ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const destination = createLayout(graph)
+  return async (commit: () => void) => {
+    endTransition?.()
+    leaveNode()
+    stopInteractionSound()
+    const trigger = document.activeElement
+    stopFlight = new AbortController()
+    const animation = AbortSignal.any([signal, stopFlight.signal])
+    const graphHeight = Math.max(1, height.value - props.topInset)
+    const flight = beginGraphSwitch(rig, { nodes: nodes.value, links: links.value }, width.value, graphHeight,
+      animation, layout => {
+        panorama.value = layout
+        if (!layout) stopFlight = undefined
+      }, playSwitchSound)
+    await flight.panTo(destination)
+    if (signal.aborted) return
+    prepared = destination
+    panorama.value = undefined
+    commit()
+    await nextTick()
+    if (animation.aborted) return
+    if (document.activeElement === trigger || document.activeElement === document.body) focusSurface()
+    await flight.zoomIn()
+    if (!animation.aborted) stopFlight = undefined
+  }
+}
 function layout() {
   endTransition?.()
   const previous = nodes.value
   const initial = !previous.length
   const switched = previousKey !== props.viewKey
   previousKey = props.viewKey
-  const next = props.local ? localLayout(props.graph, switched ? [] : previous)
-    : switched ? createLayout(props.graph) : createLayout(props.graph, previous, previousGraph)
+  const arriving = !!prepared
+  const next = prepared ?? (props.local ? localLayout(props.graph, switched ? [] : previous)
+    : switched ? createLayout(props.graph) : createLayout(props.graph, previous, previousGraph))
+  prepared = undefined
   previousGraph = { nodes: props.graph.nodes.map((n) => ({ ...n })), edges: props.graph.edges.map((e) => ({ ...e })) }
   rig.setSubjects(next.nodes)
   nodes.value = next.nodes
@@ -384,10 +424,10 @@ function layout() {
     if (!props.exploring && (switched || previous.length !== next.nodes.length)) rig.fit(next.nodes, !initial)
   } else if (initial || switched) {
     leaveNode()
-    rig.fit(nodes.value, !initial)
+    rig.fit(nodes.value, !initial && !arriving)
     // Frame the final country layout before animation restores the old coordinates.
     if (props.graph.centerId) focusNode(props.graph.centerId)
-    if (!initial) transitionNodes(previous, next.nodes)
+    if (!initial && !arriving) transitionNodes(previous, next.nodes)
   }
 }
 function zoomBy(factor: number, x?: number, y?: number) {
@@ -563,15 +603,17 @@ function visibilityChanged() {
 }
 onMounted(() => {
   // Decode ahead of the first gesture; resume the context from user input.
-  void Promise.allSettled((['zoom', 'move', 'modeToggle', 'menuAppear', 'menuDisappear', 'snowLeopard', 'buttonClick', 'linkClick', 'nodeMouseEnter'] as const).map(async (kind) => loadSound(kind)))
-    .then(() => emit('resources-ready'))
+  void preloadSounds().then(() => emit('resources-ready'))
   window.addEventListener('blur', cancelInteraction)
   for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
     document.addEventListener(type, unlockInteractionAudio, true)
   }
   document.addEventListener('visibilitychange', visibilityChanged)
   observer = new ResizeObserver(() => {
-    if (resizeSurface()) rig.fit(viewNodes.value, false)
+    if (resizeSurface()) {
+      stopFlight?.abort()
+      rig.fit(viewNodes.value, false)
+    }
   })
   restoreRenderer()
   width.value = surface.value!.clientWidth
@@ -585,6 +627,7 @@ watch(() => props.graph.centerId, id => {
   if (!props.local && id && id !== selected.value) focusNode(id)
 })
 onBeforeUnmount(() => {
+  stopFlight?.abort()
   endTransition?.()
   renderer.value?.dispose()
   observer?.disconnect()
@@ -610,13 +653,17 @@ function clearSelection() {
   selected.value = undefined
   focusSurface()
 }
-defineExpose({ focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
+defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, startSearchPreview, previewNode, endSearchPreview, fit, zoomBy, playSidebarSound, playNodeMouseEnterSound, playModeToggleSound, playButtonClickSound, playLinkClickSound, clearSelection })
 </script>
 
 <template>
   <div
     ref="surface"
     class="graph-surface"
+    :inert="!!panorama"
+    @pointerdown.capture="stopFlight?.abort()"
+    @keydown.capture="stopFlight?.abort()"
+    @wheel.capture="stopFlight?.abort()"
     :class="{ dragging }"
     tabindex="0"
     role="region"
@@ -713,7 +760,7 @@ defineExpose({ focusSurface, focusNode, highlightNodes, startSearchPreview, prev
 
         </g>
       </g>
-      <g class="path-markers" aria-hidden="true">
+      <g v-if="!panorama" class="path-markers" aria-hidden="true">
         <circle v-for="{ node, x, y, scale } in markedPoints" :key="node.id"
           :stroke-dasharray="activeLocal && !picked.size && !activeLocal.pinned.has(node.id) ? '3 4' : undefined"
           :cx="x" :cy="y" :r="node.radius * scale + 6" />

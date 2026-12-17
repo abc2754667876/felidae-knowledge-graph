@@ -59,17 +59,34 @@ export class GraphCamera {
 
   fit(nodes: PositionedNode[], animate = true) {
     if (!nodes.length) return
+    const pose = this.fittedView(nodes)
+    this.fitDistance = pose.distance
+    this.move(pose, animate)
+  }
+
+  fittedView(nodes: PositionedNode[]) {
     const center = new Vector3()
     const bounds = (axis: 'x' | 'y') => {
       const values = nodes.map(n => n[axis])
       return (Math.min(...values) + Math.max(...values)) / 2
     }
     center.set(bounds('x'), -bounds('y'), nodes.find(n => n.type === 'Family')?.z ?? 0)
-    this.fitDistance = Math.max(this.focal / 1.5, ...nodes.map(n => n.z - center.z + this.focal * Math.max(
+    const distance = Math.max(this.focal / 1.5, ...nodes.map(n => n.z - center.z + this.focal * Math.max(
       (Math.abs(n.x - center.x) + Math.max(46, n.label.length * 7)) / (this.cx * .8),
       (Math.abs(n.y + center.y) + 46) / (this.halfHeight * .8),
     )))
-    this.move({ center, distance: this.fitDistance, yaw: 0, pitch: 0 }, animate)
+    return { center, distance, yaw: 0, pitch: 0 }
+  }
+
+  get currentView() { return { ...this.pose, center: this.pose.center.clone() } }
+
+  // A cut changes focus with the lens. The switch timeline supplies its own easing.
+  setShot(pose: Pose) {
+    this.cancel()
+    this.pose = pose
+    this.focus = pose.distance
+    this.updateLens()
+    this.refresh()
   }
 
   get zoom() { return this.fitDistance / this.pose.distance }
@@ -299,11 +316,15 @@ export class GraphCamera {
     return MathUtils.clamp(this.fitDistance, percentile(.2), percentile(.8))
   }
 
-  private update(dt = 0) {
+  private updateLens() {
     const p = this.pose
     this.lens.quaternion.copy(orientation(p))
     this.lens.position.set(0, 0, p.distance).applyQuaternion(this.lens.quaternion).add(p.center)
     this.lens.updateMatrixWorld()
+  }
+
+  private update(dt = 0) {
+    this.updateLens()
     const target = this.focusTarget()
     const smooth = !reduced() && Math.abs(target - this.focus) > .1
     this.focus = smooth ? MathUtils.lerp(this.focus, target, 1 - Math.exp(-dt / 80)) : target
