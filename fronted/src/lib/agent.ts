@@ -42,6 +42,7 @@ export interface AgentDoneEvent {
 
 export interface AgentStreamHandlers {
   onStatus?: (status: AgentStatusEvent) => void
+  onReset?: () => void
   onDelta?: (content: string) => void
   onAction?: (action: AgentUIAction) => void
   onDone?: (done: AgentDoneEvent) => void
@@ -123,6 +124,9 @@ export async function streamAgentChat(
       switch (eventName) {
         case 'status':
           handlers.onStatus?.(parsed as AgentStatusEvent)
+          break
+        case 'reset':
+          handlers.onReset?.()
           break
         case 'delta':
           if (typeof parsed?.content === 'string') handlers.onDelta?.(parsed.content)

@@ -447,11 +447,15 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .photo-viewer, .photo-viewer::backdrop, .photo-viewer-image { transition: none; }
 }
-.photo-viewer button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: white; cursor: pointer; }
-.photo-viewer button:hover { background: rgb(255 255 255 / .24); }
-.photo-viewer button:active { background: rgb(255 255 255 / .32); }
-.photo-viewer button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.photo-viewer .graph-control-icon { width: 16px; height: 16px; }
+/* Other popovers can move into the dialog, so target only viewer controls. */
+:is(.photo-viewer-close, .photo-viewer-toolbar > button, .distribution-globe-message > button, .region-panel button) {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: white; cursor: pointer;
+  &:hover { background: rgb(255 255 255 / .24); }
+  &:active { background: rgb(255 255 255 / .32); }
+  &:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  & > .graph-control-icon { width: 16px; height: 16px; }
+}
 .photo-viewer-close { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); }
 .photo-viewer-toolbar { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 24px; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .photo-viewer-placeholder { font-size: 14px; }
@@ -472,10 +476,6 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .distribution-globe-surface:active { cursor: grabbing; }
 .distribution-globe-surface:focus-visible { outline: 1px solid rgb(255 255 255 / .4); outline-offset: -8px; }
 .distribution-globe-surface canvas { display: block; }
-.distribution-globe button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); color: white; cursor: pointer; }
-.distribution-globe button:hover { background: rgb(255 255 255 / .24); }
-.distribution-globe button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.distribution-globe .graph-control-icon { width: 16px; height: 16px; }
 .photo-viewer > .loading-spinner, .distribution-globe > .loading-spinner { position: absolute; inset: 0; }
 .distribution-globe-message { position: absolute; inset: 45% 24px auto; margin: 0; text-align: center; font-size: 14px; pointer-events: none; }
 .distribution-globe-message button { display: inline-flex; width: auto; height: auto; padding: 8px 14px; margin-left: 8px; border-radius: 12px; pointer-events: auto; }
@@ -561,7 +561,7 @@ html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
 .agent-fab {
   position: relative;
-  z-index: 1;
+  z-index: 21; /* Keep the launcher clickable when a wide sidebar overlaps the dock. */
   width: 48px;
   height: 48px;
   flex: none;

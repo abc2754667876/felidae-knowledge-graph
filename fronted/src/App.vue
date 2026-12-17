@@ -237,7 +237,7 @@ async function openSearch() {
   previewEdges.clear()
   void graphCanvas.value?.playSidebarSound(true)
 }
-const agentControlVisible = computed(() => guideCompleted.value && !agentOpen.value && !selectedTaxonId.value && !exploring.value)
+const agentControlVisible = computed(() => guideCompleted.value && !agentOpen.value && !exploring.value)
 function toggleAgent() {
   if (!startupDismissed.value || !guideCompleted.value) return
   if (agentOpen.value) { closeAgent(); return }

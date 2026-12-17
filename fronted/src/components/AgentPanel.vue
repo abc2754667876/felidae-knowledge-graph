@@ -205,6 +205,10 @@ async function sendPrompt(text?: string) {
         onStatus: (status) => {
           statusLabel.value = status.label
         },
+        onReset: () => {
+          const current = messages.value[targetIndex]
+          if (current) current.content = ''
+        },
         onDelta: (delta) => {
           statusLabel.value = ''
           const current = messages.value[targetIndex]
@@ -361,7 +365,7 @@ function selectEntity(entity: AgentEntityRef) {
               <div v-else class="agent-assistant-body">
                 <div
                   v-if="streaming && idx === messages.length - 1 && statusLabel"
-                  class="agent-status-pill"
+                  class="agent-status"
                   role="status"
                 >
                   <LoadingSpinner />
@@ -579,11 +583,14 @@ function selectEntity(entity: AgentEntityRef) {
 .agent-close-btn:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 .agent-starters {
   display: flex;
+  align-items: flex-start;
   flex-direction: column;
   gap: 8px;
 }
 .agent-starter {
   display: flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -653,20 +660,15 @@ function selectEntity(entity: AgentEntityRef) {
   flex-direction: column;
   gap: 10px;
 }
-.agent-status-pill {
+.agent-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   align-self: flex-start;
-  padding: 5px 10px;
-  border: 1px solid var(--tooltip-border);
-  border-radius: 999px;
-  background: var(--control-hover);
   color: var(--label);
   font-size: 12px;
-  animation: agent-pill-pulse 1.8s ease-in-out infinite;
 }
-.agent-status-pill :deep(.loading-spinner) {
+.agent-status :deep(.loading-spinner) {
   width: 14px;
   height: 14px;
   margin: 0;
@@ -830,16 +832,10 @@ function selectEntity(entity: AgentEntityRef) {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes agent-pill-pulse {
-  0%, 100% { border-color: var(--tooltip-border); }
-  50% { border-color: rgb(255 255 255 / .28); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .agent-title .graph-control-icon,
   .agent-starter,
-  .agent-message,
-  .agent-status-pill {
+  .agent-message {
     animation: none;
     opacity: 1;
   }

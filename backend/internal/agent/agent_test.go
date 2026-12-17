@@ -203,6 +203,7 @@ func (m *mockLLM) ChatStream(_ context.Context, req LLMRequest, onDelta func(str
 }
 
 func TestServiceChatToolLoopAndActions(t *testing.T) {
+	var events []StreamEvent
 	llm := &mockLLM{
 		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
 			func(req LLMRequest, _ func(string) error) (LLMResponse, error) {
@@ -231,6 +232,9 @@ func TestServiceChatToolLoopAndActions(t *testing.T) {
 					t.Fatalf("expected LCA felidae in tool output, got %s", lastTool)
 				}
 				_ = onDelta("雪豹和家猫")
+				if last := events[len(events)-1]; last.Event != "delta" || last.Data.(deltaPayload).Content != "雪豹和家猫" {
+					t.Fatalf("first chunk was not forwarded before the next model chunk: %+v", last)
+				}
 				_ = onDelta("同属猫科。")
 				return LLMResponse{Content: "雪豹和家猫同属猫科。"}, nil
 			},
@@ -242,7 +246,6 @@ func TestServiceChatToolLoopAndActions(t *testing.T) {
 		t.Fatal("expected service with mock LLM to be enabled")
 	}
 
-	var events []StreamEvent
 	err := svc.Chat(context.Background(), ChatRequest{
 		Messages: []ChatMessage{{Role: "user", Content: "雪豹和家猫是什么关系？"}},
 	}, func(ev StreamEvent) error {
@@ -578,6 +581,41 @@ func TestDuplicateToolCallBreaksLoopAndSynthesizes(t *testing.T) {
 	}
 }
 
+func TestStreamingResetsLateToolRound(t *testing.T) {
+	var text strings.Builder
+	var resets int
+	llm := &mockLLM{turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
+		func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
+			_ = onDelta("猫科")
+			if text.String() != "猫科" {
+				t.Fatal("expected the first chunk during generation")
+			}
+			return LLMResponse{Content: "猫科", ToolCalls: []LLMToolCall{{
+				ID: "stats", Type: "function", Function: LLMToolCallFunction{Name: "get_catalog_stats", Arguments: "{}"},
+			}}}, nil
+		},
+		func(_ LLMRequest, _ func(string) error) (LLMResponse, error) {
+			return LLMResponse{Content: "图谱收录了46个物种。"}, nil
+		},
+	}}
+	svc := NewService(config.Config{}, &fakeCatalog{}, llm)
+	err := svc.Chat(context.Background(), ChatRequest{
+		Messages: []ChatMessage{{Role: "user", Content: "收录了多少物种？"}},
+	}, func(ev StreamEvent) error {
+		switch ev.Event {
+		case "delta":
+			text.WriteString(ev.Data.(deltaPayload).Content)
+		case "reset":
+			resets++
+			text.Reset()
+		}
+		return nil
+	})
+	if err != nil || resets != 1 || text.String() != "图谱收录了46个物种。" {
+		t.Fatalf("unexpected reset: count=%d text=%q err=%v", resets, text.String(), err)
+	}
+}
+
 func TestToolCallRoundDiscardsPreludeAndPreventsDuplicateReply(t *testing.T) {
 	llm := &mockLLM{
 		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
@@ -627,7 +665,8 @@ func TestRegionSearchStallAutoEnrichesAndSynthesizes(t *testing.T) {
 	llm := &mockLLM{
 		turns: []func(LLMRequest, func(string) error) (LLMResponse, error){
 			func(_ LLMRequest, onDelta func(string) error) (LLMResponse, error) {
-				_ = onDelta("好的，我来查查中国有哪些物种分布…")
+				_ = onDelta("好")
+				_ = onDelta("的，我来查查中国有哪些物种分布…")
 				return LLMResponse{
 					Content: "好的，我来查查中国有哪些物种分布…",
 					ToolCalls: []LLMToolCall{

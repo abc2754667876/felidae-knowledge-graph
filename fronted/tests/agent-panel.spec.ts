@@ -163,6 +163,8 @@ test.describe('猫科图谱智能体', () => {
         status: 200,
         contentType: 'text/event-stream; charset=utf-8',
         body: sseBody([
+          { event: 'delta', data: { content: '临时回答' } },
+          { event: 'reset', data: {} },
           { event: 'status', data: { phase: 'tool_call', tool: 'compare_species', label: '正在横向对比物种特征与分布…' } },
           { event: 'action', data: { type: 'highlight_nodes', nodeIds: ['mdd:tiger', 'mdd:leopard'], focusNodeId: 'genus:panthera' } },
           { event: 'delta', data: { content: '**虎**与**雪豹**都属于豹属。' } },
@@ -186,6 +188,7 @@ test.describe('猫科图谱智能体', () => {
     const panel = page.getByRole('region', { name: '猫科图谱智能体' })
     await panel.locator('.agent-starter').first().click()
 
+    await expect(panel.locator('.agent-markdown')).toHaveText('虎与雪豹都属于豹属。')
     await expect(panel.locator('.agent-markdown strong').first()).toHaveText('虎')
     await expect(panel.getByText('数据依据：MDD-2.5')).toBeVisible()
     await expect(page.locator('.graph-node.node-active')).toHaveCount(2)
@@ -244,7 +247,7 @@ test.describe('猫科图谱智能体', () => {
         body: sseBody([
           { event: 'action', data: { type: 'open_globe', nodeId: 'family:felidae' } },
           { event: 'delta', data: { content: '已为你打开猫科全球分布地球。' } },
-          { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+          { event: 'done', data: { entities: [{ id: family.id, type: 'Family', label: '猫科', scientificName: 'Felidae' }], sources: ['MDD-2.5'] } },
         ]),
       })
     })
@@ -260,7 +263,16 @@ test.describe('猫科图谱智能体', () => {
     await expect(panel).toBeVisible()
     await expect(panel.locator('.agent-markdown')).toContainText('已为你打开')
     await expect(panel).toHaveJSProperty('isConnected', true)
+    await expect(page.locator('.distribution-globe .agent-panel')).toBeVisible()
+    await expect(panel.locator('.agent-resize-handle').first()).toHaveCSS('width', '22px')
+    expect(await panel.locator('.agent-entity-chip').evaluate(el => el.clientWidth)).toBeGreaterThan(60)
+    expect(await panel.locator('.agent-send-btn').evaluate(el => el.clientWidth)).toBeGreaterThan(44)
     await panel.getByLabel('向猫科图谱智能体提问').fill('继续查看分布')
+    await panel.getByLabel('清空对话').click()
+    await expect(panel.locator('.agent-starter')).toHaveCount(4)
+    expect(await panel.locator('.agent-starter').evaluateAll(items => items.every(el =>
+      el.clientWidth > 44 && el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,
+    ))).toBe(true)
   })
 
   test('关闭重开保留对话、草稿、滚动位置和窗口尺寸，新对话按钮才会清空', async ({ page }) => {
@@ -380,6 +392,8 @@ test.describe('猫科图谱智能体', () => {
     await input.fill('请介绍雪豹')
     await input.press('Enter')
     await requested
+    await expect(panel.locator('.agent-status')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(panel.locator('.agent-status')).toHaveCSS('border-width', '0px')
     await panel.getByRole('button', { name: '关闭智能体', exact: true }).click()
     await expect(page.locator('.agent-panel')).toBeHidden()
     finish()
@@ -541,6 +555,7 @@ test.describe('猫科图谱智能体', () => {
     const starters = panel.locator('.agent-starter')
     await expect(starters).toHaveCount(4)
 
+    expect(await starters.evaluateAll(items => items.some(el => el.clientWidth < el.parentElement!.clientWidth))).toBe(true)
     const initialTexts = await starters.allInnerTexts()
     await panel.getByRole('button', { name: '换一批推荐问题' }).click()
     await expect(starters).toHaveCount(4)
@@ -551,11 +566,21 @@ test.describe('猫科图谱智能体', () => {
     await page.locator('.graph-node', { hasText: '雪豹' }).click()
     await expect(page.locator('.species-sidebar h1')).toHaveText('雪豹')
 
-    await page.keyboard.press('Control+i')
+    await page.getByRole('button', { name: '图谱智能体' }).click()
     await expect(panel).toBeVisible()
     await expect(panel.locator('.agent-starters-title')).toContainText('雪豹')
     const contextualTexts = await starters.allInnerTexts()
     expect(contextualTexts.some(text => text.includes('雪豹'))).toBe(true)
+  })
+
+  test('移动端打开物种侧栏后仍可点击智能体入口', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 })
+    await setupRoutes(page)
+    await waitForReady(page)
+    await page.getByLabel('雪豹，物种', { exact: true }).press('Enter')
+    await expect(page.locator('.species-sidebar h1')).toHaveText('雪豹')
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    await expect(page.locator('.agent-starters-title')).toContainText('雪豹')
   })
 
   test('移动端图谱智能体按钮不遮挡底部物种对比按钮', async ({ page }) => {

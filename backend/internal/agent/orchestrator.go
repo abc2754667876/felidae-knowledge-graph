@@ -273,19 +273,23 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 			roundTools = nil
 		}
 
-		// Buffer deltas during tool-capable rounds so prelude phrases ("我来查查")
-		// or premature greetings accompanying a tool_call are never shown twice.
-		var roundBuf strings.Builder
+		// Hold only a possible tool prelude. Once normal prose starts, forward
+		// each provider chunk immediately, even when tools are still available.
+		var pending strings.Builder
 		onDelta := func(delta string) error {
-			if len(roundTools) > 0 {
-				roundBuf.WriteString(delta)
+			if delta == "" {
 				return nil
 			}
+			if !streamedText && len(roundTools) > 0 {
+				pending.WriteString(delta)
+				if possibleToolPrelude(pending.String()) {
+					return nil
+				}
+				delta = pending.String()
+				pending.Reset()
+			}
 			streamedText = true
-			return emit(StreamEvent{
-				Event: "delta",
-				Data:  deltaPayload{Content: delta},
-			})
+			return emit(StreamEvent{Event: "delta", Data: deltaPayload{Content: delta}})
 		}
 
 		resp, err := s.client.ChatStream(turnCtx, LLMRequest{
@@ -296,39 +300,42 @@ func (s *Service) Chat(ctx context.Context, req ChatRequest, emit func(StreamEve
 			return err
 		}
 
+		// A provider can still switch to a tool after streaming prose. Clear
+		// that round before the next answer or fallback synthesis.
+		resetRound := func() error {
+			if !streamedText {
+				return nil
+			}
+			streamedText = false
+			return emit(StreamEvent{Event: "reset", Data: struct{}{}})
+		}
 		if len(resp.ToolCalls) == 0 {
-			if len(roundTools) > 0 {
-				roundText := roundBuf.String()
-				if strings.TrimSpace(roundText) == "" {
-					roundText = resp.Content
-				}
-				if strings.TrimSpace(roundText) != "" {
-					if len(executedTools) == 0 && isDeferredLookupPromise(roundText) {
-						if autoRecords := s.autoFetchForQuery(turnCtx, lastUser, tracker, emit); len(autoRecords) > 0 {
-							executedTools = append(executedTools, autoRecords...)
-							break
-						}
-					}
-					streamedText = true
-					if err := emit(StreamEvent{
-						Event: "delta",
-						Data:  deltaPayload{Content: roundText},
-					}); err != nil {
+			text := pending.String()
+			if strings.TrimSpace(text) == "" {
+				text = resp.Content
+			}
+			if len(roundTools) > 0 && len(executedTools) == 0 && isDeferredLookupPromise(text) {
+				if records := s.autoFetchForQuery(turnCtx, lastUser, tracker, emit); len(records) > 0 {
+					if err := resetRound(); err != nil {
 						return err
 					}
+					executedTools = append(executedTools, records...)
+					break
 				}
-			} else if !streamedText && strings.TrimSpace(resp.Content) != "" {
+			}
+			// Flush a short reply or a provider response without callbacks once.
+			if !streamedText && strings.TrimSpace(text) != "" {
 				streamedText = true
-				if err := emit(StreamEvent{
-					Event: "delta",
-					Data:  deltaPayload{Content: resp.Content},
-				}); err != nil {
+				if err := emit(StreamEvent{Event: "delta", Data: deltaPayload{Content: text}}); err != nil {
 					return err
 				}
 			}
 			break
 		}
 
+		if err := resetRound(); err != nil {
+			return err
+		}
 		if len(resp.ToolCalls) > s.maxToolsPerRound {
 			return ErrToolLimit
 		}
@@ -678,6 +685,23 @@ func matchTaxaWithRemainder(query string, taxa []model.Taxon) ([]model.Taxon, st
 		matched = filtered
 	}
 	return matched, remaining
+}
+
+func possibleToolPrelude(text string) bool {
+	trimmed := strings.TrimSpace(text)
+	if utf8.RuneCountInString(text) > 140 {
+		return false
+	}
+	if trimmed == "" || isDeferredLookupPromise(trimmed) {
+		return true
+	}
+	// A greeting or lookup cue can itself span several provider chunks.
+	for _, prefix := range []string{"你好", "您好", "好的", "我来", "我去", "让我", "为您", "帮你", "帮您", "查", "正在", "请稍等", "稍等"} {
+		if strings.HasPrefix(prefix, trimmed) || strings.HasPrefix(trimmed, prefix) {
+			return utf8.RuneCountInString(trimmed) <= 32
+		}
+	}
+	return false
 }
 
 func isDeferredLookupPromise(text string) bool {

@@ -486,8 +486,8 @@ test('22K 失败保留 4K；关闭期间下载完成后重开仍可升级', asyn
   await expect.poll(() => page.evaluate(async () => !!await (await caches.open('felidae-earth-textures-v1')).match('https://felidae.oss-cn-beijing.aliyuncs.com/earth/22k_marble.jpg'))).toBe(true)
   const previous = (await page.evaluate(() => window.earthUploads)).length
   await button.click()
-  await expect.poll(() => page.evaluate(() => window.earthUploads.slice(-2))).toEqual([128, 256])
-  expect((await page.evaluate(() => window.earthUploads)).length).toBeGreaterThan(previous)
+  // The closing scene may also finish upgrading. Only count uploads from this reopening.
+  await expect.poll(() => page.evaluate(start => window.earthUploads.slice(start), previous)).toEqual([128, 256])
   await dialog.getByRole('button', { name: '关闭分布地球' }).click()
 })
 
@@ -671,11 +671,15 @@ test('图谱菜单逐项悬停和地球地区详情开关分别播放指定音�
   await globe.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByLabel('交互地球')).toHaveAttribute('aria-busy', 'false')
+  await dialog.locator('canvas').hover()
+  await expect(dialog.getByRole('tooltip')).toContainText('中国')
   await dialog.locator('canvas').click()
   await expect(dialog.locator('.region-panel')).toBeVisible()
   await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear'])
   await dialog.getByRole('button', { name: '关闭地区详情' }).click()
   await expect.poll(played).toEqual(['node_mouse_enter', 'node_mouse_enter', 'menu_appear', 'menu_disappear'])
+  await dialog.locator('canvas').hover()
+  await expect(dialog.getByRole('tooltip')).toContainText('中国')
   await dialog.locator('canvas').click()
   await expect(dialog.locator('.region-panel')).toBeVisible()
   await page.keyboard.press('Escape')
