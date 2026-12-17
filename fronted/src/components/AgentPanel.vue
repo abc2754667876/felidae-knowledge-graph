@@ -91,11 +91,26 @@ watch(
   },
 )
 
-async function scrollToBottom() {
-  if (!props.open) return
-  await nextTick()
-  if (thread.value) thread.value.scrollTop = thread.value.scrollHeight
+function rememberScroll() {
+  const el = thread.value
+  if (!el?.clientHeight) return
+  savedScrollTop = el.scrollTop
+  followLatest = el.scrollHeight - el.clientHeight - el.scrollTop <= 1
 }
+
+function restoreScroll() {
+  const el = thread.value
+  if (props.open && el) el.scrollTop = followLatest ? el.scrollHeight : savedScrollTop
+}
+
+// Teleport moves the popover between the page and the active modal. When a
+// dialog has already been removed, use the last visible scroll event instead.
+watch(host, async () => {
+  if (!props.open) return
+  rememberScroll()
+  await nextTick()
+  restoreScroll()
+})
 
 async function resizeComposer() {
   if (!props.open) return
@@ -109,8 +124,9 @@ async function resizeComposer() {
 watch([draft, () => windowStyle.value.width], () => { void resizeComposer() }, { flush: 'post' })
 
 watch(
-  () => [messages.value.length, messages.value[messages.value.length - 1]?.content, statusLabel.value],
-  () => { void scrollToBottom() },
+  [() => messages.value.length, () => messages.value.at(-1)?.content, statusLabel, streaming],
+  () => { if (followLatest) restoreScroll() },
+  { flush: 'post' },
 )
 
 onMounted(async () => {
@@ -122,8 +138,7 @@ onMounted(async () => {
 
 watch(() => props.open, async open => {
   if (!open) {
-    savedScrollTop = thread.value?.scrollTop ?? 0
-    followLatest = !!thread.value && thread.value.scrollHeight - thread.value.clientHeight - savedScrollTop < 24
+    rememberScroll()
     finishWindowGesture()
     emit('preview-entity')
     return
@@ -131,7 +146,7 @@ watch(() => props.open, async open => {
   await syncLayer()
   if (!props.open) return
   await resizeComposer()
-  if (thread.value) thread.value.scrollTop = followLatest ? thread.value.scrollHeight : savedScrollTop
+  restoreScroll()
   input.value?.focus({ preventScroll: true })
   if (enabled.value === false) void refreshAgentStatus()
 })
@@ -190,6 +205,7 @@ async function sendPrompt(text?: string) {
     { role: userMsg.role, content: userMsg.content },
   ].slice(-10)
 
+  followLatest = true
   messages.value.push(userMsg, assistantMsg)
   const targetIndex = messages.value.length - 1
 
@@ -316,7 +332,7 @@ function selectEntity(entity: AgentEntityRef) {
           </div>
         </header>
 
-        <div ref="thread" class="agent-thread">
+        <div ref="thread" class="agent-thread" @scroll="rememberScroll">
           <div v-if="enabled === false" class="agent-notice" role="status">
             {{ statusError ? '暂时无法连接智能问答服务，请稍后重试。' : '智能问答暂未开放，请稍后再来。' }}
             <button type="button" class="agent-text-btn" @click="refreshAgentStatus">重新连接</button>

@@ -275,6 +275,44 @@ test.describe('猫科图谱智能体', () => {
     ))).toBe(true)
   })
 
+  test('开关分布地球保留回答的阅读位置和底部位置', async ({ page }) => {
+    await setupRoutes(page)
+    await page.route('**/species/*/regions?*', route => route.fulfill({
+      json: { data: {
+        items: [{ id: 'iso3166:CN', kind: 'country', iso2: 'CN', displayName: '中国', presenceQualifier: 'reported' }],
+        page: { number: 1, size: 100, total: 1 },
+      } },
+    }))
+    await page.route('**/api/v1/agent/chat', route => route.fulfill({
+      contentType: 'text/event-stream',
+      body: sseBody([
+        { event: 'delta', data: { content: '雪豹属于豹属。\n\n'.repeat(45) } },
+        { event: 'done', data: { entities: [], sources: ['MDD-2.5'] } },
+      ]),
+    }))
+    await waitForReady(page)
+    await page.getByLabel('雪豹，物种', { exact: true }).press('Enter')
+    const openGlobe = page.getByRole('button', { name: '在地球上查看雪豹的分布' })
+    await expect(openGlobe).toBeVisible()
+    await page.getByRole('button', { name: '图谱智能体' }).click()
+    await page.locator('.agent-starter').first().click()
+    await expect(page.locator('.agent-sources')).toBeVisible()
+    const thread = page.locator('.agent-thread')
+    const top = () => thread.evaluate(el => el.scrollTop)
+    const bottom = await thread.evaluate(el => el.scrollHeight - el.clientHeight)
+    expect(bottom).toBeGreaterThan(500)
+    for (const [before, inside] of [[bottom, 230], [150, bottom]] as const) {
+      await thread.evaluate((el, y) => { el.scrollTop = y }, before)
+      await openGlobe.click()
+      await expect(page.locator('.distribution-globe .agent-thread')).toBeVisible()
+      await expect.poll(top).toBe(before)
+      await thread.evaluate((el, y) => { el.scrollTop = y }, inside)
+      await page.getByRole('button', { name: '关闭分布地球' }).click()
+      await expect(page.locator('.graph-page > .agent-panel .agent-thread')).toBeVisible()
+      await expect.poll(top).toBe(inside)
+    }
+  })
+
   test('关闭重开保留对话、草稿、滚动位置和窗口尺寸，新对话按钮才会清空', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
