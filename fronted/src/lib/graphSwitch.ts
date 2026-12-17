@@ -10,6 +10,12 @@ type View = GraphCamera['currentView']
 const coast = (t: number) => (1 - t) ** graphSwitch.coastExponent
 const fx = graphSwitch.effects
 
+// 保留原 smoothstep 的起步加速度，末段剩余距离按三次方收敛，
+// 让速度和加速度在进入停留时同时归零。拖影取同一曲线的归一化导数。
+const panProgress = (t: number) => 1 - (1 - t) ** 3 * (1 + 3 * t + 3 * t ** 2)
+const panSpeed = (t: number) => 3 * t * (1 - t) ** 2 * (2 + 5 * t)
+const peakPanSpeed = panSpeed((1 + Math.sqrt(11)) / 10)
+
 // Screen coordinates in CSS pixels. Keep the final pan offset through the
 // second cut so the background doesn't jump when the layout is replaced.
 export interface SwitchFrame {
@@ -68,13 +74,13 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
   }
   signal.addEventListener('abort', abort, { once: true })
 
-  function animate(duration: number, draw: (t: number) => void) {
+  function animate(duration: number, draw?: (t: number) => void) {
     return new Promise<void>(resolve => {
       let frame: number
       const start = performance.now()
       function tick(now: number) {
         const t = duration <= 0 ? 1 : Math.max(0, Math.min(1, (now - start) / duration))
-        draw(t)
+        draw?.(t)
         if (t < 1) frame = requestAnimationFrame(tick)
         else {
           cancelFrame = undefined
@@ -111,13 +117,14 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
       show(panorama(from, to, rig.fittedView(to.nodes), end, rig))
       sound('switchMove')
       await animate(graphSwitch.travelMs, t => {
-        const progress = MathUtils.smoothstep(t, 0, 1)
-        // Normalized derivative of smoothstep, opposite the graph's motion.
-        const trail = fx.trailPx * 4 * t * (1 - t)
+        const progress = panProgress(t)
+        const trail = fx.trailPx * panSpeed(t) / peakPanSpeed
         paint({ x: panX * progress, y: panY * progress, trailX: x * trail, trailY: -y * trail,
           radial: 0, exposure: 0, atmosphere: 1, labels: 0 })
         rig.setShot({ ...wide, center: wide.center.clone().lerp(end, progress) })
       })
+      // 保持平移的最后一帧，拉近音效和画面仍在下一次硬切时一起开始。
+      if (!signal.aborted) await animate(graphSwitch.arrivalHoldMs)
     },
     async zoomIn() {
       restore = rig.currentView

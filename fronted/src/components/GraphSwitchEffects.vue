@@ -32,9 +32,16 @@ watchEffect(() => {
   ctx.clearRect(0, 0, width, height)
   if (!atmosphere && !exposure) return
 
-  const glow = (x: number, y: number, r: number, color: string, opacity: number) => {
+  const glow = (x: number, y: number, r: number, color: string, opacity: number, soft = false) => {
     const gradient = ctx.createRadialGradient(x, y, 0, x, y, r)
     gradient.addColorStop(0, color)
+    if (soft) {
+      // 近似高斯衰减，外缘的亮度和斜率都逐渐趋近于零。
+      gradient.addColorStop(.2, color + 'cc')
+      gradient.addColorStop(.4, color + '69')
+      gradient.addColorStop(.6, color + '23')
+      gradient.addColorStop(.8, color + '08')
+    }
     gradient.addColorStop(1, color + '00')
     ctx.fillStyle = gradient
     ctx.globalAlpha = opacity
@@ -76,9 +83,9 @@ watchEffect(() => {
 
   // Sample only projected geometry, keeping labels and controls out of the blur.
   for (const { node, x, y, scale, nodeOpacity } of points) {
-    const r = node.radius * scale * 3.8 + 4
+    const r = node.radius * scale * 6 + 7
     if (x < -r || x > width + r || y < -r || y > height + r) continue
-    glow(x, y, r, tint, atmosphere * nodeOpacity * .28)
+    glow(x, y, r, tint, atmosphere * nodeOpacity * (light ? .15 : .19), true)
   }
   const strength = Math.min(1, Math.hypot(trailX, trailY) / 6 + Math.abs(radial) * 25)
   if (!strength) return

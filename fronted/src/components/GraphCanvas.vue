@@ -111,6 +111,8 @@ const singleSelection = computed(() => !props.exploring && !previewed.value && !
   ? selectedTaxonId.value : undefined)
 const panorama = shallowRef<ReturnType<typeof createLayout>>()
 const switchFrame = shallowRef<SwitchFrame>()
+// 远景时让柔光替代节点原有的描边光圈。
+const haloOpacity = computed(() => 1 - (switchFrame.value?.atmosphere ?? 0))
 const active = computed(() => panorama.value ? undefined : props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? multiHighlighted.value?.values().next().value)
 const multiHighlighted = computed(() =>
   !panorama.value && agentHighlights.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
@@ -156,7 +158,7 @@ function connectedIds(id?: string) {
 }
 watchEffect(() => {
   renderer.value?.draw(width.value, height.value, scene.value.points, scene.value.edges,
-    active.value, connected.value, rig.focus, scene.value.blurScale, multiHighlighted.value)
+    active.value, connected.value, rig.focus, scene.value.blurScale, multiHighlighted.value, haloOpacity.value)
 })
 watch(() => props.theme, () => {
   renderer.value?.palette()
@@ -758,6 +760,7 @@ defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, star
           <circle
             v-if="node.type !== 'Species' || active === node.id || multiHighlighted?.has(node.id)"
             class="node-halo"
+            :opacity="haloOpacity"
             :r="node.radius + 7"
           />
           <circle class="node-dot" :r="node.radius" />

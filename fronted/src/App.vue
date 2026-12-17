@@ -91,7 +91,7 @@ async function switchGraph(next: GraphMode, subject?: string | Region, fromMenu 
   if (next === dimension.value && subjectId === (view.value?.country?.id ?? view.value?.speciesId)) return
   const request = viewRequest = new AbortController()
   const menuSwitch = fromMenu && next !== dimension.value
-  const earliestCut = performance.now() + graphSwitch.minLoadingMs
+  const earliestLoadingEnd = performance.now() + graphSwitch.minLoadingMs
   pending.value = 'loading'
   try {
     const result = typeof subject === 'object'
@@ -100,7 +100,7 @@ async function switchGraph(next: GraphMode, subject?: string | Region, fromMenu 
     if (request.signal.aborted) return
     // 加载和布局已用掉的时间从最短等待时间中扣除。
     const flyTo = menuSwitch && graphCanvas.value?.prepareGraphSwitch(result.graph, request.signal)
-    const remaining = earliestCut - performance.now()
+    const remaining = earliestLoadingEnd - performance.now()
     if (menuSwitch && remaining > 0) {
       await new Promise(resolve => window.setTimeout(resolve, remaining))
       if (request.signal.aborted) return
@@ -111,8 +111,13 @@ async function switchGraph(next: GraphMode, subject?: string | Region, fromMenu 
       await nextTick()
       if (request.signal.aborted) return
     }
-    if (flyTo) await flyTo(() => applyView(result, false))
-    else applyView(result)
+    if (flyTo) {
+      // 加载提示消失后单独计时，慢请求也保留完整的停顿。
+      await nextTick()
+      await new Promise(resolve => window.setTimeout(resolve, graphSwitch.departureHoldMs))
+      if (request.signal.aborted) return
+      await flyTo(() => applyView(result, false))
+    } else applyView(result)
   } catch {
     if (!request.signal.aborted) {
       cancelSwitch()

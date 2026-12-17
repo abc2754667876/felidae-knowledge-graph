@@ -1,6 +1,6 @@
 import { expect as baseExpect, test, type Page } from '@playwright/test'
 
-// A complete menu switch takes six seconds, including the loading phase.
+// A complete menu switch takes about 6.6 seconds, including the loading phase.
 const expect = baseExpect.configure({ timeout: 8000 })
 
 const species = ['虎', '雪豹'].map((displayName, i) => ({ displayName, id: 's' + i, rank: 'species', children: [] }))
@@ -98,6 +98,7 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
     const read = () => {
       const matrix = camera.getCTM()!
       return { x: matrix.e, y: matrix.f, scale: matrix.a,
+        loading: !!document.querySelector('.mode-loading'),
         effects: !!document.querySelector('.graph-switch-effects'),
         opacity: Number(labels.getAttribute('opacity') ?? 1) }
     }
@@ -115,10 +116,10 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
       }
       start.apply(this, args)
     }
-    const frames = [] as Array<ReturnType<typeof read> & { cue: number }>
+    const frames = [] as Array<ReturnType<typeof read> & { cue: number; time: number }>
     const before = read()
     function sample() {
-      frames.push({ ...read(), cue: audio.length })
+      frames.push({ ...read(), cue: audio.length, time: performance.now() })
       if (!audio.length || document.querySelector('main')!.ariaBusy === 'true') requestAnimationFrame(sample)
       else times.push(performance.now())
     }
@@ -132,9 +133,13 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
   const { before, audio, frames, times } = await recording.jsonValue()
   expect(audio).toEqual(['zoom', 'move', 'zoom'])
   // 以下断言校验默认节奏和远景比例，修改 src/config/graphSwitch.ts 的默认值时一并核对。
-  expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(790)
+  expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(1290)
+  const loaded = frames.find(f => f.time >= times[0]! && !f.loading)!
+  expect(loaded.time - times[0]!).toBeGreaterThanOrEqual(790)
+  expect(times[1]! - loaded.time).toBeGreaterThanOrEqual(440)
+  expect(loaded).toMatchObject({ effects: false, opacity: 1, scale: before.scale })
   expect(times[2]! - times[1]!).toBeGreaterThanOrEqual(900)
-  expect(times[3]! - times[2]!).toBeGreaterThanOrEqual(3000)
+  expect(times[3]! - times[2]!).toBeGreaterThanOrEqual(3280)
   expect(times[4]! - times[3]!).toBeGreaterThanOrEqual(900)
   expect(frames.filter(f => f.cue === 0).every(f => f.scale === before.scale)).toBe(true)
   const out = frames.filter(f => f.cue === 1)
@@ -144,10 +149,18 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
   expect(out.at(-1)!.scale).toBeLessThan(out[0]!.scale)
   expect(pan[0]!.scale / before.scale).toBeCloseTo(1 / 1.5, 2)
   expect(pan.every(f => f.effects && f.opacity === 0)).toBe(true)
+  const arrival = pan.at(-1)!
+  const hold = pan.find(f => f.x === arrival.x && f.y === arrival.y)!
+  expect(arrival.time - hold.time).toBeGreaterThanOrEqual(230)
   const viewport = page.viewportSize()!
   const header = await page.locator('.titlebar').boundingBox()
   const dx = Math.abs(pan.at(-1)!.x - pan[0]!.x)
   const dy = Math.abs(pan.at(-1)!.y - pan[0]!.y)
+  // 平移最后 300ms 仅缓慢滑过剩余的约 0.6%，再停留 300ms。
+  const tail = pan.find(f => f.time >= times[2]! + 2700)!
+  const remaining = Math.hypot(arrival.x - tail.x, arrival.y - tail.y) / Math.hypot(dx, dy)
+  expect(remaining).toBeGreaterThan(0)
+  expect(remaining).toBeLessThan(.012)
   expect(Math.max(dx / viewport.width, dy / (viewport.height - header!.height))).toBeGreaterThan(1)
   expect(pan.at(-1)!.scale).toBeCloseTo(pan[0]!.scale)
   expect(into[0]!.scale / into.at(-1)!.scale).toBeCloseTo(1 / 1.11, 1)

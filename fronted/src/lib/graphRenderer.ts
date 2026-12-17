@@ -162,7 +162,8 @@ export function createRenderer(canvas: HTMLCanvasElement) {
   let slowFrames = 0, last = 0
   let cap = 2
   function draw(width: number, height: number, points: Point[], edges: Segment[],
-    active: string | undefined, connected: Set<string>, focus: number, blurScale: number, litIds?: Set<string>) {
+    active: string | undefined, connected: Set<string>, focus: number, blurScale: number, litIds?: Set<string>,
+    haloOpacity = 1) {
     const now = performance.now()
     const dt = now - last
     last = now
@@ -198,8 +199,8 @@ export function createRenderer(canvas: HTMLCanvasElement) {
       const line = lit || base === 'family' ? 3 : base === 'subfamily' ? 4 : 2
       data.set([x, y, depth, 0, 0, 0, 0, 0,
         ...colors.get(fill)!, nodeOpacity,
-        ...colors.get(border + '-border')!, lit ? .1 : .045,
-        node.radius * scale, line * scale, lit || type !== 'species' ? 7 * scale : 0, lit ? .6 : .22,
+        ...colors.get(border + '-border')!, (lit ? .1 : .045) * haloOpacity,
+        node.radius * scale, line * scale, lit || type !== 'species' ? 7 * scale : 0, (lit ? .6 : .22) * haloOpacity,
         blur * quality, 1, 0, 0], offset)
       offset += stride
     }
