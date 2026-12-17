@@ -21,6 +21,18 @@ export const graphSwitch = {
   pushInFraction: 0.11, // 调大则硬切后离目标更远，后续拉近幅度更大。
   coastExponent: 3, // 两段惯性共用的缓动指数。大于 1 时逐渐减速，越大则前段越快、尾段越缓。
 
+  // 画面效果与镜头同时播放，不增加切换时长。
+  effects: {
+    exposureMs: 140, // 硬切后的曝光恢复时间
+    radialMs: 210, // 径向拖影衰减时间
+    radialFraction: .11, // 拖影长度相对节点到画面中心的距离
+    trailPx: 16, // 平移速度最高时的拖影长度
+    fadeInMs: 360, // 远景背景渐入
+    fadeOutMs: 520, // 拉近后背景消退
+    labelDelayMs: 160, // 拉近后稍等再显示文字
+    labelFadeMs: 240,
+  },
+
   // 音效音量为原始音量的倍数，0 静音，1 原音量。
   zoomVolume: 0.12, // 两次硬切的缩放音效。
   moveVolume: 0.16, // 平移音效，平移开始时播放。

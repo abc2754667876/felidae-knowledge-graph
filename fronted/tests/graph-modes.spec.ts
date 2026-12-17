@@ -94,9 +94,12 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
       return (await decoder.decodeAudioData(await response.arrayBuffer())).length
     }))
     const camera = document.querySelector<SVGGElement>('.graph-camera')!
+    const labels = document.querySelector('.graph-labels')!
     const read = () => {
       const matrix = camera.getCTM()!
-      return { x: matrix.e, y: matrix.f, scale: matrix.a }
+      return { x: matrix.e, y: matrix.f, scale: matrix.a,
+        effects: !!document.querySelector('.graph-switch-effects'),
+        opacity: Number(labels.getAttribute('opacity') ?? 1) }
     }
     const audio: string[] = []
     const times: number[] = []
@@ -137,17 +140,20 @@ test('菜单切换时两次硬切都有惯性，平移连贯且音效按镜头�
   const out = frames.filter(f => f.cue === 1)
   const pan = frames.filter(f => f.cue === 2)
   const into = frames.filter(f => f.cue === 3)
-  expect(out[0]!.scale).toBeLessThan(before.scale * .6)
+  expect(out[0]!.scale / before.scale).toBeCloseTo(1 / (1.5 * .87), 1)
   expect(out.at(-1)!.scale).toBeLessThan(out[0]!.scale)
-  expect(pan[0]!.scale / before.scale).toBeCloseTo(.5, 2)
+  expect(pan[0]!.scale / before.scale).toBeCloseTo(1 / 1.5, 2)
+  expect(pan.every(f => f.effects && f.opacity === 0)).toBe(true)
   const viewport = page.viewportSize()!
   const header = await page.locator('.titlebar').boundingBox()
   const dx = Math.abs(pan.at(-1)!.x - pan[0]!.x)
   const dy = Math.abs(pan.at(-1)!.y - pan[0]!.y)
   expect(Math.max(dx / viewport.width, dy / (viewport.height - header!.height))).toBeGreaterThan(1)
   expect(pan.at(-1)!.scale).toBeCloseTo(pan[0]!.scale)
-  expect(into[0]!.scale).toBeGreaterThan(pan[0]!.scale * 1.5)
-  expect(into.at(-1)!.scale).toBeGreaterThan(into[0]!.scale)
+  expect(into[0]!.scale / into.at(-1)!.scale).toBeCloseTo(1 / 1.11, 1)
+  expect(into[0]!.opacity).toBe(0)
+  expect(into.some(f => f.opacity > 0 && f.opacity < 1)).toBe(true)
+  expect(into.at(-1)).toMatchObject({ effects: false, opacity: 1 })
 })
 
 test('平移中重新选择原图谱会还原视角，减少动态效果时直接切换', async ({ page }) => {
@@ -155,13 +161,17 @@ test('平移中重新选择原图谱会还原视角，减少动态效果时直�
   const original = await camera.getAttribute('transform')
   await select(page, '地理图谱')
   await expect(page.locator('.node-continent')).toHaveCount(1)
+  await expect(page.locator('.graph-switch-effects')).toHaveCount(1)
   await select(page, '分类图谱')
   await expect(camera).toHaveAttribute('transform', original!)
+  await expect(page.locator('.graph-switch-effects')).toHaveCount(0)
+  await expect(page.locator('.graph-labels')).not.toHaveAttribute('opacity')
   await expect(page.locator('.node-continent')).toHaveCount(0)
   await expect(page.locator('.graph-surface')).not.toHaveAttribute('inert')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await select(page, '保护图谱')
   await expect(page.locator('main')).toHaveAttribute('data-graph-mode', 'conservation', { timeout: 1500 })
+  await expect(page.locator('.graph-switch-effects')).toHaveCount(0)
   await expect(page.locator('.node-family, .node-continent')).toHaveCount(0)
 })
 

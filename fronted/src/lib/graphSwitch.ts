@@ -8,6 +8,27 @@ type View = GraphCamera['currentView']
 
 // 在 src/config/graphSwitch.ts 调整各段时长、镜头距离、惯性幅度和音效。
 const coast = (t: number) => (1 - t) ** graphSwitch.coastExponent
+const fx = graphSwitch.effects
+
+// Screen coordinates in CSS pixels. Keep the final pan offset through the
+// second cut so the background doesn't jump when the layout is replaced.
+export interface SwitchFrame {
+  x: number; y: number
+  trailX: number; trailY: number
+  radial: number; exposure: number; atmosphere: number; labels: number
+}
+
+function cutFrame(ms: number, arriving: boolean, x = 0, y = 0): SwitchFrame {
+  const pulse = (duration: number) => (1 - Math.min(1, ms / Math.max(1, duration))) ** 2
+  return {
+    x, y, trailX: 0, trailY: 0,
+    radial: (arriving ? -1 : 1) * fx.radialFraction * pulse(fx.radialMs),
+    exposure: pulse(fx.exposureMs),
+    atmosphere: arriving ? 1 - MathUtils.smoothstep(ms, 0, fx.fadeOutMs)
+      : .4 + .6 * MathUtils.smoothstep(ms, 0, fx.fadeInMs),
+    labels: arriving ? MathUtils.smoothstep(ms, fx.labelDelayMs, fx.labelDelayMs + fx.labelFadeMs) : 0,
+  }
+}
 
 // Put the destination in the departing camera's coordinate system. Keep the
 // layouts independent even when the same species appears in both graphs.
@@ -28,17 +49,20 @@ function panorama(from: Layout, to: Layout, target: View, origin: Vector3, rig: 
 }
 
 export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, height: number,
-  signal: AbortSignal, show: (layout?: Layout) => void, sound: (kind?: 'switchZoom' | 'switchMove') => void) {
+  signal: AbortSignal, show: (layout?: Layout) => void, sound: (kind?: 'switchZoom' | 'switchMove') => void,
+  paint: (frame?: SwitchFrame) => void) {
   const original = rig.currentView
   const overview = rig.fittedView(from.nodes)
   const wide = { ...original, center: overview.center,
     distance: Math.max(overview.distance * graphSwitch.wideDistance, original.distance * graphSwitch.minPullBack) }
   let restore = original
+  let panX = 0, panY = 0
   let cancelFrame: (() => void) | undefined
 
   function abort() {
     cancelFrame?.()
     sound()
+    paint()
     show()
     rig.setShot(restore)
   }
@@ -66,6 +90,7 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
   sound('switchZoom')
   show(from)
   const pulledBack = animate(graphSwitch.pullBackMs, t => {
+    paint(cutFrame(t * graphSwitch.pullBackMs, false))
     rig.setShot({ ...wide, distance: wide.distance * (1 - graphSwitch.pullBackFraction * coast(t)) })
   })
 
@@ -78,6 +103,8 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
       // 额外间距按短边计算，避免竖屏纵向平移时两张图谱相隔太远。
       const span = 1 / Math.max(Math.abs(x) / width, Math.abs(y) / height)
       const pixels = span + graphSwitch.gapFraction * Math.min(width, height)
+      panX = x * pixels
+      panY = -y * pixels
       const offset = new Vector3(x, y, 0).multiplyScalar(pixels / rig.plane.scale)
         .applyQuaternion(rig.lens.quaternion)
       const end = wide.center.clone().add(offset)
@@ -85,6 +112,10 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
       sound('switchMove')
       await animate(graphSwitch.travelMs, t => {
         const progress = MathUtils.smoothstep(t, 0, 1)
+        // Normalized derivative of smoothstep, opposite the graph's motion.
+        const trail = fx.trailPx * 4 * t * (1 - t)
+        paint({ x: panX * progress, y: panY * progress, trailX: x * trail, trailY: -y * trail,
+          radial: 0, exposure: 0, atmosphere: 1, labels: 0 })
         rig.setShot({ ...wide, center: wide.center.clone().lerp(end, progress) })
       })
     },
@@ -92,10 +123,12 @@ export function beginGraphSwitch(rig: GraphCamera, from: Layout, width: number, 
       restore = rig.currentView
       sound('switchZoom')
       await animate(graphSwitch.pushInMs, t => {
+        paint(cutFrame(t * graphSwitch.pushInMs, true, panX, panY))
         rig.setShot({ ...restore, distance: restore.distance * (1 + graphSwitch.pushInFraction * coast(t)) })
       })
       if (signal.aborted) return
       signal.removeEventListener('abort', abort)
+      paint()
       rig.focusOn(undefined)
     },
   }

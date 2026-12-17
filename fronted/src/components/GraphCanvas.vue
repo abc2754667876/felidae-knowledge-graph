@@ -7,7 +7,8 @@ import { createGraphAudio } from '../lib/graphAudio'
 import { useIdleOrbit } from '../lib/useIdleOrbit'
 import type { Relationship } from '../lib/relationship'
 import { animatePath, pathFrame, relationshipLayout } from '../lib/relationshipLayout'
-import { beginGraphSwitch } from '../lib/graphSwitch'
+import { beginGraphSwitch, type SwitchFrame } from '../lib/graphSwitch'
+import GraphSwitchEffects from './GraphSwitchEffects.vue'
 import { GraphCamera } from '../lib/graphCamera'
 import { createRenderer } from '../lib/graphRenderer'
 import { projectScene, edgePath, selectionDim } from '../lib/graphScene'
@@ -109,6 +110,7 @@ watch(pathLayout, (layout, previous, onCleanup) => {
 const singleSelection = computed(() => !props.exploring && !previewed.value && !picked.value.size
   ? selectedTaxonId.value : undefined)
 const panorama = shallowRef<ReturnType<typeof createLayout>>()
+const switchFrame = shallowRef<SwitchFrame>()
 const active = computed(() => panorama.value ? undefined : props.relationship?.common.id ?? previewed.value ?? singleSelection.value ?? hovered.value ?? selected.value ?? multiHighlighted.value?.values().next().value)
 const multiHighlighted = computed(() =>
   !panorama.value && agentHighlights.value.size && !pathLayout.value && !previewed.value && !singleSelection.value && !hovered.value && !selected.value
@@ -389,7 +391,7 @@ function prepareGraphSwitch(graph: Graph, signal: AbortSignal) {
       animation, layout => {
         panorama.value = layout
         if (!layout) stopFlight = undefined
-      }, playSwitchSound)
+      }, playSwitchSound, frame => { switchFrame.value = frame })
     await flight.panTo(destination)
     if (signal.aborted) return
     prepared = destination
@@ -678,6 +680,8 @@ defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, star
     @pointercancel="pointerUp"
     @lostpointercapture="pointerUp"
   >
+    <GraphSwitchEffects v-if="switchFrame" :frame="switchFrame" :width="width" :height="height"
+      :top-inset="topInset" :light="theme === 'light'" :points="scene.points" :edges="scene.edges" />
     <canvas class="graph-webgl" ref="canvas" aria-hidden="true"
       @webglcontextlost="loseRenderer" @webglcontextrestored="restoreRenderer" />
     <svg
@@ -765,7 +769,7 @@ defineExpose({ prepareGraphSwitch, focusSurface, focusNode, highlightNodes, star
           :stroke-dasharray="activeLocal && !picked.size && !activeLocal.pinned.has(node.id) ? '3 4' : undefined"
           :cx="x" :cy="y" :r="node.radius * scale + 6" />
       </g>
-      <g class="graph-labels" aria-hidden="true">
+      <g class="graph-labels" :opacity="switchFrame?.labels" aria-hidden="true">
         <g v-for="label in labels.nodes" :key="label.id" :style="labelStyle(label.id)"
           :class="[`node-${label.node!.type.toLowerCase()}`, {
             'node-muted': active && !connected.has(label.id),
